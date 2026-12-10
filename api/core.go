@@ -28,7 +28,7 @@ func main() {
 	ctx := svc.NewServiceContext(c)
 	httpx.SetErrorHandlerCtx(errorresponse.NewErrorHandler(ctx.Trans))
 
-	logx.Must(validation.UseTraditionalChinese())
+	logx.Must(validation.SetupMessages())
 
 	server := rest.MustNewServer(c.RestConf,
 		// WithRouter 必須在 WithCors 之前，CORS 才會包住替換後的 router

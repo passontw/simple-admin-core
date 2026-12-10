@@ -1,6 +1,7 @@
 package errorresponse
 
 import (
+	"context"
 	"io"
 	"net"
 	"net/http"
@@ -11,11 +12,12 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/rest"
+	"github.com/zeromicro/go-zero/rest/enum"
 	"github.com/zeromicro/go-zero/rest/httpx"
 	"github.com/zeromicro/go-zero/rest/router"
 )
 
-func startServer(t *testing.T) string {
+func startServer(t *testing.T, translator Translator) string {
 	t.Helper()
 	logx.Disable()
 
@@ -32,7 +34,7 @@ func startServer(t *testing.T) string {
 	conf.Middlewares.MaxBytes = true
 
 	server := rest.MustNewServer(conf,
-		rest.WithRouter(NewRouter(router.NewRouter(), echoTranslator{})),
+		rest.WithRouter(NewRouter(router.NewRouter(), translator)),
 		rest.WithCors("*"))
 	server.AddRoutes([]rest.Route{
 		{Method: http.MethodGet, Path: "/ok", Handler: func(w http.ResponseWriter, _ *http.Request) {
@@ -68,7 +70,7 @@ func TestRouterUnifiesFrameworkResponses(t *testing.T) {
 	// 與正式啟動相同：逾時會經由全域 error handler 寫出
 	httpx.SetErrorHandlerCtx(NewErrorHandler(echoTranslator{}))
 	t.Cleanup(func() { httpx.SetErrorHandlerCtx(nil) })
-	baseURL := startServer(t)
+	baseURL := startServer(t, echoTranslator{})
 
 	cases := []struct {
 		name       string
@@ -105,5 +107,41 @@ func TestRouterUnifiesFrameworkResponses(t *testing.T) {
 				t.Errorf("body = %q, want %q", got, tc.wantBody)
 			}
 		})
+	}
+}
+
+type languageTranslator struct{}
+
+func (languageTranslator) Trans(ctx context.Context, msgId string) string {
+	language, _ := ctx.Value(enum.I18nCtxKey).(string)
+	return language + ":" + msgId
+}
+
+// 框架層錯誤發生在語系中介層之前，仍須依 Accept-Language 回應。
+func TestFrameworkErrorsFollowAcceptLanguage(t *testing.T) {
+	httpx.SetErrorHandlerCtx(NewErrorHandler(languageTranslator{}))
+	t.Cleanup(func() { httpx.SetErrorHandlerCtx(nil) })
+	baseURL := startServer(t, languageTranslator{})
+
+	for path, want := range map[string]string{
+		"/slow":    "en:common.serviceBusy",
+		"/panic":   "en:common.systemError",
+		"/missing": "en:common.routeNotFound",
+	} {
+		request, err := http.NewRequest(http.MethodGet, baseURL+path, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		request.Header.Set("Accept-Language", "en")
+		response, err := http.DefaultClient.Do(request)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, _ := io.ReadAll(response.Body)
+		response.Body.Close()
+
+		if !strings.Contains(string(body), want) {
+			t.Errorf("%s: body = %q, want message %q", path, body, want)
+		}
 	}
 }

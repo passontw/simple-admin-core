@@ -48,6 +48,9 @@ func NewRouter(inner httpx.Router, translator Translator) httpx.Router {
 }
 
 func (r *unifiedRouter) ServeHTTP(w http.ResponseWriter, request *http.Request) {
+	// 逾時、panic 等框架層錯誤發生在語系中介層之前，需在此先放入語系
+	request = request.WithContext(context.WithValue(request.Context(), enum.I18nCtxKey, request.Header.Get("Accept-Language")))
+
 	r.Router.ServeHTTP(&responseWriter{ResponseWriter: w, request: request, translator: r.translator}, request)
 }
 
@@ -90,9 +93,7 @@ func (w *responseWriter) writeUnifiedBody(status int) {
 		failure = frameworkError{codes.Internal, systemErrorKey}
 	}
 
-	// 框架層在語系中介層之外，需自行取得語系
-	ctx := context.WithValue(w.request.Context(), enum.I18nCtxKey, w.request.Header.Get("Accept-Language"))
-	content, err := json.Marshal(Body{Code: int(failure.code), Msg: translate(ctx, w.translator, failure.messageKey)})
+	content, err := json.Marshal(Body{Code: int(failure.code), Msg: translate(w.request.Context(), w.translator, failure.messageKey)})
 	if err != nil {
 		w.ResponseWriter.WriteHeader(status)
 		return

@@ -14,8 +14,8 @@ import (
 	"github.com/zeromicro/go-zero/rest/httpx"
 )
 
-func TestUseTraditionalChinese(t *testing.T) {
-	if err := UseTraditionalChinese(); err != nil {
+func TestSetupMessagesUsesTraditionalChinese(t *testing.T) {
+	if err := SetupMessages(); err != nil {
 		t.Fatal(err)
 	}
 
@@ -42,9 +42,9 @@ func TestUseTraditionalChinese(t *testing.T) {
 	}
 }
 
-// types.go 使用的每個規則都必須有中文訊息，否則會回傳含內部結構名稱的英文字串。
-func TestEveryUsedRuleHasChineseMessage(t *testing.T) {
-	if err := UseTraditionalChinese(); err != nil {
+// types.go 使用的每個規則在中、英文都必須有訊息，否則會回傳含內部結構名稱的英文字串。
+func TestEveryUsedRuleHasTranslatedMessage(t *testing.T) {
+	if err := SetupMessages(); err != nil {
 		t.Fatal(err)
 	}
 
@@ -68,7 +68,6 @@ func TestEveryUsedRuleHasChineseMessage(t *testing.T) {
 		}
 	}
 
-	translator := frameworkValidator.Trans["zh"]
 	for name, param := range rules {
 		rule := name
 		if param != "" {
@@ -82,8 +81,10 @@ func TestEveryUsedRuleHasChineseMessage(t *testing.T) {
 			t.Errorf("rule %q did not fail", rule)
 			continue
 		}
-		if got := failures[0].Translate(translator); got == failures[0].Error() {
-			t.Errorf("rule %q has no Chinese message", rule)
+		for _, language := range []string{"zh", "en"} {
+			if failures[0].Translate(frameworkValidator.Trans[language]) == failures[0].Error() {
+				t.Errorf("rule %q has no %q message", rule, language)
+			}
 		}
 	}
 }
