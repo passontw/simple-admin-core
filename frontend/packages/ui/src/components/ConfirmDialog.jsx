@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material';
 
+/** onConfirm(done)：作業完成後呼叫 done 關閉對話框 */
 const ConfirmDialog = ({ title, text, confirmText = '確認', danger = false, onConfirm, onClose }) => {
     const [busy, setBusy] = useState(false);
 
-    const confirm = async () => {
+    const confirm = () => {
         setBusy(true);
-        await onConfirm();
-        onClose();
+        onConfirm(onClose);
     };
 
     return (

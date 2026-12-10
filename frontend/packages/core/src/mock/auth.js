@@ -12,6 +12,7 @@ const IDENTITY = {
 
 export const createAuthApi = ({ scope, db, users, getToken }) => {
     const companyName = DEV_CREDENTIALS[scope].companyName;
+    const sentMessage = `驗證碼已送出（示範固定值 ${MOCK_CAPTCHA}）`;
 
     const currentUser = () => {
         const [, tokenScope, userId] = (getToken() ?? '').split('|');
@@ -31,8 +32,10 @@ export const createAuthApi = ({ scope, db, users, getToken }) => {
 
     return {
         getCaptcha: () => respond({ captchaId: 'mock-captcha-id-0001', imgPath: '' }),
-        getSmsCaptcha: () => respond(undefined, '驗證碼已送出'),
-        getEmailCaptcha: () => respond(undefined, '驗證碼已送出'),
+        getSmsCaptcha: () => respond(undefined, sentMessage),
+        getEmailCaptcha: () => respond(undefined, sentMessage),
+        // 示範模式的固定驗證碼；開發模式另提供預填帳密
+        getLoginHints: () => respond({ captcha: MOCK_CAPTCHA, credentials: import.meta.env.DEV ? DEV_CREDENTIALS[scope] : {} }),
 
         login: (mode, values) => {
             const error = checkCompanyAndCaptcha(values);

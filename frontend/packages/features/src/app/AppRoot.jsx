@@ -1,34 +1,34 @@
 import { useMemo } from 'react';
 import { Provider, useSelector } from 'react-redux';
+import { PersistGate } from 'redux-persist/integration/react';
 import { CssBaseline, useMediaQuery } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
-import { AppContext } from '@sa/core';
-import { createAppTheme, NotifyProvider } from '@sa/ui';
+import { createAppTheme } from '@sa/ui';
+
+import NotificationContainer from '../components/NotificationContainer';
 
 const Themed = ({ children }) => {
-    const preferences = useSelector((state) => state.preferences);
+    const customization = useSelector((state) => state.customization);
     const systemDark = useMediaQuery('(prefers-color-scheme: dark)', { noSsr: true });
-    const mode = preferences.mode === 'system' ? (systemDark ? 'dark' : 'light') : preferences.mode;
-    const theme = useMemo(
-        () => createAppTheme({ ...preferences, mode }),
-        [preferences, mode]
-    );
+    const mode = customization.mode === 'system' ? (systemDark ? 'dark' : 'light') : customization.mode;
+    const theme = useMemo(() => createAppTheme({ ...customization, mode }), [customization, mode]);
 
     return (
         <ThemeProvider theme={theme}>
             <CssBaseline />
-            <NotifyProvider>{children}</NotifyProvider>
+            {children}
+            <NotificationContainer />
         </ThemeProvider>
     );
 };
 
-/** context 由 createAppContext 建立 */
-const AppRoot = ({ context, children }) => (
-    <AppContext.Provider value={context}>
-        <Provider store={context.store}>
+/** store 與 persistor 由 configureStore 建立 */
+const AppRoot = ({ store, persistor, children }) => (
+    <Provider store={store}>
+        <PersistGate loading={null} persistor={persistor}>
             <Themed>{children}</Themed>
-        </Provider>
-    </AppContext.Provider>
+        </PersistGate>
+    </Provider>
 );
 
 export default AppRoot;

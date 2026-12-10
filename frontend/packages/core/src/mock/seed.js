@@ -1,3 +1,5 @@
+import { API_GROUPS } from '../constants/apiGroups';
+
 /** 僅供本機開發使用的固定帳密與驗證碼，只在此定義 */
 export const DEV_CREDENTIALS = {
     platform: { companyName: 'admin', username: 'admin', password: 'Dev-pass123!', phoneNumber: '0900000000', email: 'admin@example.com' },
@@ -5,6 +7,8 @@ export const DEV_CREDENTIALS = {
 };
 
 export const MOCK_CAPTCHA = '12345';
+
+export const SYSTEM_VERSION = 'Simple Admin Tenant v1.8.6';
 
 /** 租戶管理員目前可使用的功能 */
 export const TENANT_FEATURES = ['user'];
@@ -56,23 +60,6 @@ const menuRows = () => {
     add('用戶個人資訊', '/profile', { parentId: other, sort: 1 });
     return rows;
 };
-
-const API_GROUPS = [
-    ['plan', '租戶套餐'],
-    ['tenant', '租戶'],
-    ['department', '部門'],
-    ['user', '用戶'],
-    ['role', '角色'],
-    ['position', '職位'],
-    ['menu', '菜單'],
-    ['api', '接口'],
-    ['dictionary', '字典'],
-    ['dictionary_detail', '鍵值'],
-    ['oauth_provider', '第三方'],
-    ['token', '令牌']
-];
-
-export const API_GROUP_LABELS = Object.fromEntries(API_GROUPS.map(([group, noun]) => [group, `${noun}管理`]));
 
 const apiRows = () => {
     const entries = API_GROUPS.flatMap(([group, noun]) => [

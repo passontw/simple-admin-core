@@ -32,12 +32,16 @@ rpc/etc/core.yaml    RPC 設定
 ```text
 frontend/apps/platform     平台營運後台
 frontend/apps/tenant       租戶後台，頁面依套餐功能開放
-frontend/packages/ui       主題、版面、共用元件與通用清單頁
-frontend/packages/core     store、mock API 與 mock data
-frontend/packages/features 兩個後台共用頁面
+frontend/packages/ui       主題、版面、純呈現元件
+frontend/packages/core     actions、reducers、sagas、apis、store、mock
+frontend/packages/features 兩個後台共用的 screens
 ```
 
-接後端時以 HTTP 實作取代 `packages/core/src/mock/createMockApi.js`。
+分層依 react-skelton。資料流為 `view -> screens/XxxScreen/index.js -> action -> saga -> apis -> reducer -> store`。
+
+- view 與元件不得直接呼叫 apis 或 mock。
+- 清單類功能使用 `createCrudActions`、`createCrudReducer`、`createCrudSagas`、`createCrudApi`。
+- 接後端時只替換 `packages/core/src/apis`。
 
 ## 授權規則
 

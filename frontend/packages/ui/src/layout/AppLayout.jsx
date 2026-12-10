@@ -34,6 +34,7 @@ const AppLayout = ({
     onCopyPreferences,
     onClearCache,
     locked,
+    unlockError,
     onLock,
     onUnlock,
     onLogout,
@@ -121,7 +122,7 @@ const AppLayout = ({
                     onClose={closeOverlay}
                 />
             )}
-            {locked && <LockScreen onUnlock={onUnlock} onLogout={onLogout} />}
+            {locked && <LockScreen error={unlockError} onUnlock={onUnlock} onLogout={onLogout} />}
         </Box>
     );
 };

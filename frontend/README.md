@@ -6,9 +6,17 @@ yarn workspaces monorepo（Vite、React 19、Redux、redux-saga、MUI Berry 主�
 |------|------|
 | `apps/platform` | 平台營運後台（埠 5173） |
 | `apps/tenant` | 租戶後台（埠 5174） |
-| `packages/ui` | 主題、版面、清單、搜尋、對話框、表單元件 |
-| `packages/core` | store、認證、API 函式、mock 伺服器與資料 |
-| `packages/features` | 兩個後台共用的頁面 |
+| `packages/ui` | 主題、版面、清單、搜尋、對話框、表單元件，只由 props 接收資料與事件 |
+| `packages/core` | constants、actions、reducers、sagas、apis、store、middlewares、mock |
+| `packages/features` | 兩個後台共用的 screens、layout 與元件 |
+
+分層比照 react-skelton 骨架：
+
+- 資料流：`screens/XxxScreen/view.jsx -> index.js (connect) -> action -> saga -> apis -> mock`，結果由 reducer 寫回 store。
+- 只有 `sagas/` 呼叫 `apis/`，只有 `apis/` 使用 `mock/`。
+- 各 app 的 `src/` 包含 `screens/`、`menu-items/`、`routes/`、`App.jsx`、`main.jsx`。
+- 清單領域的 action、reducer、saga、api 由 factory 產生；新增領域時於 `constants/actionTypes.js` 的 `CRUD_DOMAINS` 登記。
+- 登入狀態不持久化，重新整理需重新登入；偏好設定與記住的帳號存於 localStorage。
 
 ## 啟動
 
@@ -24,4 +32,4 @@ yarn workspaces monorepo（Vite、React 19、Redux、redux-saga、MUI Berry 主�
 
 ## 對接後端
 
-以相同介面的 HTTP 實作取代 `packages/core/src/mock/createMockApi.js`。API 契約以上層 `api/desc/` 的 `.api` 檔為準；租戶與套餐尚無後端契約。
+改寫 `packages/core/src/apis/`：以 axios 實作相同介面的函式，失敗時拋出帶有顯示訊息的 `Error`。API 契約以上層 `api/desc/` 的 `.api` 檔為準；租戶與套餐尚無後端契約。

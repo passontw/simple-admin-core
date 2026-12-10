@@ -1,5 +1,13 @@
-import { renderApp } from '@sa/features';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { configureStore } from '@sa/core';
 
-import { routes } from './routes';
+import App from './App';
 
-renderApp('platform', routes);
+const { store, persistor } = configureStore('platform');
+
+createRoot(document.getElementById('root')).render(
+    <StrictMode>
+        <App store={store} persistor={persistor} />
+    </StrictMode>
+);

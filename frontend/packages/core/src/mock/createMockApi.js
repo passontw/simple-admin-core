@@ -1,7 +1,7 @@
 import { createAuthApi } from './auth';
 import { createResource } from './resource';
 import { fail, respond } from './response';
-import { createSeed } from './seed';
+import { createSeed, SYSTEM_VERSION } from './seed';
 
 const authorityApi = (menus, apis) => ({
     getMenuIds: (id) => respond(menus[id] ?? []),
@@ -20,7 +20,7 @@ const hasChildren = (ids, rows) =>
     rows.some((row) => ids.includes(row.parentId) && !ids.includes(row.id)) ? '請先刪除下層資料' : null;
 
 /**
- * 建立記憶體版 API。改接後端時，以同樣介面的 HTTP 實作取代本函式。
+ * 建立記憶體版 API，由 apis/ 使用。
  * 資料只存在於本次頁面載入期間。
  */
 export const createMockApi = (scope, { getToken = () => null } = {}) => {
@@ -34,6 +34,7 @@ export const createMockApi = (scope, { getToken = () => null } = {}) => {
 
     const shared = {
         auth: createAuthApi({ scope, db, users, getToken }),
+        dashboard: { get: () => respond({ version: SYSTEM_VERSION }) },
         user: {
             ...users,
             forceLogout: (id) => {

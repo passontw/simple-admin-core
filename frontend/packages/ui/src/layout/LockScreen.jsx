@@ -1,18 +1,13 @@
 import { useState } from 'react';
 import { Box, Button, Dialog, Stack, TextField, Typography } from '@mui/material';
 
-/** onUnlock(password) 回傳 Promise，密碼錯誤時 reject */
-const LockScreen = ({ onUnlock, onLogout }) => {
+/** error 為解鎖失敗訊息 */
+const LockScreen = ({ error, onUnlock, onLogout }) => {
     const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
 
-    const submit = async (event) => {
+    const submit = (event) => {
         event.preventDefault();
-        try {
-            await onUnlock(password);
-        } catch (failure) {
-            setError(failure.message);
-        }
+        onUnlock(password);
     };
 
     return (

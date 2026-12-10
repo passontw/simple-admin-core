@@ -1,0 +1,68 @@
+import { CrudView } from '@sa/ui';
+import { toOptions, YES_NO_OPTIONS } from '@sa/features';
+
+const COLUMNS = [
+    { key: 'title', label: '菜單名稱' },
+    { key: 'serviceName', label: '所屬服務' },
+    { key: 'path', label: '路由地址' },
+    { key: 'sort', label: '排序' },
+    { key: 'disabled', label: '狀態', render: (row) => (row.disabled ? '停用' : '啟用') },
+    { key: 'hideMenu', label: '隱藏', type: 'boolean' },
+    { key: 'createdAt', label: '建立時間', type: 'datetime' }
+];
+
+const MENU_TYPES = [
+    { value: 1, label: '菜單' },
+    { value: 0, label: '目錄' },
+    { value: 2, label: '頁面元素' }
+];
+
+const flag = (name, label) => ({ name, label, type: 'radio', options: YES_NO_OPTIONS, defaultValue: false });
+
+/** 自身與所有子孫節點的 ID，避免選成自己的上級 */
+const subtreeIds = (menus, id) => [id, ...menus.filter((menu) => menu.parentId === id).flatMap((menu) => subtreeIds(menus, menu.id))];
+
+/** 樹狀清單不分頁，rows 即全部菜單，同時作為上級菜單選項 */
+const MenuView = (props) => {
+    const menus = props.rows;
+
+    const fields = (row) => {
+        const excluded = row ? subtreeIds(menus, row.id) : [];
+        const parents = menus.filter((menu) => menu.menuType !== 2 && !excluded.includes(menu.id));
+
+        return [
+            { name: 'menuType', label: '菜單類型', type: 'radio', options: MENU_TYPES, defaultValue: 1, required: true },
+            { name: 'name', label: '菜單名稱', required: true },
+            { name: 'title', label: '顯示名稱', required: true },
+            {
+                name: 'parentId',
+                label: '上級菜單',
+                type: 'select',
+                defaultValue: 0,
+                options: [{ value: 0, label: '根菜單' }, ...toOptions(parents.map((menu) => ({ id: menu.id, name: menu.title })))]
+            },
+            { name: 'icon', label: '圖示', required: true },
+            { name: 'serviceName', label: '所屬服務', required: true },
+            { name: 'path', label: '路由地址', required: true },
+            { name: 'component', label: '元件', required: true },
+            { name: 'redirect', label: '跳轉路徑' },
+            { name: 'frameSrc', label: 'iframe 地址' },
+            { name: 'realPath', label: '實際路由地址' },
+            { name: 'permission', label: '權限標識' },
+            { name: 'sort', label: '排序', type: 'number' },
+            { name: 'dynamicLevel', label: '動態路由可開啟頁數', type: 'number' },
+            flag('disabled', '停用'),
+            flag('hideMenu', '隱藏菜單'),
+            flag('hideBreadcrumb', '隱藏麵包屑'),
+            flag('ignoreKeepAlive', '不快取分頁'),
+            flag('hideTab', '隱藏分頁標籤'),
+            flag('affix', '固定分頁標籤'),
+            flag('carryParam', '路由攜帶參數'),
+            flag('hideChildrenInMenu', '隱藏子菜單')
+        ];
+    };
+
+    return <CrudView tree noun="菜單" columns={COLUMNS} fields={fields} {...props} />;
+};
+
+export default MenuView;

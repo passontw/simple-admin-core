@@ -4,7 +4,10 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography }
 import { FieldGrid } from './FormFields';
 import { buildSchema, castValues, toFormValues } from './fields';
 
-/** 欄位超過 6 個時使用兩欄版面 */
+/**
+ * 欄位超過 6 個時使用兩欄版面。
+ * onSubmit(values, { onError })：成功由呼叫端關閉對話框，失敗呼叫 onError 恢復按鈕。
+ */
 const FormDialog = ({ title, fields, row, hint, onSubmit, onClose }) => {
     const columns = fields.length > 6 ? 2 : 1;
 
@@ -13,7 +16,7 @@ const FormDialog = ({ title, fields, row, hint, onSubmit, onClose }) => {
             <Formik
                 initialValues={toFormValues(fields, row)}
                 validationSchema={buildSchema(fields)}
-                onSubmit={(values) => onSubmit(castValues(fields, values))}
+                onSubmit={(values, { setSubmitting }) => onSubmit(castValues(fields, values), { onError: () => setSubmitting(false) })}
             >
                 {({ isSubmitting }) => (
                     <Form noValidate>
