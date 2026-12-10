@@ -1,0 +1,28 @@
+{
+  "name": "simple-admin-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:platform": "yarn workspace @sa/platform dev",
+    "dev:tenant": "yarn workspace @sa/tenant dev",
+    "build": "yarn workspace @sa/platform build && yarn workspace @sa/tenant build",
+    "lint": "oxlint",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@vitejs/plugin-react": "6.3.0",
+    "jsdom": "31.0.1",
+    "oxlint": "1.93.0",
+    "redux-saga-test-plan": "4.0.6",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}
