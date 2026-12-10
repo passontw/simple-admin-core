@@ -83,6 +83,7 @@ func (Menu) Indexes() []ent.Index {
 func (Menu) Edges() []ent.Edge {
 	return []ent.Edge{
 		edge.From("roles", Role.Type).Ref("menus"),
+		edge.From("plans", Plan.Type).Ref("menus"),
 		edge.To("children", Menu.Type).From("parent").Unique().Field("parent_id"),
 	}
 }

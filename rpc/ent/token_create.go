@@ -63,6 +63,20 @@ func (_c *TokenCreate) SetNillableStatus(v *uint8) *TokenCreate {
 	return _c
 }
 
+// SetTenantID sets the "tenant_id" field.
+func (_c *TokenCreate) SetTenantID(v uint64) *TokenCreate {
+	_c.mutation.SetTenantID(v)
+	return _c
+}
+
+// SetNillableTenantID sets the "tenant_id" field if the given value is not nil.
+func (_c *TokenCreate) SetNillableTenantID(v *uint64) *TokenCreate {
+	if v != nil {
+		_c.SetTenantID(*v)
+	}
+	return _c
+}
+
 // SetUUID sets the "uuid" field.
 func (_c *TokenCreate) SetUUID(v uuid.UUID) *TokenCreate {
 	_c.mutation.SetUUID(v)
@@ -162,6 +176,10 @@ func (_c *TokenCreate) defaults() {
 		v := token.DefaultStatus
 		_c.mutation.SetStatus(v)
 	}
+	if _, ok := _c.mutation.TenantID(); !ok {
+		v := token.DefaultTenantID
+		_c.mutation.SetTenantID(v)
+	}
 	if _, ok := _c.mutation.Username(); !ok {
 		v := token.DefaultUsername
 		_c.mutation.SetUsername(v)
@@ -179,6 +197,9 @@ func (_c *TokenCreate) check() error {
 	}
 	if _, ok := _c.mutation.UpdatedAt(); !ok {
 		return &ValidationError{Name: "updated_at", err: errors.New(`ent: missing required field "Token.updated_at"`)}
+	}
+	if _, ok := _c.mutation.TenantID(); !ok {
+		return &ValidationError{Name: "tenant_id", err: errors.New(`ent: missing required field "Token.tenant_id"`)}
 	}
 	if _, ok := _c.mutation.UUID(); !ok {
 		return &ValidationError{Name: "uuid", err: errors.New(`ent: missing required field "Token.uuid"`)}
@@ -241,6 +262,10 @@ func (_c *TokenCreate) createSpec() (*Token, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.Status(); ok {
 		_spec.SetField(token.FieldStatus, field.TypeUint8, value)
 		_node.Status = value
+	}
+	if value, ok := _c.mutation.TenantID(); ok {
+		_spec.SetField(token.FieldTenantID, field.TypeUint64, value)
+		_node.TenantID = value
 	}
 	if value, ok := _c.mutation.UUID(); ok {
 		_spec.SetField(token.FieldUUID, field.TypeUUID, value)

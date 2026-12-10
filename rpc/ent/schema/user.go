@@ -20,11 +20,11 @@ type User struct {
 
 func (User) Fields() []ent.Field {
 	return []ent.Field{
-		field.String("username").Unique().
+		field.String("username").
 			Comment("User's login name | 登录名"),
 		field.String("password").
 			Comment("Password | 密码"),
-		field.String("nickname").Unique().
+		field.String("nickname").
 			Comment("Nickname | 昵称"),
 		field.String("description").Optional().
 			Comment("The description of user | 用户的描述信息"),
@@ -53,6 +53,7 @@ func (User) Mixin() []ent.Mixin {
 		mixins.UUIDMixin{},
 		mixins.StatusMixin{},
 		mixins2.SoftDeleteMixin{},
+		mixins.TenantMixin{},
 	}
 }
 
@@ -66,8 +67,8 @@ func (User) Edges() []ent.Edge {
 
 func (User) Indexes() []ent.Index {
 	return []ent.Index{
-		index.Fields("username", "email").
-			Unique(),
+		index.Fields("tenant_id", "username").Unique(),
+		index.Fields("tenant_id", "nickname").Unique(),
 	}
 }
 

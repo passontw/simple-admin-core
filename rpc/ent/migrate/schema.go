@@ -69,6 +69,7 @@ var (
 		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
 		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
 		{Name: "sort", Type: field.TypeUint32, Comment: "Sort Number | 排序编号", Default: 1},
+		{Name: "tenant_id", Type: field.TypeUint64, Comment: "Tenant ID | 租户 ID", Default: 1},
 		{Name: "name", Type: field.TypeString, Comment: "Department name | 部门名称"},
 		{Name: "ancestors", Type: field.TypeString, Nullable: true, Comment: "Parents' IDs | 父级列表"},
 		{Name: "leader", Type: field.TypeString, Nullable: true, Comment: "Department leader | 部门负责人"},
@@ -86,7 +87,7 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "sys_departments_sys_departments_children",
-				Columns:    []*schema.Column{SysDepartmentsColumns[11]},
+				Columns:    []*schema.Column{SysDepartmentsColumns[12]},
 				RefColumns: []*schema.Column{SysDepartmentsColumns[0]},
 				OnDelete:   schema.SetNull,
 			},
@@ -215,6 +216,24 @@ var (
 		Columns:    SysOauthProvidersColumns,
 		PrimaryKey: []*schema.Column{SysOauthProvidersColumns[0]},
 	}
+	// SysPlansColumns holds the columns for the "sys_plans" table.
+	SysPlansColumns = []*schema.Column{
+		{Name: "id", Type: field.TypeUint64, Increment: true},
+		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
+		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
+		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
+		{Name: "name", Type: field.TypeString, Unique: true, Comment: "Plan name | 套餐名稱"},
+		{Name: "description", Type: field.TypeString, Comment: "The description of plan | 套餐描述"},
+		{Name: "price", Type: field.TypeUint32, Comment: "Price | 價格"},
+		{Name: "remark", Type: field.TypeString, Nullable: true, Comment: "Remark | 備註"},
+	}
+	// SysPlansTable holds the schema information for the "sys_plans" table.
+	SysPlansTable = &schema.Table{
+		Name:       "sys_plans",
+		Comment:    "Plan Table | 套餐表",
+		Columns:    SysPlansColumns,
+		PrimaryKey: []*schema.Column{SysPlansColumns[0]},
+	}
 	// SysPositionsColumns holds the columns for the "sys_positions" table.
 	SysPositionsColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeUint64, Increment: true},
@@ -222,6 +241,7 @@ var (
 		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
 		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
 		{Name: "sort", Type: field.TypeUint32, Comment: "Sort Number | 排序编号", Default: 1},
+		{Name: "tenant_id", Type: field.TypeUint64, Comment: "Tenant ID | 租户 ID", Default: 1},
 		{Name: "name", Type: field.TypeString, Comment: "Position Name | 职位名称"},
 		{Name: "code", Type: field.TypeString, Comment: "The code of position | 职位编码"},
 		{Name: "remark", Type: field.TypeString, Nullable: true, Comment: "Remark | 备注"},
@@ -234,9 +254,9 @@ var (
 		PrimaryKey: []*schema.Column{SysPositionsColumns[0]},
 		Indexes: []*schema.Index{
 			{
-				Name:    "position_code",
+				Name:    "position_tenant_id_code",
 				Unique:  true,
-				Columns: []*schema.Column{SysPositionsColumns[6]},
+				Columns: []*schema.Column{SysPositionsColumns[5], SysPositionsColumns[7]},
 			},
 		},
 	}
@@ -246,6 +266,7 @@ var (
 		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
 		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
 		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
+		{Name: "tenant_id", Type: field.TypeUint64, Comment: "Tenant ID | 租户 ID", Default: 1},
 		{Name: "name", Type: field.TypeString, Comment: "Role name | 角色名"},
 		{Name: "code", Type: field.TypeString, Comment: "Role code for permission control in front end | 角色码，用于前端权限控制"},
 		{Name: "remark", Type: field.TypeString, Comment: "Remark | 备注", Default: ""},
@@ -261,7 +282,36 @@ var (
 			{
 				Name:    "role_code",
 				Unique:  true,
-				Columns: []*schema.Column{SysRolesColumns[5]},
+				Columns: []*schema.Column{SysRolesColumns[6]},
+			},
+		},
+	}
+	// SysTenantsColumns holds the columns for the "sys_tenants" table.
+	SysTenantsColumns = []*schema.Column{
+		{Name: "id", Type: field.TypeUint64, Increment: true},
+		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
+		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
+		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
+		{Name: "name", Type: field.TypeString, Unique: true, Comment: "Tenant name | 租戶名稱"},
+		{Name: "contact_name", Type: field.TypeString, Comment: "Contact name | 聯絡人"},
+		{Name: "contact_mobile", Type: field.TypeString, Comment: "Contact mobile number | 聯絡人手機號"},
+		{Name: "email", Type: field.TypeString, Nullable: true, Comment: "Email | 電子郵件"},
+		{Name: "remark", Type: field.TypeString, Nullable: true, Comment: "Remark | 備註"},
+		{Name: "expired_at", Type: field.TypeTime, Comment: "The expired time | 到期時間", SchemaType: map[string]string{"mysql": "datetime"}},
+		{Name: "plan_id", Type: field.TypeUint64, Comment: "Plan ID | 套餐 ID"},
+	}
+	// SysTenantsTable holds the schema information for the "sys_tenants" table.
+	SysTenantsTable = &schema.Table{
+		Name:       "sys_tenants",
+		Comment:    "Tenant Table | 租戶表",
+		Columns:    SysTenantsColumns,
+		PrimaryKey: []*schema.Column{SysTenantsColumns[0]},
+		ForeignKeys: []*schema.ForeignKey{
+			{
+				Symbol:     "sys_tenants_sys_plans_plan",
+				Columns:    []*schema.Column{SysTenantsColumns[10]},
+				RefColumns: []*schema.Column{SysPlansColumns[0]},
+				OnDelete:   schema.NoAction,
 			},
 		},
 	}
@@ -271,6 +321,7 @@ var (
 		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
 		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
 		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
+		{Name: "tenant_id", Type: field.TypeUint64, Comment: "Tenant ID | 租户 ID", Default: 1},
 		{Name: "uuid", Type: field.TypeUUID, Comment: " User's UUID | 用户的UUID"},
 		{Name: "username", Type: field.TypeString, Comment: "Username | 用户名", Default: "unknown"},
 		{Name: "token", Type: field.TypeString, Comment: "Token string | Token 字符串"},
@@ -287,12 +338,12 @@ var (
 			{
 				Name:    "token_uuid",
 				Unique:  false,
-				Columns: []*schema.Column{SysTokensColumns[4]},
+				Columns: []*schema.Column{SysTokensColumns[5]},
 			},
 			{
 				Name:    "token_expired_at",
 				Unique:  false,
-				Columns: []*schema.Column{SysTokensColumns[8]},
+				Columns: []*schema.Column{SysTokensColumns[9]},
 			},
 		},
 	}
@@ -303,9 +354,10 @@ var (
 		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
 		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
 		{Name: "deleted_at", Type: field.TypeTime, Nullable: true, Comment: "Delete Time | 删除日期"},
-		{Name: "username", Type: field.TypeString, Unique: true, Comment: "User's login name | 登录名"},
+		{Name: "tenant_id", Type: field.TypeUint64, Comment: "Tenant ID | 租户 ID", Default: 1},
+		{Name: "username", Type: field.TypeString, Comment: "User's login name | 登录名"},
 		{Name: "password", Type: field.TypeString, Comment: "Password | 密码"},
-		{Name: "nickname", Type: field.TypeString, Unique: true, Comment: "Nickname | 昵称"},
+		{Name: "nickname", Type: field.TypeString, Comment: "Nickname | 昵称"},
 		{Name: "description", Type: field.TypeString, Nullable: true, Comment: "The description of user | 用户的描述信息"},
 		{Name: "home_path", Type: field.TypeString, Comment: "The home page that the user enters after logging in | 用户登陆后进入的首页", Default: "/dashboard"},
 		{Name: "mobile", Type: field.TypeString, Nullable: true, Comment: "Mobile number | 手机号"},
@@ -323,16 +375,71 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "sys_users_sys_departments_departments",
-				Columns:    []*schema.Column{SysUsersColumns[14]},
+				Columns:    []*schema.Column{SysUsersColumns[15]},
 				RefColumns: []*schema.Column{SysDepartmentsColumns[0]},
 				OnDelete:   schema.SetNull,
 			},
 		},
 		Indexes: []*schema.Index{
 			{
-				Name:    "user_username_email",
+				Name:    "user_tenant_id_username",
 				Unique:  true,
-				Columns: []*schema.Column{SysUsersColumns[5], SysUsersColumns[11]},
+				Columns: []*schema.Column{SysUsersColumns[5], SysUsersColumns[6]},
+			},
+			{
+				Name:    "user_tenant_id_nickname",
+				Unique:  true,
+				Columns: []*schema.Column{SysUsersColumns[5], SysUsersColumns[8]},
+			},
+		},
+	}
+	// PlanMenusColumns holds the columns for the "plan_menus" table.
+	PlanMenusColumns = []*schema.Column{
+		{Name: "plan_id", Type: field.TypeUint64},
+		{Name: "menu_id", Type: field.TypeUint64},
+	}
+	// PlanMenusTable holds the schema information for the "plan_menus" table.
+	PlanMenusTable = &schema.Table{
+		Name:       "plan_menus",
+		Columns:    PlanMenusColumns,
+		PrimaryKey: []*schema.Column{PlanMenusColumns[0], PlanMenusColumns[1]},
+		ForeignKeys: []*schema.ForeignKey{
+			{
+				Symbol:     "plan_menus_plan_id",
+				Columns:    []*schema.Column{PlanMenusColumns[0]},
+				RefColumns: []*schema.Column{SysPlansColumns[0]},
+				OnDelete:   schema.Cascade,
+			},
+			{
+				Symbol:     "plan_menus_menu_id",
+				Columns:    []*schema.Column{PlanMenusColumns[1]},
+				RefColumns: []*schema.Column{SysMenusColumns[0]},
+				OnDelete:   schema.Cascade,
+			},
+		},
+	}
+	// PlanApisColumns holds the columns for the "plan_apis" table.
+	PlanApisColumns = []*schema.Column{
+		{Name: "plan_id", Type: field.TypeUint64},
+		{Name: "api_id", Type: field.TypeUint64},
+	}
+	// PlanApisTable holds the schema information for the "plan_apis" table.
+	PlanApisTable = &schema.Table{
+		Name:       "plan_apis",
+		Columns:    PlanApisColumns,
+		PrimaryKey: []*schema.Column{PlanApisColumns[0], PlanApisColumns[1]},
+		ForeignKeys: []*schema.ForeignKey{
+			{
+				Symbol:     "plan_apis_plan_id",
+				Columns:    []*schema.Column{PlanApisColumns[0]},
+				RefColumns: []*schema.Column{SysPlansColumns[0]},
+				OnDelete:   schema.Cascade,
+			},
+			{
+				Symbol:     "plan_apis_api_id",
+				Columns:    []*schema.Column{PlanApisColumns[1]},
+				RefColumns: []*schema.Column{SysApisColumns[0]},
+				OnDelete:   schema.Cascade,
 			},
 		},
 	}
@@ -420,10 +527,14 @@ var (
 		SysDictionaryDetailsTable,
 		SysMenusTable,
 		SysOauthProvidersTable,
+		SysPlansTable,
 		SysPositionsTable,
 		SysRolesTable,
+		SysTenantsTable,
 		SysTokensTable,
 		SysUsersTable,
+		PlanMenusTable,
+		PlanApisTable,
 		RoleMenusTable,
 		UserPositionsTable,
 		UserRolesTable,
@@ -455,11 +566,18 @@ func init() {
 	SysOauthProvidersTable.Annotation = &entsql.Annotation{
 		Table: "sys_oauth_providers",
 	}
+	SysPlansTable.Annotation = &entsql.Annotation{
+		Table: "sys_plans",
+	}
 	SysPositionsTable.Annotation = &entsql.Annotation{
 		Table: "sys_positions",
 	}
 	SysRolesTable.Annotation = &entsql.Annotation{
 		Table: "sys_roles",
+	}
+	SysTenantsTable.ForeignKeys[0].RefTable = SysPlansTable
+	SysTenantsTable.Annotation = &entsql.Annotation{
+		Table: "sys_tenants",
 	}
 	SysTokensTable.Annotation = &entsql.Annotation{
 		Table: "sys_tokens",
@@ -468,6 +586,10 @@ func init() {
 	SysUsersTable.Annotation = &entsql.Annotation{
 		Table: "sys_users",
 	}
+	PlanMenusTable.ForeignKeys[0].RefTable = SysPlansTable
+	PlanMenusTable.ForeignKeys[1].RefTable = SysMenusTable
+	PlanApisTable.ForeignKeys[0].RefTable = SysPlansTable
+	PlanApisTable.ForeignKeys[1].RefTable = SysApisTable
 	RoleMenusTable.ForeignKeys[0].RefTable = SysRolesTable
 	RoleMenusTable.ForeignKeys[1].RefTable = SysMenusTable
 	UserPositionsTable.ForeignKeys[0].RefTable = SysUsersTable

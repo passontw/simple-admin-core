@@ -78,6 +78,20 @@ func (_c *PositionCreate) SetNillableSort(v *uint32) *PositionCreate {
 	return _c
 }
 
+// SetTenantID sets the "tenant_id" field.
+func (_c *PositionCreate) SetTenantID(v uint64) *PositionCreate {
+	_c.mutation.SetTenantID(v)
+	return _c
+}
+
+// SetNillableTenantID sets the "tenant_id" field if the given value is not nil.
+func (_c *PositionCreate) SetNillableTenantID(v *uint64) *PositionCreate {
+	if v != nil {
+		_c.SetTenantID(*v)
+	}
+	return _c
+}
+
 // SetName sets the "name" field.
 func (_c *PositionCreate) SetName(v string) *PositionCreate {
 	_c.mutation.SetName(v)
@@ -176,6 +190,10 @@ func (_c *PositionCreate) defaults() {
 		v := position.DefaultSort
 		_c.mutation.SetSort(v)
 	}
+	if _, ok := _c.mutation.TenantID(); !ok {
+		v := position.DefaultTenantID
+		_c.mutation.SetTenantID(v)
+	}
 }
 
 // check runs all checks and user-defined validators on the builder.
@@ -188,6 +206,9 @@ func (_c *PositionCreate) check() error {
 	}
 	if _, ok := _c.mutation.Sort(); !ok {
 		return &ValidationError{Name: "sort", err: errors.New(`ent: missing required field "Position.sort"`)}
+	}
+	if _, ok := _c.mutation.TenantID(); !ok {
+		return &ValidationError{Name: "tenant_id", err: errors.New(`ent: missing required field "Position.tenant_id"`)}
 	}
 	if _, ok := _c.mutation.Name(); !ok {
 		return &ValidationError{Name: "name", err: errors.New(`ent: missing required field "Position.name"`)}
@@ -242,6 +263,10 @@ func (_c *PositionCreate) createSpec() (*Position, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.Sort(); ok {
 		_spec.SetField(position.FieldSort, field.TypeUint32, value)
 		_node.Sort = value
+	}
+	if value, ok := _c.mutation.TenantID(); ok {
+		_spec.SetField(position.FieldTenantID, field.TypeUint64, value)
+		_node.TenantID = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
 		_spec.SetField(position.FieldName, field.TypeString, value)

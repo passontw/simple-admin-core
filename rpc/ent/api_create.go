@@ -11,6 +11,7 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/api"
+	"github.com/suyuan32/simple-admin-core/rpc/ent/plan"
 )
 
 // APICreate is the builder for creating a API entity.
@@ -112,6 +113,21 @@ func (_c *APICreate) SetNillableIsRequired(v *bool) *APICreate {
 func (_c *APICreate) SetID(v uint64) *APICreate {
 	_c.mutation.SetID(v)
 	return _c
+}
+
+// AddPlanIDs adds the "plans" edge to the Plan entity by IDs.
+func (_c *APICreate) AddPlanIDs(ids ...uint64) *APICreate {
+	_c.mutation.AddPlanIDs(ids...)
+	return _c
+}
+
+// AddPlans adds the "plans" edges to the Plan entity.
+func (_c *APICreate) AddPlans(v ...*Plan) *APICreate {
+	ids := make([]uint64, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
+	}
+	return _c.AddPlanIDs(ids...)
 }
 
 // Mutation returns the APIMutation object of the builder.
@@ -260,6 +276,22 @@ func (_c *APICreate) createSpec() (*API, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.IsRequired(); ok {
 		_spec.SetField(api.FieldIsRequired, field.TypeBool, value)
 		_node.IsRequired = value
+	}
+	if nodes := _c.mutation.PlansIDs(); len(nodes) > 0 {
+		edge := &sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.M2M,
+			Inverse: true,
+			Table:   api.PlansTable,
+			Columns: api.PlansPrimaryKey,
+			Bidi:    false,
+			Target: &sqlgraph.EdgeTarget{
+				IDSpec: sqlgraph.NewFieldSpec(plan.FieldID, field.TypeUint64),
+			},
+		}
+		for _, k := range nodes {
+			edge.Target.Nodes = append(edge.Target.Nodes, k)
+		}
+		_spec.Edges = append(_spec.Edges, edge)
 	}
 	return _node, _spec
 }

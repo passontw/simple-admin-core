@@ -78,6 +78,20 @@ func (_c *DepartmentCreate) SetNillableSort(v *uint32) *DepartmentCreate {
 	return _c
 }
 
+// SetTenantID sets the "tenant_id" field.
+func (_c *DepartmentCreate) SetTenantID(v uint64) *DepartmentCreate {
+	_c.mutation.SetTenantID(v)
+	return _c
+}
+
+// SetNillableTenantID sets the "tenant_id" field if the given value is not nil.
+func (_c *DepartmentCreate) SetNillableTenantID(v *uint64) *DepartmentCreate {
+	if v != nil {
+		_c.SetTenantID(*v)
+	}
+	return _c
+}
+
 // SetName sets the "name" field.
 func (_c *DepartmentCreate) SetName(v string) *DepartmentCreate {
 	_c.mutation.SetName(v)
@@ -260,6 +274,10 @@ func (_c *DepartmentCreate) defaults() {
 		v := department.DefaultSort
 		_c.mutation.SetSort(v)
 	}
+	if _, ok := _c.mutation.TenantID(); !ok {
+		v := department.DefaultTenantID
+		_c.mutation.SetTenantID(v)
+	}
 	if _, ok := _c.mutation.ParentID(); !ok {
 		v := department.DefaultParentID
 		_c.mutation.SetParentID(v)
@@ -276,6 +294,9 @@ func (_c *DepartmentCreate) check() error {
 	}
 	if _, ok := _c.mutation.Sort(); !ok {
 		return &ValidationError{Name: "sort", err: errors.New(`ent: missing required field "Department.sort"`)}
+	}
+	if _, ok := _c.mutation.TenantID(); !ok {
+		return &ValidationError{Name: "tenant_id", err: errors.New(`ent: missing required field "Department.tenant_id"`)}
 	}
 	if _, ok := _c.mutation.Name(); !ok {
 		return &ValidationError{Name: "name", err: errors.New(`ent: missing required field "Department.name"`)}
@@ -327,6 +348,10 @@ func (_c *DepartmentCreate) createSpec() (*Department, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.Sort(); ok {
 		_spec.SetField(department.FieldSort, field.TypeUint32, value)
 		_node.Sort = value
+	}
+	if value, ok := _c.mutation.TenantID(); ok {
+		_spec.SetField(department.FieldTenantID, field.TypeUint64, value)
+		_node.TenantID = value
 	}
 	if value, ok := _c.mutation.Name(); ok {
 		_spec.SetField(department.FieldName, field.TypeString, value)

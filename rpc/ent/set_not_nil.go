@@ -1737,6 +1737,150 @@ func (_m *OauthProviderCreate) SetNotNilInfoURL(value *string) *OauthProviderCre
 }
 
 // set field if value's pointer is not nil.
+func (_m *PlanUpdate) SetNotNilUpdatedAt(value *time.Time) *PlanUpdate {
+	if value != nil {
+		return _m.SetUpdatedAt(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanUpdateOne) SetNotNilUpdatedAt(value *time.Time) *PlanUpdateOne {
+	if value != nil {
+		return _m.SetUpdatedAt(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanCreate) SetNotNilUpdatedAt(value *time.Time) *PlanCreate {
+	if value != nil {
+		return _m.SetUpdatedAt(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanUpdate) SetNotNilStatus(value *uint8) *PlanUpdate {
+	if value != nil {
+		return _m.SetStatus(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanUpdateOne) SetNotNilStatus(value *uint8) *PlanUpdateOne {
+	if value != nil {
+		return _m.SetStatus(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanCreate) SetNotNilStatus(value *uint8) *PlanCreate {
+	if value != nil {
+		return _m.SetStatus(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanUpdate) SetNotNilName(value *string) *PlanUpdate {
+	if value != nil {
+		return _m.SetName(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanUpdateOne) SetNotNilName(value *string) *PlanUpdateOne {
+	if value != nil {
+		return _m.SetName(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanCreate) SetNotNilName(value *string) *PlanCreate {
+	if value != nil {
+		return _m.SetName(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanUpdate) SetNotNilDescription(value *string) *PlanUpdate {
+	if value != nil {
+		return _m.SetDescription(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanUpdateOne) SetNotNilDescription(value *string) *PlanUpdateOne {
+	if value != nil {
+		return _m.SetDescription(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanCreate) SetNotNilDescription(value *string) *PlanCreate {
+	if value != nil {
+		return _m.SetDescription(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanUpdate) SetNotNilPrice(value *uint32) *PlanUpdate {
+	if value != nil {
+		return _m.SetPrice(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanUpdateOne) SetNotNilPrice(value *uint32) *PlanUpdateOne {
+	if value != nil {
+		return _m.SetPrice(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanCreate) SetNotNilPrice(value *uint32) *PlanCreate {
+	if value != nil {
+		return _m.SetPrice(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanUpdate) SetNotNilRemark(value *string) *PlanUpdate {
+	if value != nil {
+		return _m.SetRemark(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanUpdateOne) SetNotNilRemark(value *string) *PlanUpdateOne {
+	if value != nil {
+		return _m.SetRemark(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *PlanCreate) SetNotNilRemark(value *string) *PlanCreate {
+	if value != nil {
+		return _m.SetRemark(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
 func (_m *PositionUpdate) SetNotNilUpdatedAt(value *time.Time) *PositionUpdate {
 	if value != nil {
 		return _m.SetUpdatedAt(*value)
@@ -2020,6 +2164,222 @@ func (_m *RoleUpdateOne) SetNotNilSort(value *uint32) *RoleUpdateOne {
 func (_m *RoleCreate) SetNotNilSort(value *uint32) *RoleCreate {
 	if value != nil {
 		return _m.SetSort(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdate) SetNotNilUpdatedAt(value *time.Time) *TenantUpdate {
+	if value != nil {
+		return _m.SetUpdatedAt(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdateOne) SetNotNilUpdatedAt(value *time.Time) *TenantUpdateOne {
+	if value != nil {
+		return _m.SetUpdatedAt(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantCreate) SetNotNilUpdatedAt(value *time.Time) *TenantCreate {
+	if value != nil {
+		return _m.SetUpdatedAt(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdate) SetNotNilStatus(value *uint8) *TenantUpdate {
+	if value != nil {
+		return _m.SetStatus(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdateOne) SetNotNilStatus(value *uint8) *TenantUpdateOne {
+	if value != nil {
+		return _m.SetStatus(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantCreate) SetNotNilStatus(value *uint8) *TenantCreate {
+	if value != nil {
+		return _m.SetStatus(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdate) SetNotNilName(value *string) *TenantUpdate {
+	if value != nil {
+		return _m.SetName(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdateOne) SetNotNilName(value *string) *TenantUpdateOne {
+	if value != nil {
+		return _m.SetName(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantCreate) SetNotNilName(value *string) *TenantCreate {
+	if value != nil {
+		return _m.SetName(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdate) SetNotNilContactName(value *string) *TenantUpdate {
+	if value != nil {
+		return _m.SetContactName(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdateOne) SetNotNilContactName(value *string) *TenantUpdateOne {
+	if value != nil {
+		return _m.SetContactName(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantCreate) SetNotNilContactName(value *string) *TenantCreate {
+	if value != nil {
+		return _m.SetContactName(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdate) SetNotNilContactMobile(value *string) *TenantUpdate {
+	if value != nil {
+		return _m.SetContactMobile(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdateOne) SetNotNilContactMobile(value *string) *TenantUpdateOne {
+	if value != nil {
+		return _m.SetContactMobile(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantCreate) SetNotNilContactMobile(value *string) *TenantCreate {
+	if value != nil {
+		return _m.SetContactMobile(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdate) SetNotNilEmail(value *string) *TenantUpdate {
+	if value != nil {
+		return _m.SetEmail(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdateOne) SetNotNilEmail(value *string) *TenantUpdateOne {
+	if value != nil {
+		return _m.SetEmail(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantCreate) SetNotNilEmail(value *string) *TenantCreate {
+	if value != nil {
+		return _m.SetEmail(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdate) SetNotNilRemark(value *string) *TenantUpdate {
+	if value != nil {
+		return _m.SetRemark(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdateOne) SetNotNilRemark(value *string) *TenantUpdateOne {
+	if value != nil {
+		return _m.SetRemark(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantCreate) SetNotNilRemark(value *string) *TenantCreate {
+	if value != nil {
+		return _m.SetRemark(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdate) SetNotNilExpiredAt(value *time.Time) *TenantUpdate {
+	if value != nil {
+		return _m.SetExpiredAt(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdateOne) SetNotNilExpiredAt(value *time.Time) *TenantUpdateOne {
+	if value != nil {
+		return _m.SetExpiredAt(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantCreate) SetNotNilExpiredAt(value *time.Time) *TenantCreate {
+	if value != nil {
+		return _m.SetExpiredAt(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdate) SetNotNilPlanID(value *uint64) *TenantUpdate {
+	if value != nil {
+		return _m.SetPlanID(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdateOne) SetNotNilPlanID(value *uint64) *TenantUpdateOne {
+	if value != nil {
+		return _m.SetPlanID(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantCreate) SetNotNilPlanID(value *uint64) *TenantCreate {
+	if value != nil {
+		return _m.SetPlanID(*value)
 	}
 	return _m
 }

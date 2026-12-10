@@ -37,6 +37,7 @@ func (Department) Mixin() []ent.Mixin {
 		mixins.IDMixin{},
 		mixins.StatusMixin{},
 		mixins.SortMixin{},
+		mixins.TenantMixin{},
 	}
 }
 

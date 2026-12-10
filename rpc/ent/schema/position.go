@@ -31,6 +31,7 @@ func (Position) Mixin() []ent.Mixin {
 		mixins.IDMixin{},
 		mixins.StatusMixin{},
 		mixins.SortMixin{},
+		mixins.TenantMixin{},
 	}
 }
 
@@ -42,7 +43,7 @@ func (Position) Edges() []ent.Edge {
 
 func (Position) Indexes() []ent.Index {
 	return []ent.Index{
-		index.Fields("code").Unique(),
+		index.Fields("tenant_id", "code").Unique(),
 	}
 }
 
