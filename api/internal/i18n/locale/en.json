@@ -1,5 +1,7 @@
 {
 	"common": {
+		"systemError": "Something went wrong",
+		"unauthorized": "Not logged in or the session has expired",
 		"success": "Successfully",
 		"failed": "Failed",
 		"updateSuccess": "Update successfully",

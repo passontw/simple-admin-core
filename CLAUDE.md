@@ -43,6 +43,12 @@ frontend/packages/features 兩個後台共用的 screens
 - 清單類功能使用 `createCrudActions`、`createCrudReducer`、`createCrudSagas`、`createCrudApi`。
 - 接後端時只替換 `packages/core/src/apis`。
 
+## API 回應格式
+
+- 成功：HTTP 200 `{ code: 0, msg, data }`。錯誤：`{ code, msg }`，HTTP 狀態依 code：3=400、16=401、7=403、5=404、6/9/10=409、8=429、14=503，其餘 500。
+- 500 與 503 的 `msg` 為通用訊息，原始錯誤只寫日誌。
+- 實作於 `api/internal/utils/errorresponse`。logic 以回傳 `error` 表示失敗，不得以 `Code` 非 0 的成功回應表示。
+
 ## 授權規則
 
 - Casbin 以角色代碼為主體。超級管理員代碼為 `001`，名稱為 `role.admin`。

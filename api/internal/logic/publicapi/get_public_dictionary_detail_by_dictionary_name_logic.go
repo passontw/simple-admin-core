@@ -10,6 +10,7 @@ import (
 	"github.com/suyuan32/simple-admin-core/api/internal/types"
 	"github.com/suyuan32/simple-admin-core/rpc/types/core"
 	"github.com/zeromicro/go-zero/core/errorx"
+	"google.golang.org/grpc/codes"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -30,7 +31,7 @@ func NewGetPublicDictionaryDetailByDictionaryNameLogic(ctx context.Context, svcC
 
 func (l *GetPublicDictionaryDetailByDictionaryNameLogic) GetPublicDictionaryDetailByDictionaryName(req *types.DictionaryNameReq) (resp *types.DictionaryDetailListResp, err error) {
 	if val, err := l.svcCtx.Redis.Get(l.ctx, "DICTIONARY:PUBLIC_STATE:"+*req.Name).Result(); err == nil && val == "false" {
-		return nil, errorx.NewCodeUnavailableError("this dictionary cannot be viewed by public")
+		return nil, errorx.NewCodeError(int(codes.PermissionDenied), "this dictionary cannot be viewed by public")
 	} else if err != nil {
 		// cache dict public state
 		dictData, err1 := l.svcCtx.CoreRpc.GetDictionaryList(l.ctx, &core.DictionaryListReq{Name: req.Name, Page: 1, PageSize: 100})
@@ -53,7 +54,7 @@ func (l *GetPublicDictionaryDetailByDictionaryNameLogic) GetPublicDictionaryDeta
 				}
 
 				if !*v.IsPublic {
-					return nil, errorx.NewCodeUnavailableError("this dictionary cannot be viewed by public")
+					return nil, errorx.NewCodeError(int(codes.PermissionDenied), "this dictionary cannot be viewed by public")
 				}
 			}
 		}

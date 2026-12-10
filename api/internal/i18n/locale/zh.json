@@ -1,5 +1,7 @@
 {
 	"common": {
+		"systemError": "系统发生错误",
+		"unauthorized": "未登录或登录已失效",
 		"success": "成功",
 		"failed": "失败",
 		"updateSuccess": "更新成功",

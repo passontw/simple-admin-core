@@ -37,7 +37,7 @@ func (m *AuthorityMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 		// get the role id
 		roleIds, err := rolectx.GetRoleIDFromCtx(r.Context())
 		if err != nil {
-			httpx.Error(w, err)
+			httpx.ErrorCtx(r.Context(), w, err)
 			return
 		}
 
@@ -45,12 +45,12 @@ func (m *AuthorityMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 		jwtResult, err := m.Rds.Get(context.Background(), config.RedisTokenPrefix+jwt.StripBearerPrefixFromToken(r.Header.Get("Authorization"))).Result()
 		if err != nil && !errors.Is(err, redis.Nil) {
 			logx.Errorw("redis error in jwt", logx.Field("detail", err.Error()))
-			httpx.Error(w, errorx.NewApiError(http.StatusInternalServerError, err.Error()))
+			httpx.ErrorCtx(r.Context(), w, errorx.NewApiError(http.StatusInternalServerError, err.Error()))
 			return
 		}
 		if jwtResult == "1" {
 			logx.Errorw("token in blacklist", logx.Field("detail", r.Header.Get("Authorization")))
-			httpx.Error(w, errorx.NewApiErrorWithoutMsg(http.StatusUnauthorized))
+			httpx.ErrorCtx(r.Context(), w, errorx.NewApiErrorWithoutMsg(http.StatusUnauthorized))
 			return
 		}
 
@@ -64,7 +64,7 @@ func (m *AuthorityMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 		} else {
 			logx.Errorw("the role is not permitted to access the API", logx.Field("roleId", roleIds),
 				logx.Field("path", obj), logx.Field("method", act))
-			httpx.Error(w, errorx.NewApiForbiddenError("You do not have permission to access the API"))
+			httpx.ErrorCtx(r.Context(), w, errorx.NewApiErrorWithoutMsg(http.StatusForbidden))
 			return
 		}
 	}
