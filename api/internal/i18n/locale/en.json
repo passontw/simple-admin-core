@@ -20,7 +20,12 @@
 		"validationError": "Operation failed: Validation failed",
 		"notSingularError": "Operation failed: Data not unique",
 		"serviceUnavailable": "Service is unavailable, please check if the service is enabled",
-		"cacheError": "Cache error"
+		"cacheError": "Cache error",
+		"badRequest": "Invalid request",
+		"routeNotFound": "API not found",
+		"methodNotAllowed": "Method not allowed",
+		"requestTooLarge": "Request body is too large",
+		"serviceBusy": "The system is busy, please try again later"
 	},
 	"apiGroup": {
 		"cloud_file_tag": "Cloud File's Tag",
@@ -274,14 +279,16 @@
 		"roleForbidden": "Your role is forbidden"
 	},
 	"user": {
-		"wrongPassword": "Wrong password"
+		"wrongPassword": "Wrong password",
+		"passwordRequired": "Password is required"
 	},
 	"init": {
 		"alreadyInit": "The database had been initialized.",
 		"initializeIsRunning": "The initialization is running..."
 	},
 	"dictionary": {
-		"createDetailFailed": "Create Key/Value failed, key had been used"
+		"createDetailFailed": "Create Key/Value failed, key had been used",
+		"notPublic": "This dictionary is not public"
 	},
 	"oauth": {
 		"createAccount": "Please register an account with this email or bind the email to an account"

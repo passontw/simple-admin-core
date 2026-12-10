@@ -28,7 +28,7 @@ func NewCreateUserLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Create
 
 func (l *CreateUserLogic) CreateUser(req *types.UserInfo) (resp *types.BaseMsgResp, err error) {
 	if req.Password == nil || *req.Password == "" {
-		return nil, errorx.NewApiBadRequestError("password can not be empty")
+		return nil, errorx.NewApiBadRequestError("user.passwordRequired")
 	}
 
 	data, err := l.svcCtx.CoreRpc.CreateUser(l.ctx,

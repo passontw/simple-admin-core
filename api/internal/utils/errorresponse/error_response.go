@@ -66,7 +66,11 @@ func NewErrorHandler(translator Translator) func(context.Context, error) (int, a
 		case httpStatus >= http.StatusInternalServerError:
 			// 系統錯誤的原始訊息只寫入日誌，避免洩漏內部資訊
 			logx.WithContext(ctx).Errorw("request failed", logx.Field("detail", err.Error()))
-			body.Msg = translate(ctx, translator, defaultMessageKey(httpStatus))
+			key := defaultMessageKey(httpStatus)
+			if errors.Is(err, context.DeadlineExceeded) {
+				key = serviceBusyKey
+			}
+			body.Msg = translate(ctx, translator, key)
 		case body.Msg == "":
 			body.Msg = translate(ctx, translator, defaultMessageKey(httpStatus))
 		}
@@ -86,6 +90,11 @@ func NewUnauthorizedCallback(translator Translator) handler.UnauthorizedCallback
 }
 
 func classify(err error) (int, Body) {
+	// 框架的逾時中介層以 context 錯誤呼叫 error handler
+	if errors.Is(err, context.DeadlineExceeded) {
+		return http.StatusServiceUnavailable, Body{Code: int(codes.Unavailable)}
+	}
+
 	if grpcStatus, ok := status.FromError(err); ok {
 		return statusOf(grpcStatus.Code()), Body{Code: int(grpcStatus.Code()), Msg: grpcStatus.Message()}
 	}

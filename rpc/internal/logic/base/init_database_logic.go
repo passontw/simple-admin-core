@@ -171,14 +171,14 @@ func (l *InitDatabaseLogic) insertRoleData() error {
 	roles = append(roles, l.svcCtx.DB.Role.Create().
 		SetName("role.admin").
 		SetCode("001").
-		SetRemark("超级管理员").
+		SetRemark("超級管理員").
 		SetSort(1),
 	)
 
 	roles = append(roles, l.svcCtx.DB.Role.Create().
 		SetName("role.stuff").
 		SetCode("002").
-		SetRemark("普通员工").
+		SetRemark("普通員工").
 		SetSort(2),
 	)
 
