@@ -16,7 +16,7 @@ yarn workspaces monorepo（Vite、React 19、Redux、redux-saga、MUI Berry 主�
 - 只有 `sagas/` 呼叫 `apis/`，只有 `apis/` 使用 `mock/`。
 - 各 app 的 `src/` 包含 `screens/`、`menu-items/`、`routes/`、`App.jsx`、`main.jsx`。
 - 清單領域的 action、reducer、saga、api 由 factory 產生；新增領域時於 `constants/actionTypes.js` 的 `CRUD_DOMAINS` 登記。
-- 登入狀態不持久化，重新整理需重新登入；偏好設定與記住的帳號存於 localStorage。
+- 登入狀態存於 sessionStorage，重新整理仍保持登入；偏好設定與記住的帳號存於 localStorage。
 
 ## 啟動
 
