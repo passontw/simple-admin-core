@@ -1,6 +1,5 @@
 import { Box } from '@mui/material';
 
-import Overlay from './Overlay';
 import { buttonSx, designSx, panelSx } from './designSx';
 
 const LANGUAGES = [
@@ -9,13 +8,11 @@ const LANGUAGES = [
     { value: 'en', label: 'English' }
 ];
 
-const LanguageMenu = ({ container, language, onChange, onClose }) => (
-    <Overlay
-        container={container}
-        onClose={onClose}
+const LanguageMenu = ({ language, onChange, onClose }) => (
+    <Box
         role="group"
         aria-label="語言"
-        sx={[designSx, panelSx, { position: 'absolute', top: 60, right: 96, p: '8px', gap: '4px' }]}
+        sx={[designSx, panelSx, { position: 'absolute', top: 60, right: 96, p: '8px', gap: '4px', zIndex: 20 }]}
     >
         {LANGUAGES.map((option) => (
             <Box
@@ -32,7 +29,7 @@ const LanguageMenu = ({ container, language, onChange, onClose }) => (
                 {option.label}
             </Box>
         ))}
-    </Overlay>
+    </Box>
 );
 
 export default LanguageMenu;

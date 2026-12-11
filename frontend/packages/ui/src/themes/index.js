@@ -15,6 +15,8 @@ export const PRIMARY_PRESETS = {
     green: { label: '淺綠', main: '#2e7d32', dark: '#1b5e20', accent: '#a5d6a7' }
 };
 
+const DEFAULT_RADIUS = 12;
+
 const lightSurface = {
     heading: colors.grey900,
     paper: colors.paper,
@@ -40,9 +42,9 @@ const darkSurface = {
 };
 
 /**
- * @param {object} customization mode ('light' | 'dark')、primary（PRIMARY_PRESETS 的鍵）、borderRadius（px）
+ * @param {object} customization mode ('light' | 'dark')、primary（PRIMARY_PRESETS 的鍵）、borderRadius（px，null 表示預設）
  */
-export const createAppTheme = ({ mode = 'light', primary = 'blue', borderRadius = 12 } = {}) => {
+export const createAppTheme = ({ mode = 'light', primary = 'blue', borderRadius } = {}) => {
     const isDark = mode === 'dark';
     const surface = isDark ? darkSurface : lightSurface;
     const preset = PRIMARY_PRESETS[primary] ?? PRIMARY_PRESETS.blue;
@@ -54,7 +56,7 @@ export const createAppTheme = ({ mode = 'light', primary = 'blue', borderRadius 
         colors: { ...colors, primaryMain: main, primaryDark: preset.dark, grey50: surface.inputBackground },
         menuSelected: isDark ? colors.darkTextTitle : preset.dark,
         menuSelectedBack: tint,
-        customization: { navType: mode, borderRadius, fontFamily: `'Roboto', 'Noto Sans TC', sans-serif` }
+        customization: { navType: mode, borderRadius: borderRadius ?? DEFAULT_RADIUS, fontFamily: `'Roboto', 'Noto Sans TC', sans-serif` }
     };
 
     const palette = themePalette(themeOption);

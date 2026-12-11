@@ -2,7 +2,6 @@ import { useId, useState } from 'react';
 import { Box } from '@mui/material';
 
 import Overlay from './Overlay';
-import focusOnMount from './focusOnMount';
 import { designSx, inputSx, primaryButtonSx } from './designSx';
 
 /** error 為解鎖失敗訊息。不提供 onClose，只能解鎖或返回登入 */
@@ -51,7 +50,6 @@ const LockScreen = ({ container, error, onUnlock, onLogout }) => {
                     component="input"
                     id={id}
                     type="password"
-                    ref={focusOnMount}
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     aria-invalid={Boolean(error)}

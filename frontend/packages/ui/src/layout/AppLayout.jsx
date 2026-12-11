@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Box } from '@mui/material';
 import { ThemeProvider, useTheme } from '@mui/material/styles';
+import { useLocation } from 'react-router';
 
 import Header from './Header';
 import Sidebar from './Sidebar';
@@ -45,10 +46,17 @@ const AppLayout = ({
     children
 }) => {
     const theme = useTheme();
+    // 偏好設定、語言、帳號選單沒有遮罩，點外面與 Esc 不關閉；開啟其他面板或換頁時才收起
     const [overlay, setOverlay] = useState(null);
+    const { key: locationKey } = useLocation();
     // 面板掛在版面根節點內
     const [root, setRoot] = useState(null);
     const closeOverlay = () => setOverlay(null);
+    const [shownAt, setShownAt] = useState(locationKey);
+    if (shownAt !== locationKey) {
+        setShownAt(locationKey);
+        closeOverlay();
+    }
 
     useEffect(() => {
         const openSearch = (event) => {
@@ -98,7 +106,6 @@ const AppLayout = ({
                     {overlay === 'search' && <FunctionSearch container={root} items={groupedItems(navItems)} onClose={closeOverlay} />}
                     {overlay === 'preferences' && (
                         <PreferencesDrawer
-                            container={root}
                             preferences={preferences}
                             onChange={onPreferencesChange}
                             onCopy={onCopyPreferences}
@@ -108,7 +115,6 @@ const AppLayout = ({
                     )}
                     {overlay === 'language' && (
                         <LanguageMenu
-                            container={root}
                             language={preferences.language}
                             onChange={(language) => onPreferencesChange({ language })}
                             onClose={closeOverlay}
@@ -116,14 +122,12 @@ const AppLayout = ({
                     )}
                     {overlay === 'account' && (
                         <AccountMenu
-                            container={root}
                             user={user}
                             company={company}
                             profilePath={profilePath}
                             docsUrl={docsUrl}
                             onLock={lockScreen}
                             onLogout={onLogout}
-                            onClose={closeOverlay}
                         />
                     )}
                     {locked && <LockScreen container={root} error={unlockError} onUnlock={onUnlock} onLogout={onLogout} />}

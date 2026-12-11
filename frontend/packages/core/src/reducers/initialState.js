@@ -19,7 +19,8 @@ const customizationState = {
     darkSidebar: false,
     darkHeader: false,
     primary: 'blue',
-    borderRadius: 12,
+    // null 表示未自選，沿用主題預設圓角
+    borderRadius: null,
     language: 'zh-TW'
 };
 
@@ -31,7 +32,6 @@ const initialState = {
     customization: customizationState,
     dashboard: { version: '' },
     fetching: { pendingActionTypes: [] },
-    loginHints: { captcha: '', credentials: {} },
     notification: null,
     profile: { data: null },
     rememberedAccount: null

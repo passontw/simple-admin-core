@@ -2,21 +2,18 @@ import { Fragment } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Box } from '@mui/material';
 
-import Overlay from './Overlay';
 import { accentLinkSx, buttonSx, currentRowSx, designSx, panelShadow, panelSx, rowSx } from './designSx';
 
 const badgeSx = { p: '3px 10px', borderRadius: '6px', fontSize: 12, color: '#1b5e20', bgcolor: '#e8f5e9' };
 
-const AccountMenu = ({ container, user, company, profilePath, docsUrl, onLock, onLogout, onClose }) => {
+const AccountMenu = ({ user, company, profilePath, docsUrl, onLock, onLogout }) => {
     const onProfile = useLocation().pathname === profilePath;
 
     return (
-        <Overlay
-            container={container}
-            onClose={onClose}
+        <Box
             role="group"
             aria-label="帳號選單"
-            sx={[designSx, panelSx, { position: 'absolute', top: 60, right: 16, width: 260, p: '12px', gap: '4px', boxShadow: panelShadow }]}
+            sx={[designSx, panelSx, { position: 'absolute', top: 60, right: 16, width: 260, p: '12px', gap: '4px', boxShadow: panelShadow, zIndex: 20 }]}
         >
             <Box sx={{ p: '8px 12px' }}>
                 <strong>{user.name}</strong>{' '}
@@ -33,7 +30,6 @@ const AccountMenu = ({ container, user, company, profilePath, docsUrl, onLock, o
             <Box
                 component={Link}
                 to={profilePath}
-                onClick={onClose}
                 aria-current={onProfile ? 'page' : undefined}
                 sx={[rowSx, onProfile && currentRowSx]}
             >
@@ -44,7 +40,6 @@ const AccountMenu = ({ container, user, company, profilePath, docsUrl, onLock, o
                 href={docsUrl}
                 target="_blank"
                 rel="noreferrer"
-                onClick={onClose}
                 sx={[rowSx, accentLinkSx, { borderRadius: 0 }]}
             >
                 文件
@@ -64,7 +59,7 @@ const AccountMenu = ({ container, user, company, profilePath, docsUrl, onLock, o
             >
                 登出
             </Box>
-        </Overlay>
+        </Box>
     );
 };
 

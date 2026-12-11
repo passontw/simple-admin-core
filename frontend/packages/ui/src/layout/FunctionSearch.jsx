@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { Box } from '@mui/material';
 
 import Overlay from './Overlay';
-import focusOnMount from './focusOnMount';
 import { buttonSx, currentRowSx, designSx, inputSx, panelSx, rowSx } from './designSx';
 
 const FunctionSearch = ({ container, items, onClose }) => {
@@ -42,7 +41,6 @@ const FunctionSearch = ({ container, items, onClose }) => {
                 <Box component="form" onSubmit={submit} sx={{ display: 'flex', gap: '8px', m: 0 }}>
                     <Box
                         component="input"
-                        ref={focusOnMount}
                         aria-label="搜尋功能"
                         placeholder="輸入功能名稱"
                         value={keyword}

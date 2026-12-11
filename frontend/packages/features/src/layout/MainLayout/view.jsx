@@ -4,9 +4,10 @@ import { AppLayout } from '@sa/ui';
 
 const DOCS_URL = 'https://doc.ryansu.tech/zh';
 
-/** 已登入頁面的外框。路由以 handle.title 提供頁面標題 */
+/** 已登入頁面的外框。路由以 handle.title 提供頁面標題；documentTitle 用於分頁標題與頁面標題不同時 */
 const MainLayoutView = ({
     navItems,
+    documentTitle,
     session,
     locked,
     unlockError,
@@ -22,9 +23,12 @@ const MainLayoutView = ({
     const { user, company } = session;
 
     useEffect(() => {
-        document.title = `${title}（${company}）`;
         window.scrollTo?.(0, 0);
     }, [title, company]);
+
+    useEffect(() => {
+        document.title = `${documentTitle ?? title}（${company}）`;
+    }, [documentTitle, title, company]);
 
     return (
         <AppLayout

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Box } from '@mui/material';
 
 import { browserDefaultsSx } from './designSx';
@@ -43,62 +44,68 @@ const rootSx = (theme) => ({
     color: 'var(--auth-text)'
 });
 
-/** 未登入頁面：左側品牌說明、右側表單卡片，寬度不足時上下排列 */
-const AuthLayout = ({ title, subtitle, children }) => (
-    <Box sx={rootSx}>
-        <Box
-            component="aside"
-            sx={{
-                flex: '1 1 520px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '32px',
-                bgcolor: '#111936',
-                color: '#ffffff',
-                p: '40px 56px'
-            }}
-        >
-            <Brand />
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: '28px', maxWidth: 440 }}>
-                <Illustration />
-                <Box component="h2" sx={{ m: 0, fontSize: 34, lineHeight: 1.35 }}>
-                    多租戶後台管理系統
-                </Box>
-                <Box component="p" sx={{ m: 0, fontSize: 16, lineHeight: 1.7, color: '#bdc8f0' }}>
-                    各企業以企業名稱進入自己的工作空間，帳號、部門、角色與選單彼此獨立。
-                </Box>
-            </Box>
-            <Box sx={{ fontSize: 13, color: '#8492c4' }}>Copyright © 2024 Simple Admin</Box>
-        </Box>
-        <Box component="main" sx={{ flex: '1 1 480px', display: 'flex', alignItems: 'center', justifyContent: 'center', p: '32px 20px' }}>
+/** 未登入頁面：左側品牌說明、右側表單卡片，寬度不足時上下排列。documentTitle 為瀏覽器分頁標題 */
+const AuthLayout = ({ title, documentTitle = title, subtitle, children }) => {
+    useEffect(() => {
+        document.title = documentTitle;
+    }, [documentTitle]);
+
+    return (
+        <Box sx={rootSx}>
             <Box
+                component="aside"
                 sx={{
-                    boxSizing: 'border-box',
-                    width: '100%',
-                    maxWidth: 440,
+                    flex: '1 1 520px',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '16px',
-                    p: '36px',
-                    bgcolor: 'var(--auth-paper)',
-                    border: '1px solid',
-                    borderColor: 'divider',
-                    borderRadius: '12px'
+                    justifyContent: 'space-between',
+                    gap: '32px',
+                    bgcolor: '#111936',
+                    color: '#ffffff',
+                    p: '40px 56px'
                 }}
             >
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <Box component="h1" sx={{ m: 0, fontSize: 26 }}>
-                        {title}
+                <Brand />
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: '28px', maxWidth: 440 }}>
+                    <Illustration />
+                    <Box component="h2" sx={{ m: 0, fontSize: 34, lineHeight: 1.35 }}>
+                        多租戶後台管理系統
                     </Box>
-                    <Box component="p" sx={{ m: 0, fontSize: 14, color: 'var(--auth-sub)' }}>
-                        {subtitle}
+                    <Box component="p" sx={{ m: 0, fontSize: 16, lineHeight: 1.7, color: '#bdc8f0' }}>
+                        各企業以企業名稱進入自己的工作空間，帳號、部門、角色與選單彼此獨立。
                     </Box>
                 </Box>
-                {children}
+                <Box sx={{ fontSize: 13, color: '#8492c4' }}>Copyright © 2024 Simple Admin</Box>
+            </Box>
+            <Box component="main" sx={{ flex: '1 1 480px', display: 'flex', alignItems: 'center', justifyContent: 'center', p: '32px 20px' }}>
+                <Box
+                    sx={{
+                        boxSizing: 'border-box',
+                        width: '100%',
+                        maxWidth: 440,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '16px',
+                        p: '36px',
+                        bgcolor: 'var(--auth-paper)',
+                        border: '1px solid',
+                        borderColor: 'divider',
+                        borderRadius: '12px'
+                    }}
+                >
+                    <Box sx={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                        <Box component="h1" sx={{ m: 0, fontSize: 26 }}>
+                            {title}
+                        </Box>
+                        <Box component="p" sx={{ m: 0, fontSize: 14, color: 'var(--auth-sub)' }}>
+                            {subtitle}
+                        </Box>
+                    </Box>
+                    {children}
+                </Box>
             </Box>
         </Box>
-    </Box>
-);
+    );
+};
 
 export default AuthLayout;

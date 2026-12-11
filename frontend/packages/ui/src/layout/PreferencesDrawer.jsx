@@ -1,7 +1,6 @@
 import { useId } from 'react';
 import { Box } from '@mui/material';
 
-import Overlay from './Overlay';
 import { PRIMARY_PRESETS } from '../themes';
 import { buttonSx, designSx, iconButtonSx, primaryButtonSx } from './designSx';
 
@@ -51,10 +50,8 @@ const RadioGroup = ({ title, options, value, onChange }) => {
     );
 };
 
-const PreferencesDrawer = ({ container, preferences, onChange, onCopy, onClearCache, onClose }) => (
-    <Overlay
-        container={container}
-        onClose={onClose}
+const PreferencesDrawer = ({ preferences, onChange, onCopy, onClearCache, onClose }) => (
+    <Box
         role="dialog"
         aria-label="偏好設定"
         sx={[
@@ -74,7 +71,7 @@ const PreferencesDrawer = ({ container, preferences, onChange, onCopy, onClearCa
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '16px',
-                outline: 'none'
+                zIndex: 20
             }
         ]}
     >
@@ -117,7 +114,8 @@ const PreferencesDrawer = ({ container, preferences, onChange, onCopy, onClearCa
         <RadioGroup
             title="圓角"
             options={RADIUS_OPTIONS}
-            value={preferences.borderRadius}
+            // 未自選時依設計稿勾選 0
+            value={preferences.borderRadius ?? 0}
             onChange={(borderRadius) => onChange({ borderRadius })}
         />
         <Box sx={{ display: 'flex', gap: '8px' }}>
@@ -128,7 +126,7 @@ const PreferencesDrawer = ({ container, preferences, onChange, onCopy, onClearCa
                 清空快取並登出
             </Box>
         </Box>
-    </Overlay>
+    </Box>
 );
 
 export default PreferencesDrawer;
