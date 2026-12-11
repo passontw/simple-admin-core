@@ -1,7 +1,14 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 
-import MainCard from '../components/MainCard';
-import Logo from './Logo';
+const Brand = () => (
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: 22, fontWeight: 700 }}>
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#673ab7" />
+            <path d="M10 27 18 9l8 18M13.5 20h9" fill="none" stroke="#ffffff" strokeWidth="3" />
+        </svg>
+        Simple Admin
+    </Box>
+);
 
 const Illustration = () => (
     <svg width="320" height="200" viewBox="0 0 320 200" aria-hidden="true">
@@ -14,49 +21,90 @@ const Illustration = () => (
     </svg>
 );
 
-/** 未登入頁面：左側品牌說明、右側表單卡片 */
+/**
+ * 頁面樣式比照設計稿的瀏覽器預設值，抵銷 CssBaseline 的 border-box、行高與字型平滑。
+ * --auth-* 供表單控制項取色，淺色模式的值即設計稿色票。
+ */
+const rootSx = (theme) => ({
+    '--auth-text': theme.palette.text.dark,
+    '--auth-sub': theme.palette.mode === 'dark' ? theme.palette.text.secondary : '#4b5565',
+    '--auth-tab': theme.palette.text.primary,
+    '--auth-paper': theme.palette.background.paper,
+    '--auth-soft': theme.typography.mainContent.backgroundColor,
+    '--auth-input': theme.palette.grey[50],
+    '--auth-border': theme.palette.grey[500],
+    '--auth-primary': theme.palette.primary.main,
+    '--auth-primary-hover': theme.palette.primary.dark,
+    '--auth-on-primary': theme.palette.primary.contrastText,
+    // CssBaseline 讓子孫繼承 border-box，需還原為各元素的瀏覽器預設
+    '&, & :where(*)': { boxSizing: 'revert' },
+    display: 'flex',
+    flexWrap: 'wrap',
+    minHeight: '100vh',
+    bgcolor: 'var(--auth-soft)',
+    color: 'var(--auth-text)',
+    fontFamily: theme.typography.fontFamily,
+    fontSize: 16,
+    lineHeight: 'normal',
+    letterSpacing: 'normal',
+    WebkitFontSmoothing: 'auto',
+    MozOsxFontSmoothing: 'auto'
+});
+
+/** 未登入頁面：左側品牌說明、右側表單卡片，寬度不足時上下排列 */
 const AuthLayout = ({ title, subtitle, children }) => (
-    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: (theme) => theme.typography.mainContent.backgroundColor }}>
+    <Box sx={rootSx}>
         <Box
             component="aside"
             sx={{
-                display: { xs: 'none', md: 'flex' },
-                flex: '1 1 52%',
+                flex: '1 1 520px',
+                display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
+                gap: '32px',
                 bgcolor: '#111936',
                 color: '#ffffff',
                 p: '40px 56px'
             }}
         >
-            <Logo />
-            <Stack spacing={3.5} sx={{ maxWidth: 440 }}>
+            <Brand />
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: '28px', maxWidth: 440 }}>
                 <Illustration />
-                <Typography variant="h1" component="p" sx={{ color: 'inherit' }}>
+                <Box component="h2" sx={{ m: 0, fontSize: 34, lineHeight: 1.35 }}>
                     多租戶後台管理系統
-                </Typography>
-                <Typography sx={{ color: '#bdc8f0', lineHeight: 1.7 }}>
+                </Box>
+                <Box component="p" sx={{ m: 0, fontSize: 16, lineHeight: 1.7, color: '#bdc8f0' }}>
                     各企業以企業名稱進入自己的工作空間，帳號、部門、角色與選單彼此獨立。
-                </Typography>
-            </Stack>
-            <Typography variant="caption" sx={{ color: '#8492c4' }}>
-                Copyright © 2024 Simple Admin
-            </Typography>
+                </Box>
+            </Box>
+            <Box sx={{ fontSize: 13, color: '#8492c4' }}>Copyright © 2024 Simple Admin</Box>
         </Box>
-        <Box component="main" sx={{ flex: '1 1 48%', display: 'flex', alignItems: 'center', justifyContent: 'center', p: 2 }}>
-            <MainCard sx={{ width: '100%', maxWidth: 440 }} contentSX={{ p: { xs: 3, sm: 4.5 } }}>
-                <Stack spacing={2}>
-                    <Box>
-                        <Typography variant="h2" component="h1">
-                            {title}
-                        </Typography>
-                        <Typography variant="body2" sx={{ mt: 0.75 }}>
-                            {subtitle}
-                        </Typography>
+        <Box component="main" sx={{ flex: '1 1 480px', display: 'flex', alignItems: 'center', justifyContent: 'center', p: '32px 20px' }}>
+            <Box
+                sx={{
+                    boxSizing: 'border-box',
+                    width: '100%',
+                    maxWidth: 440,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px',
+                    p: '36px',
+                    bgcolor: 'var(--auth-paper)',
+                    border: '1px solid',
+                    borderColor: 'divider',
+                    borderRadius: '12px'
+                }}
+            >
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <Box component="h1" sx={{ m: 0, fontSize: 26 }}>
+                        {title}
                     </Box>
-                    {children}
-                </Stack>
-            </MainCard>
+                    <Box component="p" sx={{ m: 0, fontSize: 14, color: 'var(--auth-sub)' }}>
+                        {subtitle}
+                    </Box>
+                </Box>
+                {children}
+            </Box>
         </Box>
     </Box>
 );

@@ -1,7 +1,14 @@
 export { default as AppRoot } from './app/AppRoot';
 export { default as MainLayout } from './layout/MainLayout';
 export { ProtectedRoute, GuestRoute } from './components/ProtectedRoute';
-export { CodeField, ModeTabs } from './components/AuthFields';
+export {
+    AuthFooterLink,
+    AuthPanel,
+    AuthSubmitButton,
+    AuthTextField,
+    CodeField,
+    ModeTabs
+} from './components/AuthFields';
 export { usePermissionActions } from './components/PermissionDialog/usePermissionActions';
 export { default as LoginScreen } from './screens/LoginScreen';
 export { default as ForgotPasswordScreen } from './screens/ForgotPasswordScreen';
