@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { IconApps, IconLink } from '@tabler/icons-react';
+import { ApiPermissionIcon, MenuPermissionIcon } from '@sa/ui';
 
 import PermissionDialog from '.';
 
@@ -10,8 +10,8 @@ export const usePermissionActions = (owner) => {
 
     return {
         actions: [
-            { label: '菜單權限', icon: IconApps, onClick: (row) => setTarget({ kind: 'menu', id: row.id }) },
-            { label: '接口權限', icon: IconLink, onClick: (row) => setTarget({ kind: 'api', id: row.id }) }
+            { label: '菜單權限', icon: MenuPermissionIcon, onClick: (row) => setTarget({ kind: 'menu', id: row.id }) },
+            { label: '接口權限', icon: ApiPermissionIcon, onClick: (row) => setTarget({ kind: 'api', id: row.id }) }
         ],
         dialog: target && <PermissionDialog owner={owner} {...target} onClose={close} />
     };

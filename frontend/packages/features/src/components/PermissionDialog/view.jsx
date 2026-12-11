@@ -27,12 +27,16 @@ const apiNodes = (apis) =>
 const KINDS = {
     menu: {
         title: '菜單權限',
+        // 上層菜單本身也是權限，任一下層勾選即一併授權
+        parentChecked: 'any',
         toNodes: menuNodes,
         toKeys: (value) => value,
         toValues: (keys) => keys
     },
     api: {
         title: '接口權限',
+        // 服務與分組只是歸類，全部接口勾選才顯示為勾選
+        parentChecked: 'all',
         toNodes: apiNodes,
         toKeys: (value) => value.map(apiKey),
         toValues: (keys) =>
@@ -47,7 +51,7 @@ const KINDS = {
 
 /** 角色與套餐共用的菜單權限、接口權限對話框 */
 const PermissionDialogView = ({ owner, kind, id, rows, value, onLoad, onSave, onReset, onClose }) => {
-    const { title, toNodes, toKeys, toValues } = KINDS[kind];
+    const { title, parentChecked, toNodes, toKeys, toValues } = KINDS[kind];
 
     useEffect(() => {
         onLoad({ owner, kind, id, onError: onClose });
@@ -57,6 +61,7 @@ const PermissionDialogView = ({ owner, kind, id, rows, value, onLoad, onSave, on
     return (
         <TreeDialog
             title={title}
+            parentChecked={parentChecked}
             nodes={value === null ? [] : toNodes(rows)}
             value={value === null ? null : toKeys(value)}
             onSubmit={(keys) => onSave({ owner, kind, id, values: toValues(keys), onSuccess: onClose })}
