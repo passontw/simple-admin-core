@@ -77,9 +77,8 @@ frontend/packages/features 兩個後台共用的 screens
 
 | 嚴重度 | 問題 |
 |--------|------|
-| P0（部署沿用時） | `api/etc/core.yaml` 的 JWT `AccessSecret` 寫死 |
 | P1 | 初始化資料庫端點不需登入，且會刪除欄位與索引 |
-| P1 | RPC 沒有身分驗證 |
+| P1 | RPC 只以共用權杖 `RPC_AUTH_TOKEN` 驗證呼叫端，沒有 mTLS，權杖以明文在網路上傳送 |
 | P1 | `rpc/internal/logic/role/update_role_logic.go` 以字串組 SQL |
 | P2 | OAuth 以 email 或手機對應帳號，且不檢查帳號狀態 |
 

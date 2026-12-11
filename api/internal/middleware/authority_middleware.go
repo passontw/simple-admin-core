@@ -49,7 +49,9 @@ func (m *AuthorityMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 			return
 		}
 		if jwtResult == "1" {
-			logx.Errorw("token in blacklist", logx.Field("detail", r.Header.Get("Authorization")))
+			// 不記錄 Authorization，避免 JWT 寫入日誌
+			logx.Errorw("token in blacklist", logx.Field("userId", r.Context().Value("userId")),
+				logx.Field("path", obj), logx.Field("method", act))
 			httpx.ErrorCtx(r.Context(), w, errorx.NewApiErrorWithoutMsg(http.StatusUnauthorized))
 			return
 		}

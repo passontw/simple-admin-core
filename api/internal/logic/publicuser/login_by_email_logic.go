@@ -41,8 +41,7 @@ func (l *LoginByEmailLogic) LoginByEmail(req *types.LoginByEmailReq) (resp *type
 
 	captchaData, err := l.svcCtx.Redis.Get(l.ctx, config.RedisCaptchaPrefix+req.Email).Result()
 	if err != nil {
-		logx.Errorw("failed to get captcha data in redis for email validation", logx.Field("detail", err),
-			logx.Field("data", req))
+		logx.Errorw("failed to get captcha data in redis for email validation", logx.Field("detail", err))
 		return nil, errorx.NewCodeInvalidArgumentError(i18n.Failed)
 	}
 

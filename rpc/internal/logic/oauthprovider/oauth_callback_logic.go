@@ -3,9 +3,11 @@ package oauthprovider
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 
 	"github.com/suyuan32/simple-admin-common/msg/logmsg"
@@ -94,7 +96,7 @@ func (l *OauthCallbackLogic) OauthCallback(in *core.CallbackReq) (*core.UserInfo
 		if err != nil {
 			switch {
 			case ent.IsNotFound(err):
-				logx.Errorw(err.Error(), logx.Field("detail", in), logx.Field("mobile", u.Mobile))
+				logx.Errorw(err.Error(), logx.Field("mobile", u.Mobile))
 				return nil, errorx.NewInvalidArgumentError("login.userNotExist")
 			default:
 				logx.Errorw(logmsg.DatabaseError, logx.Field("detail", err.Error()))
@@ -106,7 +108,7 @@ func (l *OauthCallbackLogic) OauthCallback(in *core.CallbackReq) (*core.UserInfo
 		if err != nil {
 			switch {
 			case ent.IsNotFound(err):
-				logx.Errorw(err.Error(), logx.Field("detail", in), logx.Field("email", u.Email))
+				logx.Errorw(err.Error(), logx.Field("email", u.Email))
 				return nil, errorx.NewInvalidArgumentError("login.userNotExist")
 			default:
 				logx.Errorw(logmsg.DatabaseError, logx.Field("detail", err.Error()))
@@ -155,7 +157,7 @@ func getUserInfo(c oauth2.Config, infoURL string, code string) ([]byte, error) {
 	if c.Endpoint.AuthStyle == 1 {
 		response, err = http.Get(strings.ReplaceAll(infoURL, "TOKEN", token.AccessToken))
 		if err != nil {
-			return nil, fmt.Errorf("failed to get user's information: %s", err.Error())
+			return nil, fmt.Errorf("failed to get user's information: %s", errorWithoutURL(err).Error())
 		}
 	} else if c.Endpoint.AuthStyle == 2 {
 		client := &http.Client{}
@@ -180,6 +182,17 @@ func getUserInfo(c oauth2.Config, infoURL string, code string) ([]byte, error) {
 	}
 
 	return contents, nil
+}
+
+// errorWithoutURL 去掉 *url.Error 中的網址。網址的查詢字串帶有 access token，
+// 這個錯誤會成為 RPC 錯誤訊息，並由 API 的 zrpc client 寫入日誌。
+func errorWithoutURL(err error) error {
+	var urlErr *url.Error
+	if errors.As(err, &urlErr) {
+		return urlErr.Err
+	}
+
+	return err
 }
 
 func replaceKeywords(urlData string, oauthData *ent.OauthProvider) (result string) {

@@ -52,9 +52,17 @@ frontend/
 
 1. `docker compose -f deploy/docker-compose/postgresql_redis/docker-compose.yaml up -d`
 2. 設定 `rpc/etc/core.yaml` 與 `api/etc/core.yaml` 的資料庫帳密，並將 `api/etc/core.yaml` 的 `I18nConf.Dir` 改為 `""`
-3. `go run rpc/core.go -f rpc/etc/core.yaml`
-4. `go run api/core.go -f api/etc/core.yaml`
-5. 首次啟動呼叫 `GET /core/init/database` 初始化資料庫
+3. 設定環境變數，缺值或少於 32 字元時服務會啟動失敗：
+
+   | 變數 | 需要的服務 | 用途 |
+   |------|------------|------|
+   | `JWT_ACCESS_SECRET` | API | 簽發與驗證 JWT 的密鑰，更換後已簽發的 JWT 全部失效 |
+   | `RPC_AUTH_TOKEN` | API、RPC | API 呼叫 RPC 的共用權杖，兩個服務必須設定相同的值 |
+
+   以 `openssl rand -hex 32` 產生。值會代入 YAML 雙引號字串，不可含 `"` 或 `\`。不要設定 `AUTH_SECRET`，go-zero 會以它覆蓋 `JWT_ACCESS_SECRET`。
+4. `go run rpc/core.go -f rpc/etc/core.yaml`
+5. `go run api/core.go -f api/etc/core.yaml`
+6. 首次啟動呼叫 `GET /core/init/database` 初始化資料庫
 
 ## 啟動前端
 

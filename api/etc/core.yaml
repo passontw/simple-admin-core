@@ -4,7 +4,7 @@ Port: 9100
 Timeout: 6000
 
 Auth:
-  AccessSecret: jS6VKDtsJf3z1n2VKDtsJf3z1n2
+  AccessSecret: "${JWT_ACCESS_SECRET}" # 由環境變數提供，至少 32 字元
   AccessExpire: 259200
 
 Log:
