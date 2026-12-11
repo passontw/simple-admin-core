@@ -50,7 +50,8 @@ const AccountMenu = ({ container, user, company, profilePath, docsUrl, onLock, o
                 event.preventDefault();
                 onLogout();
             }}
-            sx={[buttonSx, { color: '#c62828' }]}
+            // 連結預設為 content-box；需高於 designSx 的 revert，含邊框才是 40px
+            sx={[buttonSx, { color: '#c62828', '&&': { boxSizing: 'border-box' } }]}
         >
             登出
         </Box>

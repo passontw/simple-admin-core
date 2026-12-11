@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { Box } from '@mui/material';
 
 import Overlay from './Overlay';
 import focusOnMount from './focusOnMount';
-import { buttonSx, designSx, inputSx, panelSx, rowSx } from './designSx';
+import { buttonSx, currentRowSx, designSx, inputSx, panelSx, rowSx } from './designSx';
 
 const FunctionSearch = ({ container, items, onClose }) => {
     const navigate = useNavigate();
+    const { pathname } = useLocation();
     const [keyword, setKeyword] = useState('');
     const matches = items.filter((item) => item.title.toLowerCase().includes(keyword.trim().toLowerCase()));
 
@@ -46,17 +47,27 @@ const FunctionSearch = ({ container, items, onClose }) => {
                         placeholder="輸入功能名稱"
                         value={keyword}
                         onChange={(event) => setKeyword(event.target.value)}
-                        sx={inputSx}
+                        sx={[inputSx, { '&&': { boxSizing: 'border-box' } }]}
                     />
                     <Box component="button" type="button" onClick={onClose} sx={buttonSx}>
                         關閉
                     </Box>
                 </Box>
-                {matches.map((item) => (
-                    <Box component={Link} key={item.path} to={item.path} onClick={onClose} sx={rowSx}>
-                        {item.title}
-                    </Box>
-                ))}
+                {matches.map((item) => {
+                    const current = pathname === item.path;
+                    return (
+                        <Box
+                            component={Link}
+                            key={item.path}
+                            to={item.path}
+                            onClick={onClose}
+                            aria-current={current ? 'page' : undefined}
+                            sx={[rowSx, current && currentRowSx]}
+                        >
+                            {item.title}
+                        </Box>
+                    );
+                })}
                 {matches.length === 0 && <Box sx={rowSx}>找不到符合的功能</Box>}
             </Box>
         </Overlay>

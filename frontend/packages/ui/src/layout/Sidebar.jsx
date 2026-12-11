@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Box } from '@mui/material';
 
-import { designSx, rowSx } from './designSx';
+import { currentRowSx, designSx, rowSx } from './designSx';
 
 const NavItem = ({ item, nested }) => {
     const { pathname } = useLocation();
@@ -16,7 +16,7 @@ const NavItem = ({ item, nested }) => {
             sx={{
                 ...rowSx,
                 ...(nested && { pl: '28px' }),
-                ...(selected && { color: 'var(--ui-accent)', bgcolor: 'var(--ui-active)' })
+                ...(selected && currentRowSx)
             }}
         >
             {item.title}

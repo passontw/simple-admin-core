@@ -101,6 +101,9 @@ export const rowSx = {
     textDecoration: 'none'
 };
 
+/** 目前頁面對應的連結列 */
+export const currentRowSx = { color: 'var(--ui-accent)', bgcolor: 'var(--ui-active)' };
+
 export const accentLinkSx = {
     color: 'var(--ui-accent)',
     textDecoration: 'none',
