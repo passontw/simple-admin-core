@@ -1,5 +1,6 @@
 import { Box } from '@mui/material';
 
+import PathIcon from '../components/PathIcon';
 import { designSx, iconButtonSx } from './designSx';
 
 // 圖示路徑取自設計稿
@@ -19,19 +20,7 @@ const toggleFullscreen = () => {
 
 const Tool = ({ label, icon, onClick }) => (
     <Box component="button" type="button" aria-label={label} title={label} onClick={onClick} sx={iconButtonSx}>
-        <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-        >
-            <path d={ICONS[icon]} />
-        </svg>
+        <PathIcon path={ICONS[icon]} />
     </Box>
 );
 

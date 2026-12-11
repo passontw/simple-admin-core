@@ -1,4 +1,4 @@
-// 樣式取自設計稿，供版面框架與認證頁面使用
+// 樣式取自設計稿，供版面框架、認證頁面與清單頁使用
 
 /** CssBaseline 讓子孫繼承 border-box、行高與字型平滑，還原為設計稿依賴的瀏覽器預設值 */
 export const browserDefaultsSx = (theme) => ({
@@ -58,6 +58,8 @@ export const buttonSx = {
 };
 
 export const primaryButtonSx = { ...buttonSx, border: 0, bgcolor: 'var(--ui-accent)', color: '#ffffff' };
+
+export const dangerButtonSx = { ...primaryButtonSx, bgcolor: '#c62828' };
 
 export const iconButtonSx = {
     width: 40,

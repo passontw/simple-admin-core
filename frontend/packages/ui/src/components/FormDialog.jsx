@@ -1,6 +1,7 @@
 import { Form, Formik } from 'formik';
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 
+import DesignDialog, { DialogButton, DialogFooter } from './DesignDialog';
 import { FieldGrid } from './FormFields';
 import { buildSchema, castValues, toFormValues } from './fields';
 
@@ -12,33 +13,30 @@ const FormDialog = ({ title, fields, row, hint, onSubmit, onClose }) => {
     const columns = fields.length > 6 ? 2 : 1;
 
     return (
-        <Dialog open onClose={onClose} fullWidth maxWidth={columns === 2 ? 'md' : 'xs'}>
+        <DesignDialog title={title} width={columns === 2 ? 720 : 480} onClose={onClose}>
             <Formik
                 initialValues={toFormValues(fields, row)}
                 validationSchema={buildSchema(fields)}
                 onSubmit={(values, { setSubmitting }) => onSubmit(castValues(fields, values), { onError: () => setSubmitting(false) })}
             >
                 {({ isSubmitting }) => (
-                    <Form noValidate>
-                        <DialogTitle variant="h3">{title}</DialogTitle>
-                        <DialogContent dividers>
-                            <FieldGrid fields={fields} columns={columns} />
-                            {hint && (
-                                <Typography variant="caption" component="p" sx={{ mt: 2 }}>
-                                    {hint}
-                                </Typography>
-                            )}
-                        </DialogContent>
-                        <DialogActions>
-                            <Button onClick={onClose}>取消</Button>
-                            <Button type="submit" variant="contained" disabled={isSubmitting}>
+                    <Box component={Form} noValidate sx={{ display: 'contents' }}>
+                        <FieldGrid fields={fields} columns={columns} />
+                        {hint && (
+                            <Box component="p" sx={{ m: 0, fontSize: 13, color: 'var(--ui-sub)' }}>
+                                {hint}
+                            </Box>
+                        )}
+                        <DialogFooter>
+                            <DialogButton onClick={onClose}>取消</DialogButton>
+                            <DialogButton type="submit" variant="primary" disabled={isSubmitting}>
                                 確認
-                            </Button>
-                        </DialogActions>
-                    </Form>
+                            </DialogButton>
+                        </DialogFooter>
+                    </Box>
                 )}
             </Formik>
-        </Dialog>
+        </DesignDialog>
     );
 };
 

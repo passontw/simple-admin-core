@@ -1,6 +1,8 @@
 export { createAppTheme, PRIMARY_PRESETS } from './themes';
 export { default as MainCard } from './components/MainCard';
-export { default as CrudView, ActionButton, STATUS_NORMAL, STATUS_DISABLED } from './components/CrudView';
+export { default as CrudView, STATUS_NORMAL, STATUS_DISABLED } from './components/CrudView';
+export { ActionButton, Tag } from './components/cells';
+export { ApiPermissionIcon, MenuPermissionIcon } from './components/icons';
 export { default as ConfirmDialog } from './components/ConfirmDialog';
 export { default as TreeDialog } from './components/TreeDialog';
 export { default as DataTable } from './components/DataTable';

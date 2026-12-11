@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material';
+import { Box } from '@mui/material';
+
+import DesignDialog, { DialogButton, DialogFooter } from './DesignDialog';
 
 /** onConfirm(done)：作業完成後呼叫 done 關閉對話框 */
 const ConfirmDialog = ({ title, text, confirmText = '確認', danger = false, onConfirm, onClose }) => {
@@ -11,18 +13,17 @@ const ConfirmDialog = ({ title, text, confirmText = '確認', danger = false, on
     };
 
     return (
-        <Dialog open onClose={onClose} fullWidth maxWidth="xs">
-            <DialogTitle variant="h3">{title}</DialogTitle>
-            <DialogContent>
-                <DialogContentText>{text}</DialogContentText>
-            </DialogContent>
-            <DialogActions>
-                <Button onClick={onClose}>取消</Button>
-                <Button variant="contained" color={danger ? 'error' : 'primary'} disabled={busy} onClick={confirm}>
+        <DesignDialog title={title} onClose={onClose}>
+            <Box component="p" sx={{ m: 0, fontSize: 14, lineHeight: 1.7, color: 'var(--ui-sub)' }}>
+                {text}
+            </Box>
+            <DialogFooter>
+                <DialogButton onClick={onClose}>取消</DialogButton>
+                <DialogButton variant={danger ? 'danger' : 'primary'} disabled={busy} onClick={confirm}>
                     {confirmText}
-                </Button>
-            </DialogActions>
-        </Dialog>
+                </DialogButton>
+            </DialogFooter>
+        </DesignDialog>
     );
 };
 

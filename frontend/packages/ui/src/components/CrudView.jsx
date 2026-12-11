@@ -1,27 +1,87 @@
 import { useEffect, useState } from 'react';
-import { Box, Button, Chip, FormControlLabel, IconButton, Stack, Switch, TablePagination, Tooltip } from '@mui/material';
-import { IconPencil, IconTrash } from '@tabler/icons-react';
+import { Box, LinearProgress } from '@mui/material';
 
-import MainCard from './MainCard';
 import SearchCard from './SearchCard';
 import DataTable from './DataTable';
+import TreeChildren from './TreeChildren';
 import FormDialog from './FormDialog';
 import ConfirmDialog from './ConfirmDialog';
+import { ActionButton, StatusSwitch, Tag } from './cells';
+import { EditIcon, RemoveIcon } from './icons';
+import { buttonSx, designSx, inputSx, panelSx, primaryButtonSx } from '../layout/designSx';
 import { formatDateTime } from '../utils/format';
-import { buildTree, flattenTree } from '../utils/tree';
+import { buildTree } from '../utils/tree';
 
 export const STATUS_NORMAL = 1;
 export const STATUS_DISABLED = 2;
 
 const NO_PARAMS = {};
 
-export const ActionButton = ({ label, icon: Icon, color = 'primary', ...others }) => (
-    <Tooltip title={label}>
-        <IconButton size="small" color={color} aria-label={label} {...others}>
-            <Icon size="1.2rem" />
-        </IconButton>
-    </Tooltip>
-);
+const PAGE_SIZES = [20, 50];
+
+/** 展開中的節點，上層收合時下層一併收合 */
+const expandedNodes = (nodes, expanded, idKey) =>
+    nodes
+        .filter((node) => node.children.length && expanded.has(node[idKey]))
+        .flatMap((node) => [node, ...expandedNodes(node.children, expanded, idKey)]);
+
+const Pagination = ({ total, page, pageSize, onChange }) => {
+    const hasPrevious = page > 0;
+    const hasNext = (page + 1) * pageSize < total;
+
+    return (
+        <Box
+            sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '8px',
+                fontSize: 13,
+                color: 'var(--ui-sub)'
+            }}
+        >
+            <span>共 {total} 筆</span>
+            <Box sx={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                <Box
+                    component="select"
+                    aria-label="每頁筆數"
+                    value={pageSize}
+                    onChange={(event) => onChange({ page: 0, pageSize: Number(event.target.value) })}
+                    sx={[inputSx, { width: 110 }]}
+                >
+                    {PAGE_SIZES.map((size) => (
+                        <option key={size} value={size}>
+                            {size} 筆/頁
+                        </option>
+                    ))}
+                </Box>
+                {/* 邊界時外觀不變（比照設計稿），僅標示停用 */}
+                <Box
+                    component="button"
+                    type="button"
+                    aria-label="上一頁"
+                    aria-disabled={!hasPrevious}
+                    onClick={() => hasPrevious && onChange({ page: page - 1, pageSize })}
+                    sx={buttonSx}
+                >
+                    ‹
+                </Box>
+                <span>第 {page + 1} 頁</span>
+                <Box
+                    component="button"
+                    type="button"
+                    aria-label="下一頁"
+                    aria-disabled={!hasNext}
+                    onClick={() => hasNext && onChange({ page: page + 1, pageSize })}
+                    sx={buttonSx}
+                >
+                    ›
+                </Box>
+            </Box>
+        </Box>
+    );
+};
 
 /**
  * 通用清單：搜尋、分頁、新增、編輯、刪除、批次刪除與列操作。資料與事件皆由 props 提供。
@@ -30,10 +90,11 @@ export const ActionButton = ({ label, icon: Icon, color = 'primary', ...others }
  * onQuery(query): 查詢條件或分頁改變
  * onReset(): 離開頁面
  * onCreate({ values, onSuccess, onError }) / onUpdate({ values, message, ... }) / onRemove({ ids, ... })
- * columns: { key, label, type?: 'datetime' | 'status' | 'boolean', render?(row) }
+ * columns: { key, label, type?: 'datetime' | 'status' | 'boolean', render?(row) }，第一欄作為列的名稱
  * actions: { label, icon, onClick?(row), linkTo?(row), linkComponent?, confirm?: { title, text(row), confirmText, danger, run(row, callbacks) } }
  * toForm(row) / fromForm(values) 轉換列資料與表單值
  * params 為固定的查詢條件（新增時一併帶入），必須是穩定的參考
+ * tree: 清單只列根節點並由前端分頁，下層資料展開於清單下方
  */
 const CrudView = ({
     noun,
@@ -79,7 +140,16 @@ const CrudView = ({
         onQuery({ ...search, ...params, ...pageParams });
     }, [onQuery, search, params, paging, tree]);
 
-    const rows = tree ? flattenTree(buildTree([...records].sort((a, b) => a.sort - b.sort), 'parentId', idKey), expanded) : records;
+    const roots = tree ? buildTree([...records].sort((a, b) => a.sort - b.sort), 'parentId', idKey) : [];
+    const pageStart = paging.page * paging.pageSize;
+    const rows = tree ? roots.slice(pageStart, pageStart + paging.pageSize) : records;
+    const labelKey = columns[0].key;
+
+    const toggleExpanded = (id) => {
+        const next = new Set(expanded);
+        if (!next.delete(id)) next.add(id);
+        setExpanded(next);
+    };
 
     const closeDialog = () => setDialog(null);
     const goToPage = (next) => {
@@ -88,7 +158,7 @@ const CrudView = ({
     };
 
     const remove = (ids, done) => {
-        const emptiesPage = !tree && paging.page > 0 && ids.length >= records.length;
+        const emptiesPage = paging.page > 0 && ids.length >= rows.length;
         onRemove({
             ids,
             onSuccess: () => {
@@ -108,14 +178,15 @@ const CrudView = ({
         else onCreate({ values: { ...params, ...values }, ...callbacks });
     };
 
-    const confirmRemove = (ids, text) =>
+    // 單筆與批次使用相同文字（比照設計稿）；未選取任何列時確認後直接關閉
+    const confirmRemove = (ids) =>
         setDialog({
             type: 'confirm',
             title: `刪除${noun}`,
-            text,
+            text: `刪除後無法復原。確定要刪除這筆${noun}嗎？`,
             confirmText: '刪除',
             danger: true,
-            onConfirm: (done) => remove(ids, done)
+            onConfirm: (done) => (ids.length ? remove(ids, done) : done())
         });
 
     const confirmAction = ({ title, text, confirmText, danger, run }, row) =>
@@ -132,12 +203,7 @@ const CrudView = ({
         if (column.render) return column;
         if (column.type === 'datetime') return { ...column, render: (row) => formatDateTime(row[column.key]) };
         if (column.type === 'boolean') {
-            return {
-                ...column,
-                render: (row) => (
-                    <Chip size="small" variant="outlined" color={row[column.key] ? 'primary' : 'default'} label={row[column.key] ? '是' : '否'} />
-                )
-            };
+            return { ...column, render: (row) => <Tag positive={row[column.key]}>{row[column.key] ? '是' : '否'}</Tag> };
         }
         if (column.type === 'status') {
             return {
@@ -145,19 +211,14 @@ const CrudView = ({
                 render: (row) => {
                     const enabled = row[column.key] === STATUS_NORMAL;
                     return (
-                        <FormControlLabel
-                            label={enabled ? '啟用' : '停用'}
-                            control={
-                                <Switch
-                                    size="small"
-                                    checked={enabled}
-                                    onChange={() =>
-                                        onUpdate({
-                                            values: { [idKey]: row[idKey], [column.key]: enabled ? STATUS_DISABLED : STATUS_NORMAL },
-                                            message: '狀態已更新'
-                                        })
-                                    }
-                                />
+                        <StatusSwitch
+                            label={`${row[labelKey]}狀態`}
+                            checked={enabled}
+                            onChange={() =>
+                                onUpdate({
+                                    values: { [idKey]: row[idKey], [column.key]: enabled ? STATUS_DISABLED : STATUS_NORMAL },
+                                    message: '狀態已更新'
+                                })
                             }
                         />
                     );
@@ -167,34 +228,30 @@ const CrudView = ({
         return column;
     };
 
-    const actionColumn = {
-        key: 'actions',
-        label: '操作',
-        render: (row) => (
-            <Stack direction="row" spacing={0.25}>
-                {canEdit && <ActionButton label="編輯" icon={IconPencil} onClick={() => setDialog({ type: 'form', row })} />}
-                {actions.map((action) => (
-                    <ActionButton
-                        key={action.label}
-                        label={action.label}
-                        icon={action.icon}
-                        {...(action.linkTo
-                            ? { component: action.linkComponent, to: action.linkTo(row) }
-                            : { onClick: () => (action.confirm ? confirmAction(action.confirm, row) : action.onClick(row)) })}
-                    />
-                ))}
+    const rowActions = (row) => (
+        <Box sx={{ display: 'flex', gap: '2px' }}>
+            {canEdit && <ActionButton label="編輯" icon={EditIcon} onClick={() => setDialog({ type: 'form', row })} />}
+            {actions.map((action) => (
                 <ActionButton
-                    label="刪除"
-                    icon={IconTrash}
-                    color="error"
-                    onClick={() => confirmRemove([row[idKey]], `刪除後無法復原。確定要刪除這筆${noun}嗎？`)}
+                    key={action.label}
+                    label={action.label}
+                    icon={action.icon}
+                    {...(action.linkTo
+                        ? { component: action.linkComponent, to: action.linkTo(row) }
+                        : { onClick: () => (action.confirm ? confirmAction(action.confirm, row) : action.onClick(row)) })}
                 />
-            </Stack>
-        )
-    };
+            ))}
+            <ActionButton
+                label="刪除"
+                icon={RemoveIcon}
+                tone="danger"
+                onClick={() => confirmRemove([row[idKey]])}
+            />
+        </Box>
+    );
 
     const content = (
-        <Stack spacing={2} sx={{ minWidth: 0 }}>
+        <Box sx={[designSx, { display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }]}>
             {searchFields && (
                 <SearchCard
                     fields={searchFields}
@@ -204,60 +261,42 @@ const CrudView = ({
                     }}
                 />
             )}
-            <MainCard contentSX={{ p: 2, '&:last-child': { pb: 2 } }}>
-                <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end', mb: 1.5 }}>
-                    <Button
-                        variant="outlined"
-                        color="error"
-                        disabled={selected.length === 0}
-                        onClick={() => confirmRemove(selected, `刪除後無法復原。確定要刪除選取的 ${selected.length} 筆${noun}嗎？`)}
-                    >
+            <Box component="section" sx={[panelSx, { position: 'relative', p: '16px', gap: '12px' }]}>
+                {loading && <LinearProgress sx={{ position: 'absolute', top: 0, left: 12, right: 12 }} />}
+                <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+                    <Box component="button" type="button" onClick={() => confirmRemove(selected)} sx={[buttonSx, { color: '#c62828' }]}>
                         批次刪除
-                    </Button>
+                    </Box>
                     {canCreate && (
-                        <Button variant="contained" onClick={() => setDialog({ type: 'form', row: null })}>
+                        <Box component="button" type="button" onClick={() => setDialog({ type: 'form', row: null })} sx={primaryButtonSx}>
                             新增{noun}
-                        </Button>
+                        </Box>
                     )}
-                </Stack>
+                </Box>
                 <DataTable
                     idKey={idKey}
-                    columns={[...columns.map(renderColumn), actionColumn]}
+                    columns={[...columns.map(renderColumn), { key: 'actions', label: '操作', render: rowActions }]}
                     rows={rows}
-                    loading={loading}
                     selected={selected}
                     onSelectedChange={setSelected}
-                    tree={
-                        tree
-                            ? {
-                                  expanded,
-                                  onToggle: (id) => {
-                                      const next = new Set(expanded);
-                                      if (!next.delete(id)) next.add(id);
-                                      setExpanded(next);
-                                  }
-                              }
-                            : undefined
-                    }
+                    tree={tree ? { expanded, onToggle: toggleExpanded } : undefined}
                 />
-                {tree ? (
-                    <Box sx={{ pt: 1.5 }}>共 {total} 筆</Box>
-                ) : (
-                    <TablePagination
-                        component="div"
-                        count={total}
-                        page={paging.page}
-                        rowsPerPage={paging.pageSize}
-                        rowsPerPageOptions={[20, 50]}
-                        onPageChange={(_event, page) => goToPage({ ...paging, page })}
-                        onRowsPerPageChange={(event) => goToPage({ page: 0, pageSize: Number(event.target.value) })}
-                        labelRowsPerPage="每頁筆數"
-                        labelDisplayedRows={({ count, page }) => `共 ${count} 筆，第 ${page + 1} 頁`}
-                        getItemAriaLabel={(type) => (type === 'previous' ? '上一頁' : '下一頁')}
-                    />
-                )}
-            </MainCard>
-        </Stack>
+                {!loading && rows.length === 0 && <Box sx={{ py: '64px', textAlign: 'center', fontSize: 14 }}>暫無資料</Box>}
+                <Pagination total={tree ? roots.length : total} page={paging.page} pageSize={paging.pageSize} onChange={goToPage} />
+            </Box>
+            {expandedNodes(roots, expanded, idKey).map((node) => (
+                <TreeChildren
+                    key={node[idKey]}
+                    title={`${node[labelKey]}的子${noun}`}
+                    nodes={node.children}
+                    labelKey={labelKey}
+                    idKey={idKey}
+                    expanded={expanded}
+                    onToggle={toggleExpanded}
+                    renderActions={rowActions}
+                />
+            ))}
+        </Box>
     );
 
     return (

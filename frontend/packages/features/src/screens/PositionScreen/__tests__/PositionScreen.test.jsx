@@ -76,13 +76,18 @@ describe('PositionScreen', () => {
 
         fireEvent.click(screen.getByRole('switch'));
 
-        expect(await screen.findByLabelText('停用')).toBeInTheDocument();
+        expect(await screen.findByRole('switch', { name: 'CEO狀態', checked: false })).toHaveTextContent('停用');
         expect(store.getState().position.rows[0].status).toBe(2);
     });
 
     it('should batch delete only after confirmation', async () => {
         const store = await renderScreen();
-        expect(screen.getByRole('button', { name: '批次刪除' })).toBeDisabled();
+
+        // 未選取任何列時確認後不刪除
+        click('批次刪除');
+        click('刪除', within(await screen.findByRole('dialog')));
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        expect(total(store)).toBe(1);
 
         fireEvent.click(screen.getByRole('checkbox', { name: '全選' }));
         click('批次刪除');

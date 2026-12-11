@@ -9,6 +9,7 @@ import PreferencesDrawer from './PreferencesDrawer';
 import LanguageMenu from './LanguageMenu';
 import AccountMenu from './AccountMenu';
 import LockScreen from './LockScreen';
+import LayoutRootContext from './LayoutRootContext';
 import { designSx, designVarsSx } from './designSx';
 import { createAppTheme } from '../themes';
 
@@ -86,7 +87,9 @@ const AppLayout = ({
                     <Box component="h1" sx={[designSx, { m: 0, fontSize: 22, fontWeight: 700 }]}>
                         {title}
                     </Box>
-                    <Box>{children}</Box>
+                    <Box>
+                        <LayoutRootContext.Provider value={root}>{children}</LayoutRootContext.Provider>
+                    </Box>
                 </Box>
             </Box>
 

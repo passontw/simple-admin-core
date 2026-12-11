@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, LinearProgress } from '@mui/material';
+import { Box, LinearProgress } from '@mui/material';
+
+import DesignDialog, { DialogButton, DialogFooter } from './DesignDialog';
 
 const leafKeys = (node) => (node.children?.length ? node.children.flatMap(leafKeys) : [node.key]);
 
@@ -11,35 +13,38 @@ const selectedKeys = (nodes, checked) =>
         return children.length ? [node.key, ...children] : [];
     });
 
-const TreeNodes = ({ nodes, checked, onToggle, level = 0 }) =>
+const TreeNodes = ({ nodes, checked, parentChecked, onToggle, level = 0 }) =>
     nodes.map((node) => {
         const leaves = leafKeys(node);
-        const selected = leaves.filter((key) => checked.has(key)).length;
-        const all = selected === leaves.length;
+        const isChecked = parentChecked === 'any' ? leaves.some((key) => checked.has(key)) : leaves.every((key) => checked.has(key));
 
         return (
             <Box key={node.key}>
-                <FormControlLabel
-                    sx={{ display: 'flex', pl: level * 3 }}
-                    label={node.label}
-                    control={
-                        <Checkbox
-                            size="small"
-                            checked={all}
-                            indeterminate={!all && selected > 0}
-                            onChange={() => onToggle(leaves, !all)}
-                        />
-                    }
-                />
-                {node.children?.length > 0 && <TreeNodes nodes={node.children} checked={checked} onToggle={onToggle} level={level + 1} />}
+                <Box
+                    component="label"
+                    sx={{ display: 'flex', alignItems: 'center', gap: '8px', minHeight: 32, pl: `${level * 24}px` }}
+                >
+                    <input type="checkbox" checked={isChecked} onChange={() => onToggle(leaves, !isChecked)} />
+                    {node.label}
+                </Box>
+                {node.children?.length > 0 && (
+                    <TreeNodes
+                        nodes={node.children}
+                        checked={checked}
+                        parentChecked={parentChecked}
+                        onToggle={onToggle}
+                        level={level + 1}
+                    />
+                )}
             </Box>
         );
     });
 
 /**
- * 樹狀勾選對話框。nodes: [{ key, label, children }]，value 為已儲存的鍵值（null 表示載入中）
+ * 樹狀勾選對話框。nodes: [{ key, label, children }]，value 為已儲存的鍵值（null 表示載入中）。
+ * parentChecked: 上層節點在任一（'any'）或全部（'all'）下層勾選時顯示為勾選
  */
-const TreeDialog = ({ title, nodes, value, onSubmit, onClose }) => {
+const TreeDialog = ({ title, nodes, value, parentChecked = 'all', onSubmit, onClose }) => {
     const [draft, setDraft] = useState(null);
     const loading = value === null;
     const leaves = new Set(nodes.flatMap(leafKeys));
@@ -52,18 +57,21 @@ const TreeDialog = ({ title, nodes, value, onSubmit, onClose }) => {
     };
 
     return (
-        <Dialog open onClose={onClose} fullWidth maxWidth="xs">
-            <DialogTitle variant="h3">{title}</DialogTitle>
-            <DialogContent dividers sx={{ maxHeight: 460 }}>
-                {loading ? <LinearProgress /> : <TreeNodes nodes={nodes} checked={checked} onToggle={toggle} />}
-            </DialogContent>
-            <DialogActions>
-                <Button onClick={onClose}>取消</Button>
-                <Button variant="contained" disabled={loading} onClick={() => onSubmit(selectedKeys(nodes, checked))}>
+        <DesignDialog title={title} width={480} onClose={onClose}>
+            <Box sx={{ maxHeight: 460, overflow: 'auto', fontSize: 14 }}>
+                {loading ? (
+                    <LinearProgress />
+                ) : (
+                    <TreeNodes nodes={nodes} checked={checked} parentChecked={parentChecked} onToggle={toggle} />
+                )}
+            </Box>
+            <DialogFooter>
+                <DialogButton onClick={onClose}>取消</DialogButton>
+                <DialogButton variant="primary" disabled={loading} onClick={() => onSubmit(selectedKeys(nodes, checked))}>
                     確認
-                </Button>
-            </DialogActions>
-        </Dialog>
+                </DialogButton>
+            </DialogFooter>
+        </DesignDialog>
     );
 };
 
