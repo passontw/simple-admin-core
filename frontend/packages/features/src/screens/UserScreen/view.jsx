@@ -1,9 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
-import { List, ListItemButton, ListItemText, Typography } from '@mui/material';
-import { IconLogout } from '@tabler/icons-react';
-import { buildTree, CrudView, dateInputToTimestamp, MainCard, timestampToDateInput } from '@sa/ui';
+import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Box } from '@mui/material';
+import { buildTree, buttonSx, CrudView, dateInputToTimestamp, designSx, LogoutIcon, timestampToDateInput } from '@sa/ui';
 
-import { statusField, toOptions, withAll } from '../../utils/options';
+import { statusField, toOptions } from '../../utils/options';
+
+const departmentPanelSx = {
+    flex: '1 0 200px',
+    maxWidth: 220,
+    p: '16px',
+    bgcolor: 'var(--ui-card)',
+    border: '1px solid var(--ui-line)',
+    borderRadius: '12px'
+};
 
 const COLUMNS = [
     { key: 'username', label: '用戶名' },
@@ -13,19 +21,39 @@ const COLUMNS = [
     { key: 'createdAt', label: '建立時間', type: 'datetime' }
 ];
 
+const departmentButtonSx = (active, level) => [
+    buttonSx,
+    { width: '100%' },
+    level > 0 && { pl: `${16 + level * 16}px` },
+    active && { bgcolor: 'var(--ui-active)', color: 'var(--ui-accent)' }
+];
+
+const DepartmentButton = ({ active, level = 0, children, onClick }) => (
+    <Box component="button" type="button" aria-pressed={active} onClick={onClick} sx={departmentButtonSx(active, level)}>
+        {children}
+    </Box>
+);
+
 const DepartmentItems = ({ nodes, selected, onSelect, level = 0 }) =>
     nodes.map((node) => (
-        <div key={node.id}>
-            <ListItemButton
-                selected={selected === node.id}
-                onClick={() => onSelect(selected === node.id ? null : node.id)}
-                sx={{ borderRadius: 1, pl: 1 + level * 2 }}
-            >
-                <ListItemText primary={node.name} />
-            </ListItemButton>
+        <Fragment key={node.id}>
+            <DepartmentButton active={selected === node.id} level={level} onClick={() => onSelect(selected === node.id ? null : node.id)}>
+                {node.name}
+            </DepartmentButton>
             <DepartmentItems nodes={node.children} selected={selected} onSelect={onSelect} level={level + 1} />
-        </div>
+        </Fragment>
     ));
+
+/** 部門篩選。「全部」只在已篩選時顯示（設計稿沒有定義已篩選的狀態） */
+const DepartmentFilter = ({ departments, selected, onSelect }) => (
+    <Box component="section" sx={[designSx, departmentPanelSx]}>
+        <Box component="h2" sx={{ m: '0 0 8px', fontSize: 15, fontWeight: 700 }}>
+            所屬部門
+        </Box>
+        <DepartmentItems nodes={buildTree(departments)} selected={selected} onSelect={onSelect} />
+        {selected !== null && <DepartmentButton onClick={() => onSelect(null)}>全部</DepartmentButton>}
+    </Box>
+);
 
 const UserView = ({
     roles,
@@ -52,9 +80,9 @@ const UserView = ({
     const searchFields = [
         { name: 'username', label: '用戶名' },
         { name: 'nickname', label: '暱稱' },
-        { name: 'roleIds', label: '角色', type: 'select', options: withAll(roleOptions) },
+        { name: 'roleIds', label: '角色', type: 'select', options: roleOptions },
         { name: 'mobile', label: '手機號碼', type: 'tel' },
-        { name: 'email', label: '信箱' },
+        { name: 'email', label: '信箱', type: 'email' },
         { name: 'description', label: '用戶描述' }
     ];
     const fields = [
@@ -87,7 +115,7 @@ const UserView = ({
             actions={[
                 {
                     label: '強制登出',
-                    icon: IconLogout,
+                    icon: LogoutIcon,
                     confirm: {
                         title: '強制登出',
                         text: () => '該用戶目前的令牌會失效，需要重新登入。',
@@ -97,19 +125,7 @@ const UserView = ({
                     }
                 }
             ]}
-            aside={
-                <MainCard contentSX={{ p: 2, '&:last-child': { pb: 2 } }}>
-                    <Typography variant="h4" sx={{ mb: 1 }}>
-                        所屬部門
-                    </Typography>
-                    <List dense disablePadding>
-                        <ListItemButton selected={departmentId === null} onClick={() => setDepartmentId(null)} sx={{ borderRadius: 1 }}>
-                            <ListItemText primary="全部" />
-                        </ListItemButton>
-                        <DepartmentItems nodes={buildTree(departments)} selected={departmentId} onSelect={setDepartmentId} />
-                    </List>
-                </MainCard>
-            }
+            aside={<DepartmentFilter departments={departments} selected={departmentId} onSelect={setDepartmentId} />}
         />
     );
 };

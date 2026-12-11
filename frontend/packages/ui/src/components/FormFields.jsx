@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { useFormikContext } from 'formik';
 import { Avatar, Box, IconButton, MenuItem, Select } from '@mui/material';
 import { IconEye, IconEyeOff } from '@tabler/icons-react';
@@ -28,6 +28,7 @@ const Message = ({ error, helperText }) => {
 
 const ImageField = ({ field, value, onChange }) => {
     const id = useId();
+    const inputRef = useRef(null);
     const readFile = (event) => {
         const [file] = event.target.files;
         if (!file) return;
@@ -43,10 +44,16 @@ const ImageField = ({ field, value, onChange }) => {
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                 {value && <Avatar src={value} alt={field.label} sx={{ width: 64, height: 64 }} />}
-                <Box component="label" sx={[buttonSx, { borderStyle: 'dashed', height: 88, width: 112 }]}>
+                <Box
+                    component="button"
+                    type="button"
+                    id={id}
+                    onClick={() => inputRef.current.click()}
+                    sx={[buttonSx, { borderStyle: 'dashed', height: 88, width: 112 }]}
+                >
                     上傳圖片
-                    <input id={id} hidden type="file" accept="image/*" onChange={readFile} />
                 </Box>
+                <input ref={inputRef} hidden type="file" accept="image/*" onChange={readFile} />
             </Box>
         </Box>
     );
@@ -69,7 +76,7 @@ const RadioField = ({ field, value, error, onChange }) => (
     </Box>
 );
 
-/** 設計稿沒有多選樣式，沿用 MUI 的多選行為 */
+/** 設計稿沒有多選樣式，沿用 MUI 的多選行為；收合時的外觀比照設計稿的下拉選單 */
 const MultipleSelect = ({ field, id, value, onChange, onBlur }) => (
     <Select
         multiple
@@ -78,10 +85,20 @@ const MultipleSelect = ({ field, id, value, onChange, onBlur }) => (
         value={value}
         onChange={onChange}
         onBlur={onBlur}
+        displayEmpty
+        renderValue={(selected) =>
+            field.options
+                .filter((option) => selected.includes(option.value))
+                .map((option) => option.label)
+                .join(', ') || '請選擇'
+        }
         sx={{
             height: 42,
             borderRadius: '8px',
             fontSize: 14,
+            bgcolor: 'var(--ui-card)',
+            color: 'var(--ui-text)',
+            '& .MuiSelect-select': { pl: '12px', fontWeight: 400, lineHeight: 'normal', bgcolor: 'transparent' },
             '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--ui-field)', borderRadius: '8px' }
         }}
     >

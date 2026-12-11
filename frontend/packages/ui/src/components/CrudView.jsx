@@ -302,9 +302,9 @@ const CrudView = ({
     return (
         <>
             {aside ? (
-                <Box sx={{ display: 'grid', gap: 2, alignItems: 'start', gridTemplateColumns: { xs: '1fr', lg: '220px minmax(0, 1fr)' } }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'flex-start' }}>
                     {aside}
-                    {content}
+                    <Box sx={{ flex: '999 1 560px', minWidth: 0 }}>{content}</Box>
                 </Box>
             ) : (
                 content
