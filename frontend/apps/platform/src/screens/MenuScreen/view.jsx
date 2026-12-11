@@ -1,4 +1,4 @@
-import { CrudView } from '@sa/ui';
+import { CrudView, Tag } from '@sa/ui';
 import { toOptions, YES_NO_OPTIONS } from '@sa/features';
 
 const COLUMNS = [
@@ -6,7 +6,7 @@ const COLUMNS = [
     { key: 'serviceName', label: '所屬服務' },
     { key: 'path', label: '路由地址' },
     { key: 'sort', label: '排序' },
-    { key: 'disabled', label: '狀態', render: (row) => (row.disabled ? '停用' : '啟用') },
+    { key: 'disabled', label: '狀態', render: (row) => <Tag positive={!row.disabled}>{row.disabled ? '停用' : '啟用'}</Tag> },
     { key: 'hideMenu', label: '隱藏', type: 'boolean' },
     { key: 'createdAt', label: '建立時間', type: 'datetime' }
 ];
@@ -22,7 +22,7 @@ const flag = (name, label) => ({ name, label, type: 'radio', options: YES_NO_OPT
 /** 自身與所有子孫節點的 ID，避免選成自己的上級 */
 const subtreeIds = (menus, id) => [id, ...menus.filter((menu) => menu.parentId === id).flatMap((menu) => subtreeIds(menus, menu.id))];
 
-/** 樹狀清單不分頁，rows 即全部菜單，同時作為上級菜單選項 */
+/** rows 為全部菜單，同時作為上級菜單選項 */
 const MenuView = (props) => {
     const menus = props.rows;
 
@@ -38,7 +38,6 @@ const MenuView = (props) => {
                 name: 'parentId',
                 label: '上級菜單',
                 type: 'select',
-                defaultValue: 0,
                 options: [{ value: 0, label: '根菜單' }, ...toOptions(parents.map((menu) => ({ id: menu.id, name: menu.title })))]
             },
             { name: 'icon', label: '圖示', required: true },
@@ -62,7 +61,17 @@ const MenuView = (props) => {
         ];
     };
 
-    return <CrudView tree noun="菜單" columns={COLUMNS} fields={fields} {...props} />;
+    // 新增時未選擇上級菜單即為根菜單
+    return (
+        <CrudView
+            tree
+            noun="菜單"
+            columns={COLUMNS}
+            fields={fields}
+            fromForm={(values) => ({ ...values, parentId: values.parentId || 0 })}
+            {...props}
+        />
+    );
 };
 
 export default MenuView;
