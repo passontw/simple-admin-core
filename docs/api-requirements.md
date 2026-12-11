@@ -2,6 +2,216 @@
 
 依據設計稿的頁面比對目前後端。行號以記錄當下的工作區（含未提交的後端改動）為準。前端目前使用 mock，尚未串接後端。
 
+## 總表
+
+彙整自以下各節，詳細依據與位置見各節。
+
+### 端點清單
+
+| # | API | 後端 | 使用頁面 | Request / Response |
+|---|-----|------|----------|--------------------|
+| 1 | `GET /captcha` | 有 | 登入、註冊 | 足夠 |
+| 2 | `POST /captcha/sms` | 有 | 登入、註冊、忘記密碼 | 足夠 |
+| 3 | `POST /captcha/email` | 有 | 登入、註冊、忘記密碼 | 足夠 |
+| 4 | `POST /user/login` | 有 | 登入 | 缺：企業名稱 |
+| 5 | `POST /user/login_by_sms` | 有 | 登入 | 缺：企業名稱 |
+| 6 | `POST /user/login_by_email` | 有 | 登入 | 缺：企業名稱 |
+| 7 | `POST /user/register` | 有 | 註冊 | 缺：企業名稱 |
+| 8 | `POST /user/register_by_sms` | 有 | 註冊 | 缺：企業名稱、電子信箱 |
+| 9 | `POST /user/register_by_email` | 有 | 註冊 | 缺：企業名稱 |
+| 10 | `POST /user/reset_password_by_sms` | 有 | 忘記密碼 | 足夠 |
+| 11 | `POST /user/reset_password_by_email` | 有 | 忘記密碼 | 足夠 |
+| 12 | `POST /oauth/login` | 有 | 登入 | 缺：企業名稱 |
+| 13 | `GET /oauth/login/callback` | 有 | 登入 | 各節未列欄位比對 |
+| 14 | `GET /user/info` | 有 | 登入、版面框架、控制台、用戶管理、個人資訊、未開通的功能 | 缺：企業名稱、`features` |
+| 15 | `GET /user/logout` | 有 | 版面框架、租戶管理 | 足夠 |
+| 16 | `GET /menu/role/list` | 有 | 版面框架 | 足夠 |
+| 17 | `GET /menu/list` | 有 | 菜單管理、角色管理、租戶套餐管理 | 足夠 |
+| 18 | `POST /menu/create` | 有 | 菜單管理 | 足夠 |
+| 19 | `POST /menu/update` | 有 | 菜單管理 | 足夠 |
+| 20 | `POST /menu/delete` | 有 | 菜單管理 | 缺：`ids`（批次刪除） |
+| 21 | `POST /role/list` | 有 | 角色管理、用戶管理 | 缺：資料權限 |
+| 22 | `POST /role/create` | 有 | 角色管理 | 缺：資料權限 |
+| 23 | `POST /role/update` | 有 | 角色管理 | 缺：資料權限 |
+| 24 | `POST /role/delete` | 有 | 角色管理 | 足夠 |
+| 25 | `POST /authority/menu/role` | 有 | 角色管理 | 足夠 |
+| 26 | `POST /authority/menu/create_or_update` | 有 | 角色管理 | 足夠 |
+| 27 | `POST /authority/api/role` | 有 | 角色管理 | 足夠 |
+| 28 | `POST /authority/api/create_or_update` | 有 | 角色管理 | 足夠 |
+| 29 | `POST /api/list` | 有 | 角色管理、接口管理、租戶套餐管理 | 足夠 |
+| 30 | `POST /api/create` | 有 | 接口管理 | 足夠 |
+| 31 | `POST /api/update` | 有 | 接口管理 | 足夠 |
+| 32 | `POST /api/delete` | 有 | 接口管理 | 足夠 |
+| 33 | `POST /user/list` | 有 | 用戶管理 | 足夠 |
+| 34 | `POST /user/create` | 有 | 用戶管理 | 足夠 |
+| 35 | `POST /user/update` | 有 | 用戶管理 | 足夠 |
+| 36 | `POST /user/delete` | 有 | 用戶管理 | 足夠 |
+| 37 | `POST /token/logout` | 有 | 用戶管理 | 足夠 |
+| 38 | `POST /department/list` | 有 | 用戶管理、部門管理 | 足夠 |
+| 39 | `POST /department/create` | 有 | 部門管理 | 足夠 |
+| 40 | `POST /department/update` | 有 | 部門管理 | 足夠 |
+| 41 | `POST /department/delete` | 有 | 部門管理 | 足夠 |
+| 42 | `POST /position/list` | 有 | 用戶管理、職位管理 | 足夠 |
+| 43 | `POST /position/create` | 有 | 職位管理 | 足夠 |
+| 44 | `POST /position/update` | 有 | 職位管理 | 足夠 |
+| 45 | `POST /position/delete` | 有 | 職位管理 | 足夠 |
+| 46 | `POST /dictionary/list` | 有 | 字典管理 | 足夠 |
+| 47 | `POST /dictionary/create` | 有 | 字典管理 | 足夠 |
+| 48 | `POST /dictionary/update` | 有 | 字典管理 | 足夠 |
+| 49 | `POST /dictionary/delete` | 有 | 字典管理 | 足夠 |
+| 50 | `POST /dictionary` | 有 | 鍵值管理 | 足夠 |
+| 51 | `POST /dictionary_detail/list` | 有 | 鍵值管理 | 足夠 |
+| 52 | `POST /dictionary_detail/create` | 有 | 鍵值管理 | 足夠 |
+| 53 | `POST /dictionary_detail/update` | 有 | 鍵值管理 | 足夠 |
+| 54 | `POST /dictionary_detail/delete` | 有 | 鍵值管理 | 足夠 |
+| 55 | `POST /oauth_provider/list` | 有 | 第三方登入管理 | 足夠 |
+| 56 | `POST /oauth_provider/create` | 有 | 第三方登入管理 | 足夠 |
+| 57 | `POST /oauth_provider/update` | 有 | 第三方登入管理 | 足夠 |
+| 58 | `POST /oauth_provider/delete` | 有 | 第三方登入管理 | 足夠 |
+| 59 | `POST /token/list` | 有 | 令牌管理 | 足夠 |
+| 60 | `POST /token/update` | 有 | 令牌管理 | 足夠 |
+| 61 | `POST /token/delete` | 有 | 令牌管理 | 足夠 |
+| 62 | `GET /user/profile` | 有 | 個人資訊 | 足夠 |
+| 63 | `POST /user/profile` | 有 | 個人資訊 | 足夠 |
+| 64 | `POST /user/change_password` | 有 | 個人資訊 | 足夠 |
+| 65 | `GET /user/access_token` | 有 | 個人資訊 | 足夠 |
+| 66 | `POST /tenant/list` | 無 | 租戶管理 | 無端點 |
+| 67 | `POST /tenant/create` | 無 | 租戶管理 | 無端點 |
+| 68 | `POST /tenant/update` | 無 | 租戶管理 | 無端點 |
+| 69 | `POST /tenant/delete` | 無 | 租戶管理 | 無端點 |
+| 70 | `POST /tenant/reauthorize/admin` | 無 | 租戶管理 | 無端點 |
+| 71 | `POST /plan/list` | 無 | 租戶管理、租戶套餐管理 | 無端點 |
+| 72 | `POST /plan/create` | 無 | 租戶套餐管理 | 無端點 |
+| 73 | `POST /plan/update` | 無 | 租戶套餐管理 | 無端點 |
+| 74 | `POST /plan/delete` | 無 | 租戶套餐管理 | 無端點 |
+| 75 | `POST /authority/menu/plan` | 無 | 租戶套餐管理 | 無端點 |
+| 76 | `POST /authority/menu/plan/create_or_update` | 無 | 租戶套餐管理 | 無端點 |
+| 77 | `POST /authority/api/plan` | 無 | 租戶套餐管理 | 無端點 |
+| 78 | `POST /authority/api/plan/create_or_update` | 無 | 租戶套餐管理 | 無端點 |
+| 79 | 未定義路徑：取得租戶管理員權杖 | 無 | 租戶管理 | 無端點 |
+| 80 | 未定義路徑：驗證登入密碼（鎖定畫面解鎖） | 無 | 版面框架 | 無端點 |
+| 81 | 未定義路徑：取得系統版本 | 無 | 控制台 | 無端點 |
+| 82 | 未定義路徑：上傳頭像 | 無 | 用戶管理、個人資訊 | 無端點 |
+
+### 需要新增的端點
+
+租戶與套餐的路徑為各節的建議路徑；未定義路徑者各節只記錄缺少的功能。
+
+| API | 使用頁面 |
+|-----|----------|
+| `POST /tenant/list` | 租戶管理 |
+| `POST /tenant/create` | 租戶管理 |
+| `POST /tenant/update` | 租戶管理 |
+| `POST /tenant/delete` | 租戶管理 |
+| `POST /tenant/reauthorize/admin` | 租戶管理 |
+| `POST /plan/list` | 租戶管理、租戶套餐管理 |
+| `POST /plan/create` | 租戶套餐管理 |
+| `POST /plan/update` | 租戶套餐管理 |
+| `POST /plan/delete` | 租戶套餐管理 |
+| `POST /authority/menu/plan` | 租戶套餐管理 |
+| `POST /authority/menu/plan/create_or_update` | 租戶套餐管理 |
+| `POST /authority/api/plan` | 租戶套餐管理 |
+| `POST /authority/api/plan/create_or_update` | 租戶套餐管理 |
+| 未定義路徑：取得租戶管理員權杖 | 租戶管理 |
+| 未定義路徑：驗證登入密碼（鎖定畫面解鎖） | 版面框架 |
+| 未定義路徑：取得系統版本 | 控制台 |
+| 未定義路徑：上傳頭像 | 用戶管理、個人資訊 |
+
+### Request / Response 不足的端點
+
+| API | 缺少 |
+|-----|------|
+| `POST /user/login` | 企業名稱 |
+| `POST /user/login_by_sms` | 企業名稱 |
+| `POST /user/login_by_email` | 企業名稱 |
+| `POST /user/register` | 企業名稱 |
+| `POST /user/register_by_sms` | 企業名稱、電子信箱 |
+| `POST /user/register_by_email` | 企業名稱 |
+| `POST /oauth/login` | 企業名稱 |
+| `GET /user/info` | 企業名稱、`features` |
+| `POST /menu/delete` | `ids`（批次刪除） |
+| `POST /role/list` | 資料權限 |
+| `POST /role/create` | 資料權限 |
+| `POST /role/update` | 資料權限 |
+
+### 串接前需處理的後端行為
+
+欄位長度與格式限制、排序方向、大小寫比對、`trans` 顯示等前端配合事項見各節「不足事項」。
+
+| 類別 | 項目 | 頁面 |
+|------|------|------|
+| 安全性 | 依帳號查詢使用者不帶租戶條件 | 共通 |
+| 安全性 | OAuth 依手機或信箱對應帳號，不帶租戶條件 | 登入 |
+| 安全性 | 以手機或信箱查找重設密碼的使用者，不帶租戶條件 | 忘記密碼 |
+| 安全性 | 重設密碼的 `password`、`captcha` 沒有必填與長度驗證 | 忘記密碼 |
+| 安全性 | 密碼複雜度只在前端檢查 | 註冊 |
+| 安全性 | 修改密碼的新密碼在 `.api` 沒有最短長度 | 個人資訊 |
+| 安全性 | 接口更新與刪除不異動 Casbin 規則 | 接口管理 |
+| 安全性 | 停用但公開的字典，在建立快取的那次公開讀取仍回傳資料 | 字典管理 |
+| 安全性 | 清單與單筆回應包含 `clientSecret` 明文 | 第三方登入管理 |
+| 安全性 | 清單與單筆回應包含完整 Token 原文 | 令牌管理 |
+| 安全性 | 刪除令牌未寫入 Redis 黑名單，已簽發的 Token 到期前仍可使用 | 令牌管理 |
+| 資料錯誤 | 註冊建立的使用者未指定租戶 | 註冊 |
+| 資料錯誤 | 手機與信箱的唯一性檢查跨全部租戶 | 註冊 |
+| 資料錯誤 | `name`、`component`、`path` 與既有菜單相同時，新增回成功但不建立資料 | 菜單管理 |
+| 資料錯誤 | 角色改為停用時清除該角色全部接口權限 | 角色管理 |
+| 資料錯誤 | 新增用戶不寫入 `status`，選「停用」不生效 | 用戶管理 |
+| 資料錯誤 | `expiredAt` 傳空值不清除原到期時間 | 用戶管理 |
+| 資料錯誤 | 未設定到期時間的用戶，清單回傳負數而非空值 | 用戶管理 |
+| 資料錯誤 | `positionId` 查詢條件在 API 層未轉給 RPC | 用戶管理 |
+| 資料錯誤 | 刪除端點未阻擋刪除自己 | 用戶管理 |
+| 資料錯誤 | 部門編輯未阻擋把上級設為自己或下層部門 | 部門管理 |
+| 資料錯誤 | `path` 與 `method` 重複時，新增回成功但不建立也不更新 | 接口管理 |
+| 資料錯誤 | 更新字典只清新名稱的公開狀態快取，不清鍵值快取；刪除不清任何快取 | 字典管理 |
+| 資料錯誤 | 同一字典內的 `key` 沒有唯一限制 | 鍵值管理 |
+| 資料錯誤 | 刪除鍵值只清 `ids[0]` 所屬字典的快取 | 鍵值管理 |
+| 資料錯誤 | 登入設定快取：改名後舊名稱仍在，刪除不清除 | 第三方登入管理 |
+| 資料錯誤 | `userInfoURL` 快取更新與刪除都不清除，修改 `infoUrl` 需重啟 RPC | 第三方登入管理 |
+| 資料錯誤 | 個人資訊更新不檢查手機與信箱是否重複 | 個人資訊 |
+| 資料錯誤 | 存取令牌寫入令牌紀錄失敗時未回報錯誤 | 個人資訊 |
+| 其他 | 設定 `McmsRpc.Enabled: false`，簡訊與信箱驗證碼端點回 `captcha.mcmsNotEnabled` | 共通 |
+| 其他 | 設定 `LoginVerify: captcha`，手機與信箱登入被拒 | 登入 |
+| 其他 | 設定 `RegisterVerify: disable`，三個註冊端點被拒 | 註冊 |
+| 其他 | 設定 `ResetVerify: email`，手機重設被拒 | 忘記密碼 |
+| 其他 | OAuth callback 以 JSON 回傳 token，未導回前端頁面 | 登入 |
+| 其他 | `/user/logout` 封鎖該使用者全部權杖，不只目前工作階段 | 版面框架 |
+| 其他 | 修改密碼後封鎖全部權杖，含目前工作階段 | 個人資訊 |
+| 其他 | 更新用戶只要帶 `password`、`roleIds`、`positionId` 或非啟用的 `status` 就封鎖該用戶全部令牌 | 用戶管理 |
+| 其他 | 個人資訊相關端點經 Casbin 授權，未授權的角色回 403 | 個人資訊 |
+| 其他 | 角色名稱查詢比對多語言鍵，翻譯後名稱查不到內建角色 | 角色管理 |
+| 其他 | `ApiAuthorityInfo` 的驗證標籤寫成 `validate="..."` | 角色管理 |
+| 其他 | `group` 只有 `pageSize` 大於 1000 時回傳翻譯值 | 角色管理、接口管理 |
+| 其他 | 部門新增與編輯未帶 `parentId` 時解參考空指標 | 部門管理 |
+| 其他 | 部門清單未依 `sort` 排序 | 部門管理 |
+| 其他 | 職位清單未依 `sort` 排序 | 職位管理 |
+| 其他 | 接口 `path`、`description`、`group` 於 `.api` 選填但資料庫必填 | 接口管理 |
+| 其他 | 字典顯示名稱、名稱於 `.api` 選填但資料庫必填 | 字典管理 |
+| 其他 | 鍵值顯示名稱、鍵、值於 `.api` 選填但資料庫必填 | 鍵值管理 |
+| 其他 | 第三方登入欄位於 `.api` 全部選填但資料庫必填 | 第三方登入管理 |
+| 其他 | 鍵值新增與更新直接取 `dictionaryId` 的值，串接需一併帶入 | 鍵值管理 |
+| 其他 | 鍵值刪除的 `ids` 為空陣列時沒有防護 | 鍵值管理 |
+| 其他 | 第三方登入更新未帶 `id` 或 `name` 時解參考空指標 | 第三方登入管理 |
+| 其他 | 令牌更新未帶 `status` 或 `id` 時解參考空指標 | 令牌管理 |
+| 其他 | 令牌查詢找不到使用者回 404 而非空清單 | 令牌管理 |
+| 其他 | 令牌查詢只取第一個符合的使用者 | 令牌管理 |
+
+### 數量
+
+| 項目 | 數量 |
+|------|------|
+| 端點總數 | 82 |
+| 後端已有 | 65 |
+| 已有且欄位足夠 | 52 |
+| 已有但欄位不足 | 12 |
+| 已有、各節未列欄位比對 | 1 |
+| 需新增 | 17 |
+| 需新增：有建議路徑 | 13 |
+| 需新增：未定義路徑 | 4 |
+| 後端行為：安全性 | 11 |
+| 後端行為：資料錯誤 | 18 |
+| 後端行為：其他 | 25 |
+| 後端行為合計 | 54 |
+
 ## 共通
 
 - 路由定義：`api/desc/core/user.api`、`api/desc/core/captcha.api`、`api/desc/core/oauth_provider.api`；註冊於 `api/internal/handler/routes.go:95-134`（帳號相關）、`:246-268`（驗證碼）、`:371-376`（OAuth）。
@@ -250,7 +460,7 @@ platform 與 tenant 的用戶管理頁。
 - 沒有頭像上傳端點。前端以 data URL 帶入 `avatar`，後端限制 300 字元（`api/desc/core/user.api:35-36`）。
 - 新增用戶不寫入 `status`（`rpc/internal/logic/user/create_user_logic.go:57-70`），表單選「停用」不會生效。
 - 只要 `password` 欄位有傳值就會改密碼（`rpc/internal/logic/user/update_user_logic.go:54-56`）；密碼留空時串接端不可傳該欄位。
-- 編輯時只要帶了 `roleIds` 或 `positionId` 就會封鎖該用戶全部令牌（`rpc/internal/logic/user/update_user_logic.go:76-81`）；前端表單每次都會帶這兩個欄位。
+- 更新時只要帶了 `password`、`roleIds`、`positionId` 或非啟用的 `status` 就會封鎖該用戶全部令牌（`rpc/internal/logic/user/update_user_logic.go:76-81`）；前端表單每次都會帶 `roleIds` 與 `positionId`。
 - `expiredAt` 傳空值不會清除原到期時間（`update_user_logic.go:52` 使用 `SetNotNil`）；未設定到期時間的用戶，清單回傳的是零值時間換算的負數而非空值（`rpc/internal/logic/user/get_user_list_logic.go:94`）。
 - 新增時 `mobile`、`email` 只要有傳值就做唯一性檢查（`create_user_logic.go:35-56`）；未填時串接端不可傳空字串。
 - `nickname` 在同一租戶內不可重複（`rpc/ent/schema/user.go:71`）。
