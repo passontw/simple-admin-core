@@ -11,6 +11,7 @@ export {
     TenantLoginIcon
 } from './components/icons';
 export { default as ConfirmDialog } from './components/ConfirmDialog';
+export { DialogButton, DialogFooter } from './components/DesignDialog';
 export { default as TreeDialog } from './components/TreeDialog';
 export { default as DataTable } from './components/DataTable';
 export { FormField, FieldGrid } from './components/FormFields';
@@ -18,6 +19,6 @@ export { buildSchema, toFormValues, castValues } from './components/fields';
 export { default as Notification } from './components/Notification';
 export { default as AppLayout } from './layout/AppLayout';
 export { default as AuthLayout } from './layout/AuthLayout';
-export { accentLinkSx, buttonSx, designSx } from './layout/designSx';
+export { accentLinkSx, buttonSx, designSx, panelSx, primaryButtonSx } from './layout/designSx';
 export { formatDateTime, timestampToDateInput, dateInputToTimestamp } from './utils/format';
 export { buildTree } from './utils/tree';
