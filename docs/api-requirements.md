@@ -143,3 +143,77 @@ platform 與 tenant 的控制台頁。
 
 - 沒有提供系統版本的端點。
 - tenant 快捷導航依賴的 `features` 未由 `/user/info` 回傳。
+
+## 菜單管理
+
+platform 的菜單管理頁。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 菜單樹清單、子菜單區塊、上級菜單選項 | `GET /menu/list` | 有 | `api/desc/core/menu.api:236`、`api/internal/logic/menu/get_menu_list_logic.go:30` |
+| 新增菜單 | `POST /menu/create` | 有 | `api/desc/core/menu.api:224`、`api/internal/logic/menu/create_menu_logic.go:29` |
+| 編輯菜單 | `POST /menu/update` | 有 | `api/desc/core/menu.api:228`、`api/internal/logic/menu/update_menu_logic.go:27` |
+| 刪除單筆菜單 | `POST /menu/delete` | 有 | `api/desc/core/menu.api:232`、`api/internal/logic/menu/delete_menu_logic.go:27` |
+| 批次刪除 | 無 | 無 | `/menu/delete` 只收單一 `id` |
+| 分頁（只算根菜單）、展開收合 | 無（僅前端） | 不需要 | |
+
+### Request / Response
+
+| API | 現有欄位 | 缺少（相對畫面欄位） |
+|-----|----------|----------------------|
+| `/menu/list` | 無參數；回 `total`、`data`（`id`、`createdAt`、`trans`、`parentId`、`title`、`serviceName`、`path`、`sort`、`disabled`、`hideMenu` 等表單全部欄位） | 無 |
+| `/menu/create` | `menuType`、`name`、`title`、`parentId`、`icon`、`serviceName`、`path`、`component`、`redirect`、`frameSrc`、`realPath`、`permission`、`sort`、`dynamicLevel` 與各開關欄位 | 無 |
+| `/menu/update` | 同上加 `id` | 無 |
+| `/menu/delete` | `id` | `ids`（批次刪除） |
+
+### 不足事項
+
+- 沒有批次刪除菜單的端點。
+- 根菜單的 `parentId` 在後端是 `1000000`（`rpc/internal/logic/menu/create_menu_logic.go:49`、`update_menu_logic.go:35`），前端 mock 使用 `0`，串接時需轉換。
+- `title` 儲存的是多語言鍵（如 `route.dashboard`），翻譯後的名稱在 `trans`；清單與上級菜單選項需顯示 `trans`。
+- `name`、`component`、`path` 三者與既有菜單相同時，新增會回成功但不建立資料（`rpc/internal/logic/menu/create_menu_logic.go:36-45`）。
+- `menuType` 為 `0`（目錄）時，新增會把 `component` 改為 `LAYOUT` 並清空 `redirect`、`frameSrc`（`api/internal/logic/menu/create_menu_logic.go:30-34`）。
+- 仍有子菜單時刪除會回 `menu.deleteChildrenDesc`（`rpc/internal/logic/menu/delete_menu_logic.go:34-43`）。
+
+## 角色管理
+
+platform 與 tenant 的角色管理頁。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 清單、名稱查詢、分頁 | `POST /role/list` | 有 | `api/desc/core/role.api:81`、`api/internal/logic/role/get_role_list_logic.go:29` |
+| 新增角色 | `POST /role/create` | 有 | `api/desc/core/role.api:69`、`api/internal/logic/role/create_role_logic.go:27` |
+| 編輯角色、狀態開關 | `POST /role/update` | 有 | `api/desc/core/role.api:73`、`api/internal/logic/role/update_role_logic.go:29` |
+| 刪除、批次刪除 | `POST /role/delete` | 有 | `api/desc/core/role.api:77`、`api/internal/logic/role/delete_role_logic.go:27` |
+| 菜單權限：菜單樹 | `GET /menu/list` | 有 | `api/desc/core/menu.api:236` |
+| 菜單權限：讀取勾選 | `POST /authority/menu/role` | 有 | `api/desc/core/authority.api:89`、`api/internal/logic/authority/get_menu_authority_logic.go:29` |
+| 菜單權限：儲存 | `POST /authority/menu/create_or_update` | 有 | `api/desc/core/authority.api:85`、`api/internal/logic/authority/create_or_update_menu_authority_logic.go:27` |
+| 接口權限：接口清單 | `POST /api/list` | 有 | `api/desc/core/api.api:109`、`api/internal/logic/api/get_api_list_logic.go:29` |
+| 接口權限：讀取勾選 | `POST /authority/api/role` | 有 | `api/desc/core/authority.api:81`、`api/internal/logic/authority/get_api_authority_logic.go:31` |
+| 接口權限：儲存 | `POST /authority/api/create_or_update` | 有 | `api/desc/core/authority.api:77`、`api/internal/logic/authority/create_or_update_api_authority_logic.go:31` |
+
+### Request / Response
+
+| API | 現有欄位 | 缺少（相對畫面欄位） |
+|-----|----------|----------------------|
+| `/role/list` | `page`、`pageSize`、`name`；回 `total`、`data`（`id`、`createdAt`、`trans`、`name`、`code`、`status`、`remark`、`sort`） | 資料權限 |
+| `/role/create`、`/role/update` | `id`、`name`、`code`、`remark`、`sort`、`status` | 資料權限 |
+| `/role/delete` | `ids` | 無 |
+| `/authority/menu/role` | `id`；回 `roleId`、`menuIds` | 無 |
+| `/authority/menu/create_or_update` | `roleId`、`menuIds` | 無 |
+| `/api/list` | `page`、`pageSize`；回 `path`、`method`、`description`、`trans`、`group`、`serviceName` | 無 |
+| `/authority/api/role` | `id`；回 `data.total`、`data.data[]`（`path`、`method`） | 無 |
+| `/authority/api/create_or_update` | `roleId`、`data`（`path`、`method`） | 無 |
+
+### 不足事項
+
+- `RoleInfo` 沒有資料權限欄位（`api/desc/core/role.api:5-25`）。
+- 內建角色的 `name` 是多語言鍵（`role.admin`、`role.stuff`，`rpc/internal/logic/base/init_database_logic.go:169-183`），畫面需顯示 `trans`；名稱查詢比對的是 `name` 欄位（`rpc/internal/logic/role/get_role_list_logic.go:35-37`），輸入翻譯後的名稱查不到內建角色。
+- 狀態改為停用（`status = 2`）時會清除該角色的全部接口權限（`api/internal/logic/role/update_role_logic.go:43-67`）。
+- 仍有使用者的角色無法刪除，回 `role.userExists`（`rpc/internal/logic/role/delete_role_logic.go:35-42`）。
+- 接口清單必須帶 `page`、`pageSize`；`pageSize` 大於 1000 時 `group` 才會翻譯（`api/internal/logic/api/get_api_list_logic.go:51`），接口名稱需顯示 `trans`。
+- `ApiAuthorityInfo` 的驗證標籤寫成 `validate="..."`（`api/desc/core/authority.api:17`、`:20`）。
