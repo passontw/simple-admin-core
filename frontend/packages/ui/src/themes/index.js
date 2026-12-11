@@ -7,7 +7,7 @@ import themeTypography from './typography';
 
 /** accent 為深色模式使用的較亮主色 */
 export const PRIMARY_PRESETS = {
-    blue: { label: '預設藍', main: '#1565c0', dark: '#0d47a1', accent: '#90caf9' },
+    blue: { label: '預設藍', main: '#1565c0', dark: '#0d47a1', accent: '#90caf9', soft: '#e3f2fd' },
     violet: { label: '紫羅蘭', main: '#5e35b1', dark: '#4527a0', accent: '#b39ddb' },
     pink: { label: '櫻花粉', main: '#c2185b', dark: '#880e4f', accent: '#f48fb1' },
     lemon: { label: '檸檬黃', main: '#8d6e00', dark: '#6d5500', accent: '#ffd54f' },
@@ -67,6 +67,8 @@ export const createAppTheme = ({ mode = 'light', primary = 'blue', borderRadius 
         typography: themeTypography(themeOption)
     });
     theme.components = componentStyleOverrides(themeOption);
+    // 版面框架依設計稿取色：深色模式沿用淺色模式的主色
+    theme.accent = { main: preset.main, hover: preset.dark, soft: preset.soft ?? alpha(preset.main, 0.1) };
 
     return theme;
 };

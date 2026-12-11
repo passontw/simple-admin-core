@@ -1,5 +1,7 @@
 import { Box } from '@mui/material';
 
+import { browserDefaultsSx } from './designSx';
+
 const Brand = () => (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: 22, fontWeight: 700 }}>
         <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
@@ -21,10 +23,7 @@ const Illustration = () => (
     </svg>
 );
 
-/**
- * 頁面樣式比照設計稿的瀏覽器預設值，抵銷 CssBaseline 的 border-box、行高與字型平滑。
- * --auth-* 供表單控制項取色，淺色模式的值即設計稿色票。
- */
+/** --auth-* 供表單控制項取色，淺色模式的值即設計稿色票 */
 const rootSx = (theme) => ({
     '--auth-text': theme.palette.text.dark,
     '--auth-sub': theme.palette.mode === 'dark' ? theme.palette.text.secondary : '#4b5565',
@@ -36,19 +35,12 @@ const rootSx = (theme) => ({
     '--auth-primary': theme.palette.primary.main,
     '--auth-primary-hover': theme.palette.primary.dark,
     '--auth-on-primary': theme.palette.primary.contrastText,
-    // CssBaseline 讓子孫繼承 border-box，需還原為各元素的瀏覽器預設
-    '&, & :where(*)': { boxSizing: 'revert' },
+    ...browserDefaultsSx(theme),
     display: 'flex',
     flexWrap: 'wrap',
     minHeight: '100vh',
     bgcolor: 'var(--auth-soft)',
-    color: 'var(--auth-text)',
-    fontFamily: theme.typography.fontFamily,
-    fontSize: 16,
-    lineHeight: 'normal',
-    letterSpacing: 'normal',
-    WebkitFontSmoothing: 'auto',
-    MozOsxFontSmoothing: 'auto'
+    color: 'var(--auth-text)'
 });
 
 /** 未登入頁面：左側品牌說明、右側表單卡片，寬度不足時上下排列 */

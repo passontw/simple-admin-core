@@ -1,9 +1,14 @@
-import { useState } from 'react';
-import { Box, Button, Dialog, Stack, TextField, Typography } from '@mui/material';
+import { useId, useState } from 'react';
+import { Box } from '@mui/material';
 
-/** error 為解鎖失敗訊息 */
-const LockScreen = ({ error, onUnlock, onLogout }) => {
+import Overlay from './Overlay';
+import focusOnMount from './focusOnMount';
+import { designSx, inputSx, primaryButtonSx } from './designSx';
+
+/** error 為解鎖失敗訊息。不提供 onClose，只能解鎖或返回登入 */
+const LockScreen = ({ container, error, onUnlock, onLogout }) => {
     const [password, setPassword] = useState('');
+    const id = useId();
 
     const submit = (event) => {
         event.preventDefault();
@@ -11,42 +16,68 @@ const LockScreen = ({ error, onUnlock, onLogout }) => {
     };
 
     return (
-        <Dialog
-            open
-            fullScreen
+        <Overlay
+            container={container}
+            // 需蓋過通知訊息與其他對話框
+            zIndex={(theme) => theme.zIndex.tooltip + 1}
+            role="dialog"
             aria-label="畫面已鎖定"
-            sx={{ zIndex: (theme) => theme.zIndex.tooltip + 1 }}
-            slotProps={{ paper: { sx: { bgcolor: '#111936', color: '#ffffff', alignItems: 'center', justifyContent: 'center' } } }}
+            sx={[
+                designSx,
+                {
+                    position: 'absolute',
+                    inset: 0,
+                    bgcolor: '#111936',
+                    color: '#ffffff',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    outline: 'none'
+                }
+            ]}
         >
-            <Box component="form" onSubmit={submit} sx={{ width: 300, textAlign: 'center' }}>
-                <Stack spacing={2}>
-                    <Typography variant="h2" sx={{ color: 'inherit' }}>
-                        畫面已鎖定
-                    </Typography>
-                    <Typography variant="body1" sx={{ color: 'inherit' }}>
-                        請輸入登入密碼解鎖
-                    </Typography>
-                    <TextField
-                        autoFocus
-                        size="small"
-                        type="password"
-                        placeholder="鎖定密碼"
-                        value={password}
-                        onChange={(event) => setPassword(event.target.value)}
-                        error={Boolean(error)}
-                        helperText={error}
-                        slotProps={{ htmlInput: { 'aria-label': '鎖定密碼' } }}
-                        sx={{ '& .MuiOutlinedInput-root, & input': { bgcolor: '#ffffff', color: '#121926' } }}
-                    />
-                    <Button type="submit" variant="contained">
-                        解鎖
-                    </Button>
-                    <Button color="inherit" onClick={onLogout}>
-                        返回登入
-                    </Button>
-                </Stack>
+            <Box
+                component="form"
+                onSubmit={submit}
+                sx={{ display: 'flex', flexDirection: 'column', gap: '12px', width: 300, textAlign: 'center', m: 0 }}
+            >
+                <Box component="h2" sx={{ m: 0, fontSize: 24 }}>
+                    畫面已鎖定
+                </Box>
+                <Box component="label" htmlFor={id} sx={{ fontSize: 13 }}>
+                    鎖定密碼
+                </Box>
+                <Box
+                    component="input"
+                    id={id}
+                    type="password"
+                    ref={focusOnMount}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    aria-invalid={Boolean(error)}
+                    sx={inputSx}
+                />
+                {error && (
+                    <Box role="alert" sx={{ fontSize: 13, color: '#ef9a9a' }}>
+                        {error}
+                    </Box>
+                )}
+                <Box component="button" type="submit" sx={primaryButtonSx}>
+                    解鎖
+                </Box>
+                <Box
+                    component="a"
+                    href="/login"
+                    onClick={(event) => {
+                        event.preventDefault();
+                        onLogout();
+                    }}
+                    sx={{ color: '#90caf9', minHeight: 40, textDecoration: 'none' }}
+                >
+                    返回登入
+                </Box>
             </Box>
-        </Dialog>
+        </Overlay>
     );
 };
 

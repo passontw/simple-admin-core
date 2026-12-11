@@ -20,8 +20,7 @@ const customizationState = {
     darkHeader: false,
     primary: 'blue',
     borderRadius: 12,
-    language: 'zh-TW',
-    sidebarOpen: true
+    language: 'zh-TW'
 };
 
 const initialState = {

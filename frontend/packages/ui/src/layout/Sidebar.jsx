@@ -1,87 +1,90 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Box, Collapse, Drawer, List, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
-import { IconChevronDown, IconChevronUp, IconPoint } from '@tabler/icons-react';
+import { Box } from '@mui/material';
 
-export const DRAWER_WIDTH = 260;
-export const HEADER_HEIGHT = 64;
+import { designSx, rowSx } from './designSx';
 
-const NavItem = ({ item, level, onNavigate }) => {
+const NavItem = ({ item, nested }) => {
     const { pathname } = useLocation();
-    const Icon = item.icon ?? IconPoint;
-    const selected = pathname === item.path || pathname.startsWith(`${item.path}/`);
+    const selected = pathname === item.path;
 
     return (
-        <ListItemButton
+        <Box
             component={Link}
             to={item.path}
-            selected={selected}
             aria-current={selected ? 'page' : undefined}
-            onClick={onNavigate}
-            sx={{ borderRadius: 1, mb: 0.5, pl: 1 + level * 2 }}
+            sx={{
+                ...rowSx,
+                ...(nested && { pl: '28px' }),
+                ...(selected && { color: 'var(--ui-accent)', bgcolor: 'var(--ui-active)' })
+            }}
         >
-            <ListItemIcon>
-                <Icon stroke={1.5} size="1.3rem" />
-            </ListItemIcon>
-            <ListItemText primary={item.title} />
-        </ListItemButton>
+            {item.title}
+        </Box>
     );
 };
 
-const NavGroup = ({ item, onNavigate }) => {
+const NavGroup = ({ item }) => {
     const [open, setOpen] = useState(true);
-    const Icon = item.icon ?? IconPoint;
 
     return (
         <>
-            <ListItemButton onClick={() => setOpen(!open)} aria-expanded={open} sx={{ borderRadius: 1, mb: 0.5, pl: 1 }}>
-                <ListItemIcon>
-                    <Icon stroke={1.5} size="1.3rem" />
-                </ListItemIcon>
-                <ListItemText primary={item.title} />
-                {open ? <IconChevronUp size="1rem" /> : <IconChevronDown size="1rem" />}
-            </ListItemButton>
-            <Collapse in={open} unmountOnExit>
-                {item.children.map((child) => (
-                    <NavItem key={child.path} item={child} level={1} onNavigate={onNavigate} />
-                ))}
-            </Collapse>
+            <Box
+                component="button"
+                type="button"
+                onClick={() => setOpen(!open)}
+                aria-expanded={open}
+                sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    minHeight: 40,
+                    p: '0 12px',
+                    border: 0,
+                    bgcolor: 'transparent',
+                    font: 'inherit',
+                    fontSize: 14,
+                    color: 'var(--ui-text)',
+                    cursor: 'pointer'
+                }}
+            >
+                {item.title}
+                <span aria-hidden="true">▾</span>
+            </Box>
+            {open && (
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                    {item.children.map((child) => (
+                        <NavItem key={child.path} item={child} nested />
+                    ))}
+                </Box>
+            )}
         </>
     );
 };
 
-/** 桌面版為固定側欄（可收合），小螢幕為覆蓋式抽屜 */
-const Sidebar = ({ items, brand, permanent, open, onClose }) => (
-    <Box component="nav" aria-label="主選單" sx={{ flexShrink: 0, width: permanent && open ? DRAWER_WIDTH : 0 }}>
-        <Drawer
-            variant={permanent ? 'persistent' : 'temporary'}
-            open={open}
-            onClose={onClose}
-            slotProps={{
-                paper: {
-                    sx: {
-                        width: DRAWER_WIDTH,
-                        bgcolor: 'background.paper',
-                        color: 'text.primary',
-                        borderRight: '1px solid',
-                        borderColor: 'divider',
-                        top: permanent ? HEADER_HEIGHT : 0,
-                        height: permanent ? `calc(100% - ${HEADER_HEIGHT}px)` : '100%'
-                    }
-                }
-            }}
-        >
-            {!permanent && <Box sx={{ p: 2 }}>{brand}</Box>}
-            <List sx={{ px: 1.5 }}>
-                {items.map((item) =>
-                    item.children ? (
-                        <NavGroup key={item.title} item={item} onNavigate={permanent ? undefined : onClose} />
-                    ) : (
-                        <NavItem key={item.path} item={item} level={0} onNavigate={permanent ? undefined : onClose} />
-                    )
-                )}
-            </List>
-        </Drawer>
+/** 寬度不足時與內容區上下排列 */
+const Sidebar = ({ items }) => (
+    <Box
+        component="aside"
+        aria-label="主選單"
+        sx={[
+            designSx,
+            {
+                flex: '1 0 232px',
+                maxWidth: 232,
+                // 需高於 designSx 的 revert
+                '&&': { boxSizing: 'border-box' },
+                bgcolor: 'var(--ui-card)',
+                borderRight: '1px solid var(--ui-line)',
+                p: '16px 12px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '2px'
+            }
+        ]}
+    >
+        <Box sx={{ fontSize: 20, fontWeight: 700, p: '0 12px 16px' }}>Simple Admin</Box>
+        {items.map((item) => (item.children ? <NavGroup key={item.title} item={item} /> : <NavItem key={item.path} item={item} />))}
     </Box>
 );
 
