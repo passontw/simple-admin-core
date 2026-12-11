@@ -93,6 +93,7 @@ const Pagination = ({ total, page, pageSize, onChange }) => {
  * columns: { key, label, type?: 'datetime' | 'status' | 'boolean', render?(row) }，第一欄作為列的名稱
  * actions: { label, icon, onClick?(row), linkTo?(row), linkComponent?, confirm?: { title, text(row), confirmText, danger, run(row, callbacks) } }
  * toForm(row) / fromForm(values) 轉換列資料與表單值
+ * canBatchRemove: 是否提供批次刪除；removeText: 刪除確認訊息
  * params 為固定的查詢條件（新增時一併帶入），必須是穩定的參考
  * tree: 清單只列根節點並由前端分頁，下層資料展開於清單下方
  */
@@ -117,6 +118,8 @@ const CrudView = ({
     fromForm = (values) => values,
     canCreate = true,
     canEdit = true,
+    canBatchRemove = true,
+    removeText = `刪除後無法復原。確定要刪除這筆${noun}嗎？`,
     tree = false,
     aside
 }) => {
@@ -183,7 +186,7 @@ const CrudView = ({
         setDialog({
             type: 'confirm',
             title: `刪除${noun}`,
-            text: `刪除後無法復原。確定要刪除這筆${noun}嗎？`,
+            text: removeText,
             confirmText: '刪除',
             danger: true,
             onConfirm: (done) => (ids.length ? remove(ids, done) : done())
@@ -263,16 +266,20 @@ const CrudView = ({
             )}
             <Box component="section" sx={[panelSx, { position: 'relative', p: '16px', gap: '12px' }]}>
                 {loading && <LinearProgress sx={{ position: 'absolute', top: 0, left: 12, right: 12 }} />}
-                <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
-                    <Box component="button" type="button" onClick={() => confirmRemove(selected)} sx={[buttonSx, { color: '#c62828' }]}>
-                        批次刪除
+                {(canBatchRemove || canCreate) && (
+                    <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+                        {canBatchRemove && (
+                            <Box component="button" type="button" onClick={() => confirmRemove(selected)} sx={[buttonSx, { color: '#c62828' }]}>
+                                批次刪除
+                            </Box>
+                        )}
+                        {canCreate && (
+                            <Box component="button" type="button" onClick={() => setDialog({ type: 'form', row: null })} sx={primaryButtonSx}>
+                                新增{noun}
+                            </Box>
+                        )}
                     </Box>
-                    {canCreate && (
-                        <Box component="button" type="button" onClick={() => setDialog({ type: 'form', row: null })} sx={primaryButtonSx}>
-                            新增{noun}
-                        </Box>
-                    )}
-                </Box>
+                )}
                 <DataTable
                     idKey={idKey}
                     columns={[...columns.map(renderColumn), { key: 'actions', label: '操作', render: rowActions }]}
