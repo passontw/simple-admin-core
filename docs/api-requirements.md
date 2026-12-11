@@ -586,3 +586,74 @@ platform 的租戶套餐管理頁。後端只有 ent schema（`rpc/ent/schema/pl
 - `plan_apis` 存接口 id，接口權限對話框以 `path`、`method` 讀寫，後端需轉換。
 - `sys_tenants.plan_id` 外鍵的刪除行為是 `NoAction`（`rpc/ent/migrate/schema.go:310-315`），刪除仍有租戶使用的套餐會失敗；前端 mock 沒有此限制。
 - `/api/list` 的分頁與翻譯限制同「角色管理」。
+
+## 個人資訊
+
+platform 與 tenant 的個人資訊頁（`/profile`），兩者欄位與功能相同。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 帶入個人資訊 | `GET /user/profile` | 有 | `api/desc/core/user.api:398-399`、`api/internal/logic/user/get_user_profile_logic.go:29` |
+| 個人資訊設定提交 | `POST /user/profile` | 有 | `api/desc/core/user.api:402-403`、`api/internal/logic/user/update_user_profile_logic.go:29` |
+| 提交後更新帳號選單的暱稱 | `GET /user/info` | 有 | `api/desc/core/user.api:390-391` |
+| 修改密碼 | `POST /user/change_password` | 有 | `api/desc/core/user.api:386-387`、`api/internal/logic/user/change_password_logic.go:31` |
+| 複製令牌 | `GET /user/access_token` | 有 | `api/desc/core/user.api:414-415`、`api/internal/logic/user/access_token_logic.go:37` |
+| 上傳頭像 | 無 | 無 | `api/desc/` 沒有上傳端點 |
+
+### Request / Response
+
+| API | 現有欄位 | 缺少（相對畫面欄位） |
+|-----|----------|----------------------|
+| `GET /user/profile` | 回 `nickname`、`avatar`、`mobile`、`email` | 無 |
+| `POST /user/profile` | `nickname`、`avatar`、`mobile`、`email` | 無 |
+| `/user/change_password` | `oldPassword`、`newPassword` | 無 |
+| `/user/access_token` | 回 `token`、`expiredAt` | 無 |
+
+### Schema 比對
+
+| 畫面欄位 | 畫面必填 | `.api` 必填（`api/desc/core/user.api`） | DB 必填（`rpc/ent/schema/user.go`） | 唯一 |
+|----------|----------|------------------------------------------|-------------------------------------|------|
+| 頭像 | 否 | 否，最長 300（`:274`） | 否，MySQL `varchar(512)`（`:37-40`） | 否 |
+| 暱稱 | 是 | 否，英數且最長 10（`:271`） | 是（`:27`） | `(tenant_id, nickname)`（`:71`） |
+| 手機號碼 | 否 | 否，數字且最長 18（`:277`） | 否（`:33`） | 否 |
+| 信箱 | 是 | 否，信箱格式且最長 100（`:280`） | 否（`:35`） | 否 |
+| 舊密碼 | 是 | 是，最長 30（`:155`） | `password` 必填（`:25`） | 否 |
+| 新密碼 | 是 | 是，最長 30（`:158`） | 同上 | 否 |
+
+欄位名稱與數量一致，畫面原樣送出所需的欄位後端都有。
+
+### 不足事項
+
+- 沒有頭像上傳端點。前端以 data URL 帶入 `avatar`，通常超過 `.api` 的 300 字元限制。
+- 前端不檢查暱稱的字元與長度；後端只收英數（含 Unicode 文字）且最多 10 字。
+- 手機號碼前端要求 8 到 18 位數字；後端只限數字且最多 18 位。
+- 新密碼前端要求 6 至 30 字元；`.api` 沒有最短長度（`user.api:158`）。
+- 修改密碼後後端封鎖該使用者的全部權杖，包含目前的工作階段（`rpc/internal/logic/user/update_user_logic.go:76-81`）；前端 mock 修改後維持登入。
+- 個人資訊更新不檢查手機與信箱是否重複（`update_user_logic.go:42-52`），新增用戶時才檢查。
+- `/user/access_token` 寫入令牌紀錄失敗時沒有回報錯誤（`access_token_logic.go:67-79`）。
+- 存取令牌有效期為 1 小時（`api/etc/core.yaml:51`）；畫面沒有顯示有效期。
+- 上述端點都經 Casbin 授權（`api/desc/core/user.api:358-362`、`api/internal/middleware/authority_middleware.go:59`），角色未被授權這些接口時個人資訊頁會回 403。
+
+## 未開通的功能
+
+tenant 後台開啟套餐未包含或僅平台提供的功能網址時顯示。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 判斷功能是否已開通 | `GET /user/info` 的 `features` | 無此欄位 | `api/desc/core/user.api:390-391`、`api/internal/logic/user/get_user_info_logic.go:36-48` |
+| 返回控制台 | 無（僅前端） | 不需要 | |
+
+### 不足事項
+
+- `/user/info` 不回傳 `features`，目前由 mock 提供（`frontend/packages/core/src/mock/auth.js`）。
+- 僅平台提供的網址清單寫在前端（`frontend/apps/tenant/src/menu-items/index.js`）。
+
+## 沒有對應設計稿的路由
+
+| 後台 | 路由 | 現況 |
+|------|------|------|
+| tenant | `/role`、`/department`、`/position` | `features` 包含時沿用 platform 的頁面（`frontend/apps/tenant/src/routes/MainRoutes.jsx`）；目前 mock 只開通用戶管理，標題為功能名稱、內容顯示「目前套餐未包含此功能」。設計稿的 tenant 選單只有用戶管理 |
