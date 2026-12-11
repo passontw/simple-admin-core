@@ -1,20 +1,30 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Form, Formik } from 'formik';
 import * as Yup from 'yup';
-import { Box, Button, Link as MuiLink, Typography } from '@mui/material';
-import { AuthLayout, FormField } from '@sa/ui';
-import { CodeField, confirmPasswordOf, ModeTabs, PASSWORD_HINT, strongPassword } from '@sa/features';
+import { Box } from '@mui/material';
+import { AuthLayout } from '@sa/ui';
+import {
+    AuthFooterLink,
+    AuthPanel,
+    AuthSubmitButton,
+    AuthTextField,
+    CodeField,
+    confirmPasswordOf,
+    ModeTabs,
+    PASSWORD_HINT,
+    strongPassword
+} from '@sa/features';
 
 const REQUIRED = '此欄位為必填';
 
 const FIELDS = {
-    companyName: { name: 'companyName', label: '企業名稱', required: true },
-    phoneNumber: { name: 'phoneNumber', label: '手機號碼', type: 'tel', required: true },
-    username: { name: 'username', label: '使用者名稱', required: true },
-    email: { name: 'email', label: '電子信箱', type: 'email', required: true },
-    password: { name: 'password', label: '密碼', type: 'password', required: true, helperText: PASSWORD_HINT },
-    confirmPassword: { name: 'confirmPassword', label: '確認密碼', type: 'password', required: true }
+    companyName: { name: 'companyName', label: '企業名稱', placeholder: '請輸入企業名稱' },
+    phoneNumber: { name: 'phoneNumber', label: '手機號碼', type: 'tel', placeholder: '請輸入手機號碼' },
+    username: { name: 'username', label: '使用者名稱', placeholder: '請輸入使用者名稱' },
+    email: { name: 'email', label: '電子信箱', type: 'email', placeholder: '請輸入電子信箱' },
+    password: { name: 'password', label: '密碼', type: 'password', placeholder: PASSWORD_HINT },
+    confirmPassword: { name: 'confirmPassword', label: '確認密碼', type: 'password', placeholder: '請再次輸入密碼' }
 };
 
 const schema = (mode) =>
@@ -50,28 +60,27 @@ const RegisterView = ({ captcha, onLoadHints, onSignUp, onSendCaptcha }) => {
                 onSubmit={submit}
             >
                 {({ isSubmitting }) => (
-                    <Form noValidate>
-                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                            <FormField field={FIELDS.companyName} />
-                            <ModeTabs value={mode} onChange={setMode} />
-                            {mode === 'phone' && <FormField field={FIELDS.phoneNumber} />}
-                            {['username', 'email', 'password', 'confirmPassword'].map((name) => (
-                                <FormField key={name} field={FIELDS[name]} />
-                            ))}
+                    <Box component={Form} noValidate sx={{ display: 'contents' }}>
+                        <AuthTextField {...FIELDS.companyName} />
+                        <ModeTabs value={mode} onChange={setMode} />
+                        {mode === 'phone' && (
+                            <AuthPanel>
+                                <AuthTextField {...FIELDS.phoneNumber} />
+                            </AuthPanel>
+                        )}
+                        {['username', 'email', 'password', 'confirmPassword'].map((name) => (
+                            <AuthTextField key={name} {...FIELDS[name]} />
+                        ))}
+                        <AuthPanel>
                             <CodeField mode={mode} captcha={captcha} onSend={onSendCaptcha} />
-                            <Button type="submit" variant="contained" size="large" disabled={isSubmitting}>
-                                註冊
-                            </Button>
-                        </Box>
-                    </Form>
+                        </AuthPanel>
+                        <AuthSubmitButton disabled={isSubmitting}>註冊</AuthSubmitButton>
+                    </Box>
                 )}
             </Formik>
-            <Typography variant="body1" align="center">
-                已經有帳號了？
-                <MuiLink component={Link} to="/login">
-                    去登入
-                </MuiLink>
-            </Typography>
+            <AuthFooterLink prompt="已經有帳號了？" to="/login">
+                去登入
+            </AuthFooterLink>
         </AuthLayout>
     );
 };
