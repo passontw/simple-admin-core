@@ -1,20 +1,28 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router';
 import { Form, Formik } from 'formik';
 import * as Yup from 'yup';
-import { Alert, Box, Button, Checkbox, FormControlLabel, Link as MuiLink, Typography } from '@mui/material';
-import { AuthLayout, FormField } from '@sa/ui';
+import { Alert, Box } from '@mui/material';
+import { AuthLayout } from '@sa/ui';
 
-import { CodeField, ModeTabs } from '../../components/AuthFields';
+import {
+    AuthFooterLink,
+    AuthOutlineButton,
+    AuthPanel,
+    AuthSubmitButton,
+    AuthTextField,
+    AuthTextLink,
+    CodeField,
+    ModeTabs
+} from '../../components/AuthFields';
 
 const REQUIRED = '此欄位為必填';
 const FIELDS = {
     account: [
-        { name: 'username', label: '使用者名稱', required: true },
-        { name: 'password', label: '密碼', type: 'password', required: true }
+        { name: 'username', label: '使用者名稱', placeholder: '請輸入使用者名稱' },
+        { name: 'password', label: '密碼', type: 'password', placeholder: '請輸入密碼' }
     ],
-    phone: [{ name: 'phoneNumber', label: '手機號碼', type: 'tel', required: true }],
-    email: [{ name: 'email', label: '電子信箱', type: 'email', required: true }]
+    phone: [{ name: 'phoneNumber', label: '手機號碼', type: 'tel', placeholder: '請輸入手機號碼' }],
+    email: [{ name: 'email', label: '電子信箱', type: 'email', placeholder: '請輸入電子信箱' }]
 };
 const REMEMBERED = ['companyName', 'username', 'phoneNumber', 'email'];
 
@@ -67,48 +75,48 @@ const LoginView = ({
                 onSubmit={submit}
             >
                 {({ values, handleChange }) => (
-                    <Form noValidate>
-                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                            <FormField field={{ name: 'companyName', label: '企業名稱', required: true }} />
-                            <ModeTabs value={mode} onChange={setMode} />
+                    <Box component={Form} noValidate sx={{ display: 'contents' }}>
+                        <AuthTextField name="companyName" label="企業名稱" placeholder="請輸入企業名稱" />
+                        <ModeTabs value={mode} onChange={setMode} />
+                        <AuthPanel>
                             {FIELDS[mode].map((field) => (
-                                <FormField key={field.name} field={field} />
+                                <AuthTextField key={field.name} {...field} />
                             ))}
                             <CodeField mode={mode} captcha={captcha} onSend={onSendCaptcha} />
-                            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <FormControlLabel
-                                    label="記住帳號"
-                                    control={<Checkbox name="remember" checked={values.remember} onChange={handleChange} />}
+                        </AuthPanel>
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 14 }}>
+                            <Box component="label" sx={{ display: 'flex', alignItems: 'center', gap: '8px', minHeight: 44 }}>
+                                <Box
+                                    component="input"
+                                    type="checkbox"
+                                    name="remember"
+                                    checked={values.remember}
+                                    onChange={handleChange}
+                                    sx={{ width: 18, height: 18 }}
                                 />
-                                <MuiLink component={Link} to="/forgot-password" variant="body1">
-                                    忘記密碼？
-                                </MuiLink>
+                                記住帳號
                             </Box>
-                            {error && <Alert severity="error">{error}</Alert>}
-                            <Button type="submit" variant="contained" size="large" disabled={pending}>
-                                登入
-                            </Button>
+                            <AuthTextLink to="/forgot-password" sx={{ p: '12px 0' }}>
+                                忘記密碼？
+                            </AuthTextLink>
                         </Box>
-                    </Form>
+                        {error && <Alert severity="error">{error}</Alert>}
+                        <AuthSubmitButton disabled={pending}>登入</AuthSubmitButton>
+                    </Box>
                 )}
             </Formik>
-            <Typography variant="caption" align="center">
-                其他登入方式
-            </Typography>
-            <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.25 }}>
+            <Box sx={{ textAlign: 'center', fontSize: 13, color: 'var(--auth-sub)' }}>其他登入方式</Box>
+            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
                 {['GitHub', 'Google'].map((provider) => (
-                    <Button key={provider} variant="outlined" onClick={() => onNotify(`示範模式尚未串接 ${provider} 登入`)}>
+                    <AuthOutlineButton key={provider} onClick={() => onNotify(`示範模式尚未串接 ${provider} 登入`)}>
                         {provider}
-                    </Button>
+                    </AuthOutlineButton>
                 ))}
             </Box>
             {allowRegister && (
-                <Typography variant="body1" align="center">
-                    還沒有帳號？
-                    <MuiLink component={Link} to="/register">
-                        建立帳號
-                    </MuiLink>
-                </Typography>
+                <AuthFooterLink prompt="還沒有帳號？" to="/register">
+                    建立帳號
+                </AuthFooterLink>
             )}
         </AuthLayout>
     );
