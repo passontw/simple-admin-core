@@ -97,3 +97,49 @@
 - `ResetVerify: email`（`api/etc/core.yaml:48`），手機重設會回 `login.resetTypeForbidden`。
 - `password` 與 `captcha` 沒有必填與長度驗證（`api/desc/core/user.api:292-303`）。
 - 設計稿此頁沒有企業名稱欄位，Request 也沒有；以手機或信箱查找使用者時不帶租戶條件。
+
+## 版面框架
+
+側邊欄、頂欄、麵包屑、功能搜尋、偏好設定、語言、全螢幕、帳號選單、鎖定畫面。platform 與 tenant 共用。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 帳號選單與麵包屑的使用者資料 | `GET /user/info` | 有 | `api/desc/core/user.api:390-391`、`api/internal/logic/user/get_user_info_logic.go:29` |
+| 側邊欄選單與功能搜尋清單 | `GET /menu/role/list` | 有（前端目前用固定清單） | `api/desc/core/menu.api:240`、`api/internal/logic/menu/get_menu_list_by_role_logic.go:30` |
+| 登出、返回登入、清空快取並登出 | `GET /user/logout` | 有 | `api/desc/core/user.api:406-407`、`api/internal/logic/user/logout_logic.go:27` |
+| 鎖定畫面解鎖（驗證登入密碼） | 無 | 無 | |
+| 功能搜尋比對、主題、偏好設定、複製偏好設定、全螢幕 | 無（僅前端） | 不需要 | |
+| 語言 | 無專用端點，以 `Accept-Language` 標頭傳給各 API | 有 | `api/internal/utils/errorresponse/router.go:52` |
+| 文件 | 外部網址 `https://doc.ryansu.tech/zh` | 不需要 | |
+
+### Request / Response
+
+| API | 現有欄位 | 缺少（相對畫面欄位） |
+|-----|----------|----------------------|
+| `/user/info` | 回 `userId`、`username`、`nickname`、`avatar`、`homePath`、`desc`、`roleName`、`departmentName` | 企業名稱（麵包屑與帳號選單）、`features`（租戶後台的選單與搜尋清單） |
+| `/menu/role/list` | 回 `total`、`data`（`path`、`name`、`parentId`、`level`、`sort`、`menuType`、`meta.title`、`meta.hideMenu` 等） | 無 |
+| `/user/logout` | 無參數 | 無 |
+
+### 不足事項
+
+- 沒有驗證目前密碼的端點，鎖定畫面無法解鎖。
+- `GET /user/logout` 呼叫 `BlockUserAllToken`，封鎖該使用者的全部權杖，不只目前這個工作階段。
+- 沒有租戶或套餐的 API 定義（`api/desc/core/` 沒有對應檔案），租戶後台的功能授權清單沒有來源。
+
+## 控制台
+
+platform 與 tenant 的控制台頁。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 系統版本 | 無 | 無 | |
+| 快捷導航 | 無（前端固定清單；tenant 依 `features` 篩選） | 見上節 `/user/info` | |
+
+### 不足事項
+
+- 沒有提供系統版本的端點。
+- tenant 快捷導航依賴的 `features` 未由 `/user/info` 回傳。
