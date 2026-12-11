@@ -217,3 +217,103 @@ platform 與 tenant 的角色管理頁。
 - 仍有使用者的角色無法刪除，回 `role.userExists`（`rpc/internal/logic/role/delete_role_logic.go:35-42`）。
 - 接口清單必須帶 `page`、`pageSize`；`pageSize` 大於 1000 時 `group` 才會翻譯（`api/internal/logic/api/get_api_list_logic.go:51`），接口名稱需顯示 `trans`。
 - `ApiAuthorityInfo` 的驗證標籤寫成 `validate="..."`（`api/desc/core/authority.api:17`、`:20`）。
+
+## 用戶管理
+
+platform 與 tenant 的用戶管理頁。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 清單、查詢、分頁 | `POST /user/list` | 有 | `api/desc/core/user.api:379`、`api/internal/logic/user/get_user_list_logic.go:29` |
+| 新增用戶 | `POST /user/create` | 有 | `api/desc/core/user.api:367`、`api/internal/logic/user/create_user_logic.go:29` |
+| 編輯用戶、狀態開關 | `POST /user/update` | 有 | `api/desc/core/user.api:371`、`api/internal/logic/user/update_user_logic.go:27` |
+| 刪除、批次刪除 | `POST /user/delete` | 有 | `api/desc/core/user.api:375`、`api/internal/logic/user/delete_user_logic.go:27` |
+| 強制登出 | `POST /token/logout` | 有 | `api/desc/core/token.api:98`、`api/internal/logic/token/logout_logic.go:27` |
+| 角色下拉選單 | `POST /role/list` | 有 | `api/desc/core/role.api:81` |
+| 所屬部門面板與下拉選單 | `POST /department/list` | 有 | `api/desc/core/department.api:99` |
+| 職位下拉選單 | `POST /position/list` | 有 | `api/desc/core/position.api:87` |
+| 上傳頭像 | 無 | 無 | `api/desc/` 沒有上傳端點 |
+
+### Request / Response
+
+| API | 現有欄位 | 缺少（相對畫面欄位） |
+|-----|----------|----------------------|
+| `/user/list` | `page`、`pageSize`、`username`、`nickname`、`mobile`、`email`、`roleIds`、`departmentId`、`positionId`、`description`、`expiredAt`；回 `total`、`data`（`id`、`createdAt`、`avatar`、`username`、`nickname`、`description`、`homePath`、`mobile`、`email`、`roleIds`、`departmentId`、`positionId`、`status`、`expiredAt`） | 無 |
+| `/user/create`、`/user/update` | `id`、`avatar`、`username`、`nickname`、`description`、`homePath`、`mobile`、`email`、`password`、`roleIds`、`departmentId`、`positionId`、`expiredAt`、`status` | 無 |
+| `/user/delete` | `ids` | 無 |
+| `/token/logout` | `id`（用戶 UUID） | 無 |
+
+### 不足事項
+
+- 沒有頭像上傳端點。前端以 data URL 帶入 `avatar`，後端限制 300 字元（`api/desc/core/user.api:35-36`）。
+- 新增用戶不寫入 `status`（`rpc/internal/logic/user/create_user_logic.go:57-70`），表單選「停用」不會生效。
+- 只要 `password` 欄位有傳值就會改密碼（`rpc/internal/logic/user/update_user_logic.go:54-56`）；密碼留空時串接端不可傳該欄位。
+- 編輯時只要帶了 `roleIds` 或 `positionId` 就會封鎖該用戶全部令牌（`rpc/internal/logic/user/update_user_logic.go:76-81`）；前端表單每次都會帶這兩個欄位。
+- `expiredAt` 傳空值不會清除原到期時間（`update_user_logic.go:52` 使用 `SetNotNil`）；未設定到期時間的用戶，清單回傳的是零值時間換算的負數而非空值（`rpc/internal/logic/user/get_user_list_logic.go:94`）。
+- 新增時 `mobile`、`email` 只要有傳值就做唯一性檢查（`create_user_logic.go:35-56`）；未填時串接端不可傳空字串。
+- `nickname` 在同一租戶內不可重複（`rpc/ent/schema/user.go:71`）。
+- 新增用戶時後端要求 `password` 必填且至少 6 字元（`api/internal/logic/user/create_user_logic.go:30-32`、`api/desc/core/user.api:18`）；畫面的密碼欄為選填、不檢查長度。
+- 查詢條件格式：`username` 只收英數、`nickname` 只收英數且最多 10 字、`email` 必須是完整信箱且為完全比對、`mobile` 只收數字且為完全比對（`api/desc/core/user.api:69-78`、`rpc/internal/logic/user/get_user_list_logic.go:36-47`）；畫面的輸入框可輸入部分字串。
+- 查詢的角色是單選，`roleIds` 需轉為陣列。
+- `departmentId` 只比對該部門，不含下層部門（`rpc/internal/logic/user/get_user_list_logic.go:57-59`）。
+- `positionId` 查詢條件在 API 層沒有轉給 RPC（`api/internal/logic/user/get_user_list_logic.go:30-40`）；畫面目前未使用。
+- `/role/list`、`/department/list`、`/position/list` 都必須帶 `page`、`pageSize`，沒有不分頁的選項端點。
+- 刪除端點未阻擋刪除自己（`rpc/internal/logic/user/delete_user_logic.go:33-38`）。
+- tenant 後台的「套餐未開通職位管理時，職位可留空」需要套餐功能清單，`/user/info` 沒有 `features`（見「登入」）。
+
+## 部門管理
+
+platform 與 tenant 的部門管理頁。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 清單、名稱與負責人查詢、分頁、上級部門選項 | `POST /department/list` | 有 | `api/desc/core/department.api:99`、`rpc/internal/logic/department/get_department_list_logic.go` |
+| 新增部門 | `POST /department/create` | 有 | `api/desc/core/department.api:87`、`rpc/internal/logic/department/create_department_logic.go` |
+| 編輯部門、狀態開關 | `POST /department/update` | 有 | `api/desc/core/department.api:91`、`rpc/internal/logic/department/update_department_logic.go` |
+| 刪除、批次刪除 | `POST /department/delete` | 有 | `api/desc/core/department.api:95`、`rpc/internal/logic/department/delete_department_logic.go` |
+
+### Request / Response
+
+| API | 現有欄位 | 缺少（相對畫面欄位） |
+|-----|----------|----------------------|
+| `/department/list` | `page`、`pageSize`、`name`、`leader`、`status`；回 `total`、`data`（`id`、`createdAt`、`name`、`leader`、`phone`、`email`、`remark`、`sort`、`status`、`parentId`、`ancestors`） | 無 |
+| `/department/create`、`/department/update` | `id`、`name`、`parentId`、`leader`、`phone`、`email`、`sort`、`remark`、`status` | 無 |
+| `/department/delete` | `ids` | 無 |
+
+### 不足事項
+
+- 新增與編輯會以 `parentId` 查詢上層清單且直接取值（`rpc/internal/utils/dbfunc/department.go:32`）；未帶 `parentId` 時會解參考空指標。狀態開關只送 `id`、`status`，串接時需一併帶 `parentId`。
+- 編輯未阻擋把上級部門設為自己或下層部門（`update_department_logic.go:33-50`）；前端只排除自己。
+- 仍有下層部門或使用者時無法刪除（`delete_department_logic.go:35-53`）。
+- 清單查詢未帶排序條件（`get_department_list_logic.go:42`），實際依 id 遞減排序（`rpc/ent/pagination.go:240-241`），未依 `sort` 欄位。
+
+## 職位管理
+
+platform 與 tenant 的職位管理頁。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 清單、名稱／代碼／備註查詢、分頁 | `POST /position/list` | 有 | `api/desc/core/position.api:87`、`rpc/internal/logic/position/get_position_list_logic.go` |
+| 新增職位 | `POST /position/create` | 有 | `api/desc/core/position.api:75`、`rpc/internal/logic/position/create_position_logic.go` |
+| 編輯職位、狀態開關 | `POST /position/update` | 有 | `api/desc/core/position.api:79`、`rpc/internal/logic/position/update_position_logic.go` |
+| 刪除、批次刪除 | `POST /position/delete` | 有 | `api/desc/core/position.api:83`、`rpc/internal/logic/position/delete_position_logic.go` |
+
+### Request / Response
+
+| API | 現有欄位 | 缺少（相對畫面欄位） |
+|-----|----------|----------------------|
+| `/position/list` | `page`、`pageSize`、`name`、`code`、`remark`；回 `total`、`data`（`id`、`createdAt`、`name`、`code`、`remark`、`sort`、`status`） | 無 |
+| `/position/create`、`/position/update` | `id`、`name`、`code`、`remark`、`sort`、`status` | 無 |
+| `/position/delete` | `ids` | 無 |
+
+### 不足事項
+
+- 仍有使用者的職位無法刪除，回 `position.userExistError`（`delete_position_logic.go:34-41`）。
+- 職位代碼在同一租戶內不可重複（`rpc/ent/schema/position.go:44-46`）。
+- 清單查詢未帶排序條件（`get_position_list_logic.go:43`），實際依 id 遞減排序（`rpc/ent/pagination.go:726-727`），未依 `sort` 欄位。
