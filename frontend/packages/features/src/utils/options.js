@@ -12,7 +12,4 @@ export const YES_NO_OPTIONS = [
 
 export const statusField = { name: 'status', label: '狀態', type: 'radio', options: STATUS_OPTIONS, defaultValue: STATUS_NORMAL };
 
-/** 搜尋列下拉選單的「不限」選項 */
-export const withAll = (options) => [{ value: '', label: '不限' }, ...options];
-
 export const toOptions = (rows) => rows.map((row) => ({ value: row.id, label: row.name }));

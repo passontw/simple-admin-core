@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
-import { IconLogin2, IconShieldCheck } from '@tabler/icons-react';
-import { CrudView, dateInputToTimestamp, timestampToDateInput } from '@sa/ui';
-import { statusField, toOptions, withAll } from '@sa/features';
+import { CrudView, dateInputToTimestamp, ReauthorizeIcon, TenantLoginIcon, timestampToDateInput } from '@sa/ui';
+import { statusField, toOptions } from '@sa/features';
 
 const COLUMNS = [
     { key: 'id', label: 'ID' },
@@ -33,7 +32,7 @@ const TenantView = ({
         { name: 'name', label: '租戶名稱' },
         { name: 'contactName', label: '聯絡人名稱' },
         { name: 'contactMobile', label: '聯絡人手機號', type: 'tel' },
-        { name: 'planId', label: '套餐', type: 'select', options: withAll(planOptions) }
+        { name: 'planId', label: '套餐', type: 'select', options: planOptions }
     ];
     const fields = [
         { name: 'name', label: '租戶名稱', required: true },
@@ -48,7 +47,7 @@ const TenantView = ({
     const actions = [
         {
             label: '重置租戶管理員權限',
-            icon: IconShieldCheck,
+            icon: ReauthorizeIcon,
             confirm: {
                 title: '重置租戶管理員權限',
                 text: () => '租戶管理員的權限會依目前套餐重新授權。',
@@ -57,7 +56,7 @@ const TenantView = ({
         },
         {
             label: '登入租戶後台',
-            icon: IconLogin2,
+            icon: TenantLoginIcon,
             confirm: {
                 title: '登入租戶後台',
                 text: () => '是否以管理員身分登入租戶後台？您將退出目前帳戶。此操作建議寫入稽核紀錄。',
@@ -75,6 +74,7 @@ const TenantView = ({
         <CrudView
             {...crud}
             noun="租戶"
+            labelKey="name"
             columns={COLUMNS}
             searchFields={searchFields}
             fields={fields}

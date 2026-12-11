@@ -90,7 +90,8 @@ const Pagination = ({ total, page, pageSize, onChange }) => {
  * onQuery(query): 查詢條件或分頁改變
  * onReset(): 離開頁面
  * onCreate({ values, onSuccess, onError }) / onUpdate({ values, message, ... }) / onRemove({ ids, ... })
- * columns: { key, label, type?: 'datetime' | 'status' | 'boolean', render?(row) }，第一欄作為列的名稱
+ * columns: { key, label, type?: 'datetime' | 'status' | 'boolean', render?(row) }
+ * labelKey: 作為列名稱的欄位，預設為第一欄
  * actions: { label, icon, onClick?(row), linkTo?(row), linkComponent?, confirm?: { title, text(row), confirmText, danger, run(row, callbacks) } }
  * toForm(row) / fromForm(values) 轉換列資料與表單值
  * canBatchRemove: 是否提供批次刪除；removeText: 刪除確認訊息
@@ -121,6 +122,7 @@ const CrudView = ({
     canBatchRemove = true,
     removeText = `刪除後無法復原。確定要刪除這筆${noun}嗎？`,
     tree = false,
+    labelKey = columns[0].key,
     aside
 }) => {
     const [search, setSearch] = useState(NO_PARAMS);
@@ -146,7 +148,6 @@ const CrudView = ({
     const roots = tree ? buildTree([...records].sort((a, b) => a.sort - b.sort), 'parentId', idKey) : [];
     const pageStart = paging.page * paging.pageSize;
     const rows = tree ? roots.slice(pageStart, pageStart + paging.pageSize) : records;
-    const labelKey = columns[0].key;
 
     const toggleExpanded = (id) => {
         const next = new Set(expanded);
