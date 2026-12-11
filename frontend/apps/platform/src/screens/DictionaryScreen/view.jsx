@@ -1,6 +1,5 @@
 import { Link } from 'react-router';
-import { IconListDetails } from '@tabler/icons-react';
-import { CrudView } from '@sa/ui';
+import { CrudView, ListIcon } from '@sa/ui';
 import { statusField, YES_NO_OPTIONS } from '@sa/features';
 
 const COLUMNS = [
@@ -21,7 +20,7 @@ const FIELDS = [
     statusField
 ];
 
-const ACTIONS = [{ label: '鍵值管理', icon: IconListDetails, linkComponent: Link, linkTo: (row) => `/dictionary/${row.id}` }];
+const ACTIONS = [{ label: '鍵值管理', icon: ListIcon, linkComponent: Link, linkTo: (row) => `/dictionary/${row.id}` }];
 
 const DictionaryView = (props) => (
     <CrudView noun="字典" columns={COLUMNS} searchFields={SEARCH} fields={FIELDS} actions={ACTIONS} {...props} />
