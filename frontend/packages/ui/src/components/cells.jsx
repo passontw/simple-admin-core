@@ -9,7 +9,7 @@ export const ActionButton = ({ label, icon: Icon, tone = 'primary', ...others })
         type="button"
         aria-label={label}
         title={label}
-        sx={[iconButtonSx, { color: tone === 'danger' ? '#c62828' : 'var(--ui-accent)' }]}
+        sx={[iconButtonSx, { color: tone === 'danger' ? '#c62828' : 'var(--ui-accent)', textDecoration: 'none' }]}
         {...others}
     >
         <Icon size={18} stroke={1.8} />
