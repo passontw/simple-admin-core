@@ -66,6 +66,7 @@ const MenuView = (props) => {
     return (
         <CrudView
             tree
+            canExpand={(menu) => !menu.hideMenu}
             noun="菜單"
             columns={COLUMNS}
             fields={fields}

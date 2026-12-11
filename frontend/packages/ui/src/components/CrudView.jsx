@@ -19,12 +19,6 @@ const NO_PARAMS = {};
 
 const PAGE_SIZES = [20, 50];
 
-/** 展開中的節點，上層收合時下層一併收合 */
-const expandedNodes = (nodes, expanded, idKey) =>
-    nodes
-        .filter((node) => node.children.length && expanded.has(node[idKey]))
-        .flatMap((node) => [node, ...expandedNodes(node.children, expanded, idKey)]);
-
 const Pagination = ({ total, page, pageSize, onChange }) => {
     const hasPrevious = page > 0;
     const hasNext = (page + 1) * pageSize < total;
@@ -96,7 +90,8 @@ const Pagination = ({ total, page, pageSize, onChange }) => {
  * fromForm(values, row) 轉換表單值；新增時 row 為 null
  * canBatchRemove: 是否提供批次刪除；removeText: 刪除確認訊息
  * params 為固定的查詢條件（新增時一併帶入），必須是穩定的參考
- * tree: 清單只列根節點並由前端分頁，下層資料展開於清單下方
+ * tree: 清單只列根節點並由前端分頁，根節點的直接下層展開於清單下方
+ * canExpand(row): tree 清單中哪些根節點可展開
  */
 const CrudView = ({
     noun,
@@ -121,6 +116,7 @@ const CrudView = ({
     canBatchRemove = true,
     removeText = `刪除後無法復原。確定要刪除這筆${noun}嗎？`,
     tree = false,
+    canExpand = () => true,
     labelKey = columns[0].key,
     aside
 }) => {
@@ -286,23 +282,23 @@ const CrudView = ({
                     rows={rows}
                     selected={selected}
                     onSelectedChange={setSelected}
-                    tree={tree ? { expanded, onToggle: toggleExpanded } : undefined}
+                    tree={tree ? { expanded, onToggle: toggleExpanded, canExpand } : undefined}
                 />
                 {!loading && rows.length === 0 && <Box sx={{ py: '64px', textAlign: 'center', fontSize: 14 }}>暫無資料</Box>}
                 <Pagination total={tree ? roots.length : total} page={paging.page} pageSize={paging.pageSize} onChange={goToPage} />
             </Box>
-            {expandedNodes(roots, expanded, idKey).map((node) => (
-                <TreeChildren
-                    key={node[idKey]}
-                    title={`${node[labelKey]}的子${noun}`}
-                    nodes={node.children}
-                    labelKey={labelKey}
-                    idKey={idKey}
-                    expanded={expanded}
-                    onToggle={toggleExpanded}
-                    renderActions={rowActions}
-                />
-            ))}
+            {roots
+                .filter((node) => expanded.has(node[idKey]) && node.children.length)
+                .map((node) => (
+                    <TreeChildren
+                        key={node[idKey]}
+                        title={`${node[labelKey]}的子${noun}`}
+                        nodes={node.children}
+                        labelKey={labelKey}
+                        idKey={idKey}
+                        renderActions={rowActions}
+                    />
+                ))}
         </Box>
     );
 

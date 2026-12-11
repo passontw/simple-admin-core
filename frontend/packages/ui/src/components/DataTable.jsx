@@ -4,7 +4,7 @@ const headSx = { p: '12px', textAlign: 'left', fontWeight: 500, whiteSpace: 'now
 const cellSx = { p: '8px 12px' };
 const checkCellSx = { p: '10px', textAlign: 'center' };
 
-/** tree: { expanded: Set, onToggle(id) }，有下層資料（row.children）的列可展開 */
+/** tree: { expanded: Set, onToggle(id), canExpand(row) }，有下層資料（row.children）的列加上 ▸，canExpand 為真才可點擊展開 */
 const DataTable = ({ columns, rows, idKey = 'id', selected, onSelectedChange, tree }) => {
     const ids = rows.map((row) => row[idKey]);
     const selectedOnPage = ids.filter((id) => selected?.includes(id)).length;
@@ -19,6 +19,7 @@ const DataTable = ({ columns, rows, idKey = 'id', selected, onSelectedChange, tr
         const value = column.render ? column.render(row) : (row[column.key] ?? '—');
         const text = value === '' ? '—' : value;
         if (!tree || index > 0 || !row.children.length) return text;
+        if (!tree.canExpand(row)) return <>▸ {text}</>;
         return (
             <Box
                 component="button"
