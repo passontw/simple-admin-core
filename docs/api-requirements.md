@@ -317,3 +317,104 @@ platform 與 tenant 的職位管理頁。
 - 仍有使用者的職位無法刪除，回 `position.userExistError`（`delete_position_logic.go:34-41`）。
 - 職位代碼在同一租戶內不可重複（`rpc/ent/schema/position.go:44-46`）。
 - 清單查詢未帶排序條件（`get_position_list_logic.go:43`），實際依 id 遞減排序（`rpc/ent/pagination.go:726-727`），未依 `sort` 欄位。
+
+## 接口管理
+
+platform 的接口管理頁。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 清單、路徑／所屬服務／分組／描述／方法查詢、分頁 | `POST /api/list` | 有 | `api/desc/core/api.api:108`、`rpc/internal/logic/api/get_api_list_logic.go:50` |
+| 新增接口 | `POST /api/create` | 有 | `api/desc/core/api.api:96`、`rpc/internal/logic/api/create_api_logic.go` |
+| 編輯接口 | `POST /api/update` | 有 | `api/desc/core/api.api:100`、`rpc/internal/logic/api/update_api_logic.go` |
+| 刪除、批次刪除 | `POST /api/delete` | 有 | `api/desc/core/api.api:104`、`rpc/internal/logic/api/delete_api_logic.go` |
+
+### Request / Response
+
+| API | 現有欄位 | 缺少（相對畫面欄位） |
+|-----|----------|----------------------|
+| `/api/list` | `page`、`pageSize`、`path`、`description`、`group`、`method`、`isRequired`、`serviceName`；回 `total`、`data`（`id`、`createdAt`、`trans`、`path`、`description`、`group`、`method`、`isRequired`、`serviceName`） | 無 |
+| `/api/create`、`/api/update` | `id`、`path`、`description`、`group`、`method`、`isRequired`、`serviceName` | 無 |
+| `/api/delete` | `ids` | 無 |
+
+### 不足事項
+
+- `path`、`description`、`group` 在 `.api` 定義為選填，但新增時資料庫必填，漏傳回 400（`rpc/ent/schema/api.go:19-24`、`rpc/ent/api_create.go:199-205`）；更新時為選填。`serviceName` 畫面必填，後端選填且預設 `Other`（`rpc/ent/schema/api.go:25-27`）。
+- 後端長度與格式限制：`path` 1 至 80、`description` 最多 100、`group` 1 至 80、`method` 大寫 3 至 7 字元、`serviceName` 無限制；畫面沒有長度限制。查詢的 `path` 最多 200、`method` 規則同新增（`api/desc/core/api.api:61-76`）。
+- 查詢欄位留空時串接端不可傳該欄位；`method` 只要有值就做完全比對（`get_api_list_logic.go:44-46`）。
+- `path`、`description`、`group`、`serviceName` 查詢為區分大小寫的包含比對（`get_api_list_logic.go:36-49`）；前端 mock 不分大小寫。
+- 清單依 id 遞減排序（`rpc/ent/pagination.go:79`）；前端 mock 依 id 遞增，新增的資料排在最前。
+- 畫面的方法欄非必填；未傳 `method` 時資料庫預設 `POST`（`rpc/ent/schema/api.go`）。
+- 描述欄在後端儲存的是多語言鍵或原文，翻譯結果在 `trans`（`api/internal/logic/api/get_api_list_logic.go:65`）；清單需顯示 `trans`，查詢比對的是 `description` 原值，編輯表單需帶原值。
+- `group` 只有在 `pageSize` 大於 1000 時回傳翻譯值（`get_api_list_logic.go:51-55`）。
+- `path` 與 `method` 組合唯一（`rpc/ent/schema/api.go:47-52`）；新增重複組合會回成功但不建立也不更新資料（`create_api_logic.go:33-43`）。
+- 更新與刪除不異動 Casbin 規則（`rpc/internal/logic/api/update_api_logic.go`、`delete_api_logic.go`）；刪除接口會連帶刪除套餐與接口的關聯 `plan_apis`（`rpc/ent/migrate/schema.go:428-442`）。
+
+## 字典管理
+
+platform 的字典管理頁。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 清單、名稱查詢、分頁 | `POST /dictionary/list` | 有 | `api/desc/core/dictionary.api:80`、`rpc/internal/logic/dictionary/get_dictionary_list_logic.go:36` |
+| 新增字典 | `POST /dictionary/create` | 有 | `api/desc/core/dictionary.api:68`、`rpc/internal/logic/dictionary/create_dictionary_logic.go` |
+| 編輯字典、狀態開關 | `POST /dictionary/update` | 有 | `api/desc/core/dictionary.api:72`、`rpc/internal/logic/dictionary/update_dictionary_logic.go` |
+| 刪除、批次刪除 | `POST /dictionary/delete` | 有 | `api/desc/core/dictionary.api:76`、`rpc/internal/logic/dictionary/delete_dictionary_logic.go` |
+| 前往鍵值管理 | 無（僅前端導航） | 不需要 | |
+
+### Request / Response
+
+| API | 現有欄位 | 缺少（相對畫面欄位） |
+|-----|----------|----------------------|
+| `/dictionary/list` | `page`、`pageSize`、`name`；回 `total`、`data`（`id`、`createdAt`、`trans`、`title`、`name`、`status`、`desc`、`isPublic`） | 無 |
+| `/dictionary/create`、`/dictionary/update` | `id`、`title`、`name`、`desc`、`isPublic`、`status` | 無 |
+| `/dictionary/delete` | `ids` | 無 |
+
+### 不足事項
+
+- 顯示名稱、名稱在 `.api` 定義為選填，但新增時資料庫必填，漏傳回 400（`rpc/ent/schema/dictionary.go:18-21`、`rpc/ent/dictionary_create.go:189-192`）；更新時為選填。
+- 後端長度限制：`title`、`name` 1 至 50、`desc` 最多 200、`status` 小於 20、查詢 `name` 最多 50（`api/desc/core/dictionary.api:12-48`）；畫面沒有長度限制。
+- 名稱查詢為區分大小寫的包含比對（`get_dictionary_list_logic.go:34`）；清單依 id 遞減排序（`rpc/ent/pagination.go:322`）。
+- `name` 唯一（`rpc/ent/schema/dictionary.go:20`）。
+- 顯示名稱的翻譯結果在 `trans`，清單需顯示 `trans`，編輯表單需帶 `title`。
+- 刪除字典會一併刪除其鍵值（`delete_dictionary_logic.go:37-42`）。
+- 更新字典只清除新名稱的公開狀態快取 `DICTIONARY:PUBLIC_STATE:<name>`（`api/internal/logic/dictionary/update_dictionary_logic.go:48`），不清除鍵值快取 `DICTIONARY:<name>`；刪除字典不清除任何快取。
+- 公開讀取端點在建立快取的那一次請求只檢查 `isPublic`，停用但公開的字典該次仍會回傳資料（`api/internal/logic/publicapi/get_public_dictionary_detail_by_dictionary_name_logic.go:46-58`）。
+
+## 鍵值管理
+
+platform 的鍵值管理頁（由字典管理進入）。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 取得所屬字典 | `POST /dictionary` | 有 | `api/desc/core/dictionary.api:84` |
+| 清單、鍵查詢、分頁 | `POST /dictionary_detail/list` | 有 | `api/desc/core/dictionary_detail.api:91`、`rpc/internal/logic/dictionarydetail/get_dictionary_detail_list_logic.go:40` |
+| 新增鍵值 | `POST /dictionary_detail/create` | 有 | `api/desc/core/dictionary_detail.api:79`、`api/internal/logic/dictionarydetail/create_dictionary_detail_logic.go` |
+| 編輯鍵值、狀態開關 | `POST /dictionary_detail/update` | 有 | `api/desc/core/dictionary_detail.api:83`、`api/internal/logic/dictionarydetail/update_dictionary_detail_logic.go` |
+| 刪除、批次刪除 | `POST /dictionary_detail/delete` | 有 | `api/desc/core/dictionary_detail.api:87`、`api/internal/logic/dictionarydetail/delete_dictionary_detail_logic.go` |
+
+### Request / Response
+
+| API | 現有欄位 | 缺少（相對畫面欄位） |
+|-----|----------|----------------------|
+| `/dictionary` | `id`；回 `title`、`name` 等字典欄位 | 無 |
+| `/dictionary_detail/list` | `page`、`pageSize`、`key`、`dictionaryId`；回 `total`、`data`（`id`、`createdAt`、`trans`、`title`、`key`、`value`、`sort`、`status`、`dictionaryId`） | 無 |
+| `/dictionary_detail/create`、`/dictionary_detail/update` | `id`、`title`、`key`、`value`、`sort`、`status`、`dictionaryId` | 無 |
+| `/dictionary_detail/delete` | `ids` | 無 |
+
+### 不足事項
+
+- 顯示名稱、鍵、值在 `.api` 定義為選填，但新增時資料庫必填，漏傳回 400（`rpc/ent/schema/dictionary_detail.go:18-23`、`rpc/ent/dictionarydetail_create.go:202-208`）；更新時為選填。
+- 後端限制：`title` 最多 50、`key` 最多 80、`value` 最多 100、`sort` 小於 10000 的非負整數、`status` 小於 20、查詢 `key` 最多 80（`api/desc/core/dictionary_detail.api:9-51`）；畫面沒有長度限制，排序只擋負數。
+- 排序欄留空時前端送空字串，串接時需省略該欄位。
+- 新增與更新都直接取 `dictionaryId` 的值（`create_dictionary_detail_logic.go:45`、`update_dictionary_detail_logic.go:46`）；目前前端的編輯只送表單欄位與 `id`、狀態開關只送 `id`、`status`，串接時需一併帶 `dictionaryId`。
+- 刪除以 `ids[0]` 查所屬字典並只清除該字典的快取（`delete_dictionary_detail_logic.go:32-42`）；`ids` 為空陣列時沒有防護。
+- 同一字典內的 `key` 後端沒有唯一限制（`rpc/ent/schema/dictionary_detail.go`）；前端 mock 會阻擋重複。
+- 鍵查詢為區分大小寫的包含比對（`get_dictionary_detail_list_logic.go:38`）；清單依 `sort` 遞增排序（`get_dictionary_detail_list_logic.go:41`）；前端 mock 不依 `sort` 排序，新增的資料排在最前。
+- 顯示名稱的翻譯結果在 `trans`，清單需顯示 `trans`，編輯表單需帶 `title`。
