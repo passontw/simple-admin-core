@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Form, Formik } from 'formik';
 import * as Yup from 'yup';
-import { Box, Button } from '@mui/material';
-import { AuthLayout, FormField } from '@sa/ui';
+import { Box } from '@mui/material';
+import { AuthLayout } from '@sa/ui';
 
-import { CodeField, ModeTabs } from '../../components/AuthFields';
+import { AuthOutlineLink, AuthPanel, AuthSubmitButton, AuthTextField, CodeField, ModeTabs } from '../../components/AuthFields';
 import { AUTH_MODES } from '../../utils/authModes';
 import { confirmPasswordOf, PASSWORD_HINT, strongPassword } from '../../utils/schemas';
 
 const REQUIRED = '此欄位為必填';
 const TARGETS = {
-    phone: { name: 'phoneNumber', label: '手機號碼', type: 'tel', required: true },
-    email: { name: 'email', label: '電子信箱', type: 'email', required: true }
+    phone: { name: 'phoneNumber', label: '手機號碼', type: 'tel', placeholder: '請輸入手機號碼' },
+    email: { name: 'email', label: '電子信箱', type: 'email', placeholder: '請輸入電子信箱' }
 };
 
 const ForgotPasswordView = ({ captcha, onLoadHints, onResetPassword, onSendCaptcha }) => {
@@ -41,22 +41,16 @@ const ForgotPasswordView = ({ captcha, onLoadHints, onResetPassword, onSendCaptc
                 onSubmit={submit}
             >
                 {({ isSubmitting }) => (
-                    <Form noValidate>
-                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                            <FormField key={target.name} field={target} />
-                            <CodeField mode={mode} captcha={captcha} onSend={onSendCaptcha} />
-                            <FormField
-                                field={{ name: 'password', label: '新密碼', type: 'password', required: true, helperText: PASSWORD_HINT }}
-                            />
-                            <FormField field={{ name: 'confirmPassword', label: '確認密碼', type: 'password', required: true }} />
-                            <Button type="submit" variant="contained" size="large" disabled={isSubmitting}>
-                                重設密碼
-                            </Button>
-                            <Button component={Link} to="/login" variant="outlined">
-                                返回登入
-                            </Button>
-                        </Box>
-                    </Form>
+                    <Box component={Form} noValidate sx={{ display: 'contents' }}>
+                        <AuthPanel>
+                            <AuthTextField key={target.name} {...target} />
+                        </AuthPanel>
+                        <CodeField mode={mode} captcha={captcha} onSend={onSendCaptcha} />
+                        <AuthTextField name="password" label="新密碼" type="password" placeholder={PASSWORD_HINT} />
+                        <AuthTextField name="confirmPassword" label="確認密碼" type="password" placeholder="請再次輸入密碼" />
+                        <AuthSubmitButton disabled={isSubmitting}>重設密碼</AuthSubmitButton>
+                        <AuthOutlineLink to="/login">返回登入</AuthOutlineLink>
+                    </Box>
                 )}
             </Formik>
         </AuthLayout>
