@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Form, Formik } from 'formik';
-import { Box, Button, LinearProgress, Stack } from '@mui/material';
+import { Box, LinearProgress } from '@mui/material';
 import * as Yup from 'yup';
-import { buildSchema, ConfirmDialog, FieldGrid, MainCard, toFormValues } from '@sa/ui';
+import { buildSchema, ConfirmDialog, designSx, DialogButton, DialogFooter, FieldGrid, panelSx, toFormValues } from '@sa/ui';
 
 const PROFILE_FIELDS = [
     { name: 'avatar', label: '頭像', type: 'image' },
@@ -16,24 +16,29 @@ const PASSWORD_FIELDS = [
     { name: 'newPassword', label: '新密碼', type: 'password', required: true, schema: Yup.string().min(6, '密碼至少 6 個字元').max(30, '密碼最多 30 個字元') }
 ];
 
+const cardSx = [designSx, panelSx, { p: '20px', gap: '14px', m: 0 }];
+
+const CardTitle = ({ sx, children }) => (
+    <Box component="h2" sx={[{ m: 0, fontSize: 16 }, sx]}>
+        {children}
+    </Box>
+);
+
 const FormCard = ({ title, fields, values, onSubmit }) => (
-    <MainCard title={title}>
-        <Formik initialValues={toFormValues(fields, values)} validationSchema={buildSchema(fields)} onSubmit={onSubmit}>
-            {({ isSubmitting, resetForm }) => (
-                <Form noValidate aria-label={title}>
-                    <FieldGrid fields={fields} />
-                    <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end', mt: 2 }}>
-                        <Button variant="outlined" onClick={() => resetForm()}>
-                            重置
-                        </Button>
-                        <Button type="submit" variant="contained" disabled={isSubmitting}>
-                            提交
-                        </Button>
-                    </Stack>
-                </Form>
-            )}
-        </Formik>
-    </MainCard>
+    <Formik initialValues={toFormValues(fields, values)} validationSchema={buildSchema(fields)} onSubmit={onSubmit}>
+        {({ isSubmitting }) => (
+            <Box component={Form} noValidate aria-label={title} sx={cardSx}>
+                <CardTitle>{title}</CardTitle>
+                <FieldGrid fields={fields} />
+                <DialogFooter>
+                    <DialogButton type="reset">重置</DialogButton>
+                    <DialogButton type="submit" variant="primary" disabled={isSubmitting}>
+                        提交
+                    </DialogButton>
+                </DialogFooter>
+            </Box>
+        )}
+    </Formik>
 );
 
 const submitWith =
@@ -51,26 +56,28 @@ const ProfileView = ({ profile, onLoad, onReset, onUpdate, onChangePassword, onC
 
     if (!profile) return <LinearProgress />;
 
+    // 欄數固定，窄螢幕不換欄（比照設計稿）
     return (
-        <Box sx={{ display: 'grid', gap: 2, alignItems: 'start', gridTemplateColumns: { xs: '1fr', lg: '1fr 1fr' } }}>
+        <Box sx={{ display: 'grid', gap: '16px', alignItems: 'start', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
             <FormCard
                 title="個人資訊設定"
                 fields={PROFILE_FIELDS}
                 values={profile}
                 onSubmit={submitWith(onUpdate, (values, { resetForm }) => resetForm({ values }))}
             />
-            <Stack spacing={2}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
                 <FormCard
                     title="修改密碼"
                     fields={PASSWORD_FIELDS}
                     onSubmit={submitWith(onChangePassword, (_values, { resetForm }) => resetForm())}
                 />
-                <MainCard title="其他功能">
-                    <Button variant="contained" onClick={() => setCopying(true)}>
+                <Box component="section" sx={[...cardSx, { display: 'block' }]}>
+                    <CardTitle sx={{ mb: '12px' }}>其他功能</CardTitle>
+                    <DialogButton variant="primary" onClick={() => setCopying(true)}>
                         複製令牌
-                    </Button>
-                </MainCard>
-            </Stack>
+                    </DialogButton>
+                </Box>
+            </Box>
             {copying && (
                 <ConfirmDialog
                     title="複製令牌"
