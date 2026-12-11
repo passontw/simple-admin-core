@@ -418,3 +418,69 @@ platform 的鍵值管理頁（由字典管理進入）。
 - 同一字典內的 `key` 後端沒有唯一限制（`rpc/ent/schema/dictionary_detail.go`）；前端 mock 會阻擋重複。
 - 鍵查詢為區分大小寫的包含比對（`get_dictionary_detail_list_logic.go:38`）；清單依 `sort` 遞增排序（`get_dictionary_detail_list_logic.go:41`）；前端 mock 不依 `sort` 排序，新增的資料排在最前。
 - 顯示名稱的翻譯結果在 `trans`，清單需顯示 `trans`，編輯表單需帶 `title`。
+
+## 第三方登入管理
+
+platform 的第三方登入管理頁。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 清單、名稱查詢、分頁 | `POST /oauth_provider/list` | 有 | `api/desc/core/oauth_provider.api:147`、`rpc/internal/logic/oauthprovider/get_oauth_provider_list_logic.go:32` |
+| 新增第三方 | `POST /oauth_provider/create` | 有 | `api/desc/core/oauth_provider.api:135`、`rpc/internal/logic/oauthprovider/create_oauth_provider_logic.go` |
+| 編輯第三方 | `POST /oauth_provider/update` | 有 | `api/desc/core/oauth_provider.api:139`、`rpc/internal/logic/oauthprovider/update_oauth_provider_logic.go` |
+| 刪除、批次刪除 | `POST /oauth_provider/delete` | 有 | `api/desc/core/oauth_provider.api:143`、`rpc/internal/logic/oauthprovider/delete_oauth_provider_logic.go` |
+
+### Request / Response
+
+| API | 現有欄位 | 缺少（相對畫面欄位） |
+|-----|----------|----------------------|
+| `/oauth_provider/list` | `page`、`pageSize`、`name`；回 `total`、`data`（`id`、`createdAt`、`updatedAt`、`name`、`clientId`、`clientSecret`、`redirectUrl`、`scopes`、`authUrl`、`tokenUrl`、`authStyle`、`infoUrl`） | 無 |
+| `/oauth_provider/create`、`/oauth_provider/update` | `id`、`name`、`clientId`、`clientSecret`、`redirectUrl`、`scopes`、`authUrl`、`tokenUrl`、`authStyle`、`infoUrl` | 無 |
+| `/oauth_provider/delete` | `ids` | 無 |
+
+### 不足事項
+
+- 清單與單筆回應包含 `clientSecret` 明文（`get_oauth_provider_list_logic.go:52`、`get_oauth_provider_by_id_logic.go:41`）；畫面清單不顯示密鑰，編輯表單目前以回傳值帶入密鑰欄。
+- 所有欄位在 `.api` 定義為選填；新增時資料庫必填 `name`、`clientId`、`clientSecret`、`redirectUrl`、`scopes`、`authUrl`、`tokenUrl`、`authStyle`、`infoUrl`，漏傳回 400（`rpc/ent/schema/oauth_provider.go:18-36`、`rpc/ent/oauthprovider_create.go:157` 起）。`scopes` 畫面非必填，串接時需傳空字串，不可省略。
+- 更新時直接取 `id` 與 `name` 的值（`update_oauth_provider_logic.go:30`、`:45`）；未帶 `id` 或 `name` 時會解參考空指標。
+- 後端限制：`name` 最多 30、`clientId` 最多 80、`clientSecret` 最多 100、`redirectUrl`、`authUrl`、`tokenUrl`、`infoUrl` 最多 300、`scopes` 最多 100、`authStyle` 小於 20、查詢 `name` 最多 30（`api/desc/core/oauth_provider.api`）；畫面沒有長度與上限限制。
+- 名稱查詢為區分大小寫的包含比對（`get_oauth_provider_list_logic.go:35`）；前端 mock 不分大小寫。
+- 清單依 id 遞減排序（`rpc/ent/pagination.go:565`）；前端 mock 依 seed 順序，新增的資料排在最前。
+- `name` 唯一（`rpc/ent/schema/oauth_provider.go:18`），重複回 400。
+- 登入設定以名稱快取於 RPC 記憶體（`oauth_login_logic.go:44`）：更新只清除新名稱的快取，改名後舊名稱的快取仍在；刪除不清除快取。
+- 取得個人資訊地址另以名稱快取於 `userInfoURL`（`oauth_login_logic.go:21`、`:61-63`、`oauth_callback_logic.go:74-80`），只在缺值時寫入，更新與刪除都不清除（`update_oauth_provider_logic.go:45-47`）；登入過一次後修改 `infoUrl`，即使未改名，也要重啟 RPC 才生效。
+
+## 令牌管理
+
+platform 的令牌管理頁。
+
+### 功能與 API
+
+| 畫面功能 | API | 後端 | 位置 |
+|----------|-----|------|------|
+| 清單、用戶名／暱稱／信箱／UUID 查詢、分頁 | `POST /token/list` | 有 | `api/desc/core/token.api:90`、`rpc/internal/logic/token/get_token_list_logic.go:35` |
+| 狀態開關 | `POST /token/update` | 有 | `api/desc/core/token.api:82`、`rpc/internal/logic/token/update_token_logic.go:37` |
+| 刪除 | `POST /token/delete` | 有 | `api/desc/core/token.api:86`、`rpc/internal/logic/token/delete_token_logic.go:32` |
+
+畫面沒有新增、編輯與批次刪除。
+
+### Request / Response
+
+| API | 現有欄位 | 缺少（相對畫面欄位） |
+|-----|----------|----------------------|
+| `/token/list` | `page`、`pageSize`、`username`、`nickname`、`email`、`uuid`；回 `total`、`data`（`id`、`createdAt`、`status`、`uuid`、`token`、`source`、`username`、`expiredAt`） | 無 |
+| `/token/update` | `id`、`status`、`source` | 無 |
+| `/token/delete` | `ids` | 無 |
+
+### 不足事項
+
+- 清單與單筆回應包含完整的 Token 原文（`get_token_list_logic.go:82`、`get_token_by_id_logic.go:42`）；畫面顯示為截斷字串（`eyJhbGci…`），目前前端照回傳值顯示，串接時需自行截斷或由後端遮蔽。
+- 刪除只移除資料庫紀錄，未寫入 Redis 黑名單（`delete_token_logic.go:33`），已簽發的 Token 在到期前仍可使用；畫面刪除確認文字為「刪除後該令牌立即失效。」。停用（`status` 2）會寫入黑名單、啟用會移除（`update_token_logic.go:46-61`）。
+- 更新在 `.api` 定義的欄位皆為選填，但 RPC 直接取 `status` 的值（`update_token_logic.go:46`）；未帶 `status` 時會解參考空指標；未帶 `id` 同樣會（`update_token_logic.go:38`）。
+- 查詢欄位留空時串接端不可傳該欄位；任一欄位有值（含空字串）就改為先查使用者再查其 Token（`get_token_list_logic.go:38-73`）。
+- 查詢皆為完全比對（`get_token_list_logic.go:47-61`）；前端 mock 為不分大小寫的包含比對。
+- 查詢條件只取第一個符合的使用者；找不到使用者回 404，不是空清單（`get_token_list_logic.go:63-66`）。
+- 清單依 id 遞減排序（`rpc/ent/pagination.go:970`），id 為 UUID，不代表建立時間先後。
+- OAuth 登入建立的 Token 未帶 `username`（`api/internal/logic/oauthprovider/oauth_callback_logic.go:50`），資料庫預設 `unknown`（`rpc/ent/schema/token.go:23-25`）。
