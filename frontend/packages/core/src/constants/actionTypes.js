@@ -22,7 +22,6 @@ export const basicAsyncActionTypes = [
     'SIGN_UP',
     'RESET_PASSWORD',
     'SEND_CAPTCHA',
-    'LOGIN_HINTS_GET',
     'USER_INFO_GET',
     'UNLOCK',
     'DASHBOARD_GET',

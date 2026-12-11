@@ -28,7 +28,7 @@ yarn workspaces monorepo（Vite、React 19、Redux、redux-saga、MUI Berry 主�
 
 ## Mock 資料
 
-目前所有資料來自記憶體中的 mock，重新整理頁面即還原。開發用帳號密碼與驗證碼定義於 `packages/core/src/mock/seed.js`，開發模式的登入頁會預先填入帳密。
+目前所有資料來自記憶體中的 mock，重新整理頁面即還原。開發用帳號密碼與驗證碼定義於 `packages/core/src/mock/seed.js`。
 
 ## 對接後端
 

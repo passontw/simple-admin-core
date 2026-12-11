@@ -250,7 +250,7 @@
 
 ### 不足事項
 
-- 前端沒有呼叫 `GET /captcha`，不會送 `captchaId`，畫面顯示的是 mock 固定值。
+- 前端沒有呼叫 `GET /captcha`，不會送 `captchaId`；畫面只顯示「圖形驗證碼」按鈕，不顯示圖片，由 mock 比對固定值。
 - `LoginVerify: captcha`（`api/etc/core.yaml:47`），手機與信箱登入會回 `login.loginTypeForbidden`。
 - OAuth callback 以 JSON 回傳 token，沒有導回前端頁面（`api/internal/logic/oauthprovider/oauth_callback_logic.go:35` 起）；前端按鈕目前只顯示提示訊息。
 - OAuth 依手機或信箱對應帳號，不帶租戶條件（`rpc/internal/logic/oauthprovider/oauth_callback_logic.go:94-107`）。

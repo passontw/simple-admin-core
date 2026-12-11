@@ -2,7 +2,6 @@ import { takeEvery, takeLatest } from 'redux-saga/effects';
 
 import types, { CRUD_DOMAINS } from '../constants/actionTypes';
 import {
-    getLoginHintsSaga,
     getUserInfoSaga,
     logoutSaga,
     resetPasswordSaga,
@@ -56,7 +55,6 @@ export function* watchAuthSaga() {
     yield takeLatest(types.SIGN_IN, signInSaga);
     yield takeLatest(types.LOGOUT_REQUEST, logoutSaga);
     yield takeLatest(types.USER_INFO_GET, getUserInfoSaga);
-    yield takeLatest(types.LOGIN_HINTS_GET, getLoginHintsSaga);
     yield takeLatest(types.SIGN_UP, signUpSaga);
     yield takeLatest(types.RESET_PASSWORD, resetPasswordSaga);
     yield takeEvery(types.SEND_CAPTCHA, sendCaptchaSaga);

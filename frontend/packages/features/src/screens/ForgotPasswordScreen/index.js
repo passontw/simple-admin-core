@@ -1,10 +1,9 @@
 import { connect } from 'react-redux';
-import { loadLoginHints, resetPassword, sendCaptcha } from '@sa/core';
+import { resetPassword, sendCaptcha } from '@sa/core';
 
 import ForgotPasswordView from './view';
 
-export default connect(({ loginHints }) => ({ captcha: loginHints.captcha }), {
-    onLoadHints: loadLoginHints,
+export default connect(null, {
     onResetPassword: resetPassword,
     onSendCaptcha: sendCaptcha
 })(ForgotPasswordView);

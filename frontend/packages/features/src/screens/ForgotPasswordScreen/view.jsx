@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Form, Formik } from 'formik';
 import * as Yup from 'yup';
@@ -15,14 +15,10 @@ const TARGETS = {
     email: { name: 'email', label: '電子信箱', type: 'email', placeholder: '請輸入電子信箱' }
 };
 
-const ForgotPasswordView = ({ captcha, onLoadHints, onResetPassword, onSendCaptcha }) => {
+const ForgotPasswordView = ({ onResetPassword, onSendCaptcha }) => {
     const navigate = useNavigate();
     const [mode, setMode] = useState('phone');
     const target = TARGETS[mode];
-
-    useEffect(() => {
-        onLoadHints();
-    }, [onLoadHints]);
 
     const submit = (values, { setSubmitting }) =>
         onResetPassword({ mode, values, onSuccess: () => navigate('/login'), onError: () => setSubmitting(false) });
@@ -45,7 +41,7 @@ const ForgotPasswordView = ({ captcha, onLoadHints, onResetPassword, onSendCaptc
                         <AuthPanel>
                             <AuthTextField key={target.name} {...target} />
                         </AuthPanel>
-                        <CodeField mode={mode} captcha={captcha} onSend={onSendCaptcha} />
+                        <CodeField mode={mode} onSend={onSendCaptcha} />
                         <AuthTextField name="password" label="新密碼" type="password" placeholder={PASSWORD_HINT} />
                         <AuthTextField name="confirmPassword" label="確認密碼" type="password" placeholder="請再次輸入密碼" />
                         <AuthSubmitButton disabled={isSubmitting}>重設密碼</AuthSubmitButton>

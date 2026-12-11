@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import { Alert, Box } from '@mui/material';
@@ -37,29 +37,16 @@ const EMPTY = { companyName: '', username: '', password: '', phoneNumber: '', em
 const LoginView = ({
     pending,
     error,
-    captcha,
-    credentials,
     rememberedAccount,
-    onLoadHints,
     onRemember,
     onSignIn,
     onSendCaptcha,
-    onNotify,
-    allowRegister = false
+    onNotify
 }) => {
     const [mode, setMode] = useState('account');
 
-    useEffect(() => {
-        onLoadHints();
-    }, [onLoadHints]);
-
     // 僅取進入頁面時的記住帳號，避免送出後覆蓋輸入中的值
     const [remembered] = useState(rememberedAccount);
-    // 開發模式預先填入固定帳密，記住的帳號優先
-    const initialValues = useMemo(
-        () => ({ ...EMPTY, ...credentials, ...remembered, remember: Boolean(remembered) }),
-        [credentials, remembered]
-    );
 
     const submit = ({ remember, ...values }) => {
         onRemember(remember ? Object.fromEntries(REMEMBERED.map((key) => [key, values[key]])) : null);
@@ -67,10 +54,9 @@ const LoginView = ({
     };
 
     return (
-        <AuthLayout title="歡迎回來" subtitle="輸入企業名稱與帳號資訊，登入您的工作空間">
+        <AuthLayout documentTitle="多租戶登入" title="歡迎回來" subtitle="輸入企業名稱與帳號資訊，登入您的工作空間">
             <Formik
-                enableReinitialize
-                initialValues={initialValues}
+                initialValues={{ ...EMPTY, ...remembered, remember: Boolean(remembered) }}
                 validationSchema={Yup.object({ companyName: Yup.string().required(REQUIRED), captcha: Yup.string().required(REQUIRED), ...SCHEMAS[mode] })}
                 onSubmit={submit}
             >
@@ -82,7 +68,7 @@ const LoginView = ({
                             {FIELDS[mode].map((field) => (
                                 <AuthTextField key={field.name} {...field} />
                             ))}
-                            <CodeField mode={mode} captcha={captcha} onSend={onSendCaptcha} />
+                            <CodeField mode={mode} onSend={onSendCaptcha} />
                         </AuthPanel>
                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 14 }}>
                             <Box component="label" sx={{ display: 'flex', alignItems: 'center', gap: '8px', minHeight: 44 }}>
@@ -113,11 +99,9 @@ const LoginView = ({
                     </AuthOutlineButton>
                 ))}
             </Box>
-            {allowRegister && (
-                <AuthFooterLink prompt="還沒有帳號？" to="/register">
-                    建立帳號
-                </AuthFooterLink>
-            )}
+            <AuthFooterLink prompt="還沒有帳號？" to="/register">
+                建立帳號
+            </AuthFooterLink>
         </AuthLayout>
     );
 };

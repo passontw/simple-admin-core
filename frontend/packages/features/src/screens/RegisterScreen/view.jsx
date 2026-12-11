@@ -1,20 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import { Box } from '@mui/material';
 import { AuthLayout } from '@sa/ui';
-import {
-    AuthFooterLink,
-    AuthPanel,
-    AuthSubmitButton,
-    AuthTextField,
-    CodeField,
-    confirmPasswordOf,
-    ModeTabs,
-    PASSWORD_HINT,
-    strongPassword
-} from '@sa/features';
+
+import { AuthFooterLink, AuthPanel, AuthSubmitButton, AuthTextField, CodeField, ModeTabs } from '../../components/AuthFields';
+import { confirmPasswordOf, PASSWORD_HINT, strongPassword } from '../../utils/schemas';
 
 const REQUIRED = '此欄位為必填';
 
@@ -41,13 +33,9 @@ const schema = (mode) =>
         captcha: Yup.string().required(REQUIRED)
     });
 
-const RegisterView = ({ captcha, onLoadHints, onSignUp, onSendCaptcha }) => {
+const RegisterView = ({ onSignUp, onSendCaptcha }) => {
     const navigate = useNavigate();
     const [mode, setMode] = useState('account');
-
-    useEffect(() => {
-        onLoadHints();
-    }, [onLoadHints]);
 
     const submit = (values, { setSubmitting }) =>
         onSignUp({ mode, values, onSuccess: () => navigate('/login'), onError: () => setSubmitting(false) });
@@ -72,7 +60,7 @@ const RegisterView = ({ captcha, onLoadHints, onSignUp, onSendCaptcha }) => {
                             <AuthTextField key={name} {...FIELDS[name]} />
                         ))}
                         <AuthPanel>
-                            <CodeField mode={mode} captcha={captcha} onSend={onSendCaptcha} />
+                            <CodeField mode={mode} onSend={onSendCaptcha} />
                         </AuthPanel>
                         <AuthSubmitButton disabled={isSubmitting}>註冊</AuthSubmitButton>
                     </Box>

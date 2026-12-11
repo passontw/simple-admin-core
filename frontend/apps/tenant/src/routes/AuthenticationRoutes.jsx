@@ -1,11 +1,9 @@
-import { ForgotPasswordScreen, GuestRoute, LoginScreen } from '@sa/features';
-
-import RegisterScreen from '../screens/RegisterScreen';
+import { ForgotPasswordScreen, GuestRoute, LoginScreen, RegisterScreen } from '@sa/features';
 
 const AuthenticationRoutes = {
     element: <GuestRoute />,
     children: [
-        { path: '/login', element: <LoginScreen allowRegister /> },
+        { path: '/login', element: <LoginScreen /> },
         { path: '/register', element: <RegisterScreen /> },
         { path: '/forgot-password', element: <ForgotPasswordScreen /> }
     ]

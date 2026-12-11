@@ -11,7 +11,6 @@ import dictionary from './dictionaryReducer';
 import dictionaryDetail from './dictionaryDetailReducer';
 import endpoint from './endpointReducer';
 import fetching from './fetchingReducer';
-import loginHints from './loginHintsReducer';
 import menu from './menuReducer';
 import notification from './notificationReducer';
 import oauthProvider from './oauthProviderReducer';
@@ -35,7 +34,6 @@ const createCombinedReducer = (auth) => combineReducers({
     dictionaryDetail,
     endpoint,
     fetching,
-    loginHints,
     menu,
     notification,
     oauthProvider,
@@ -55,8 +53,8 @@ export const createRootReducer = (auth) => {
 
     return (state, action) => {
         if (action.type === types.SIGN_OUT && state) {
-            const { app, auth, customization, loginHints, notification, rememberedAccount } = state;
-            return combined({ app, auth, customization, loginHints, notification, rememberedAccount }, action);
+            const { app, auth, customization, notification, rememberedAccount } = state;
+            return combined({ app, auth, customization, notification, rememberedAccount }, action);
         }
         return combined(state, action);
     };

@@ -35,10 +35,6 @@ export function* getUserInfoSaga() {
     yield* requestSaga('USER_INFO_GET', call(authApi.getUserInfo));
 }
 
-export function* getLoginHintsSaga() {
-    yield* requestSaga('LOGIN_HINTS_GET', call(authApi.getLoginHints));
-}
-
 export function* signUpSaga({ payload: { mode, values, ...callbacks } }) {
     yield* requestSaga('SIGN_UP', call(authApi.register, mode, values), { message: '註冊成功，請登入', ...callbacks });
 }

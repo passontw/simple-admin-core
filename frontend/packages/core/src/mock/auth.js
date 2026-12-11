@@ -34,8 +34,6 @@ export const createAuthApi = ({ scope, db, users, getToken }) => {
         getCaptcha: () => respond({ captchaId: 'mock-captcha-id-0001', imgPath: '' }),
         getSmsCaptcha: () => respond(undefined, sentMessage),
         getEmailCaptcha: () => respond(undefined, sentMessage),
-        // 示範模式的固定驗證碼；開發模式另提供預填帳密
-        getLoginHints: () => respond({ captcha: MOCK_CAPTCHA, credentials: import.meta.env.DEV ? DEV_CREDENTIALS[scope] : {} }),
 
         login: (mode, values) => {
             const error = checkCompanyAndCaptcha(values);
