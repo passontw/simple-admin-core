@@ -1,5 +1,5 @@
 import { CrudView } from '@sa/ui';
-import { withAll, YES_NO_OPTIONS } from '@sa/features';
+import { YES_NO_OPTIONS } from '@sa/features';
 
 const COLUMNS = [
     { key: 'path', label: '路徑' },
@@ -18,7 +18,7 @@ const SEARCH = [
     { name: 'serviceName', label: '所屬服務' },
     { name: 'group', label: '分組' },
     { name: 'description', label: '描述' },
-    { name: 'method', label: '方法', type: 'select', options: withAll(METHODS) }
+    { name: 'method', label: '方法', type: 'select', options: METHODS }
 ];
 
 const FIELDS = [
