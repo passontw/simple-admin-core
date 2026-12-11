@@ -484,3 +484,105 @@ platform 的令牌管理頁。
 - 查詢條件只取第一個符合的使用者；找不到使用者回 404，不是空清單（`get_token_list_logic.go:63-66`）。
 - 清單依 id 遞減排序（`rpc/ent/pagination.go:970`），id 為 UUID，不代表建立時間先後。
 - OAuth 登入建立的 Token 未帶 `username`（`api/internal/logic/oauthprovider/oauth_callback_logic.go:50`），資料庫預設 `unknown`（`rpc/ent/schema/token.go:23-25`）。
+
+## 租戶管理
+
+platform 的租戶管理頁。後端只有 ent schema（`rpc/ent/schema/tenant.go`），`api/desc/core/`、`rpc/desc/` 沒有租戶定義。
+
+### 功能與 API
+
+| 畫面功能 | 建議 API | 後端 | 備註 |
+|----------|----------|------|------|
+| 清單、租戶名稱／聯絡人名稱／聯絡人手機號／套餐查詢、分頁 | `POST /tenant/list` | 無 | |
+| 新增租戶 | `POST /tenant/create` | 無 | |
+| 編輯租戶、狀態開關 | `POST /tenant/update` | 無 | 編輯表單直接以清單列資料帶入 |
+| 刪除、批次刪除 | `POST /tenant/delete` | 無 | |
+| 套餐下拉選單（查詢列與表單） | `POST /plan/list` | 無 | 見「租戶套餐管理」 |
+| 重置租戶管理員權限（依目前套餐重新授權） | `POST /tenant/reauthorize/admin` | 無 | |
+| 以管理員身分登入租戶後台（退出目前帳戶） | 取得租戶管理員權杖的端點 | 無 | 目前帳戶登出用既有的 `GET /user/logout`；對話框文字建議寫入稽核紀錄，`rpc/ent/schema/` 沒有稽核紀錄資料表 |
+
+### Request / Response
+
+| API | 畫面需要的欄位 |
+|-----|----------------|
+| `/tenant/list` | `page`、`pageSize`、`name`、`contactName`、`contactMobile`、`planId`；回 `total`、`data`（`id`、`name`、`contactName`、`contactMobile`、`remark`、`email`、`planId`、`expiredAt`、`status`、`createdAt`） |
+| `/tenant/create` | `name`、`contactName`、`contactMobile`、`remark`、`email`、`planId`、`expiredAt`、`status` |
+| `/tenant/update` | 同上加 `id`；狀態開關只傳 `id`、`status`，其餘欄位需可省略 |
+| `/tenant/delete` | `ids` |
+| `/tenant/reauthorize/admin` | `id` |
+| 登入租戶後台 | `id`；回租戶管理員的 `token`、`expire` |
+
+### Schema 比對
+
+| 畫面欄位 | 欄位 | 必填 | 唯一 | 位置 |
+|----------|------|------|------|------|
+| ID、建立時間 | `id`、`created_at` | 系統產生 | `id` | `rpc/ent/schema/tenant.go:42` |
+| 租戶名稱 | `name` | 是 | 是 | `tenant.go:20` |
+| 聯絡人名稱 | `contact_name` | 是 | 否 | `tenant.go:22` |
+| 聯絡人手機號 | `contact_mobile` | 是 | 否 | `tenant.go:24` |
+| 信箱 | `email` | 否 | 否 | `tenant.go:26` |
+| 備註 | `remark` | 否 | 否 | `tenant.go:28` |
+| 到期時間 | `expired_at` | 是 | 否 | `tenant.go:30` |
+| 套餐 | `plan_id`（外鍵 `sys_plans`） | 是 | 否 | `tenant.go:35`、`:49` |
+| 狀態 | `status`（預設 1） | 否 | 否 | `tenant.go:43` |
+
+畫面欄位的必填設定與 schema 一致，清單與表單沒有缺少的欄位。
+
+### 不足事項
+
+- schema 沒有指向租戶管理員帳號或角色的欄位；「重置租戶管理員權限」與「登入租戶後台」需要能找出該租戶的管理員。
+- 新增租戶表單沒有管理員帳號與密碼欄位。
+- schema 的字串欄位沒有長度與格式限制；手機號（8 到 18 位數字）與信箱格式只在前端檢查。
+- 畫面的到期時間只能選日期，清單顯示到秒；前端編輯時會把時分秒改為 00:00:00。
+- `entenum.TenantDefaultId` 為 1，既有資料表的 `tenant_id` 預設值即此值。
+
+## 租戶套餐管理
+
+platform 的租戶套餐管理頁。後端只有 ent schema（`rpc/ent/schema/plan.go`），`api/desc/core/`、`rpc/desc/` 沒有套餐定義。
+
+### 功能與 API
+
+| 畫面功能 | 建議 API | 後端 | 位置 |
+|----------|----------|------|------|
+| 清單、名稱／描述／備註查詢、分頁 | `POST /plan/list` | 無 | |
+| 新增套餐 | `POST /plan/create` | 無 | |
+| 編輯套餐、狀態開關 | `POST /plan/update` | 無 | |
+| 刪除、批次刪除 | `POST /plan/delete` | 無 | |
+| 菜單權限：菜單樹 | `GET /menu/list` | 有 | `api/desc/core/menu.api:236` |
+| 菜單權限：讀取勾選、儲存 | `POST /authority/menu/plan`、`POST /authority/menu/plan/create_or_update` | 無 | |
+| 接口權限：接口清單 | `POST /api/list` | 有 | `api/desc/core/api.api:109` |
+| 接口權限：讀取勾選、儲存 | `POST /authority/api/plan`、`POST /authority/api/plan/create_or_update` | 無 | |
+
+### Request / Response
+
+| API | 畫面需要的欄位 |
+|-----|----------------|
+| `/plan/list` | `page`、`pageSize`、`name`、`description`、`remark`；回 `total`、`data`（`id`、`name`、`description`、`price`、`remark`、`status`、`createdAt`） |
+| `/plan/create` | `name`、`description`、`price`、`remark`、`status` |
+| `/plan/update` | 同上加 `id`；狀態開關只傳 `id`、`status`，其餘欄位需可省略 |
+| `/plan/delete` | `ids` |
+| 菜單權限 | 讀取 `id`，回 `menuIds`；儲存 `planId`、`menuIds` |
+| 接口權限 | 讀取 `id`，回 `path`、`method` 清單；儲存 `planId`、`data`（`path`、`method`） |
+
+### Schema 比對
+
+| 畫面欄位 | 欄位 | 必填 | 唯一 | 位置 |
+|----------|------|------|------|------|
+| 建立時間 | `created_at` | 系統產生 | 否 | `rpc/ent/schema/plan.go:32` |
+| 名稱 | `name` | 是 | 是 | `plan.go:19` |
+| 描述 | `description` | 是 | 否 | `plan.go:21` |
+| 價格 | `price`（`uint32`） | 是 | 否 | `plan.go:23` |
+| 備註 | `remark` | 否 | 否 | `plan.go:25` |
+| 狀態 | `status`（預設 1） | 否 | 否 | `plan.go:33` |
+| 菜單權限 | `plan_menus`（`plan_id`、`menu_id`） | | | `plan.go:39` |
+| 接口權限 | `plan_apis`（`plan_id`、`api_id`） | | | `plan.go:40` |
+
+清單與表單沒有缺少的欄位。
+
+### 不足事項
+
+- `price` 是無號整數；表單的數字欄可輸入小數。
+- 描述在畫面與 schema 都是必填，但範例資料「普通套餐」的描述是空的，前端編輯該筆時需先填描述才能送出。
+- `plan_apis` 存接口 id，接口權限對話框以 `path`、`method` 讀寫，後端需轉換。
+- `sys_tenants.plan_id` 外鍵的刪除行為是 `NoAction`（`rpc/ent/migrate/schema.go:310-315`），刪除仍有租戶使用的套餐會失敗；前端 mock 沒有此限制。
+- `/api/list` 的分頁與翻譯限制同「角色管理」。
