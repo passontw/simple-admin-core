@@ -15,7 +15,7 @@ const SEARCH = [{ name: 'name', label: '名稱' }];
 const FIELDS = [
     { name: 'title', label: '顯示名稱', required: true },
     { name: 'name', label: '名稱', required: true },
-    { name: 'desc', label: '描述' },
+    { name: 'desc', label: '描述', blankOnEdit: true },
     { name: 'isPublic', label: '是否公開存取', type: 'radio', options: YES_NO_OPTIONS, defaultValue: false },
     statusField
 ];

@@ -4,7 +4,7 @@ import { Box } from '@mui/material';
 import Overlay from './Overlay';
 import { designSx, inputSx, primaryButtonSx } from './designSx';
 
-/** error 為解鎖失敗訊息。不提供 onClose，只能解鎖或返回登入 */
+/** error 為解鎖失敗訊息。只能解鎖或返回登入 */
 const LockScreen = ({ container, error, onUnlock, onLogout }) => {
     const [password, setPassword] = useState('');
     const id = useId();

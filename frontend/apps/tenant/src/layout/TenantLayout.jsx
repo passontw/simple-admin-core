@@ -9,7 +9,7 @@ const TenantLayout = () => {
     const feature = useMatches().at(-1)?.handle?.feature;
     const denied = feature && !authorizedFeatures(user).some((item) => item.key === feature);
 
-    return <MainLayout navItems={navItemsFor(user)} documentTitle={denied ? NO_ACCESS_TITLE : undefined} />;
+    return <MainLayout navItems={navItemsFor(user)} titleOverride={denied ? NO_ACCESS_TITLE : undefined} />;
 };
 
 export default TenantLayout;

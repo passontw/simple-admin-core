@@ -24,21 +24,31 @@ const apiNodes = (apis) =>
         }))
     }));
 
+const leafKeys = (node) => (node.children?.length ? node.children.flatMap(leafKeys) : [node.key]);
+
+/** 下層接口全部已授權的服務與分組 */
+const completeGroupKeys = (nodes, granted) =>
+    nodes.flatMap((node) => {
+        if (!node.children?.length) return [];
+        const complete = leafKeys(node).every((key) => granted.has(key));
+        return [...(complete ? [node.key] : []), ...completeGroupKeys(node.children, granted)];
+    });
+
 const KINDS = {
     menu: {
         title: '菜單權限',
-        // 上層菜單本身也是權限，任一下層勾選即一併授權
-        parentChecked: 'any',
         toNodes: menuNodes,
         toKeys: (value) => value,
         toValues: (keys) => keys
     },
     api: {
         title: '接口權限',
-        // 服務與分組只是歸類，全部接口勾選才顯示為勾選
-        parentChecked: 'all',
         toNodes: apiNodes,
-        toKeys: (value) => value.map(apiKey),
+        // 服務與分組只是歸類，開啟時全部接口已授權才顯示為勾選，不會儲存
+        toKeys: (value, nodes) => {
+            const keys = value.map(apiKey);
+            return [...keys, ...completeGroupKeys(nodes, new Set(keys))];
+        },
         toValues: (keys) =>
             keys
                 .filter((key) => !key.startsWith('service:') && !key.startsWith('group:'))
@@ -51,7 +61,8 @@ const KINDS = {
 
 /** 角色與套餐共用的菜單權限、接口權限對話框 */
 const PermissionDialogView = ({ owner, kind, id, rows, value, onLoad, onSave, onReset, onClose }) => {
-    const { title, parentChecked, toNodes, toKeys, toValues } = KINDS[kind];
+    const { title, toNodes, toKeys, toValues } = KINDS[kind];
+    const nodes = value === null ? [] : toNodes(rows);
 
     useEffect(() => {
         onLoad({ owner, kind, id, onError: onClose });
@@ -61,9 +72,8 @@ const PermissionDialogView = ({ owner, kind, id, rows, value, onLoad, onSave, on
     return (
         <TreeDialog
             title={title}
-            parentChecked={parentChecked}
-            nodes={value === null ? [] : toNodes(rows)}
-            value={value === null ? null : toKeys(value)}
+            nodes={nodes}
+            value={value === null ? null : toKeys(value, nodes)}
             onSubmit={(keys) => onSave({ owner, kind, id, values: toValues(keys), onSuccess: onClose })}
             onClose={onClose}
         />

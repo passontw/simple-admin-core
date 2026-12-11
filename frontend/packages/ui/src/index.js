@@ -20,5 +20,5 @@ export { default as Notification } from './components/Notification';
 export { default as AppLayout } from './layout/AppLayout';
 export { default as AuthLayout } from './layout/AuthLayout';
 export { accentLinkSx, buttonSx, designSx, panelSx, primaryButtonSx } from './layout/designSx';
-export { formatDateTime, timestampToDateInput, dateInputToTimestamp } from './utils/format';
+export { formatDateTime, dateInputToTimestamp } from './utils/format';
 export { buildTree } from './utils/tree';

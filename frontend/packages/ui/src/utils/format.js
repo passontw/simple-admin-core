@@ -11,6 +11,9 @@ export const formatDateTime = (timestamp) => {
     return `${toDateParts(timestamp)} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 };
 
-export const timestampToDateInput = (timestamp) => (timestamp ? toDateParts(timestamp) : '');
-
-export const dateInputToTimestamp = (value) => (value ? new Date(`${value}T00:00:00`).getTime() : null);
+/** 日期欄位轉時間戳。與 previous 同一天時沿用原值，保留時分秒 */
+export const dateInputToTimestamp = (value, previous) => {
+    if (!value) return null;
+    if (previous && toDateParts(previous) === value) return previous;
+    return new Date(`${value}T00:00:00`).getTime();
+};

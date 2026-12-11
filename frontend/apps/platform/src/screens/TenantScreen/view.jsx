@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { CrudView, dateInputToTimestamp, ReauthorizeIcon, TenantLoginIcon, timestampToDateInput } from '@sa/ui';
+import { CrudView, dateInputToTimestamp, ReauthorizeIcon, TenantLoginIcon } from '@sa/ui';
 import { statusField, toOptions } from '@sa/features';
 
 const COLUMNS = [
@@ -37,11 +37,11 @@ const TenantView = ({
     const fields = [
         { name: 'name', label: '租戶名稱', required: true },
         { name: 'contactName', label: '聯絡人名稱', required: true },
-        { name: 'contactMobile', label: '聯絡人手機號', type: 'tel', required: true },
-        { name: 'remark', label: '備註' },
-        { name: 'email', label: '信箱', type: 'email' },
-        { name: 'planId', label: '套餐', type: 'select', required: true, options: planOptions },
-        { name: 'expiredAt', label: '到期時間', type: 'date', required: true },
+        { name: 'contactMobile', label: '聯絡人手機號', type: 'tel', required: true, blankOnEdit: true },
+        { name: 'remark', label: '備註', blankOnEdit: true },
+        { name: 'email', label: '信箱', type: 'email', blankOnEdit: true },
+        { name: 'planId', label: '套餐', type: 'select', required: true, options: planOptions, blankOnEdit: true },
+        { name: 'expiredAt', label: '到期時間', type: 'date', required: true, blankOnEdit: true },
         statusField
     ];
     const actions = [
@@ -79,8 +79,7 @@ const TenantView = ({
             searchFields={searchFields}
             fields={fields}
             actions={actions}
-            toForm={(row) => ({ ...row, expiredAt: timestampToDateInput(row.expiredAt) })}
-            fromForm={(values) => ({ ...values, expiredAt: dateInputToTimestamp(values.expiredAt) })}
+            fromForm={(values, row) => ({ ...values, expiredAt: dateInputToTimestamp(values.expiredAt, row?.expiredAt) })}
         />
     );
 };

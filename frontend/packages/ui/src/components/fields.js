@@ -1,21 +1,26 @@
 import * as Yup from 'yup';
 
 /**
- * 欄位定義：{ name, label, type, required, options, multiple, schema }
+ * 欄位定義：{ name, label, type, required, options, defaultValue, blankOnEdit, schema }
+ * blankOnEdit: 編輯時不帶入既有值（比照設計稿）
  * type: text | number | tel | email | password | url | date | select | radio | image
  */
-const EMPTY_BY_TYPE = { image: '', radio: '' };
+const initialValue = (field, row) => {
+    if (row && field.blankOnEdit) return '';
+    return row?.[field.name] ?? field.defaultValue ?? '';
+};
 
-export const emptyValue = (field) => (field.multiple ? [] : (EMPTY_BY_TYPE[field.type] ?? ''));
+/** row 為編輯中的資料；新增時不傳 */
+export const toFormValues = (fields, row) => Object.fromEntries(fields.map((field) => [field.name, initialValue(field, row)]));
 
-export const toFormValues = (fields, row = {}) =>
-    Object.fromEntries(fields.map((field) => [field.name, row[field.name] ?? field.defaultValue ?? emptyValue(field)]));
+/** 編輯送出時略過開啟時空白且未填寫的欄位，避免覆蓋既有資料 */
+export const omitUntouchedBlanks = (values, initialValues, formValues) =>
+    Object.fromEntries(Object.entries(values).filter(([name]) => !(initialValues[name] === '' && formValues[name] === '')));
 
 // yup 的 url() 不接受 localhost，改以 URL 解析判斷
 const isHttpUrl = (value) => !value || (URL.canParse(value) && /^https?:$/.test(new URL(value).protocol));
 
 const baseSchema = (field) => {
-    if (field.multiple) return Yup.array();
     switch (field.type) {
         case 'number':
             return Yup.number()
@@ -36,14 +41,15 @@ const baseSchema = (field) => {
     }
 };
 
-const fieldSchema = (field) => {
+/** 單選控制項無法呈現多個既有值：留空代表保留原值，因此不要求重選 */
+const keepsExistingValues = (field, row) => field.blankOnEdit && Array.isArray(row?.[field.name]) && row[field.name].length > 1;
+
+const fieldSchema = (field, row) => {
     const schema = field.schema ?? baseSchema(field);
-    if (!field.required) return schema;
-    const message = `${field.label}為必填`;
-    return field.multiple ? schema.min(1, message) : schema.required(message);
+    return field.required && !keepsExistingValues(field, row) ? schema.required(`${field.label}為必填`) : schema;
 };
 
-export const buildSchema = (fields) => Yup.object(Object.fromEntries(fields.map((field) => [field.name, fieldSchema(field)])));
+export const buildSchema = (fields, row) => Yup.object(Object.fromEntries(fields.map((field) => [field.name, fieldSchema(field, row)])));
 
 /** 送出前將數字欄位由字串轉回數字 */
 export const castValues = (fields, values) =>

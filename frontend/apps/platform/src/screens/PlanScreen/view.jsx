@@ -18,9 +18,9 @@ const SEARCH = [
 
 const FIELDS = [
     { name: 'name', label: '名稱', required: true },
-    { name: 'description', label: '描述', required: true },
+    { name: 'description', label: '描述', required: true, blankOnEdit: true },
     { name: 'price', label: '價格', type: 'number', required: true },
-    { name: 'remark', label: '備註' },
+    { name: 'remark', label: '備註', blankOnEdit: true },
     statusField
 ];
 

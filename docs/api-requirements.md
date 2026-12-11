@@ -138,6 +138,8 @@
 
 欄位長度與格式限制、排序方向、大小寫比對、`trans` 顯示等前端配合事項見各節「不足事項」。
 
+比照設計稿，編輯對話框與個人資訊的部分欄位開啟時為空白；空白且未填寫的欄位不放進更新請求，更新端點需支援省略欄位。
+
 | 類別 | 項目 | 頁面 |
 |------|------|------|
 | 安全性 | 依帳號查詢使用者不帶租戶條件 | 共通 |
@@ -182,6 +184,7 @@
 | 其他 | `ApiAuthorityInfo` 的驗證標籤寫成 `validate="..."` | 角色管理 |
 | 其他 | `group` 只有 `pageSize` 大於 1000 時回傳翻譯值 | 角色管理、接口管理 |
 | 其他 | 部門新增與編輯未帶 `parentId` 時解參考空指標 | 部門管理 |
+| 其他 | 菜單更新未帶 `parentId` 時解參考空指標 | 菜單管理 |
 | 其他 | 部門清單未依 `sort` 排序 | 部門管理 |
 | 其他 | 職位清單未依 `sort` 排序 | 職位管理 |
 | 其他 | 接口 `path`、`description`、`group` 於 `.api` 選填但資料庫必填 | 接口管理 |
@@ -384,6 +387,7 @@ platform 的菜單管理頁。
 - 根菜單的 `parentId` 在後端是 `1000000`（`rpc/internal/logic/menu/create_menu_logic.go:49`、`update_menu_logic.go:35`），前端 mock 使用 `0`，串接時需轉換。
 - `title` 儲存的是多語言鍵（如 `route.dashboard`），翻譯後的名稱在 `trans`；清單與上級菜單選項需顯示 `trans`。
 - `name`、`component`、`path` 三者與既有菜單相同時，新增會回成功但不建立資料（`rpc/internal/logic/menu/create_menu_logic.go:36-45`）。
+- 編輯表單的上級菜單欄開啟時為空白，未重新選擇就不傳 `parentId`；`update_menu_logic.go:35` 直接取 `*in.ParentId`，未帶會解參考空指標，串接時需一併帶原值。
 - `menuType` 為 `0`（目錄）時，新增會把 `component` 改為 `LAYOUT` 並清空 `redirect`、`frameSrc`（`api/internal/logic/menu/create_menu_logic.go:30-34`）。
 - 仍有子菜單時刪除會回 `menu.deleteChildrenDesc`（`rpc/internal/logic/menu/delete_menu_logic.go:34-43`）。
 
@@ -460,7 +464,8 @@ platform 與 tenant 的用戶管理頁。
 - 沒有頭像上傳端點。前端以 data URL 帶入 `avatar`，後端限制 300 字元（`api/desc/core/user.api:35-36`）。
 - 新增用戶不寫入 `status`（`rpc/internal/logic/user/create_user_logic.go:57-70`），表單選「停用」不會生效。
 - 只要 `password` 欄位有傳值就會改密碼（`rpc/internal/logic/user/update_user_logic.go:54-56`）；密碼留空時串接端不可傳該欄位。
-- 更新時只要帶了 `password`、`roleIds`、`positionId` 或非啟用的 `status` 就會封鎖該用戶全部令牌（`rpc/internal/logic/user/update_user_logic.go:76-81`）；前端表單每次都會帶 `roleIds` 與 `positionId`。
+- 更新時只要帶了 `password`、`roleIds`、`positionId` 或非啟用的 `status` 就會封鎖該用戶全部令牌（`rpc/internal/logic/user/update_user_logic.go:76-81`）；前端編輯時角色與職位欄開啟時為空白，只有重新選擇才傳 `roleIds`、`positionId`。角色與職位是單選，重新選擇會以一筆取代原有的全部值。角色（platform 含職位）為必填，只有一個值的用戶每次編輯都會傳 `roleIds`；原有多個值的欄位可留空，留空不傳、保留原值。
+- 前端編輯時過期時間欄為空白，未填就不傳 `expiredAt`，無法清除原到期時間。
 - `expiredAt` 傳空值不會清除原到期時間（`update_user_logic.go:52` 使用 `SetNotNil`）；未設定到期時間的用戶，清單回傳的是零值時間換算的負數而非空值（`rpc/internal/logic/user/get_user_list_logic.go:94`）。
 - 新增時 `mobile`、`email` 只要有傳值就做唯一性檢查（`create_user_logic.go:35-56`）；未填時串接端不可傳空字串。
 - `nickname` 在同一租戶內不可重複（`rpc/ent/schema/user.go:71`）。
@@ -556,7 +561,8 @@ platform 的接口管理頁。
 - 查詢欄位留空時串接端不可傳該欄位；`method` 只要有值就做完全比對（`get_api_list_logic.go:44-46`）。
 - `path`、`description`、`group`、`serviceName` 查詢為區分大小寫的包含比對（`get_api_list_logic.go:36-49`）；前端 mock 不分大小寫。
 - 清單依 id 遞減排序（`rpc/ent/pagination.go:79`）；前端 mock 依 id 遞增，新增的資料排在最前。
-- 畫面的方法欄非必填；未傳 `method` 時資料庫預設 `POST`（`rpc/ent/schema/api.go`）。
+- 畫面的方法欄非必填、沒有預設值；未傳 `method` 時資料庫預設 `POST`（`rpc/ent/schema/api.go`）。前端新增時未選擇會送空字串，串接端需省略該欄位；編輯時方法欄為空白，未選擇就不傳。
+- 查詢列的方法選項只有 `GET`、`POST`（比照設計稿），無法以其他方法篩選。
 - 描述欄在後端儲存的是多語言鍵或原文，翻譯結果在 `trans`（`api/internal/logic/api/get_api_list_logic.go:65`）；清單需顯示 `trans`，查詢比對的是 `description` 原值，編輯表單需帶原值。
 - `group` 只有在 `pageSize` 大於 1000 時回傳翻譯值（`get_api_list_logic.go:51-55`）。
 - `path` 與 `method` 組合唯一（`rpc/ent/schema/api.go:47-52`）；新增重複組合會回成功但不建立也不更新資料（`create_api_logic.go:33-43`）。
@@ -623,7 +629,7 @@ platform 的鍵值管理頁（由字典管理進入）。
 - 顯示名稱、鍵、值在 `.api` 定義為選填，但新增時資料庫必填，漏傳回 400（`rpc/ent/schema/dictionary_detail.go:18-23`、`rpc/ent/dictionarydetail_create.go:202-208`）；更新時為選填。
 - 後端限制：`title` 最多 50、`key` 最多 80、`value` 最多 100、`sort` 小於 10000 的非負整數、`status` 小於 20、查詢 `key` 最多 80（`api/desc/core/dictionary_detail.api:9-51`）；畫面沒有長度限制，排序只擋負數。
 - 排序欄留空時前端送空字串，串接時需省略該欄位。
-- 新增與更新都直接取 `dictionaryId` 的值（`create_dictionary_detail_logic.go:45`、`update_dictionary_detail_logic.go:46`）；目前前端的編輯只送表單欄位與 `id`、狀態開關只送 `id`、`status`，串接時需一併帶 `dictionaryId`。
+- 新增與更新都直接取 `dictionaryId` 的值（`create_dictionary_detail_logic.go:45`、`update_dictionary_detail_logic.go:46`）；目前前端的編輯只送有值或使用者填寫的表單欄位與 `id`、狀態開關只送 `id`、`status`，串接時需一併帶 `dictionaryId`。
 - 刪除以 `ids[0]` 查所屬字典並只清除該字典的快取（`delete_dictionary_detail_logic.go:32-42`）；`ids` 為空陣列時沒有防護。
 - 同一字典內的 `key` 後端沒有唯一限制（`rpc/ent/schema/dictionary_detail.go`）；前端 mock 會阻擋重複。
 - 鍵查詢為區分大小寫的包含比對（`get_dictionary_detail_list_logic.go:38`）；清單依 `sort` 遞增排序（`get_dictionary_detail_list_logic.go:41`）；前端 mock 不依 `sort` 排序，新增的資料排在最前。
@@ -652,7 +658,7 @@ platform 的第三方登入管理頁。
 
 ### 不足事項
 
-- 清單與單筆回應包含 `clientSecret` 明文（`get_oauth_provider_list_logic.go:52`、`get_oauth_provider_by_id_logic.go:41`）；畫面清單不顯示密鑰，編輯表單目前以回傳值帶入密鑰欄。
+- 清單與單筆回應包含 `clientSecret` 明文（`get_oauth_provider_list_logic.go:52`、`get_oauth_provider_by_id_logic.go:41`）；畫面清單不顯示密鑰。編輯表單只帶入名稱與客戶端 ID，密鑰、三個網址、取得個人資訊地址與鑑權方式開啟時為空白且必填，每次編輯都需重新填寫；權限範圍空白時不傳。
 - 所有欄位在 `.api` 定義為選填；新增時資料庫必填 `name`、`clientId`、`clientSecret`、`redirectUrl`、`scopes`、`authUrl`、`tokenUrl`、`authStyle`、`infoUrl`，漏傳回 400（`rpc/ent/schema/oauth_provider.go:18-36`、`rpc/ent/oauthprovider_create.go:157` 起）。`scopes` 畫面非必填，串接時需傳空字串，不可省略。
 - 更新時直接取 `id` 與 `name` 的值（`update_oauth_provider_logic.go:30`、`:45`）；未帶 `id` 或 `name` 時會解參考空指標。
 - 後端限制：`name` 最多 30、`clientId` 最多 80、`clientSecret` 最多 100、`redirectUrl`、`authUrl`、`tokenUrl`、`infoUrl` 最多 300、`scopes` 最多 100、`authStyle` 小於 20、查詢 `name` 最多 30（`api/desc/core/oauth_provider.api`）；畫面沒有長度與上限限制。
@@ -705,7 +711,7 @@ platform 的租戶管理頁。後端只有 ent schema（`rpc/ent/schema/tenant.g
 |----------|----------|------|------|
 | 清單、租戶名稱／聯絡人名稱／聯絡人手機號／套餐查詢、分頁 | `POST /tenant/list` | 無 | |
 | 新增租戶 | `POST /tenant/create` | 無 | |
-| 編輯租戶、狀態開關 | `POST /tenant/update` | 無 | 編輯表單直接以清單列資料帶入 |
+| 編輯租戶、狀態開關 | `POST /tenant/update` | 無 | 編輯表單只帶入租戶名稱、聯絡人名稱與狀態 |
 | 刪除、批次刪除 | `POST /tenant/delete` | 無 | |
 | 套餐下拉選單（查詢列與表單） | `POST /plan/list` | 無 | 見「租戶套餐管理」 |
 | 重置租戶管理員權限（依目前套餐重新授權） | `POST /tenant/reauthorize/admin` | 無 | |
@@ -743,7 +749,7 @@ platform 的租戶管理頁。後端只有 ent schema（`rpc/ent/schema/tenant.g
 - schema 沒有指向租戶管理員帳號或角色的欄位；「重置租戶管理員權限」與「登入租戶後台」需要能找出該租戶的管理員。
 - 新增租戶表單沒有管理員帳號與密碼欄位。
 - schema 的字串欄位沒有長度與格式限制；手機號（8 到 18 位數字）與信箱格式只在前端檢查。
-- 畫面的到期時間只能選日期，清單顯示到秒；前端編輯時會把時分秒改為 00:00:00。
+- 畫面的到期時間只能選日期，清單顯示到秒。編輯時欄位為空白且必填；選到與原值同一天時沿用原時分秒，改選其他日期時為 00:00:00。
 - `entenum.TenantDefaultId` 為 1，既有資料表的 `tenant_id` 預設值即此值。
 
 ## 租戶套餐管理
@@ -792,7 +798,7 @@ platform 的租戶套餐管理頁。後端只有 ent schema（`rpc/ent/schema/pl
 ### 不足事項
 
 - `price` 是無號整數；表單的數字欄可輸入小數。
-- 描述在畫面與 schema 都是必填，但範例資料「普通套餐」的描述是空的，前端編輯該筆時需先填描述才能送出。
+- 描述在畫面與 schema 都是必填。編輯表單的描述欄開啟時為空白，每次編輯都需重新填寫；備註未填寫時不傳。
 - `plan_apis` 存接口 id，接口權限對話框以 `path`、`method` 讀寫，後端需轉換。
 - `sys_tenants.plan_id` 外鍵的刪除行為是 `NoAction`（`rpc/ent/migrate/schema.go:310-315`），刪除仍有租戶使用的套餐會失敗；前端 mock 沒有此限制。
 - `/api/list` 的分頁與翻譯限制同「角色管理」。
@@ -805,7 +811,7 @@ platform 與 tenant 的個人資訊頁（`/profile`），兩者欄位與功能�
 
 | 畫面功能 | API | 後端 | 位置 |
 |----------|-----|------|------|
-| 帶入個人資訊 | `GET /user/profile` | 有 | `api/desc/core/user.api:398-399`、`api/internal/logic/user/get_user_profile_logic.go:29` |
+| 讀取個人資訊（表單比照設計稿不帶入欄位值） | `GET /user/profile` | 有 | `api/desc/core/user.api:398-399`、`api/internal/logic/user/get_user_profile_logic.go:29` |
 | 個人資訊設定提交 | `POST /user/profile` | 有 | `api/desc/core/user.api:402-403`、`api/internal/logic/user/update_user_profile_logic.go:29` |
 | 提交後更新帳號選單的暱稱 | `GET /user/info` | 有 | `api/desc/core/user.api:390-391` |
 | 修改密碼 | `POST /user/change_password` | 有 | `api/desc/core/user.api:386-387`、`api/internal/logic/user/change_password_logic.go:31` |
@@ -836,6 +842,7 @@ platform 與 tenant 的個人資訊頁（`/profile`），兩者欄位與功能�
 
 ### 不足事項
 
+- 表單開啟時為空白，提交只傳有填寫的欄位；暱稱與信箱必填。
 - 沒有頭像上傳端點。前端以 data URL 帶入 `avatar`，通常超過 `.api` 的 300 字元限制。
 - 前端不檢查暱稱的字元與長度；後端只收英數（含 Unicode 文字）且最多 10 字。
 - 手機號碼前端要求 8 到 18 位數字；後端只限數字且最多 18 位。
@@ -866,4 +873,4 @@ tenant 後台開啟套餐未包含或僅平台提供的功能網址時顯示。
 
 | 後台 | 路由 | 現況 |
 |------|------|------|
-| tenant | `/role`、`/department`、`/position` | `features` 包含時沿用 platform 的頁面（`frontend/apps/tenant/src/routes/MainRoutes.jsx`）；目前 mock 只開通用戶管理，標題為功能名稱、內容顯示「目前套餐未包含此功能」。設計稿的 tenant 選單只有用戶管理 |
+| tenant | `/role`、`/department`、`/position` | `features` 包含時沿用 platform 的頁面（`frontend/apps/tenant/src/routes/MainRoutes.jsx`）；目前 mock 只開通用戶管理，未開通時標題為「未開通的功能」、內容顯示「目前套餐未包含此功能」。設計稿的 tenant 選單只有用戶管理 |

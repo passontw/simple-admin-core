@@ -23,10 +23,10 @@ const DATA_SCOPES = [
 const FIELDS = [
     { name: 'name', label: '名稱', required: true },
     { name: 'code', label: '角色代碼', required: true },
-    { name: 'remark', label: '備註' },
-    { name: 'sort', label: '排序', type: 'number', required: true },
+    { name: 'remark', label: '備註', blankOnEdit: true },
+    { name: 'sort', label: '排序', type: 'number', required: true, blankOnEdit: true },
     // 後端 RoleInfo 尚無此欄位
-    { name: 'dataScope', label: '資料權限', type: 'select', options: DATA_SCOPES },
+    { name: 'dataScope', label: '資料權限', type: 'select', options: DATA_SCOPES, blankOnEdit: true },
     statusField
 ];
 

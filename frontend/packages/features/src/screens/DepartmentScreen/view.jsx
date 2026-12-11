@@ -27,13 +27,14 @@ const DepartmentView = ({ departments, loadDepartments, ...crud }) => {
             label: '上級部門',
             type: 'select',
             required: true,
-            options: [{ value: 0, label: '一級部門' }, ...toOptions(departments.filter((item) => item.id !== row?.id))]
+            options: [{ value: 0, label: '一級部門' }, ...toOptions(departments.filter((item) => item.id !== row?.id))],
+            blankOnEdit: true
         },
         { name: 'leader', label: '部門負責人', required: true },
-        { name: 'phone', label: '電話號碼', type: 'tel' },
-        { name: 'email', label: '電子信箱', type: 'email' },
-        { name: 'sort', label: '排序', type: 'number', required: true },
-        { name: 'remark', label: '備註' },
+        { name: 'phone', label: '電話號碼', type: 'tel', blankOnEdit: true },
+        { name: 'email', label: '電子信箱', type: 'email', blankOnEdit: true },
+        { name: 'sort', label: '排序', type: 'number', required: true, blankOnEdit: true },
+        { name: 'remark', label: '備註', blankOnEdit: true },
         statusField
     ];
 

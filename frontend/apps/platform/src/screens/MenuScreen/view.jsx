@@ -38,18 +38,19 @@ const MenuView = (props) => {
                 name: 'parentId',
                 label: '上級菜單',
                 type: 'select',
-                options: [{ value: 0, label: '根菜單' }, ...toOptions(parents.map((menu) => ({ id: menu.id, name: menu.title })))]
+                options: [{ value: 0, label: '根菜單' }, ...toOptions(parents.map((menu) => ({ id: menu.id, name: menu.title })))],
+                blankOnEdit: true
             },
-            { name: 'icon', label: '圖示', required: true },
+            { name: 'icon', label: '圖示', required: true, blankOnEdit: true },
             { name: 'serviceName', label: '所屬服務', required: true },
             { name: 'path', label: '路由地址', required: true },
-            { name: 'component', label: '元件', required: true },
-            { name: 'redirect', label: '跳轉路徑' },
-            { name: 'frameSrc', label: 'iframe 地址' },
-            { name: 'realPath', label: '實際路由地址' },
-            { name: 'permission', label: '權限標識' },
-            { name: 'sort', label: '排序', type: 'number' },
-            { name: 'dynamicLevel', label: '動態路由可開啟頁數', type: 'number' },
+            { name: 'component', label: '元件', required: true, blankOnEdit: true },
+            { name: 'redirect', label: '跳轉路徑', blankOnEdit: true },
+            { name: 'frameSrc', label: 'iframe 地址', blankOnEdit: true },
+            { name: 'realPath', label: '實際路由地址', blankOnEdit: true },
+            { name: 'permission', label: '權限標識', blankOnEdit: true },
+            { name: 'sort', label: '排序', type: 'number', blankOnEdit: true },
+            { name: 'dynamicLevel', label: '動態路由可開啟頁數', type: 'number', blankOnEdit: true },
             flag('disabled', '停用'),
             flag('hideMenu', '隱藏菜單'),
             flag('hideBreadcrumb', '隱藏麵包屑'),
@@ -61,7 +62,7 @@ const MenuView = (props) => {
         ];
     };
 
-    // 新增時未選擇上級菜單即為根菜單
+    // 新增時未選擇上級菜單即為根菜單；編輯時未選擇則不送出
     return (
         <CrudView
             tree

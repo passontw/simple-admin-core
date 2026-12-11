@@ -19,10 +19,9 @@ const FunctionSearch = ({ container, items, onClose }) => {
     };
 
     return (
+        // 點遮罩與 Esc 不關閉（比照設計稿）
         <Overlay
             container={container}
-            onClose={onClose}
-            onClick={(event) => event.target === event.currentTarget && onClose()}
             sx={[
                 designSx,
                 {

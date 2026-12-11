@@ -11,14 +11,18 @@ const COLUMNS = [
     { key: 'createdAt', label: '建立時間', type: 'datetime' }
 ];
 
-const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].map((method) => ({ value: method, label: method }));
+const toMethodOptions = (methods) => methods.map((method) => ({ value: method, label: method }));
+
+// 查詢列與表單的方法選項不同（比照設計稿）
+const SEARCH_METHODS = toMethodOptions(['GET', 'POST']);
+const METHODS = toMethodOptions(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']);
 
 const SEARCH = [
     { name: 'path', label: '路徑' },
     { name: 'serviceName', label: '所屬服務' },
     { name: 'group', label: '分組' },
     { name: 'description', label: '描述' },
-    { name: 'method', label: '方法', type: 'select', options: METHODS }
+    { name: 'method', label: '方法', type: 'select', options: SEARCH_METHODS }
 ];
 
 const FIELDS = [
@@ -26,7 +30,7 @@ const FIELDS = [
     { name: 'serviceName', label: '所屬服務', required: true },
     { name: 'group', label: '分組', required: true },
     { name: 'description', label: '描述', required: true },
-    { name: 'method', label: '方法', type: 'select', options: METHODS, defaultValue: 'POST' },
+    { name: 'method', label: '方法', type: 'select', options: METHODS, blankOnEdit: true },
     { name: 'isRequired', label: '必須', type: 'radio', options: YES_NO_OPTIONS, defaultValue: false }
 ];
 

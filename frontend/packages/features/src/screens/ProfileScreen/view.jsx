@@ -5,10 +5,10 @@ import * as Yup from 'yup';
 import { buildSchema, ConfirmDialog, designSx, DialogButton, DialogFooter, FieldGrid, panelSx, toFormValues } from '@sa/ui';
 
 const PROFILE_FIELDS = [
-    { name: 'avatar', label: '頭像', type: 'image' },
-    { name: 'nickname', label: '暱稱', required: true },
-    { name: 'mobile', label: '手機號碼', type: 'tel' },
-    { name: 'email', label: '信箱', type: 'email', required: true }
+    { name: 'avatar', label: '頭像', type: 'image', blankOnEdit: true },
+    { name: 'nickname', label: '暱稱', required: true, blankOnEdit: true },
+    { name: 'mobile', label: '手機號碼', type: 'tel', blankOnEdit: true },
+    { name: 'email', label: '信箱', type: 'email', required: true, blankOnEdit: true }
 ];
 
 const PASSWORD_FIELDS = [
@@ -41,10 +41,17 @@ const FormCard = ({ title, fields, values, onSubmit }) => (
     </Formik>
 );
 
+// 表單初始值皆為空白，未填的欄位不送出，避免覆蓋既有資料
+const omitBlanks = (values) => Object.fromEntries(Object.entries(values).filter(([, value]) => value !== ''));
+
 const submitWith =
     (action, onSuccess) =>
     (values, helpers) =>
-        action({ values, onSuccess: () => onSuccess(values, helpers), onError: () => helpers.setSubmitting(false) });
+        action({
+            values: omitBlanks(values),
+            onSuccess: () => onSuccess(helpers),
+            onError: () => helpers.setSubmitting(false)
+        });
 
 const ProfileView = ({ profile, onLoad, onReset, onUpdate, onChangePassword, onCopyToken }) => {
     const [copying, setCopying] = useState(false);
@@ -63,13 +70,13 @@ const ProfileView = ({ profile, onLoad, onReset, onUpdate, onChangePassword, onC
                 title="個人資訊設定"
                 fields={PROFILE_FIELDS}
                 values={profile}
-                onSubmit={submitWith(onUpdate, (values, { resetForm }) => resetForm({ values }))}
+                onSubmit={submitWith(onUpdate, ({ setSubmitting }) => setSubmitting(false))}
             />
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
                 <FormCard
                     title="修改密碼"
                     fields={PASSWORD_FIELDS}
-                    onSubmit={submitWith(onChangePassword, (_values, { resetForm }) => resetForm())}
+                    onSubmit={submitWith(onChangePassword, ({ resetForm }) => resetForm())}
                 />
                 <Box component="section" sx={[...cardSx, { display: 'block' }]}>
                     <CardTitle sx={{ mb: '12px' }}>其他功能</CardTitle>

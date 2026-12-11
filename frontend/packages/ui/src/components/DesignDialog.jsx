@@ -22,10 +22,9 @@ const DesignDialog = ({ title, width = 400, onClose, children }) => {
     const container = useContext(LayoutRootContext);
 
     return (
+        // 只能由對話框內的按鈕關閉，點遮罩與 Esc 不關閉（比照設計稿）
         <Overlay
             container={container}
-            onClose={onClose}
-            onClick={(event) => event.target === event.currentTarget && onClose()}
             sx={[
                 designSx,
                 {

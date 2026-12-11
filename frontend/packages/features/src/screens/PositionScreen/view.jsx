@@ -21,7 +21,7 @@ const FIELDS = [
     { name: 'name', label: '名稱', required: true },
     { name: 'code', label: '職位代碼', required: true },
     { name: 'remark', label: '備註', required: true },
-    { name: 'sort', label: '排序', type: 'number', required: true },
+    { name: 'sort', label: '排序', type: 'number', required: true, blankOnEdit: true },
     statusField
 ];
 

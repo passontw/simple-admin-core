@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Box } from '@mui/material';
-import { buildTree, buttonSx, CrudView, dateInputToTimestamp, designSx, LogoutIcon, timestampToDateInput } from '@sa/ui';
+import { buildTree, buttonSx, CrudView, dateInputToTimestamp, designSx, LogoutIcon } from '@sa/ui';
 
 import { statusField, toOptions } from '../../utils/options';
 
@@ -20,6 +20,9 @@ const COLUMNS = [
     { key: 'status', label: '狀態', type: 'status' },
     { key: 'createdAt', label: '建立時間', type: 'datetime' }
 ];
+
+/** 單選控制項對應多值欄位 */
+const toList = (value) => (value === '' ? [] : [value]);
 
 const departmentButtonSx = (active, level) => [
     buttonSx,
@@ -44,14 +47,13 @@ const DepartmentItems = ({ nodes, selected, onSelect, level = 0 }) =>
         </Fragment>
     ));
 
-/** 部門篩選。「全部」只在已篩選時顯示（設計稿沒有定義已篩選的狀態） */
+/** 部門篩選。再次點選已選取的部門即取消篩選 */
 const DepartmentFilter = ({ departments, selected, onSelect }) => (
     <Box component="section" sx={[designSx, departmentPanelSx]}>
         <Box component="h2" sx={{ m: '0 0 8px', fontSize: 15, fontWeight: 700 }}>
             所屬部門
         </Box>
         <DepartmentItems nodes={buildTree(departments)} selected={selected} onSelect={onSelect} />
-        {selected !== null && <DepartmentButton onClick={() => onSelect(null)}>全部</DepartmentButton>}
     </Box>
 );
 
@@ -86,18 +88,18 @@ const UserView = ({
         { name: 'description', label: '用戶描述' }
     ];
     const fields = [
-        { name: 'avatar', label: '頭像', type: 'image' },
+        { name: 'avatar', label: '頭像', type: 'image', blankOnEdit: true },
         { name: 'username', label: '用戶名', required: true },
         { name: 'nickname', label: '暱稱', required: true },
-        { name: 'description', label: '用戶描述' },
+        { name: 'description', label: '用戶描述', blankOnEdit: true },
         { name: 'homePath', label: '用戶首頁' },
-        { name: 'mobile', label: '手機號碼', type: 'tel' },
+        { name: 'mobile', label: '手機號碼', type: 'tel', blankOnEdit: true },
         { name: 'email', label: '信箱', type: 'email' },
         { name: 'password', label: '密碼', type: 'password' },
-        { name: 'roleIds', label: '角色', type: 'select', multiple: true, required: true, options: roleOptions },
-        { name: 'departmentId', label: '所屬部門', type: 'select', required: true, options: toOptions(departments) },
-        { name: 'positionId', label: '職位', type: 'select', multiple: true, required: requirePosition, options: toOptions(positions) },
-        { name: 'expiredAt', label: '過期時間', type: 'date' },
+        { name: 'roleIds', label: '角色', type: 'select', required: true, options: roleOptions, blankOnEdit: true },
+        { name: 'departmentId', label: '所屬部門', type: 'select', required: true, options: toOptions(departments), blankOnEdit: true },
+        { name: 'positionId', label: '職位', type: 'select', required: requirePosition, options: toOptions(positions), blankOnEdit: true },
+        { name: 'expiredAt', label: '過期時間', type: 'date', blankOnEdit: true },
         { ...statusField, required: true }
     ];
 
@@ -110,8 +112,12 @@ const UserView = ({
             fields={fields}
             params={params}
             formHint={formHint}
-            toForm={(row) => ({ ...row, password: '', expiredAt: timestampToDateInput(row.expiredAt) })}
-            fromForm={(values) => ({ ...values, expiredAt: dateInputToTimestamp(values.expiredAt) })}
+            fromForm={(values, row) => ({
+                ...values,
+                roleIds: toList(values.roleIds),
+                positionId: toList(values.positionId),
+                expiredAt: dateInputToTimestamp(values.expiredAt, row?.expiredAt)
+            })}
             actions={[
                 {
                     label: '強制登出',

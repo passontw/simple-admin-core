@@ -1,7 +1,6 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useRef } from 'react';
 import { useFormikContext } from 'formik';
-import { Avatar, Box, IconButton, MenuItem, Select } from '@mui/material';
-import { IconEye, IconEyeOff } from '@tabler/icons-react';
+import { Avatar, Box } from '@mui/material';
 
 import { buttonSx, designSx, inputSx } from '../layout/designSx';
 
@@ -76,43 +75,8 @@ const RadioField = ({ field, value, error, onChange }) => (
     </Box>
 );
 
-/** 設計稿沒有多選樣式，沿用 MUI 的多選行為；收合時的外觀比照設計稿的下拉選單 */
-const MultipleSelect = ({ field, id, value, onChange, onBlur }) => (
-    <Select
-        multiple
-        name={field.name}
-        labelId={`${id}-label`}
-        value={value}
-        onChange={onChange}
-        onBlur={onBlur}
-        displayEmpty
-        renderValue={(selected) =>
-            field.options
-                .filter((option) => selected.includes(option.value))
-                .map((option) => option.label)
-                .join(', ') || '請選擇'
-        }
-        sx={{
-            height: 42,
-            borderRadius: '8px',
-            fontSize: 14,
-            bgcolor: 'var(--ui-card)',
-            color: 'var(--ui-text)',
-            '& .MuiSelect-select': { pl: '12px', fontWeight: 400, lineHeight: 'normal', bgcolor: 'transparent' },
-            '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--ui-field)', borderRadius: '8px' }
-        }}
-    >
-        {field.options.map((option) => (
-            <MenuItem key={option.value} value={option.value}>
-                {option.label}
-            </MenuItem>
-        ))}
-    </Select>
-);
-
 export const FormField = ({ field }) => {
     const id = useId();
-    const [showPassword, setShowPassword] = useState(false);
     const { values, errors, touched, handleChange, handleBlur, setFieldValue } = useFormikContext();
     const value = values[field.name];
     const error = touched[field.name] ? errors[field.name] : undefined;
@@ -125,7 +89,6 @@ export const FormField = ({ field }) => {
         return <RadioField field={field} value={value} error={error} onChange={(next) => setFieldValue(field.name, next)} />;
     }
 
-    const isPassword = field.type === 'password';
     const common = {
         id,
         name: field.name,
@@ -137,9 +100,7 @@ export const FormField = ({ field }) => {
     const invalidSx = error ? { borderColor: '#c62828' } : {};
 
     let control;
-    if (field.multiple) {
-        control = <MultipleSelect field={field} id={id} value={value} onChange={handleChange} onBlur={handleBlur} />;
-    } else if (field.type === 'select') {
+    if (field.type === 'select') {
         const hasEmptyOption = field.options.some((option) => option.value === '');
         control = (
             <Box
@@ -163,34 +124,20 @@ export const FormField = ({ field }) => {
             <Box
                 component="input"
                 {...common}
-                type={isPassword && showPassword ? 'text' : (field.type ?? 'text')}
+                type={field.type ?? 'text'}
                 placeholder="請輸入"
                 onChange={handleChange}
-                sx={[...controlSx, invalidSx, isPassword && { pr: '44px' }]}
+                sx={[...controlSx, invalidSx]}
             />
         );
     }
 
     return (
         <Box sx={fieldSx}>
-            <Box component="label" id={`${id}-label`} htmlFor={field.multiple ? undefined : id} sx={labelSx}>
+            <Box component="label" htmlFor={id} sx={labelSx}>
                 <Caption field={field} />
             </Box>
-            {isPassword ? (
-                <Box sx={{ position: 'relative' }}>
-                    {control}
-                    <IconButton
-                        size="small"
-                        aria-label={showPassword ? '隱藏密碼' : '顯示密碼'}
-                        onClick={() => setShowPassword(!showPassword)}
-                        sx={{ position: 'absolute', right: 6, top: '50%', transform: 'translateY(-50%)' }}
-                    >
-                        {showPassword ? <IconEye size="1.1rem" /> : <IconEyeOff size="1.1rem" />}
-                    </IconButton>
-                </Box>
-            ) : (
-                control
-            )}
+            {control}
             <Message error={error} helperText={field.helperText} />
         </Box>
     );

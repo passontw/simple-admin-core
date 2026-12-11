@@ -93,7 +93,7 @@ const Pagination = ({ total, page, pageSize, onChange }) => {
  * columns: { key, label, type?: 'datetime' | 'status' | 'boolean', render?(row) }
  * labelKey: 作為列名稱的欄位，預設為第一欄
  * actions: { label, icon, onClick?(row), linkTo?(row), linkComponent?, confirm?: { title, text(row), confirmText, danger, run(row, callbacks) } }
- * toForm(row) / fromForm(values) 轉換列資料與表單值
+ * fromForm(values, row) 轉換表單值；新增時 row 為 null
  * canBatchRemove: 是否提供批次刪除；removeText: 刪除確認訊息
  * params 為固定的查詢條件（新增時一併帶入），必須是穩定的參考
  * tree: 清單只列根節點並由前端分頁，下層資料展開於清單下方
@@ -115,7 +115,6 @@ const CrudView = ({
     params = NO_PARAMS,
     actions = [],
     formHint,
-    toForm = (row) => row,
     fromForm = (values) => values,
     canCreate = true,
     canEdit = true,
@@ -174,9 +173,8 @@ const CrudView = ({
         });
     };
 
-    const submit = (formValues, { onError }) => {
+    const submit = (values, { onError }) => {
         const { row } = dialog;
-        const values = fromForm(formValues);
         const callbacks = { onSuccess: closeDialog, onError };
         if (row) onUpdate({ values: { ...values, [idKey]: row[idKey] }, ...callbacks });
         else onCreate({ values: { ...params, ...values }, ...callbacks });
@@ -221,7 +219,8 @@ const CrudView = ({
                             onChange={() =>
                                 onUpdate({
                                     values: { [idKey]: row[idKey], [column.key]: enabled ? STATUS_DISABLED : STATUS_NORMAL },
-                                    message: '狀態已更新'
+                                    // 切換成功不提示（比照設計稿）
+                                    message: null
                                 })
                             }
                         />
@@ -321,7 +320,8 @@ const CrudView = ({
                 <FormDialog
                     title={`${dialog.row ? '編輯' : '新增'}${noun}`}
                     fields={typeof fields === 'function' ? fields(dialog.row) : fields}
-                    row={dialog.row ? toForm(dialog.row) : undefined}
+                    row={dialog.row}
+                    fromForm={fromForm}
                     hint={formHint}
                     onSubmit={submit}
                     onClose={closeDialog}
