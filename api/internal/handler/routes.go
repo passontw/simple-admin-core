@@ -414,8 +414,8 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
-					Path:    "/email/send",
-					Handler: messagesender.SendEmailHandler(serverCtx),
+					Path:    "/sms/send",
+					Handler: messagesender.SendSmsHandler(serverCtx),
 				},
 			}...,
 		),
@@ -428,8 +428,8 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
-					Path:    "/sms/send",
-					Handler: messagesender.SendSmsHandler(serverCtx),
+					Path:    "/email/send",
+					Handler: messagesender.SendEmailHandler(serverCtx),
 				},
 			}...,
 		),
@@ -557,8 +557,8 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		[]rest.Route{
 			{
 				Method:  http.MethodGet,
-				Path:    "/dict/public/:name",
-				Handler: publicapi.GetPublicDictionaryDetailByDictionaryNameHandler(serverCtx),
+				Path:    "/configuration/system/list",
+				Handler: publicapi.GetPublicSystemConfigurationListHandler(serverCtx),
 			},
 		},
 	)
@@ -567,8 +567,8 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		[]rest.Route{
 			{
 				Method:  http.MethodGet,
-				Path:    "/configuration/system/list",
-				Handler: publicapi.GetPublicSystemConfigurationListHandler(serverCtx),
+				Path:    "/dict/public/:name",
+				Handler: publicapi.GetPublicDictionaryDetailByDictionaryNameHandler(serverCtx),
 			},
 		},
 	)
@@ -614,6 +614,16 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Method:  http.MethodPost,
 				Path:    "/user/reset_password_by_sms",
 				Handler: publicuser.ResetPasswordBySmsHandler(serverCtx),
+			},
+		},
+	)
+
+	server.AddRoutes(
+		[]rest.Route{
+			{
+				Method:  http.MethodGet,
+				Path:    "/version",
+				Handler: publicuser.GetVersionHandler(serverCtx),
 			},
 		},
 	)

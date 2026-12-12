@@ -970,3 +970,12 @@ type UserListResp struct {
 	BaseDataInfo
 	Data UserListInfo `json:"data"`
 }
+
+type VersionInfo struct {
+	Version string `json:"version"`
+}
+
+type VersionResp struct {
+	BaseDataInfo
+	Data VersionInfo `json:"data"`
+}

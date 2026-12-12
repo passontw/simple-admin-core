@@ -30,7 +30,7 @@ GOARCH=amd64
 GO ?= go
 GOFMT ?= gofmt "-s"
 GOFILES := $(shell find . -name "*.go")
-LDFLAGS := -s -w
+LDFLAGS := -s -w -X github.com/suyuan32/simple-admin-core/api/internal/config.AppVersion=$(VERSION)
 
 .PHONY: test
 test: # Run test for the project | 运行项目测试
