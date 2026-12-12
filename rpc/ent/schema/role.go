@@ -25,6 +25,8 @@ func (Role) Fields() []ent.Field {
 			Comment("Remark | 备注"),
 		field.Uint32("sort").Default(0).
 			Comment("Order number | 排序编号"),
+		field.Uint32("data_scope").Default(0).
+			Comment("Data scope | 資料權限範圍 0=全部 1=本部門 2=自定義"),
 	}
 }
 

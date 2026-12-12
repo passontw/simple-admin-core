@@ -2169,6 +2169,30 @@ func (_m *RoleCreate) SetNotNilSort(value *uint32) *RoleCreate {
 }
 
 // set field if value's pointer is not nil.
+func (_m *RoleUpdate) SetNotNilDataScope(value *uint32) *RoleUpdate {
+	if value != nil {
+		return _m.SetDataScope(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *RoleUpdateOne) SetNotNilDataScope(value *uint32) *RoleUpdateOne {
+	if value != nil {
+		return _m.SetDataScope(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *RoleCreate) SetNotNilDataScope(value *uint32) *RoleCreate {
+	if value != nil {
+		return _m.SetDataScope(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
 func (_m *TenantUpdate) SetNotNilUpdatedAt(value *time.Time) *TenantUpdate {
 	if value != nil {
 		return _m.SetUpdatedAt(*value)
@@ -2380,6 +2404,30 @@ func (_m *TenantUpdateOne) SetNotNilPlanID(value *uint64) *TenantUpdateOne {
 func (_m *TenantCreate) SetNotNilPlanID(value *uint64) *TenantCreate {
 	if value != nil {
 		return _m.SetPlanID(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdate) SetNotNilAdminRoleCode(value *string) *TenantUpdate {
+	if value != nil {
+		return _m.SetAdminRoleCode(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantUpdateOne) SetNotNilAdminRoleCode(value *string) *TenantUpdateOne {
+	if value != nil {
+		return _m.SetAdminRoleCode(*value)
+	}
+	return _m
+}
+
+// set field if value's pointer is not nil.
+func (_m *TenantCreate) SetNotNilAdminRoleCode(value *string) *TenantCreate {
+	if value != nil {
+		return _m.SetAdminRoleCode(*value)
 	}
 	return _m
 }

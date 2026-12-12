@@ -34,6 +34,8 @@ const (
 	FieldExpiredAt = "expired_at"
 	// FieldPlanID holds the string denoting the plan_id field in the database.
 	FieldPlanID = "plan_id"
+	// FieldAdminRoleCode holds the string denoting the admin_role_code field in the database.
+	FieldAdminRoleCode = "admin_role_code"
 	// EdgePlan holds the string denoting the plan edge name in mutations.
 	EdgePlan = "plan"
 	// Table holds the table name of the tenant in the database.
@@ -60,6 +62,7 @@ var Columns = []string{
 	FieldRemark,
 	FieldExpiredAt,
 	FieldPlanID,
+	FieldAdminRoleCode,
 }
 
 // ValidColumn reports if the column name is valid (part of the table columns).
@@ -139,6 +142,11 @@ func ByExpiredAt(opts ...sql.OrderTermOption) OrderOption {
 // ByPlanID orders the results by the plan_id field.
 func ByPlanID(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldPlanID, opts...).ToFunc()
+}
+
+// ByAdminRoleCode orders the results by the admin_role_code field.
+func ByAdminRoleCode(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldAdminRoleCode, opts...).ToFunc()
 }
 
 // ByPlanField orders the results by plan field.

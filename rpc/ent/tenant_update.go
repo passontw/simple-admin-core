@@ -173,6 +173,26 @@ func (_u *TenantUpdate) SetNillablePlanID(v *uint64) *TenantUpdate {
 	return _u
 }
 
+// SetAdminRoleCode sets the "admin_role_code" field.
+func (_u *TenantUpdate) SetAdminRoleCode(v string) *TenantUpdate {
+	_u.mutation.SetAdminRoleCode(v)
+	return _u
+}
+
+// SetNillableAdminRoleCode sets the "admin_role_code" field if the given value is not nil.
+func (_u *TenantUpdate) SetNillableAdminRoleCode(v *string) *TenantUpdate {
+	if v != nil {
+		_u.SetAdminRoleCode(*v)
+	}
+	return _u
+}
+
+// ClearAdminRoleCode clears the value of the "admin_role_code" field.
+func (_u *TenantUpdate) ClearAdminRoleCode() *TenantUpdate {
+	_u.mutation.ClearAdminRoleCode()
+	return _u
+}
+
 // SetPlan sets the "plan" edge to the Plan entity.
 func (_u *TenantUpdate) SetPlan(v *Plan) *TenantUpdate {
 	return _u.SetPlanID(v.ID)
@@ -286,6 +306,12 @@ func (_u *TenantUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.ExpiredAt(); ok {
 		_spec.SetField(tenant.FieldExpiredAt, field.TypeTime, value)
+	}
+	if value, ok := _u.mutation.AdminRoleCode(); ok {
+		_spec.SetField(tenant.FieldAdminRoleCode, field.TypeString, value)
+	}
+	if _u.mutation.AdminRoleCodeCleared() {
+		_spec.ClearField(tenant.FieldAdminRoleCode, field.TypeString)
 	}
 	if _u.mutation.PlanCleared() {
 		edge := &sqlgraph.EdgeSpec{
@@ -481,6 +507,26 @@ func (_u *TenantUpdateOne) SetNillablePlanID(v *uint64) *TenantUpdateOne {
 	return _u
 }
 
+// SetAdminRoleCode sets the "admin_role_code" field.
+func (_u *TenantUpdateOne) SetAdminRoleCode(v string) *TenantUpdateOne {
+	_u.mutation.SetAdminRoleCode(v)
+	return _u
+}
+
+// SetNillableAdminRoleCode sets the "admin_role_code" field if the given value is not nil.
+func (_u *TenantUpdateOne) SetNillableAdminRoleCode(v *string) *TenantUpdateOne {
+	if v != nil {
+		_u.SetAdminRoleCode(*v)
+	}
+	return _u
+}
+
+// ClearAdminRoleCode clears the value of the "admin_role_code" field.
+func (_u *TenantUpdateOne) ClearAdminRoleCode() *TenantUpdateOne {
+	_u.mutation.ClearAdminRoleCode()
+	return _u
+}
+
 // SetPlan sets the "plan" edge to the Plan entity.
 func (_u *TenantUpdateOne) SetPlan(v *Plan) *TenantUpdateOne {
 	return _u.SetPlanID(v.ID)
@@ -624,6 +670,12 @@ func (_u *TenantUpdateOne) sqlSave(ctx context.Context) (_node *Tenant, err erro
 	}
 	if value, ok := _u.mutation.ExpiredAt(); ok {
 		_spec.SetField(tenant.FieldExpiredAt, field.TypeTime, value)
+	}
+	if value, ok := _u.mutation.AdminRoleCode(); ok {
+		_spec.SetField(tenant.FieldAdminRoleCode, field.TypeString, value)
+	}
+	if _u.mutation.AdminRoleCodeCleared() {
+		_spec.ClearField(tenant.FieldAdminRoleCode, field.TypeString)
 	}
 	if _u.mutation.PlanCleared() {
 		edge := &sqlgraph.EdgeSpec{

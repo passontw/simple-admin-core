@@ -30,6 +30,8 @@ const (
 	FieldRemark = "remark"
 	// FieldSort holds the string denoting the sort field in the database.
 	FieldSort = "sort"
+	// FieldDataScope holds the string denoting the data_scope field in the database.
+	FieldDataScope = "data_scope"
 	// EdgeMenus holds the string denoting the menus edge name in mutations.
 	EdgeMenus = "menus"
 	// EdgeUsers holds the string denoting the users edge name in mutations.
@@ -59,6 +61,7 @@ var Columns = []string{
 	FieldCode,
 	FieldRemark,
 	FieldSort,
+	FieldDataScope,
 }
 
 var (
@@ -95,6 +98,8 @@ var (
 	DefaultRemark string
 	// DefaultSort holds the default value on creation for the "sort" field.
 	DefaultSort uint32
+	// DefaultDataScope holds the default value on creation for the "data_scope" field.
+	DefaultDataScope uint32
 )
 
 // OrderOption defines the ordering options for the Role queries.
@@ -143,6 +148,11 @@ func ByRemark(opts ...sql.OrderTermOption) OrderOption {
 // BySort orders the results by the sort field.
 func BySort(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldSort, opts...).ToFunc()
+}
+
+// ByDataScope orders the results by the data_scope field.
+func ByDataScope(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldDataScope, opts...).ToFunc()
 }
 
 // ByMenusCount orders the results by menus count.

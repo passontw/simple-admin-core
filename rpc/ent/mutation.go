@@ -10008,6 +10008,8 @@ type RoleMutation struct {
 	remark        *string
 	sort          *uint32
 	addsort       *int32
+	data_scope    *uint32
+	adddata_scope *int32
 	clearedFields map[string]struct{}
 	menus         map[uint64]struct{}
 	removedmenus  map[uint64]struct{}
@@ -10486,6 +10488,62 @@ func (m *RoleMutation) ResetSort() {
 	m.addsort = nil
 }
 
+// SetDataScope sets the "data_scope" field.
+func (m *RoleMutation) SetDataScope(u uint32) {
+	m.data_scope = &u
+	m.adddata_scope = nil
+}
+
+// DataScope returns the value of the "data_scope" field in the mutation.
+func (m *RoleMutation) DataScope() (r uint32, exists bool) {
+	v := m.data_scope
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldDataScope returns the old "data_scope" field's value of the Role entity.
+// If the Role object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *RoleMutation) OldDataScope(ctx context.Context) (v uint32, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldDataScope is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldDataScope requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldDataScope: %w", err)
+	}
+	return oldValue.DataScope, nil
+}
+
+// AddDataScope adds u to the "data_scope" field.
+func (m *RoleMutation) AddDataScope(u int32) {
+	if m.adddata_scope != nil {
+		*m.adddata_scope += u
+	} else {
+		m.adddata_scope = &u
+	}
+}
+
+// AddedDataScope returns the value that was added to the "data_scope" field in this mutation.
+func (m *RoleMutation) AddedDataScope() (r int32, exists bool) {
+	v := m.adddata_scope
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ResetDataScope resets all changes to the "data_scope" field.
+func (m *RoleMutation) ResetDataScope() {
+	m.data_scope = nil
+	m.adddata_scope = nil
+}
+
 // AddMenuIDs adds the "menus" edge to the Menu entity by ids.
 func (m *RoleMutation) AddMenuIDs(ids ...uint64) {
 	if m.menus == nil {
@@ -10628,7 +10686,7 @@ func (m *RoleMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *RoleMutation) Fields() []string {
-	fields := make([]string, 0, 8)
+	fields := make([]string, 0, 9)
 	if m.created_at != nil {
 		fields = append(fields, role.FieldCreatedAt)
 	}
@@ -10652,6 +10710,9 @@ func (m *RoleMutation) Fields() []string {
 	}
 	if m.sort != nil {
 		fields = append(fields, role.FieldSort)
+	}
+	if m.data_scope != nil {
+		fields = append(fields, role.FieldDataScope)
 	}
 	return fields
 }
@@ -10677,6 +10738,8 @@ func (m *RoleMutation) Field(name string) (ent.Value, bool) {
 		return m.Remark()
 	case role.FieldSort:
 		return m.Sort()
+	case role.FieldDataScope:
+		return m.DataScope()
 	}
 	return nil, false
 }
@@ -10702,6 +10765,8 @@ func (m *RoleMutation) OldField(ctx context.Context, name string) (ent.Value, er
 		return m.OldRemark(ctx)
 	case role.FieldSort:
 		return m.OldSort(ctx)
+	case role.FieldDataScope:
+		return m.OldDataScope(ctx)
 	}
 	return nil, fmt.Errorf("unknown Role field %s", name)
 }
@@ -10767,6 +10832,13 @@ func (m *RoleMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetSort(v)
 		return nil
+	case role.FieldDataScope:
+		v, ok := value.(uint32)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetDataScope(v)
+		return nil
 	}
 	return fmt.Errorf("unknown Role field %s", name)
 }
@@ -10784,6 +10856,9 @@ func (m *RoleMutation) AddedFields() []string {
 	if m.addsort != nil {
 		fields = append(fields, role.FieldSort)
 	}
+	if m.adddata_scope != nil {
+		fields = append(fields, role.FieldDataScope)
+	}
 	return fields
 }
 
@@ -10798,6 +10873,8 @@ func (m *RoleMutation) AddedField(name string) (ent.Value, bool) {
 		return m.AddedTenantID()
 	case role.FieldSort:
 		return m.AddedSort()
+	case role.FieldDataScope:
+		return m.AddedDataScope()
 	}
 	return nil, false
 }
@@ -10827,6 +10904,13 @@ func (m *RoleMutation) AddField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.AddSort(v)
+		return nil
+	case role.FieldDataScope:
+		v, ok := value.(int32)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddDataScope(v)
 		return nil
 	}
 	return fmt.Errorf("unknown Role numeric field %s", name)
@@ -10887,6 +10971,9 @@ func (m *RoleMutation) ResetField(name string) error {
 		return nil
 	case role.FieldSort:
 		m.ResetSort()
+		return nil
+	case role.FieldDataScope:
+		m.ResetDataScope()
 		return nil
 	}
 	return fmt.Errorf("unknown Role field %s", name)
@@ -11005,25 +11092,26 @@ func (m *RoleMutation) ResetEdge(name string) error {
 // TenantMutation represents an operation that mutates the Tenant nodes in the graph.
 type TenantMutation struct {
 	config
-	op             Op
-	typ            string
-	id             *uint64
-	created_at     *time.Time
-	updated_at     *time.Time
-	status         *uint8
-	addstatus      *int8
-	name           *string
-	contact_name   *string
-	contact_mobile *string
-	email          *string
-	remark         *string
-	expired_at     *time.Time
-	clearedFields  map[string]struct{}
-	plan           *uint64
-	clearedplan    bool
-	done           bool
-	oldValue       func(context.Context) (*Tenant, error)
-	predicates     []predicate.Tenant
+	op              Op
+	typ             string
+	id              *uint64
+	created_at      *time.Time
+	updated_at      *time.Time
+	status          *uint8
+	addstatus       *int8
+	name            *string
+	contact_name    *string
+	contact_mobile  *string
+	email           *string
+	remark          *string
+	expired_at      *time.Time
+	admin_role_code *string
+	clearedFields   map[string]struct{}
+	plan            *uint64
+	clearedplan     bool
+	done            bool
+	oldValue        func(context.Context) (*Tenant, error)
+	predicates      []predicate.Tenant
 }
 
 var _ ent.Mutation = (*TenantMutation)(nil)
@@ -11550,6 +11638,55 @@ func (m *TenantMutation) ResetPlanID() {
 	m.plan = nil
 }
 
+// SetAdminRoleCode sets the "admin_role_code" field.
+func (m *TenantMutation) SetAdminRoleCode(s string) {
+	m.admin_role_code = &s
+}
+
+// AdminRoleCode returns the value of the "admin_role_code" field in the mutation.
+func (m *TenantMutation) AdminRoleCode() (r string, exists bool) {
+	v := m.admin_role_code
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldAdminRoleCode returns the old "admin_role_code" field's value of the Tenant entity.
+// If the Tenant object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *TenantMutation) OldAdminRoleCode(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldAdminRoleCode is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldAdminRoleCode requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldAdminRoleCode: %w", err)
+	}
+	return oldValue.AdminRoleCode, nil
+}
+
+// ClearAdminRoleCode clears the value of the "admin_role_code" field.
+func (m *TenantMutation) ClearAdminRoleCode() {
+	m.admin_role_code = nil
+	m.clearedFields[tenant.FieldAdminRoleCode] = struct{}{}
+}
+
+// AdminRoleCodeCleared returns if the "admin_role_code" field was cleared in this mutation.
+func (m *TenantMutation) AdminRoleCodeCleared() bool {
+	_, ok := m.clearedFields[tenant.FieldAdminRoleCode]
+	return ok
+}
+
+// ResetAdminRoleCode resets all changes to the "admin_role_code" field.
+func (m *TenantMutation) ResetAdminRoleCode() {
+	m.admin_role_code = nil
+	delete(m.clearedFields, tenant.FieldAdminRoleCode)
+}
+
 // ClearPlan clears the "plan" edge to the Plan entity.
 func (m *TenantMutation) ClearPlan() {
 	m.clearedplan = true
@@ -11611,7 +11748,7 @@ func (m *TenantMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *TenantMutation) Fields() []string {
-	fields := make([]string, 0, 10)
+	fields := make([]string, 0, 11)
 	if m.created_at != nil {
 		fields = append(fields, tenant.FieldCreatedAt)
 	}
@@ -11642,6 +11779,9 @@ func (m *TenantMutation) Fields() []string {
 	if m.plan != nil {
 		fields = append(fields, tenant.FieldPlanID)
 	}
+	if m.admin_role_code != nil {
+		fields = append(fields, tenant.FieldAdminRoleCode)
+	}
 	return fields
 }
 
@@ -11670,6 +11810,8 @@ func (m *TenantMutation) Field(name string) (ent.Value, bool) {
 		return m.ExpiredAt()
 	case tenant.FieldPlanID:
 		return m.PlanID()
+	case tenant.FieldAdminRoleCode:
+		return m.AdminRoleCode()
 	}
 	return nil, false
 }
@@ -11699,6 +11841,8 @@ func (m *TenantMutation) OldField(ctx context.Context, name string) (ent.Value, 
 		return m.OldExpiredAt(ctx)
 	case tenant.FieldPlanID:
 		return m.OldPlanID(ctx)
+	case tenant.FieldAdminRoleCode:
+		return m.OldAdminRoleCode(ctx)
 	}
 	return nil, fmt.Errorf("unknown Tenant field %s", name)
 }
@@ -11778,6 +11922,13 @@ func (m *TenantMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetPlanID(v)
 		return nil
+	case tenant.FieldAdminRoleCode:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetAdminRoleCode(v)
+		return nil
 	}
 	return fmt.Errorf("unknown Tenant field %s", name)
 }
@@ -11832,6 +11983,9 @@ func (m *TenantMutation) ClearedFields() []string {
 	if m.FieldCleared(tenant.FieldRemark) {
 		fields = append(fields, tenant.FieldRemark)
 	}
+	if m.FieldCleared(tenant.FieldAdminRoleCode) {
+		fields = append(fields, tenant.FieldAdminRoleCode)
+	}
 	return fields
 }
 
@@ -11854,6 +12008,9 @@ func (m *TenantMutation) ClearField(name string) error {
 		return nil
 	case tenant.FieldRemark:
 		m.ClearRemark()
+		return nil
+	case tenant.FieldAdminRoleCode:
+		m.ClearAdminRoleCode()
 		return nil
 	}
 	return fmt.Errorf("unknown Tenant nullable field %s", name)
@@ -11892,6 +12049,9 @@ func (m *TenantMutation) ResetField(name string) error {
 		return nil
 	case tenant.FieldPlanID:
 		m.ResetPlanID()
+		return nil
+	case tenant.FieldAdminRoleCode:
+		m.ResetAdminRoleCode()
 		return nil
 	}
 	return fmt.Errorf("unknown Tenant field %s", name)

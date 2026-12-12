@@ -105,6 +105,11 @@ func PlanID(v uint64) predicate.Tenant {
 	return predicate.Tenant(sql.FieldEQ(FieldPlanID, v))
 }
 
+// AdminRoleCode applies equality check predicate on the "admin_role_code" field. It's identical to AdminRoleCodeEQ.
+func AdminRoleCode(v string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldEQ(FieldAdminRoleCode, v))
+}
+
 // CreatedAtEQ applies the EQ predicate on the "created_at" field.
 func CreatedAtEQ(v time.Time) predicate.Tenant {
 	return predicate.Tenant(sql.FieldEQ(FieldCreatedAt, v))
@@ -638,6 +643,81 @@ func PlanIDIn(vs ...uint64) predicate.Tenant {
 // PlanIDNotIn applies the NotIn predicate on the "plan_id" field.
 func PlanIDNotIn(vs ...uint64) predicate.Tenant {
 	return predicate.Tenant(sql.FieldNotIn(FieldPlanID, vs...))
+}
+
+// AdminRoleCodeEQ applies the EQ predicate on the "admin_role_code" field.
+func AdminRoleCodeEQ(v string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldEQ(FieldAdminRoleCode, v))
+}
+
+// AdminRoleCodeNEQ applies the NEQ predicate on the "admin_role_code" field.
+func AdminRoleCodeNEQ(v string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldNEQ(FieldAdminRoleCode, v))
+}
+
+// AdminRoleCodeIn applies the In predicate on the "admin_role_code" field.
+func AdminRoleCodeIn(vs ...string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldIn(FieldAdminRoleCode, vs...))
+}
+
+// AdminRoleCodeNotIn applies the NotIn predicate on the "admin_role_code" field.
+func AdminRoleCodeNotIn(vs ...string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldNotIn(FieldAdminRoleCode, vs...))
+}
+
+// AdminRoleCodeGT applies the GT predicate on the "admin_role_code" field.
+func AdminRoleCodeGT(v string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldGT(FieldAdminRoleCode, v))
+}
+
+// AdminRoleCodeGTE applies the GTE predicate on the "admin_role_code" field.
+func AdminRoleCodeGTE(v string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldGTE(FieldAdminRoleCode, v))
+}
+
+// AdminRoleCodeLT applies the LT predicate on the "admin_role_code" field.
+func AdminRoleCodeLT(v string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldLT(FieldAdminRoleCode, v))
+}
+
+// AdminRoleCodeLTE applies the LTE predicate on the "admin_role_code" field.
+func AdminRoleCodeLTE(v string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldLTE(FieldAdminRoleCode, v))
+}
+
+// AdminRoleCodeContains applies the Contains predicate on the "admin_role_code" field.
+func AdminRoleCodeContains(v string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldContains(FieldAdminRoleCode, v))
+}
+
+// AdminRoleCodeHasPrefix applies the HasPrefix predicate on the "admin_role_code" field.
+func AdminRoleCodeHasPrefix(v string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldHasPrefix(FieldAdminRoleCode, v))
+}
+
+// AdminRoleCodeHasSuffix applies the HasSuffix predicate on the "admin_role_code" field.
+func AdminRoleCodeHasSuffix(v string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldHasSuffix(FieldAdminRoleCode, v))
+}
+
+// AdminRoleCodeIsNil applies the IsNil predicate on the "admin_role_code" field.
+func AdminRoleCodeIsNil() predicate.Tenant {
+	return predicate.Tenant(sql.FieldIsNull(FieldAdminRoleCode))
+}
+
+// AdminRoleCodeNotNil applies the NotNil predicate on the "admin_role_code" field.
+func AdminRoleCodeNotNil() predicate.Tenant {
+	return predicate.Tenant(sql.FieldNotNull(FieldAdminRoleCode))
+}
+
+// AdminRoleCodeEqualFold applies the EqualFold predicate on the "admin_role_code" field.
+func AdminRoleCodeEqualFold(v string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldEqualFold(FieldAdminRoleCode, v))
+}
+
+// AdminRoleCodeContainsFold applies the ContainsFold predicate on the "admin_role_code" field.
+func AdminRoleCodeContainsFold(v string) predicate.Tenant {
+	return predicate.Tenant(sql.FieldContainsFold(FieldAdminRoleCode, v))
 }
 
 // HasPlan applies the HasEdge predicate on the "plan" edge.

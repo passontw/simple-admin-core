@@ -271,6 +271,7 @@ var (
 		{Name: "code", Type: field.TypeString, Comment: "Role code for permission control in front end | 角色码，用于前端权限控制"},
 		{Name: "remark", Type: field.TypeString, Comment: "Remark | 备注", Default: ""},
 		{Name: "sort", Type: field.TypeUint32, Comment: "Order number | 排序编号", Default: 0},
+		{Name: "data_scope", Type: field.TypeUint32, Comment: "Data scope | 資料權限範圍 0=全部 1=本部門 2=自定義", Default: 0},
 	}
 	// SysRolesTable holds the schema information for the "sys_roles" table.
 	SysRolesTable = &schema.Table{
@@ -298,6 +299,7 @@ var (
 		{Name: "email", Type: field.TypeString, Nullable: true, Comment: "Email | 電子郵件"},
 		{Name: "remark", Type: field.TypeString, Nullable: true, Comment: "Remark | 備註"},
 		{Name: "expired_at", Type: field.TypeTime, Comment: "The expired time | 到期時間", SchemaType: map[string]string{"mysql": "datetime"}},
+		{Name: "admin_role_code", Type: field.TypeString, Nullable: true, Comment: "Admin role code | 管理員角色碼"},
 		{Name: "plan_id", Type: field.TypeUint64, Comment: "Plan ID | 套餐 ID"},
 	}
 	// SysTenantsTable holds the schema information for the "sys_tenants" table.
@@ -309,7 +311,7 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "sys_tenants_sys_plans_plan",
-				Columns:    []*schema.Column{SysTenantsColumns[10]},
+				Columns:    []*schema.Column{SysTenantsColumns[11]},
 				RefColumns: []*schema.Column{SysPlansColumns[0]},
 				OnDelete:   schema.NoAction,
 			},

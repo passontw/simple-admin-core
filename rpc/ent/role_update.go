@@ -128,6 +128,27 @@ func (_u *RoleUpdate) AddSort(v int32) *RoleUpdate {
 	return _u
 }
 
+// SetDataScope sets the "data_scope" field.
+func (_u *RoleUpdate) SetDataScope(v uint32) *RoleUpdate {
+	_u.mutation.ResetDataScope()
+	_u.mutation.SetDataScope(v)
+	return _u
+}
+
+// SetNillableDataScope sets the "data_scope" field if the given value is not nil.
+func (_u *RoleUpdate) SetNillableDataScope(v *uint32) *RoleUpdate {
+	if v != nil {
+		_u.SetDataScope(*v)
+	}
+	return _u
+}
+
+// AddDataScope adds value to the "data_scope" field.
+func (_u *RoleUpdate) AddDataScope(v int32) *RoleUpdate {
+	_u.mutation.AddDataScope(v)
+	return _u
+}
+
 // AddMenuIDs adds the "menus" edge to the Menu entity by IDs.
 func (_u *RoleUpdate) AddMenuIDs(ids ...uint64) *RoleUpdate {
 	_u.mutation.AddMenuIDs(ids...)
@@ -282,6 +303,12 @@ func (_u *RoleUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.AddedSort(); ok {
 		_spec.AddField(role.FieldSort, field.TypeUint32, value)
+	}
+	if value, ok := _u.mutation.DataScope(); ok {
+		_spec.SetField(role.FieldDataScope, field.TypeUint32, value)
+	}
+	if value, ok := _u.mutation.AddedDataScope(); ok {
+		_spec.AddField(role.FieldDataScope, field.TypeUint32, value)
 	}
 	if _u.mutation.MenusCleared() {
 		edge := &sqlgraph.EdgeSpec{
@@ -491,6 +518,27 @@ func (_u *RoleUpdateOne) AddSort(v int32) *RoleUpdateOne {
 	return _u
 }
 
+// SetDataScope sets the "data_scope" field.
+func (_u *RoleUpdateOne) SetDataScope(v uint32) *RoleUpdateOne {
+	_u.mutation.ResetDataScope()
+	_u.mutation.SetDataScope(v)
+	return _u
+}
+
+// SetNillableDataScope sets the "data_scope" field if the given value is not nil.
+func (_u *RoleUpdateOne) SetNillableDataScope(v *uint32) *RoleUpdateOne {
+	if v != nil {
+		_u.SetDataScope(*v)
+	}
+	return _u
+}
+
+// AddDataScope adds value to the "data_scope" field.
+func (_u *RoleUpdateOne) AddDataScope(v int32) *RoleUpdateOne {
+	_u.mutation.AddDataScope(v)
+	return _u
+}
+
 // AddMenuIDs adds the "menus" edge to the Menu entity by IDs.
 func (_u *RoleUpdateOne) AddMenuIDs(ids ...uint64) *RoleUpdateOne {
 	_u.mutation.AddMenuIDs(ids...)
@@ -675,6 +723,12 @@ func (_u *RoleUpdateOne) sqlSave(ctx context.Context) (_node *Role, err error) {
 	}
 	if value, ok := _u.mutation.AddedSort(); ok {
 		_spec.AddField(role.FieldSort, field.TypeUint32, value)
+	}
+	if value, ok := _u.mutation.DataScope(); ok {
+		_spec.SetField(role.FieldDataScope, field.TypeUint32, value)
+	}
+	if value, ok := _u.mutation.AddedDataScope(); ok {
+		_spec.AddField(role.FieldDataScope, field.TypeUint32, value)
 	}
 	if _u.mutation.MenusCleared() {
 		edge := &sqlgraph.EdgeSpec{

@@ -33,6 +33,8 @@ type Role struct {
 	Remark string `json:"remark,omitempty"`
 	// Order number | 排序编号
 	Sort uint32 `json:"sort,omitempty"`
+	// Data scope | 資料權限範圍 0=全部 1=本部門 2=自定義
+	DataScope uint32 `json:"data_scope,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the RoleQuery when eager-loading is set.
 	Edges        RoleEdges `json:"edges"`
@@ -73,7 +75,7 @@ func (*Role) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case role.FieldID, role.FieldStatus, role.FieldTenantID, role.FieldSort:
+		case role.FieldID, role.FieldStatus, role.FieldTenantID, role.FieldSort, role.FieldDataScope:
 			values[i] = new(sql.NullInt64)
 		case role.FieldName, role.FieldCode, role.FieldRemark:
 			values[i] = new(sql.NullString)
@@ -148,6 +150,12 @@ func (_m *Role) assignValues(columns []string, values []any) error {
 			} else if value.Valid {
 				_m.Sort = uint32(value.Int64)
 			}
+		case role.FieldDataScope:
+			if value, ok := values[i].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field data_scope", values[i])
+			} else if value.Valid {
+				_m.DataScope = uint32(value.Int64)
+			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
 		}
@@ -217,6 +225,9 @@ func (_m *Role) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("sort=")
 	builder.WriteString(fmt.Sprintf("%v", _m.Sort))
+	builder.WriteString(", ")
+	builder.WriteString("data_scope=")
+	builder.WriteString(fmt.Sprintf("%v", _m.DataScope))
 	builder.WriteByte(')')
 	return builder.String()
 }

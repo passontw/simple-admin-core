@@ -34,6 +34,8 @@ func (Tenant) Fields() []ent.Field {
 			}),
 		field.Uint64("plan_id").
 			Comment("Plan ID | 套餐 ID"),
+		field.String("admin_role_code").Optional().
+			Comment("Admin role code | 管理員角色碼"),
 	}
 }
 

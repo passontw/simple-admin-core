@@ -121,6 +121,20 @@ func (_c *TenantCreate) SetPlanID(v uint64) *TenantCreate {
 	return _c
 }
 
+// SetAdminRoleCode sets the "admin_role_code" field.
+func (_c *TenantCreate) SetAdminRoleCode(v string) *TenantCreate {
+	_c.mutation.SetAdminRoleCode(v)
+	return _c
+}
+
+// SetNillableAdminRoleCode sets the "admin_role_code" field if the given value is not nil.
+func (_c *TenantCreate) SetNillableAdminRoleCode(v *string) *TenantCreate {
+	if v != nil {
+		_c.SetAdminRoleCode(*v)
+	}
+	return _c
+}
+
 // SetID sets the "id" field.
 func (_c *TenantCreate) SetID(v uint64) *TenantCreate {
 	_c.mutation.SetID(v)
@@ -274,6 +288,10 @@ func (_c *TenantCreate) createSpec() (*Tenant, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.ExpiredAt(); ok {
 		_spec.SetField(tenant.FieldExpiredAt, field.TypeTime, value)
 		_node.ExpiredAt = value
+	}
+	if value, ok := _c.mutation.AdminRoleCode(); ok {
+		_spec.SetField(tenant.FieldAdminRoleCode, field.TypeString, value)
+		_node.AdminRoleCode = value
 	}
 	if nodes := _c.mutation.PlanIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{

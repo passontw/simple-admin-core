@@ -38,6 +38,8 @@ type Tenant struct {
 	ExpiredAt time.Time `json:"expired_at,omitempty"`
 	// Plan ID | 套餐 ID
 	PlanID uint64 `json:"plan_id,omitempty"`
+	// Admin role code | 管理員角色碼
+	AdminRoleCode string `json:"admin_role_code,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the TenantQuery when eager-loading is set.
 	Edges        TenantEdges `json:"edges"`
@@ -71,7 +73,7 @@ func (*Tenant) scanValues(columns []string) ([]any, error) {
 		switch columns[i] {
 		case tenant.FieldID, tenant.FieldStatus, tenant.FieldPlanID:
 			values[i] = new(sql.NullInt64)
-		case tenant.FieldName, tenant.FieldContactName, tenant.FieldContactMobile, tenant.FieldEmail, tenant.FieldRemark:
+		case tenant.FieldName, tenant.FieldContactName, tenant.FieldContactMobile, tenant.FieldEmail, tenant.FieldRemark, tenant.FieldAdminRoleCode:
 			values[i] = new(sql.NullString)
 		case tenant.FieldCreatedAt, tenant.FieldUpdatedAt, tenant.FieldExpiredAt:
 			values[i] = new(sql.NullTime)
@@ -156,6 +158,12 @@ func (_m *Tenant) assignValues(columns []string, values []any) error {
 			} else if value.Valid {
 				_m.PlanID = uint64(value.Int64)
 			}
+		case tenant.FieldAdminRoleCode:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field admin_role_code", values[i])
+			} else if value.Valid {
+				_m.AdminRoleCode = value.String
+			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
 		}
@@ -226,6 +234,9 @@ func (_m *Tenant) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("plan_id=")
 	builder.WriteString(fmt.Sprintf("%v", _m.PlanID))
+	builder.WriteString(", ")
+	builder.WriteString("admin_role_code=")
+	builder.WriteString(_m.AdminRoleCode)
 	builder.WriteByte(')')
 	return builder.String()
 }
