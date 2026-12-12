@@ -817,6 +817,8 @@ type UUIDsReq struct {
 type UserBaseIDInfo struct {
 	UUID           *string  `json:"userId"`
 	Username       *string  `json:"username"`
+	CompanyName    string   `json:"companyName,optional"`
+	Features       []string `json:"features,optional"`
 	Nickname       *string  `json:"nickname"`
 	Avatar         *string  `json:"avatar"`
 	HomePath       *string  `json:"homePath"`

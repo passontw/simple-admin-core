@@ -33,18 +33,29 @@ func (l *GetUserInfoLogic) GetUserInfo() (resp *types.UserBaseIDInfoResp, err er
 		return nil, err
 	}
 
+	info := types.UserBaseIDInfo{
+		UUID:           user.Id,
+		Username:       user.Username,
+		Nickname:       user.Nickname,
+		Avatar:         user.Avatar,
+		HomePath:       user.HomePath,
+		Description:    user.Description,
+		DepartmentName: l.svcCtx.Trans.Trans(l.ctx, *user.DepartmentName),
+		RoleName:       TransRoleName(l.svcCtx, l.ctx, user.RoleName),
+	}
+
+	if tenantIdRaw := l.ctx.Value("tenantId"); tenantIdRaw != nil {
+		if tenantId, ok := tenantIdRaw.(*uint64); ok && tenantId != nil {
+			tenantInfo, err := l.svcCtx.CoreRpc.GetTenantById(l.ctx, &core.IDReq{Id: *tenantId})
+			if err == nil && tenantInfo.Name != nil {
+				info.CompanyName = *tenantInfo.Name
+			}
+		}
+	}
+
 	return &types.UserBaseIDInfoResp{
 		BaseDataInfo: types.BaseDataInfo{Msg: l.svcCtx.Trans.Trans(l.ctx, i18n.Success)},
-		Data: types.UserBaseIDInfo{
-			UUID:           user.Id,
-			Username:       user.Username,
-			Nickname:       user.Nickname,
-			Avatar:         user.Avatar,
-			HomePath:       user.HomePath,
-			Description:    user.Description,
-			DepartmentName: l.svcCtx.Trans.Trans(l.ctx, *user.DepartmentName),
-			RoleName:       TransRoleName(l.svcCtx, l.ctx, user.RoleName),
-		},
+		Data:         info,
 	}, nil
 }
 

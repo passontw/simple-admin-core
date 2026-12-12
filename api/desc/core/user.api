@@ -199,6 +199,12 @@ type (
         // User's name | 用户名
         Username *string `json:"username"`
 
+        // Company name of the tenant | 所屬租戶企業名稱
+        CompanyName string `json:"companyName,optional"`
+
+        // Features of the tenant plan | 租戶套餐功能列表
+        Features []string `json:"features,optional"`
+
         // User's nickname | 用户的昵称
         Nickname *string `json:"nickname"`
 
