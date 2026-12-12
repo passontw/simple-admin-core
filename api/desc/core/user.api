@@ -242,13 +242,16 @@ type (
         Password   string `json:"password" validate:"required,max=30,min=6"`
 
         // Captcha ID which store in redis | 验证码编号, 存在redis中
-        CaptchaId  string `json:"captchaId"  validate:"required,len=20"`
+        CaptchaId  string `json:"captchaId"  validate:"required_without=LockScreen,len=20,omitempty"`
 
         // The Captcha which users input | 用户输入的验证码
-        Captcha    string `json:"captcha" validate:"required,len=5"`
+        Captcha    string `json:"captcha" validate:"required_without=LockScreen,len=5,omitempty"`
 
         // Company Name for tenant login | 租戶企業名稱
         CompanyName *string `json:"companyName,optional" validate:"omitempty,max=50"`
+
+        // Lock screen unlock flag | 鎖定畫面解鎖標記，為 true 時跳過驗證碼
+        LockScreen *bool `json:"lockScreen,optional"`
     }
 
     // Log in by email request | 邮箱登录参数

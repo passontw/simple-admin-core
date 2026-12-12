@@ -346,9 +346,10 @@ type LoginInfo struct {
 type LoginReq struct {
 	Username    string  `json:"username" validate:"required,alphanum,max=20"`
 	Password    string  `json:"password" validate:"required,max=30,min=6"`
-	CaptchaId   string  `json:"captchaId"  validate:"required,len=20"`
-	Captcha     string  `json:"captcha" validate:"required,len=5"`
+	CaptchaId   string  `json:"captchaId"  validate:"required_without=LockScreen,len=20,omitempty"`
+	Captcha     string  `json:"captcha" validate:"required_without=LockScreen,len=5,omitempty"`
 	CompanyName *string `json:"companyName,optional" validate:"omitempty,max=50"`
+	LockScreen  *bool   `json:"lockScreen,optional"`
 }
 
 type LoginResp struct {

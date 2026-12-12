@@ -37,90 +37,90 @@ func NewLoginLogic(ctx context.Context, svcCtx *svc.ServiceContext) *LoginLogic 
 }
 
 func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err error) {
-	if l.svcCtx.Config.ProjectConf.LoginVerify != "captcha" && l.svcCtx.Config.ProjectConf.LoginVerify != "all" {
-		return nil, errorx.NewCodeAbortedError("login.loginTypeForbidden")
+	isLockScreen := req.LockScreen != nil && *req.LockScreen
+
+	if !isLockScreen {
+		if l.svcCtx.Config.ProjectConf.LoginVerify != "captcha" && l.svcCtx.Config.ProjectConf.LoginVerify != "all" {
+			return nil, errorx.NewCodeAbortedError("login.loginTypeForbidden")
+		}
+		if ok := l.svcCtx.Captcha.Verify(config.RedisCaptchaPrefix+req.CaptchaId, req.Captcha, true); !ok {
+			return nil, errorx.NewCodeInvalidArgumentError("login.wrongCaptcha")
+		}
 	}
 
-	if ok := l.svcCtx.Captcha.Verify(config.RedisCaptchaPrefix+req.CaptchaId, req.Captcha, true); ok {
-		usernameReq := &core.UsernameReq{Username: req.Username}
-		var tenantId *uint64
-		if req.CompanyName != nil {
-			tenantInfo, err := l.svcCtx.CoreRpc.GetTenantByName(l.ctx, &core.TenantNameReq{Name: *req.CompanyName})
-			if err != nil {
-				if e, ok := status.FromError(err); ok {
-					if e.Message() == i18n.TargetNotFound {
-						return nil, errorx.NewCodeInvalidArgumentError("login.wrongUsernameOrPassword")
-					}
-				}
-				return nil, err
-			}
-			usernameReq.TenantId = tenantInfo.Id
-			tenantId = tenantInfo.Id
-		}
-
-		user, err := l.svcCtx.CoreRpc.GetUserByUsername(l.ctx, usernameReq)
+	usernameReq := &core.UsernameReq{Username: req.Username}
+	var tenantId *uint64
+	if req.CompanyName != nil {
+		tenantInfo, err := l.svcCtx.CoreRpc.GetTenantByName(l.ctx, &core.TenantNameReq{Name: *req.CompanyName})
 		if err != nil {
 			if e, ok := status.FromError(err); ok {
 				if e.Message() == i18n.TargetNotFound {
 					return nil, errorx.NewCodeInvalidArgumentError("login.wrongUsernameOrPassword")
 				}
 			}
-
 			return nil, err
 		}
-
-		if user.Status != nil && *user.Status != uint32(common.StatusNormal) {
-			return nil, errorx.NewCodeInvalidArgumentError("login.userBanned")
-		}
-
-		if !encrypt.BcryptCheck(req.Password, *user.Password) {
-			return nil, errorx.NewCodeInvalidArgumentError("login.wrongUsernameOrPassword")
-		}
-
-		jwtOpts := []jwt.Option{
-			jwt.WithOption("userId", user.Id),
-			jwt.WithOption("roleId", strings.Join(user.RoleCodes, ",")),
-			jwt.WithOption("deptId", user.DepartmentId),
-		}
-		if tenantId != nil {
-			jwtOpts = append(jwtOpts, jwt.WithOption("tenantId", tenantId))
-		}
-		token, err := jwt.NewJwtToken(l.svcCtx.Config.Auth.AccessSecret, time.Now().Unix(),
-			l.svcCtx.Config.Auth.AccessExpire, jwtOpts...)
-		if err != nil {
-			return nil, err
-		}
-
-		// add token into database
-		expiredAt := time.Now().Add(time.Second * time.Duration(l.svcCtx.Config.Auth.AccessExpire)).UnixMilli()
-		_, err = l.svcCtx.CoreRpc.CreateToken(l.ctx, &core.TokenInfo{
-			Uuid:      user.Id,
-			Token:     pointy.GetPointer(token),
-			Source:    pointy.GetPointer("core_user"),
-			Status:    pointy.GetPointer(uint32(common.StatusNormal)),
-			Username:  user.Username,
-			ExpiredAt: pointy.GetPointer(expiredAt),
-		})
-
-		if err != nil {
-			return nil, err
-		}
-
-		err = l.svcCtx.Redis.Del(l.ctx, config.RedisCaptchaPrefix+req.CaptchaId).Err()
-		if err != nil {
-			logx.Errorw("failed to delete captcha in redis", logx.Field("detail", err))
-		}
-
-		resp = &types.LoginResp{
-			BaseDataInfo: types.BaseDataInfo{Msg: l.svcCtx.Trans.Trans(l.ctx, "login.loginSuccessTitle")},
-			Data: types.LoginInfo{
-				UserId: *user.Id,
-				Token:  token,
-				Expire: uint64(expiredAt),
-			},
-		}
-		return resp, nil
+		usernameReq.TenantId = tenantInfo.Id
+		tenantId = tenantInfo.Id
 	}
 
-	return nil, errorx.NewCodeInvalidArgumentError("login.wrongCaptcha")
+	user, err := l.svcCtx.CoreRpc.GetUserByUsername(l.ctx, usernameReq)
+	if err != nil {
+		if e, ok := status.FromError(err); ok {
+			if e.Message() == i18n.TargetNotFound {
+				return nil, errorx.NewCodeInvalidArgumentError("login.wrongUsernameOrPassword")
+			}
+		}
+		return nil, err
+	}
+
+	if user.Status != nil && *user.Status != uint32(common.StatusNormal) {
+		return nil, errorx.NewCodeInvalidArgumentError("login.userBanned")
+	}
+
+	if !encrypt.BcryptCheck(req.Password, *user.Password) {
+		return nil, errorx.NewCodeInvalidArgumentError("login.wrongUsernameOrPassword")
+	}
+
+	jwtOpts := []jwt.Option{
+		jwt.WithOption("userId", user.Id),
+		jwt.WithOption("roleId", strings.Join(user.RoleCodes, ",")),
+		jwt.WithOption("deptId", user.DepartmentId),
+	}
+	if tenantId != nil {
+		jwtOpts = append(jwtOpts, jwt.WithOption("tenantId", tenantId))
+	}
+	token, err := jwt.NewJwtToken(l.svcCtx.Config.Auth.AccessSecret, time.Now().Unix(),
+		l.svcCtx.Config.Auth.AccessExpire, jwtOpts...)
+	if err != nil {
+		return nil, err
+	}
+
+	expiredAt := time.Now().Add(time.Second * time.Duration(l.svcCtx.Config.Auth.AccessExpire)).UnixMilli()
+	_, err = l.svcCtx.CoreRpc.CreateToken(l.ctx, &core.TokenInfo{
+		Uuid:      user.Id,
+		Token:     pointy.GetPointer(token),
+		Source:    pointy.GetPointer("core_user"),
+		Status:    pointy.GetPointer(uint32(common.StatusNormal)),
+		Username:  user.Username,
+		ExpiredAt: pointy.GetPointer(expiredAt),
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	if !isLockScreen {
+		if delErr := l.svcCtx.Redis.Del(l.ctx, config.RedisCaptchaPrefix+req.CaptchaId).Err(); delErr != nil {
+			logx.Errorw("failed to delete captcha in redis", logx.Field("detail", delErr))
+		}
+	}
+
+	return &types.LoginResp{
+		BaseDataInfo: types.BaseDataInfo{Msg: l.svcCtx.Trans.Trans(l.ctx, "login.loginSuccessTitle")},
+		Data: types.LoginInfo{
+			UserId: *user.Id,
+			Token:  token,
+			Expire: uint64(expiredAt),
+		},
+	}, nil
 }
