@@ -398,6 +398,38 @@ message UserListResp {
 
 message UsernameReq {
   string username = 1;
+  optional uint64 tenant_id = 2;
+}
+
+message TenantNameReq {
+  string name = 1;
+}
+
+message TenantInfo {
+  optional uint64 id = 1;
+  optional int64 created_at = 2;
+  optional int64 updated_at = 3;
+  optional uint32 status = 4;
+  optional string name = 5;
+  optional string contact_name = 6;
+  optional string contact_mobile = 7;
+  optional string email = 8;
+  optional string remark = 9;
+  optional int64 expired_at = 10;
+  optional uint64 plan_id = 11;
+  optional string admin_role_code = 12;
+}
+
+message TenantListReq {
+  uint64 page = 1;
+  uint64 page_size = 2;
+  optional string name = 3;
+  optional uint32 status = 4;
+}
+
+message TenantListResp {
+  uint64 total = 1;
+  repeated TenantInfo data = 2;
 }
 
 service Core {
@@ -537,5 +569,18 @@ service Core {
   rpc getUserByUsername(UsernameReq) returns (UserInfo);
   //  group: user
   rpc deleteUser(UUIDsReq) returns (BaseResp);
+  //  Tenant management
+  //  group: tenant
+  rpc createTenant(TenantInfo) returns (BaseIDResp);
+  //  group: tenant
+  rpc updateTenant(TenantInfo) returns (BaseResp);
+  //  group: tenant
+  rpc getTenantList(TenantListReq) returns (TenantListResp);
+  //  group: tenant
+  rpc getTenantById(IDReq) returns (TenantInfo);
+  //  group: tenant
+  rpc deleteTenant(IDsReq) returns (BaseResp);
+  //  group: tenant
+  rpc getTenantByName(TenantNameReq) returns (TenantInfo);
 }
 

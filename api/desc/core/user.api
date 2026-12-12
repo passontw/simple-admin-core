@@ -117,6 +117,9 @@ type (
 
         // The user's email address | 用户的邮箱
         Email     string `json:"email" validate:"required,email,max=100"`
+
+        // Company Name for tenant registration | 租戶企業名稱
+        CompanyName *string `json:"companyName,optional" validate:"omitempty,max=50"`
     }
 
     // Register by email request | 邮箱注册参数
@@ -237,6 +240,9 @@ type (
 
         // The Captcha which users input | 用户输入的验证码
         Captcha    string `json:"captcha" validate:"required,len=5"`
+
+        // Company Name for tenant login | 租戶企業名稱
+        CompanyName *string `json:"companyName,optional" validate:"omitempty,max=50"`
     }
 
     // Log in by email request | 邮箱登录参数

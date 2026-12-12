@@ -57,6 +57,10 @@ type (
 	RoleMenuAuthorityResp    = core.RoleMenuAuthorityResp
 	TokenInfo                = core.TokenInfo
 	TokenListReq             = core.TokenListReq
+	TenantInfo               = core.TenantInfo
+	TenantListReq            = core.TenantListReq
+	TenantListResp           = core.TenantListResp
+	TenantNameReq            = core.TenantNameReq
 	TokenListResp            = core.TokenListResp
 	UUIDReq                  = core.UUIDReq
 	UUIDsReq                 = core.UUIDsReq
@@ -139,6 +143,13 @@ type (
 		GetUserById(ctx context.Context, in *UUIDReq, opts ...grpc.CallOption) (*UserInfo, error)
 		GetUserByUsername(ctx context.Context, in *UsernameReq, opts ...grpc.CallOption) (*UserInfo, error)
 		DeleteUser(ctx context.Context, in *UUIDsReq, opts ...grpc.CallOption) (*BaseResp, error)
+		// Tenant management
+		CreateTenant(ctx context.Context, in *TenantInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
+		UpdateTenant(ctx context.Context, in *TenantInfo, opts ...grpc.CallOption) (*BaseResp, error)
+		GetTenantList(ctx context.Context, in *TenantListReq, opts ...grpc.CallOption) (*TenantListResp, error)
+		GetTenantById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantInfo, error)
+		DeleteTenant(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
+		GetTenantByName(ctx context.Context, in *TenantNameReq, opts ...grpc.CallOption) (*TenantInfo, error)
 	}
 
 	defaultCore struct {
@@ -475,4 +486,34 @@ func (m *defaultCore) GetUserByUsername(ctx context.Context, in *UsernameReq, op
 func (m *defaultCore) DeleteUser(ctx context.Context, in *UUIDsReq, opts ...grpc.CallOption) (*BaseResp, error) {
 	client := core.NewCoreClient(m.cli.Conn())
 	return client.DeleteUser(ctx, in, opts...)
+}
+
+func (m *defaultCore) CreateTenant(ctx context.Context, in *TenantInfo, opts ...grpc.CallOption) (*BaseIDResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.CreateTenant(ctx, in, opts...)
+}
+
+func (m *defaultCore) UpdateTenant(ctx context.Context, in *TenantInfo, opts ...grpc.CallOption) (*BaseResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.UpdateTenant(ctx, in, opts...)
+}
+
+func (m *defaultCore) GetTenantList(ctx context.Context, in *TenantListReq, opts ...grpc.CallOption) (*TenantListResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.GetTenantList(ctx, in, opts...)
+}
+
+func (m *defaultCore) GetTenantById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantInfo, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.GetTenantById(ctx, in, opts...)
+}
+
+func (m *defaultCore) DeleteTenant(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.DeleteTenant(ctx, in, opts...)
+}
+
+func (m *defaultCore) GetTenantByName(ctx context.Context, in *TenantNameReq, opts ...grpc.CallOption) (*TenantInfo, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.GetTenantByName(ctx, in, opts...)
 }

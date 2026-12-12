@@ -5,6 +5,7 @@ import (
 
 	"github.com/suyuan32/simple-admin-common/utils/pointy"
 
+	"github.com/suyuan32/simple-admin-core/rpc/ent/predicate"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/user"
 
 	"github.com/suyuan32/simple-admin-core/rpc/internal/svc"
@@ -29,7 +30,11 @@ func NewGetUserByUsernameLogic(ctx context.Context, svcCtx *svc.ServiceContext) 
 }
 
 func (l *GetUserByUsernameLogic) GetUserByUsername(in *core.UsernameReq) (*core.UserInfo, error) {
-	result, err := l.svcCtx.DB.User.Query().Where(user.UsernameEQ(in.Username)).WithRoles().First(l.ctx)
+	predicates := []predicate.User{user.UsernameEQ(in.Username)}
+	if in.TenantId != nil {
+		predicates = append(predicates, user.TenantIDEQ(*in.TenantId))
+	}
+	result, err := l.svcCtx.DB.User.Query().Where(predicates...).WithRoles().First(l.ctx)
 	if err != nil {
 		return nil, dberrorhandler.DefaultEntError(l.Logger, err, in)
 	}

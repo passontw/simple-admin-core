@@ -42,10 +42,23 @@ func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err erro
 	}
 
 	if ok := l.svcCtx.Captcha.Verify(config.RedisCaptchaPrefix+req.CaptchaId, req.Captcha, true); ok {
-		user, err := l.svcCtx.CoreRpc.GetUserByUsername(l.ctx,
-			&core.UsernameReq{
-				Username: req.Username,
-			})
+		usernameReq := &core.UsernameReq{Username: req.Username}
+		var tenantId *uint64
+		if req.CompanyName != nil {
+			tenantInfo, err := l.svcCtx.CoreRpc.GetTenantByName(l.ctx, &core.TenantNameReq{Name: *req.CompanyName})
+			if err != nil {
+				if e, ok := status.FromError(err); ok {
+					if e.Message() == i18n.TargetNotFound {
+						return nil, errorx.NewCodeInvalidArgumentError("login.wrongUsernameOrPassword")
+					}
+				}
+				return nil, err
+			}
+			usernameReq.TenantId = tenantInfo.Id
+			tenantId = tenantInfo.Id
+		}
+
+		user, err := l.svcCtx.CoreRpc.GetUserByUsername(l.ctx, usernameReq)
 		if err != nil {
 			if e, ok := status.FromError(err); ok {
 				if e.Message() == i18n.TargetNotFound {
@@ -64,9 +77,16 @@ func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err erro
 			return nil, errorx.NewCodeInvalidArgumentError("login.wrongUsernameOrPassword")
 		}
 
+		jwtOpts := []jwt.Option{
+			jwt.WithOption("userId", user.Id),
+			jwt.WithOption("roleId", strings.Join(user.RoleCodes, ",")),
+			jwt.WithOption("deptId", user.DepartmentId),
+		}
+		if tenantId != nil {
+			jwtOpts = append(jwtOpts, jwt.WithOption("tenantId", tenantId))
+		}
 		token, err := jwt.NewJwtToken(l.svcCtx.Config.Auth.AccessSecret, time.Now().Unix(),
-			l.svcCtx.Config.Auth.AccessExpire, jwt.WithOption("userId", user.Id), jwt.WithOption("roleId",
-				strings.Join(user.RoleCodes, ",")), jwt.WithOption("deptId", user.DepartmentId))
+			l.svcCtx.Config.Auth.AccessExpire, jwtOpts...)
 		if err != nil {
 			return nil, err
 		}
