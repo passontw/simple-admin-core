@@ -171,7 +171,7 @@ type CoreClient interface {
 	// group: menu
 	UpdateMenu(ctx context.Context, in *MenuInfo, opts ...grpc.CallOption) (*BaseResp, error)
 	// group: menu
-	DeleteMenu(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*BaseResp, error)
+	DeleteMenu(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
 	// group: menu
 	GetMenuListByRole(ctx context.Context, in *BaseMsg, opts ...grpc.CallOption) (*MenuInfoList, error)
 	// group: menu
@@ -592,7 +592,7 @@ func (c *coreClient) UpdateMenu(ctx context.Context, in *MenuInfo, opts ...grpc.
 	return out, nil
 }
 
-func (c *coreClient) DeleteMenu(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*BaseResp, error) {
+func (c *coreClient) DeleteMenu(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(BaseResp)
 	err := c.cc.Invoke(ctx, Core_DeleteMenu_FullMethodName, in, out, cOpts...)
@@ -1134,7 +1134,7 @@ type CoreServer interface {
 	// group: menu
 	UpdateMenu(context.Context, *MenuInfo) (*BaseResp, error)
 	// group: menu
-	DeleteMenu(context.Context, *IDReq) (*BaseResp, error)
+	DeleteMenu(context.Context, *IDsReq) (*BaseResp, error)
 	// group: menu
 	GetMenuListByRole(context.Context, *BaseMsg) (*MenuInfoList, error)
 	// group: menu
@@ -1338,7 +1338,7 @@ func (UnimplementedCoreServer) CreateMenu(context.Context, *MenuInfo) (*BaseIDRe
 func (UnimplementedCoreServer) UpdateMenu(context.Context, *MenuInfo) (*BaseResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateMenu not implemented")
 }
-func (UnimplementedCoreServer) DeleteMenu(context.Context, *IDReq) (*BaseResp, error) {
+func (UnimplementedCoreServer) DeleteMenu(context.Context, *IDsReq) (*BaseResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteMenu not implemented")
 }
 func (UnimplementedCoreServer) GetMenuListByRole(context.Context, *BaseMsg) (*MenuInfoList, error) {
@@ -2059,7 +2059,7 @@ func _Core_UpdateMenu_Handler(srv interface{}, ctx context.Context, dec func(int
 }
 
 func _Core_DeleteMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(IDReq)
+	in := new(IDsReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -2071,7 +2071,7 @@ func _Core_DeleteMenu_Handler(srv interface{}, ctx context.Context, dec func(int
 		FullMethod: Core_DeleteMenu_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CoreServer).DeleteMenu(ctx, req.(*IDReq))
+		return srv.(CoreServer).DeleteMenu(ctx, req.(*IDsReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }

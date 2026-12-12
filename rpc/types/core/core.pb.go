@@ -2699,6 +2699,7 @@ type RoleInfo struct {
 	Code          *string                `protobuf:"bytes,6,opt,name=code,proto3,oneof" json:"code,omitempty"`
 	Remark        *string                `protobuf:"bytes,7,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	Sort          *uint32                `protobuf:"varint,8,opt,name=sort,proto3,oneof" json:"sort,omitempty"`
+	DataScope     *uint32                `protobuf:"varint,9,opt,name=data_scope,json=dataScope,proto3,oneof" json:"data_scope,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2785,6 +2786,13 @@ func (x *RoleInfo) GetRemark() string {
 func (x *RoleInfo) GetSort() uint32 {
 	if x != nil && x.Sort != nil {
 		return *x.Sort
+	}
+	return 0
+}
+
+func (x *RoleInfo) GetDataScope() uint32 {
+	if x != nil && x.DataScope != nil {
+		return *x.DataScope
 	}
 	return 0
 }
@@ -4834,7 +4842,7 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\a_remark\"P\n" +
 	"\x10PositionListResp\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\x04R\x05total\x12&\n" +
-	"\x04data\x18\x02 \x03(\v2\x12.core.PositionInfoR\x04data\"\xc2\x02\n" +
+	"\x04data\x18\x02 \x03(\v2\x12.core.PositionInfoR\x04data\"\xf5\x02\n" +
 	"\bRoleInfo\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\x04H\x00R\x02id\x88\x01\x01\x12\"\n" +
 	"\n" +
@@ -4845,7 +4853,9 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\x04name\x18\x05 \x01(\tH\x04R\x04name\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x06 \x01(\tH\x05R\x04code\x88\x01\x01\x12\x1b\n" +
 	"\x06remark\x18\a \x01(\tH\x06R\x06remark\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\b \x01(\rH\aR\x04sort\x88\x01\x01B\x05\n" +
+	"\x04sort\x18\b \x01(\rH\aR\x04sort\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"data_scope\x18\t \x01(\rH\bR\tdataScope\x88\x01\x01B\x05\n" +
 	"\x03_idB\r\n" +
 	"\v_created_atB\r\n" +
 	"\v_updated_atB\t\n" +
@@ -4853,7 +4863,8 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\x05_nameB\a\n" +
 	"\x05_codeB\t\n" +
 	"\a_remarkB\a\n" +
-	"\x05_sort\"\x82\x01\n" +
+	"\x05_sortB\r\n" +
+	"\v_data_scope\"\x82\x01\n" +
 	"\vRoleListReq\x12\x12\n" +
 	"\x04page\x18\x01 \x01(\x04R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x04R\bpageSize\x12\x17\n" +
@@ -5062,7 +5073,7 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\aplan_id\x18\x01 \x01(\x04R\x06planId\x12\x17\n" +
 	"\aapi_ids\x18\x02 \x03(\x04R\x06apiIds\"/\n" +
 	"\x14PlanApiAuthorityResp\x12\x17\n" +
-	"\aapi_ids\x18\x01 \x03(\x04R\x06apiIds2\xb9\"\n" +
+	"\aapi_ids\x18\x01 \x03(\x04R\x06apiIds2\xba\"\n" +
 	"\x04Core\x12,\n" +
 	"\tcreateApi\x12\r.core.ApiInfo\x1a\x10.core.BaseIDResp\x12*\n" +
 	"\tupdateApi\x12\r.core.ApiInfo\x1a\x0e.core.BaseResp\x121\n" +
@@ -5098,9 +5109,9 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\n" +
 	"createMenu\x12\x0e.core.MenuInfo\x1a\x10.core.BaseIDResp\x12,\n" +
 	"\n" +
-	"updateMenu\x12\x0e.core.MenuInfo\x1a\x0e.core.BaseResp\x12)\n" +
+	"updateMenu\x12\x0e.core.MenuInfo\x1a\x0e.core.BaseResp\x12*\n" +
 	"\n" +
-	"deleteMenu\x12\v.core.IDReq\x1a\x0e.core.BaseResp\x126\n" +
+	"deleteMenu\x12\f.core.IDsReq\x1a\x0e.core.BaseResp\x126\n" +
 	"\x11getMenuListByRole\x12\r.core.BaseMsg\x1a\x12.core.MenuInfoList\x124\n" +
 	"\vgetMenuList\x12\x11.core.PageInfoReq\x1a\x12.core.MenuInfoList\x12@\n" +
 	"\x13createOauthProvider\x12\x17.core.OauthProviderInfo\x1a\x10.core.BaseIDResp\x12>\n" +
@@ -5282,7 +5293,7 @@ var file_rpc_core_proto_depIdxs = []int32{
 	4,  // 43: core.Core.getDictionaryDetailByDictionaryName:input_type -> core.BaseMsg
 	23, // 44: core.Core.createMenu:input_type -> core.MenuInfo
 	23, // 45: core.Core.updateMenu:input_type -> core.MenuInfo
-	21, // 46: core.Core.deleteMenu:input_type -> core.IDReq
+	22, // 46: core.Core.deleteMenu:input_type -> core.IDsReq
 	4,  // 47: core.Core.getMenuListByRole:input_type -> core.BaseMsg
 	33, // 48: core.Core.getMenuList:input_type -> core.PageInfoReq
 	29, // 49: core.Core.createOauthProvider:input_type -> core.OauthProviderInfo

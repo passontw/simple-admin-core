@@ -41,5 +41,6 @@ func (l *GetRoleByIdLogic) GetRoleById(in *core.IDReq) (*core.RoleInfo, error) {
 		Code:      &result.Code,
 		Remark:    &result.Remark,
 		Sort:      &result.Sort,
+		DataScope: &result.DataScope,
 	}, nil
 }

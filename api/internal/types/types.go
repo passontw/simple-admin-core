@@ -659,12 +659,13 @@ type ResetPasswordBySmsReq struct {
 
 type RoleInfo struct {
 	BaseIDInfo
-	Trans  string  `json:"trans,optional"`
-	Status *uint32 `json:"status,optional" validate:"omitempty,lt=20"`
-	Name   *string `json:"name,optional" validate:"omitempty,max=30"`
-	Code   *string `json:"code,optional" validate:"omitempty,max=15,alphanum"`
-	Remark *string `json:"remark,optional" validate:"omitempty,max=200"`
-	Sort   *uint32 `json:"sort,optional" validate:"omitempty,lt=10000"`
+	Trans     string  `json:"trans,optional"`
+	Status    *uint32 `json:"status,optional" validate:"omitempty,lt=20"`
+	Name      *string `json:"name,optional" validate:"omitempty,max=30"`
+	Code      *string `json:"code,optional" validate:"omitempty,max=15,alphanum"`
+	Remark    *string `json:"remark,optional" validate:"omitempty,max=200"`
+	Sort      *uint32 `json:"sort,optional" validate:"omitempty,lt=10000"`
+	DataScope *uint32 `json:"dataScope,optional"`
 }
 
 type RoleInfoResp struct {

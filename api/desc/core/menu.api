@@ -229,7 +229,7 @@ service Core {
 
     // Delete menu information | 删除菜单信息
     @handler deleteMenu
-    post /menu/delete (IDReq) returns (BaseMsgResp)
+    post /menu/delete (IDsReq) returns (BaseMsgResp)
 
     // Get menu list | 获取菜单列表
     @handler getMenuList

@@ -22,6 +22,9 @@ type (
 
         // Sort | 排序
         Sort *uint32 `json:"sort,optional" validate:"omitempty,lt=10000"`
+
+        // Data scope | 資料範圍（0=全部 1=本部門 2=本部門及以下）
+        DataScope *uint32 `json:"dataScope,optional"`
     }
 
     // The response data of role list | 角色列表数据

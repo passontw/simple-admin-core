@@ -196,7 +196,7 @@ func (s *CoreServer) UpdateMenu(ctx context.Context, in *core.MenuInfo) (*core.B
 	return l.UpdateMenu(in)
 }
 
-func (s *CoreServer) DeleteMenu(ctx context.Context, in *core.IDReq) (*core.BaseResp, error) {
+func (s *CoreServer) DeleteMenu(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
 	l := menu.NewDeleteMenuLogic(ctx, s.svcCtx)
 	return l.DeleteMenu(in)
 }

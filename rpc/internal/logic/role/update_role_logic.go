@@ -45,6 +45,7 @@ func (l *UpdateRoleLogic) UpdateRole(in *core.RoleInfo) (*core.BaseResp, error) 
 			SetNotNilCode(in.Code).
 			SetNotNilRemark(in.Remark).
 			SetNotNilSort(in.Sort).
+			SetNotNilDataScope(in.DataScope).
 			Exec(l.ctx)
 		if err != nil {
 			return err

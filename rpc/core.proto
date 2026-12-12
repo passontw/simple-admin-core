@@ -296,6 +296,7 @@ message RoleInfo {
   optional string code = 6;
   optional string remark = 7;
   optional uint32 sort = 8;
+  optional uint32 data_scope = 9;
 }
 
 message RoleListReq {
@@ -542,7 +543,7 @@ service Core {
   //  group: menu
   rpc updateMenu(MenuInfo) returns (BaseResp);
   //  group: menu
-  rpc deleteMenu(IDReq) returns (BaseResp);
+  rpc deleteMenu(IDsReq) returns (BaseResp);
   //  group: menu
   rpc getMenuListByRole(BaseMsg) returns (MenuInfoList);
   //  group: menu

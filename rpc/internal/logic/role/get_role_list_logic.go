@@ -59,6 +59,7 @@ func (l *GetRoleListLogic) GetRoleList(in *core.RoleListReq) (*core.RoleListResp
 			Code:      &v.Code,
 			Remark:    &v.Remark,
 			Sort:      &v.Sort,
+			DataScope: &v.DataScope,
 		})
 	}
 
