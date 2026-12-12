@@ -82,6 +82,16 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				},
 				{
 					Method:  http.MethodPost,
+					Path:    "/authority/api/plan",
+					Handler: authority.CreateOrUpdatePlanApiAuthorityHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/authority/api/plan/list",
+					Handler: authority.GetPlanApiAuthorityHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
 					Path:    "/authority/api/role",
 					Handler: authority.GetApiAuthorityHandler(serverCtx),
 				},
@@ -89,6 +99,16 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Method:  http.MethodPost,
 					Path:    "/authority/menu/create_or_update",
 					Handler: authority.CreateOrUpdateMenuAuthorityHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/authority/menu/plan",
+					Handler: authority.CreateOrUpdatePlanMenuAuthorityHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/authority/menu/plan/list",
+					Handler: authority.GetPlanMenuAuthorityHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
@@ -394,8 +414,8 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
-					Path:    "/sms/send",
-					Handler: messagesender.SendSmsHandler(serverCtx),
+					Path:    "/email/send",
+					Handler: messagesender.SendEmailHandler(serverCtx),
 				},
 			}...,
 		),
@@ -408,8 +428,8 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
-					Path:    "/email/send",
-					Handler: messagesender.SendEmailHandler(serverCtx),
+					Path:    "/sms/send",
+					Handler: messagesender.SendSmsHandler(serverCtx),
 				},
 			}...,
 		),

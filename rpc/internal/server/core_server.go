@@ -417,3 +417,23 @@ func (s *CoreServer) DeletePlan(ctx context.Context, in *core.IDsReq) (*core.Bas
 	l := plan.NewDeletePlanLogic(ctx, s.svcCtx)
 	return l.DeletePlan(in)
 }
+
+func (s *CoreServer) CreateOrUpdatePlanMenuAuthority(ctx context.Context, in *core.PlanMenuAuthorityReq) (*core.BaseResp, error) {
+	l := authority.NewCreateOrUpdatePlanMenuAuthorityLogic(ctx, s.svcCtx)
+	return l.CreateOrUpdatePlanMenuAuthority(in)
+}
+
+func (s *CoreServer) GetPlanMenuAuthority(ctx context.Context, in *core.IDReq) (*core.PlanMenuAuthorityResp, error) {
+	l := authority.NewGetPlanMenuAuthorityLogic(ctx, s.svcCtx)
+	return l.GetPlanMenuAuthority(in)
+}
+
+func (s *CoreServer) CreateOrUpdatePlanApiAuthority(ctx context.Context, in *core.PlanApiAuthorityReq) (*core.BaseResp, error) {
+	l := authority.NewCreateOrUpdatePlanApiAuthorityLogic(ctx, s.svcCtx)
+	return l.CreateOrUpdatePlanApiAuthority(in)
+}
+
+func (s *CoreServer) GetPlanApiAuthority(ctx context.Context, in *core.IDReq) (*core.PlanApiAuthorityResp, error) {
+	l := authority.NewGetPlanApiAuthorityLogic(ctx, s.svcCtx)
+	return l.GetPlanApiAuthority(in)
+}

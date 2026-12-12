@@ -501,6 +501,20 @@ type PermCodeResp struct {
 	Data []string `json:"data"`
 }
 
+type PlanApiAuthorityInfo struct {
+	ApiIds []uint64 `json:"apiIds"`
+}
+
+type PlanApiAuthorityReq struct {
+	PlanId uint64   `json:"planId" validate:"required"`
+	ApiIds []uint64 `json:"apiIds" validate:"required"`
+}
+
+type PlanApiAuthorityResp struct {
+	BaseDataInfo
+	Data PlanApiAuthorityInfo `json:"data"`
+}
+
 type PlanInfo struct {
 	BaseIDInfo
 	Status      *uint32 `json:"status,optional" validate:"omitempty,lt=20"`
@@ -529,6 +543,20 @@ type PlanListReq struct {
 type PlanListResp struct {
 	BaseDataInfo
 	Data PlanListInfo `json:"data"`
+}
+
+type PlanMenuAuthorityInfo struct {
+	MenuIds []uint64 `json:"menuIds"`
+}
+
+type PlanMenuAuthorityReq struct {
+	PlanId  uint64   `json:"planId" validate:"required"`
+	MenuIds []uint64 `json:"menuIds" validate:"required"`
+}
+
+type PlanMenuAuthorityResp struct {
+	BaseDataInfo
+	Data PlanMenuAuthorityInfo `json:"data"`
 }
 
 type PositionInfo struct {

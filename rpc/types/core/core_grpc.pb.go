@@ -93,6 +93,10 @@ const (
 	Core_GetPlanList_FullMethodName                         = "/core.Core/getPlanList"
 	Core_GetPlanById_FullMethodName                         = "/core.Core/getPlanById"
 	Core_DeletePlan_FullMethodName                          = "/core.Core/deletePlan"
+	Core_CreateOrUpdatePlanMenuAuthority_FullMethodName     = "/core.Core/createOrUpdatePlanMenuAuthority"
+	Core_GetPlanMenuAuthority_FullMethodName                = "/core.Core/getPlanMenuAuthority"
+	Core_CreateOrUpdatePlanApiAuthority_FullMethodName      = "/core.Core/createOrUpdatePlanApiAuthority"
+	Core_GetPlanApiAuthority_FullMethodName                 = "/core.Core/getPlanApiAuthority"
 )
 
 // CoreClient is the client API for Core service.
@@ -259,6 +263,15 @@ type CoreClient interface {
 	GetPlanById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanInfo, error)
 	// group: plan
 	DeletePlan(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
+	// Plan authority management
+	// group: authority
+	CreateOrUpdatePlanMenuAuthority(ctx context.Context, in *PlanMenuAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error)
+	// group: authority
+	GetPlanMenuAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanMenuAuthorityResp, error)
+	// group: authority
+	CreateOrUpdatePlanApiAuthority(ctx context.Context, in *PlanApiAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error)
+	// group: authority
+	GetPlanApiAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanApiAuthorityResp, error)
 }
 
 type coreClient struct {
@@ -1009,6 +1022,46 @@ func (c *coreClient) DeletePlan(ctx context.Context, in *IDsReq, opts ...grpc.Ca
 	return out, nil
 }
 
+func (c *coreClient) CreateOrUpdatePlanMenuAuthority(ctx context.Context, in *PlanMenuAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BaseResp)
+	err := c.cc.Invoke(ctx, Core_CreateOrUpdatePlanMenuAuthority_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *coreClient) GetPlanMenuAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanMenuAuthorityResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlanMenuAuthorityResp)
+	err := c.cc.Invoke(ctx, Core_GetPlanMenuAuthority_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *coreClient) CreateOrUpdatePlanApiAuthority(ctx context.Context, in *PlanApiAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BaseResp)
+	err := c.cc.Invoke(ctx, Core_CreateOrUpdatePlanApiAuthority_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *coreClient) GetPlanApiAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanApiAuthorityResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlanApiAuthorityResp)
+	err := c.cc.Invoke(ctx, Core_GetPlanApiAuthority_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CoreServer is the server API for Core service.
 // All implementations must embed UnimplementedCoreServer
 // for forward compatibility.
@@ -1173,6 +1226,15 @@ type CoreServer interface {
 	GetPlanById(context.Context, *IDReq) (*PlanInfo, error)
 	// group: plan
 	DeletePlan(context.Context, *IDsReq) (*BaseResp, error)
+	// Plan authority management
+	// group: authority
+	CreateOrUpdatePlanMenuAuthority(context.Context, *PlanMenuAuthorityReq) (*BaseResp, error)
+	// group: authority
+	GetPlanMenuAuthority(context.Context, *IDReq) (*PlanMenuAuthorityResp, error)
+	// group: authority
+	CreateOrUpdatePlanApiAuthority(context.Context, *PlanApiAuthorityReq) (*BaseResp, error)
+	// group: authority
+	GetPlanApiAuthority(context.Context, *IDReq) (*PlanApiAuthorityResp, error)
 	mustEmbedUnimplementedCoreServer()
 }
 
@@ -1404,6 +1466,18 @@ func (UnimplementedCoreServer) GetPlanById(context.Context, *IDReq) (*PlanInfo, 
 }
 func (UnimplementedCoreServer) DeletePlan(context.Context, *IDsReq) (*BaseResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeletePlan not implemented")
+}
+func (UnimplementedCoreServer) CreateOrUpdatePlanMenuAuthority(context.Context, *PlanMenuAuthorityReq) (*BaseResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateOrUpdatePlanMenuAuthority not implemented")
+}
+func (UnimplementedCoreServer) GetPlanMenuAuthority(context.Context, *IDReq) (*PlanMenuAuthorityResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPlanMenuAuthority not implemented")
+}
+func (UnimplementedCoreServer) CreateOrUpdatePlanApiAuthority(context.Context, *PlanApiAuthorityReq) (*BaseResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateOrUpdatePlanApiAuthority not implemented")
+}
+func (UnimplementedCoreServer) GetPlanApiAuthority(context.Context, *IDReq) (*PlanApiAuthorityResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPlanApiAuthority not implemented")
 }
 func (UnimplementedCoreServer) mustEmbedUnimplementedCoreServer() {}
 func (UnimplementedCoreServer) testEmbeddedByValue()              {}
@@ -2758,6 +2832,78 @@ func _Core_DeletePlan_Handler(srv interface{}, ctx context.Context, dec func(int
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Core_CreateOrUpdatePlanMenuAuthority_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PlanMenuAuthorityReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CoreServer).CreateOrUpdatePlanMenuAuthority(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Core_CreateOrUpdatePlanMenuAuthority_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CoreServer).CreateOrUpdatePlanMenuAuthority(ctx, req.(*PlanMenuAuthorityReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Core_GetPlanMenuAuthority_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IDReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CoreServer).GetPlanMenuAuthority(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Core_GetPlanMenuAuthority_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CoreServer).GetPlanMenuAuthority(ctx, req.(*IDReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Core_CreateOrUpdatePlanApiAuthority_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PlanApiAuthorityReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CoreServer).CreateOrUpdatePlanApiAuthority(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Core_CreateOrUpdatePlanApiAuthority_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CoreServer).CreateOrUpdatePlanApiAuthority(ctx, req.(*PlanApiAuthorityReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Core_GetPlanApiAuthority_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IDReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CoreServer).GetPlanApiAuthority(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Core_GetPlanApiAuthority_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CoreServer).GetPlanApiAuthority(ctx, req.(*IDReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Core_ServiceDesc is the grpc.ServiceDesc for Core service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3060,6 +3206,22 @@ var Core_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "deletePlan",
 			Handler:    _Core_DeletePlan_Handler,
+		},
+		{
+			MethodName: "createOrUpdatePlanMenuAuthority",
+			Handler:    _Core_CreateOrUpdatePlanMenuAuthority_Handler,
+		},
+		{
+			MethodName: "getPlanMenuAuthority",
+			Handler:    _Core_GetPlanMenuAuthority_Handler,
+		},
+		{
+			MethodName: "createOrUpdatePlanApiAuthority",
+			Handler:    _Core_CreateOrUpdatePlanApiAuthority_Handler,
+		},
+		{
+			MethodName: "getPlanApiAuthority",
+			Handler:    _Core_GetPlanApiAuthority_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -455,6 +455,24 @@ message PlanListResp {
   repeated PlanInfo data = 2;
 }
 
+message PlanMenuAuthorityReq {
+  uint64 plan_id = 1;
+  repeated uint64 menu_ids = 2;
+}
+
+message PlanMenuAuthorityResp {
+  repeated uint64 menu_ids = 1;
+}
+
+message PlanApiAuthorityReq {
+  uint64 plan_id = 1;
+  repeated uint64 api_ids = 2;
+}
+
+message PlanApiAuthorityResp {
+  repeated uint64 api_ids = 1;
+}
+
 service Core {
   //  API management
   //  group: api
@@ -616,5 +634,14 @@ service Core {
   rpc getPlanById(IDReq) returns (PlanInfo);
   //  group: plan
   rpc deletePlan(IDsReq) returns (BaseResp);
+  //  Plan authority management
+  //  group: authority
+  rpc createOrUpdatePlanMenuAuthority(PlanMenuAuthorityReq) returns (BaseResp);
+  //  group: authority
+  rpc getPlanMenuAuthority(IDReq) returns (PlanMenuAuthorityResp);
+  //  group: authority
+  rpc createOrUpdatePlanApiAuthority(PlanApiAuthorityReq) returns (BaseResp);
+  //  group: authority
+  rpc getPlanApiAuthority(IDReq) returns (PlanApiAuthorityResp);
 }
 

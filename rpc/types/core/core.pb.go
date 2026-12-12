@@ -4271,6 +4271,198 @@ func (x *PlanListResp) GetData() []*PlanInfo {
 	return nil
 }
 
+type PlanMenuAuthorityReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PlanId        uint64                 `protobuf:"varint,1,opt,name=plan_id,json=planId,proto3" json:"plan_id,omitempty"`
+	MenuIds       []uint64               `protobuf:"varint,2,rep,packed,name=menu_ids,json=menuIds,proto3" json:"menu_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanMenuAuthorityReq) Reset() {
+	*x = PlanMenuAuthorityReq{}
+	mi := &file_rpc_core_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanMenuAuthorityReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanMenuAuthorityReq) ProtoMessage() {}
+
+func (x *PlanMenuAuthorityReq) ProtoReflect() protoreflect.Message {
+	mi := &file_rpc_core_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanMenuAuthorityReq.ProtoReflect.Descriptor instead.
+func (*PlanMenuAuthorityReq) Descriptor() ([]byte, []int) {
+	return file_rpc_core_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *PlanMenuAuthorityReq) GetPlanId() uint64 {
+	if x != nil {
+		return x.PlanId
+	}
+	return 0
+}
+
+func (x *PlanMenuAuthorityReq) GetMenuIds() []uint64 {
+	if x != nil {
+		return x.MenuIds
+	}
+	return nil
+}
+
+type PlanMenuAuthorityResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MenuIds       []uint64               `protobuf:"varint,1,rep,packed,name=menu_ids,json=menuIds,proto3" json:"menu_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanMenuAuthorityResp) Reset() {
+	*x = PlanMenuAuthorityResp{}
+	mi := &file_rpc_core_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanMenuAuthorityResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanMenuAuthorityResp) ProtoMessage() {}
+
+func (x *PlanMenuAuthorityResp) ProtoReflect() protoreflect.Message {
+	mi := &file_rpc_core_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanMenuAuthorityResp.ProtoReflect.Descriptor instead.
+func (*PlanMenuAuthorityResp) Descriptor() ([]byte, []int) {
+	return file_rpc_core_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *PlanMenuAuthorityResp) GetMenuIds() []uint64 {
+	if x != nil {
+		return x.MenuIds
+	}
+	return nil
+}
+
+type PlanApiAuthorityReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PlanId        uint64                 `protobuf:"varint,1,opt,name=plan_id,json=planId,proto3" json:"plan_id,omitempty"`
+	ApiIds        []uint64               `protobuf:"varint,2,rep,packed,name=api_ids,json=apiIds,proto3" json:"api_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanApiAuthorityReq) Reset() {
+	*x = PlanApiAuthorityReq{}
+	mi := &file_rpc_core_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanApiAuthorityReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanApiAuthorityReq) ProtoMessage() {}
+
+func (x *PlanApiAuthorityReq) ProtoReflect() protoreflect.Message {
+	mi := &file_rpc_core_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanApiAuthorityReq.ProtoReflect.Descriptor instead.
+func (*PlanApiAuthorityReq) Descriptor() ([]byte, []int) {
+	return file_rpc_core_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *PlanApiAuthorityReq) GetPlanId() uint64 {
+	if x != nil {
+		return x.PlanId
+	}
+	return 0
+}
+
+func (x *PlanApiAuthorityReq) GetApiIds() []uint64 {
+	if x != nil {
+		return x.ApiIds
+	}
+	return nil
+}
+
+type PlanApiAuthorityResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ApiIds        []uint64               `protobuf:"varint,1,rep,packed,name=api_ids,json=apiIds,proto3" json:"api_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanApiAuthorityResp) Reset() {
+	*x = PlanApiAuthorityResp{}
+	mi := &file_rpc_core_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanApiAuthorityResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanApiAuthorityResp) ProtoMessage() {}
+
+func (x *PlanApiAuthorityResp) ProtoReflect() protoreflect.Message {
+	mi := &file_rpc_core_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanApiAuthorityResp.ProtoReflect.Descriptor instead.
+func (*PlanApiAuthorityResp) Descriptor() ([]byte, []int) {
+	return file_rpc_core_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *PlanApiAuthorityResp) GetApiIds() []uint64 {
+	if x != nil {
+		return x.ApiIds
+	}
+	return nil
+}
+
 var File_rpc_core_proto protoreflect.FileDescriptor
 
 const file_rpc_core_proto_rawDesc = "" +
@@ -4860,7 +5052,17 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\a_status\"H\n" +
 	"\fPlanListResp\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\x04R\x05total\x12\"\n" +
-	"\x04data\x18\x02 \x03(\v2\x0e.core.PlanInfoR\x04data2\x9b \n" +
+	"\x04data\x18\x02 \x03(\v2\x0e.core.PlanInfoR\x04data\"J\n" +
+	"\x14PlanMenuAuthorityReq\x12\x17\n" +
+	"\aplan_id\x18\x01 \x01(\x04R\x06planId\x12\x19\n" +
+	"\bmenu_ids\x18\x02 \x03(\x04R\amenuIds\"2\n" +
+	"\x15PlanMenuAuthorityResp\x12\x19\n" +
+	"\bmenu_ids\x18\x01 \x03(\x04R\amenuIds\"G\n" +
+	"\x13PlanApiAuthorityReq\x12\x17\n" +
+	"\aplan_id\x18\x01 \x01(\x04R\x06planId\x12\x17\n" +
+	"\aapi_ids\x18\x02 \x03(\x04R\x06apiIds\"/\n" +
+	"\x14PlanApiAuthorityResp\x12\x17\n" +
+	"\aapi_ids\x18\x01 \x03(\x04R\x06apiIds2\xb9\"\n" +
 	"\x04Core\x12,\n" +
 	"\tcreateApi\x12\r.core.ApiInfo\x1a\x10.core.BaseIDResp\x12*\n" +
 	"\tupdateApi\x12\r.core.ApiInfo\x1a\x0e.core.BaseResp\x121\n" +
@@ -4950,7 +5152,11 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\vgetPlanList\x12\x11.core.PlanListReq\x1a\x12.core.PlanListResp\x12*\n" +
 	"\vgetPlanById\x12\v.core.IDReq\x1a\x0e.core.PlanInfo\x12*\n" +
 	"\n" +
-	"deletePlan\x12\f.core.IDsReq\x1a\x0e.core.BaseRespB\bZ\x06./coreb\x06proto3"
+	"deletePlan\x12\f.core.IDsReq\x1a\x0e.core.BaseResp\x12M\n" +
+	"\x1fcreateOrUpdatePlanMenuAuthority\x12\x1a.core.PlanMenuAuthorityReq\x1a\x0e.core.BaseResp\x12@\n" +
+	"\x14getPlanMenuAuthority\x12\v.core.IDReq\x1a\x1b.core.PlanMenuAuthorityResp\x12K\n" +
+	"\x1ecreateOrUpdatePlanApiAuthority\x12\x19.core.PlanApiAuthorityReq\x1a\x0e.core.BaseResp\x12>\n" +
+	"\x13getPlanApiAuthority\x12\v.core.IDReq\x1a\x1a.core.PlanApiAuthorityRespB\bZ\x06./coreb\x06proto3"
 
 var (
 	file_rpc_core_proto_rawDescOnce sync.Once
@@ -4964,7 +5170,7 @@ func file_rpc_core_proto_rawDescGZIP() []byte {
 	return file_rpc_core_proto_rawDescData
 }
 
-var file_rpc_core_proto_msgTypes = make([]protoimpl.MessageInfo, 58)
+var file_rpc_core_proto_msgTypes = make([]protoimpl.MessageInfo, 62)
 var file_rpc_core_proto_goTypes = []any{
 	(*ApiInfo)(nil),                  // 0: core.ApiInfo
 	(*ApiListReq)(nil),               // 1: core.ApiListReq
@@ -5024,6 +5230,10 @@ var file_rpc_core_proto_goTypes = []any{
 	(*PlanInfo)(nil),                 // 55: core.PlanInfo
 	(*PlanListReq)(nil),              // 56: core.PlanListReq
 	(*PlanListResp)(nil),             // 57: core.PlanListResp
+	(*PlanMenuAuthorityReq)(nil),     // 58: core.PlanMenuAuthorityReq
+	(*PlanMenuAuthorityResp)(nil),    // 59: core.PlanMenuAuthorityResp
+	(*PlanApiAuthorityReq)(nil),      // 60: core.PlanApiAuthorityReq
+	(*PlanApiAuthorityResp)(nil),     // 61: core.PlanApiAuthorityResp
 }
 var file_rpc_core_proto_depIdxs = []int32{
 	0,  // 0: core.ApiListResp.data:type_name -> core.ApiInfo
@@ -5115,82 +5325,90 @@ var file_rpc_core_proto_depIdxs = []int32{
 	56, // 86: core.Core.getPlanList:input_type -> core.PlanListReq
 	21, // 87: core.Core.getPlanById:input_type -> core.IDReq
 	22, // 88: core.Core.deletePlan:input_type -> core.IDsReq
-	3,  // 89: core.Core.createApi:output_type -> core.BaseIDResp
-	5,  // 90: core.Core.updateApi:output_type -> core.BaseResp
-	2,  // 91: core.Core.getApiList:output_type -> core.ApiListResp
-	0,  // 92: core.Core.getApiById:output_type -> core.ApiInfo
-	5,  // 93: core.Core.deleteApi:output_type -> core.BaseResp
-	41, // 94: core.Core.getMenuAuthority:output_type -> core.RoleMenuAuthorityResp
-	5,  // 95: core.Core.createOrUpdateMenuAuthority:output_type -> core.BaseResp
-	5,  // 96: core.Core.initDatabase:output_type -> core.BaseResp
-	3,  // 97: core.Core.createConfiguration:output_type -> core.BaseIDResp
-	5,  // 98: core.Core.updateConfiguration:output_type -> core.BaseResp
-	10, // 99: core.Core.getConfigurationList:output_type -> core.ConfigurationListResp
-	8,  // 100: core.Core.getConfigurationById:output_type -> core.ConfigurationInfo
-	5,  // 101: core.Core.deleteConfiguration:output_type -> core.BaseResp
-	3,  // 102: core.Core.createDepartment:output_type -> core.BaseIDResp
-	5,  // 103: core.Core.updateDepartment:output_type -> core.BaseResp
-	13, // 104: core.Core.getDepartmentList:output_type -> core.DepartmentListResp
-	11, // 105: core.Core.getDepartmentById:output_type -> core.DepartmentInfo
-	5,  // 106: core.Core.deleteDepartment:output_type -> core.BaseResp
-	3,  // 107: core.Core.createDictionary:output_type -> core.BaseIDResp
-	5,  // 108: core.Core.updateDictionary:output_type -> core.BaseResp
-	19, // 109: core.Core.getDictionaryList:output_type -> core.DictionaryListResp
-	17, // 110: core.Core.getDictionaryById:output_type -> core.DictionaryInfo
-	5,  // 111: core.Core.deleteDictionary:output_type -> core.BaseResp
-	3,  // 112: core.Core.createDictionaryDetail:output_type -> core.BaseIDResp
-	5,  // 113: core.Core.updateDictionaryDetail:output_type -> core.BaseResp
-	16, // 114: core.Core.getDictionaryDetailList:output_type -> core.DictionaryDetailListResp
-	14, // 115: core.Core.getDictionaryDetailById:output_type -> core.DictionaryDetailInfo
-	5,  // 116: core.Core.deleteDictionaryDetail:output_type -> core.BaseResp
-	16, // 117: core.Core.getDictionaryDetailByDictionaryName:output_type -> core.DictionaryDetailListResp
-	3,  // 118: core.Core.createMenu:output_type -> core.BaseIDResp
-	5,  // 119: core.Core.updateMenu:output_type -> core.BaseResp
-	5,  // 120: core.Core.deleteMenu:output_type -> core.BaseResp
-	24, // 121: core.Core.getMenuListByRole:output_type -> core.MenuInfoList
-	24, // 122: core.Core.getMenuList:output_type -> core.MenuInfoList
-	3,  // 123: core.Core.createOauthProvider:output_type -> core.BaseIDResp
-	5,  // 124: core.Core.updateOauthProvider:output_type -> core.BaseResp
-	31, // 125: core.Core.getOauthProviderList:output_type -> core.OauthProviderListResp
-	29, // 126: core.Core.getOauthProviderById:output_type -> core.OauthProviderInfo
-	5,  // 127: core.Core.deleteOauthProvider:output_type -> core.BaseResp
-	32, // 128: core.Core.oauthLogin:output_type -> core.OauthRedirectResp
-	47, // 129: core.Core.oauthCallback:output_type -> core.UserInfo
-	3,  // 130: core.Core.createPosition:output_type -> core.BaseIDResp
-	5,  // 131: core.Core.updatePosition:output_type -> core.BaseResp
-	36, // 132: core.Core.getPositionList:output_type -> core.PositionListResp
-	34, // 133: core.Core.getPositionById:output_type -> core.PositionInfo
-	5,  // 134: core.Core.deletePosition:output_type -> core.BaseResp
-	3,  // 135: core.Core.createRole:output_type -> core.BaseIDResp
-	5,  // 136: core.Core.updateRole:output_type -> core.BaseResp
-	39, // 137: core.Core.getRoleList:output_type -> core.RoleListResp
-	37, // 138: core.Core.getRoleById:output_type -> core.RoleInfo
-	5,  // 139: core.Core.deleteRole:output_type -> core.BaseResp
-	6,  // 140: core.Core.createToken:output_type -> core.BaseUUIDResp
-	5,  // 141: core.Core.deleteToken:output_type -> core.BaseResp
-	44, // 142: core.Core.getTokenList:output_type -> core.TokenListResp
-	42, // 143: core.Core.getTokenById:output_type -> core.TokenInfo
-	5,  // 144: core.Core.blockUserAllToken:output_type -> core.BaseResp
-	5,  // 145: core.Core.updateToken:output_type -> core.BaseResp
-	6,  // 146: core.Core.createUser:output_type -> core.BaseUUIDResp
-	5,  // 147: core.Core.updateUser:output_type -> core.BaseResp
-	49, // 148: core.Core.getUserList:output_type -> core.UserListResp
-	47, // 149: core.Core.getUserById:output_type -> core.UserInfo
-	47, // 150: core.Core.getUserByUsername:output_type -> core.UserInfo
-	5,  // 151: core.Core.deleteUser:output_type -> core.BaseResp
-	3,  // 152: core.Core.createTenant:output_type -> core.BaseIDResp
-	5,  // 153: core.Core.updateTenant:output_type -> core.BaseResp
-	54, // 154: core.Core.getTenantList:output_type -> core.TenantListResp
-	52, // 155: core.Core.getTenantById:output_type -> core.TenantInfo
-	5,  // 156: core.Core.deleteTenant:output_type -> core.BaseResp
-	52, // 157: core.Core.getTenantByName:output_type -> core.TenantInfo
-	3,  // 158: core.Core.createPlan:output_type -> core.BaseIDResp
-	5,  // 159: core.Core.updatePlan:output_type -> core.BaseResp
-	57, // 160: core.Core.getPlanList:output_type -> core.PlanListResp
-	55, // 161: core.Core.getPlanById:output_type -> core.PlanInfo
-	5,  // 162: core.Core.deletePlan:output_type -> core.BaseResp
-	89, // [89:163] is the sub-list for method output_type
-	15, // [15:89] is the sub-list for method input_type
+	58, // 89: core.Core.createOrUpdatePlanMenuAuthority:input_type -> core.PlanMenuAuthorityReq
+	21, // 90: core.Core.getPlanMenuAuthority:input_type -> core.IDReq
+	60, // 91: core.Core.createOrUpdatePlanApiAuthority:input_type -> core.PlanApiAuthorityReq
+	21, // 92: core.Core.getPlanApiAuthority:input_type -> core.IDReq
+	3,  // 93: core.Core.createApi:output_type -> core.BaseIDResp
+	5,  // 94: core.Core.updateApi:output_type -> core.BaseResp
+	2,  // 95: core.Core.getApiList:output_type -> core.ApiListResp
+	0,  // 96: core.Core.getApiById:output_type -> core.ApiInfo
+	5,  // 97: core.Core.deleteApi:output_type -> core.BaseResp
+	41, // 98: core.Core.getMenuAuthority:output_type -> core.RoleMenuAuthorityResp
+	5,  // 99: core.Core.createOrUpdateMenuAuthority:output_type -> core.BaseResp
+	5,  // 100: core.Core.initDatabase:output_type -> core.BaseResp
+	3,  // 101: core.Core.createConfiguration:output_type -> core.BaseIDResp
+	5,  // 102: core.Core.updateConfiguration:output_type -> core.BaseResp
+	10, // 103: core.Core.getConfigurationList:output_type -> core.ConfigurationListResp
+	8,  // 104: core.Core.getConfigurationById:output_type -> core.ConfigurationInfo
+	5,  // 105: core.Core.deleteConfiguration:output_type -> core.BaseResp
+	3,  // 106: core.Core.createDepartment:output_type -> core.BaseIDResp
+	5,  // 107: core.Core.updateDepartment:output_type -> core.BaseResp
+	13, // 108: core.Core.getDepartmentList:output_type -> core.DepartmentListResp
+	11, // 109: core.Core.getDepartmentById:output_type -> core.DepartmentInfo
+	5,  // 110: core.Core.deleteDepartment:output_type -> core.BaseResp
+	3,  // 111: core.Core.createDictionary:output_type -> core.BaseIDResp
+	5,  // 112: core.Core.updateDictionary:output_type -> core.BaseResp
+	19, // 113: core.Core.getDictionaryList:output_type -> core.DictionaryListResp
+	17, // 114: core.Core.getDictionaryById:output_type -> core.DictionaryInfo
+	5,  // 115: core.Core.deleteDictionary:output_type -> core.BaseResp
+	3,  // 116: core.Core.createDictionaryDetail:output_type -> core.BaseIDResp
+	5,  // 117: core.Core.updateDictionaryDetail:output_type -> core.BaseResp
+	16, // 118: core.Core.getDictionaryDetailList:output_type -> core.DictionaryDetailListResp
+	14, // 119: core.Core.getDictionaryDetailById:output_type -> core.DictionaryDetailInfo
+	5,  // 120: core.Core.deleteDictionaryDetail:output_type -> core.BaseResp
+	16, // 121: core.Core.getDictionaryDetailByDictionaryName:output_type -> core.DictionaryDetailListResp
+	3,  // 122: core.Core.createMenu:output_type -> core.BaseIDResp
+	5,  // 123: core.Core.updateMenu:output_type -> core.BaseResp
+	5,  // 124: core.Core.deleteMenu:output_type -> core.BaseResp
+	24, // 125: core.Core.getMenuListByRole:output_type -> core.MenuInfoList
+	24, // 126: core.Core.getMenuList:output_type -> core.MenuInfoList
+	3,  // 127: core.Core.createOauthProvider:output_type -> core.BaseIDResp
+	5,  // 128: core.Core.updateOauthProvider:output_type -> core.BaseResp
+	31, // 129: core.Core.getOauthProviderList:output_type -> core.OauthProviderListResp
+	29, // 130: core.Core.getOauthProviderById:output_type -> core.OauthProviderInfo
+	5,  // 131: core.Core.deleteOauthProvider:output_type -> core.BaseResp
+	32, // 132: core.Core.oauthLogin:output_type -> core.OauthRedirectResp
+	47, // 133: core.Core.oauthCallback:output_type -> core.UserInfo
+	3,  // 134: core.Core.createPosition:output_type -> core.BaseIDResp
+	5,  // 135: core.Core.updatePosition:output_type -> core.BaseResp
+	36, // 136: core.Core.getPositionList:output_type -> core.PositionListResp
+	34, // 137: core.Core.getPositionById:output_type -> core.PositionInfo
+	5,  // 138: core.Core.deletePosition:output_type -> core.BaseResp
+	3,  // 139: core.Core.createRole:output_type -> core.BaseIDResp
+	5,  // 140: core.Core.updateRole:output_type -> core.BaseResp
+	39, // 141: core.Core.getRoleList:output_type -> core.RoleListResp
+	37, // 142: core.Core.getRoleById:output_type -> core.RoleInfo
+	5,  // 143: core.Core.deleteRole:output_type -> core.BaseResp
+	6,  // 144: core.Core.createToken:output_type -> core.BaseUUIDResp
+	5,  // 145: core.Core.deleteToken:output_type -> core.BaseResp
+	44, // 146: core.Core.getTokenList:output_type -> core.TokenListResp
+	42, // 147: core.Core.getTokenById:output_type -> core.TokenInfo
+	5,  // 148: core.Core.blockUserAllToken:output_type -> core.BaseResp
+	5,  // 149: core.Core.updateToken:output_type -> core.BaseResp
+	6,  // 150: core.Core.createUser:output_type -> core.BaseUUIDResp
+	5,  // 151: core.Core.updateUser:output_type -> core.BaseResp
+	49, // 152: core.Core.getUserList:output_type -> core.UserListResp
+	47, // 153: core.Core.getUserById:output_type -> core.UserInfo
+	47, // 154: core.Core.getUserByUsername:output_type -> core.UserInfo
+	5,  // 155: core.Core.deleteUser:output_type -> core.BaseResp
+	3,  // 156: core.Core.createTenant:output_type -> core.BaseIDResp
+	5,  // 157: core.Core.updateTenant:output_type -> core.BaseResp
+	54, // 158: core.Core.getTenantList:output_type -> core.TenantListResp
+	52, // 159: core.Core.getTenantById:output_type -> core.TenantInfo
+	5,  // 160: core.Core.deleteTenant:output_type -> core.BaseResp
+	52, // 161: core.Core.getTenantByName:output_type -> core.TenantInfo
+	3,  // 162: core.Core.createPlan:output_type -> core.BaseIDResp
+	5,  // 163: core.Core.updatePlan:output_type -> core.BaseResp
+	57, // 164: core.Core.getPlanList:output_type -> core.PlanListResp
+	55, // 165: core.Core.getPlanById:output_type -> core.PlanInfo
+	5,  // 166: core.Core.deletePlan:output_type -> core.BaseResp
+	5,  // 167: core.Core.createOrUpdatePlanMenuAuthority:output_type -> core.BaseResp
+	59, // 168: core.Core.getPlanMenuAuthority:output_type -> core.PlanMenuAuthorityResp
+	5,  // 169: core.Core.createOrUpdatePlanApiAuthority:output_type -> core.BaseResp
+	61, // 170: core.Core.getPlanApiAuthority:output_type -> core.PlanApiAuthorityResp
+	93, // [93:171] is the sub-list for method output_type
+	15, // [15:93] is the sub-list for method input_type
 	15, // [15:15] is the sub-list for extension type_name
 	15, // [15:15] is the sub-list for extension extendee
 	0,  // [0:15] is the sub-list for field type_name
@@ -5234,7 +5452,7 @@ func file_rpc_core_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_rpc_core_proto_rawDesc), len(file_rpc_core_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   58,
+			NumMessages:   62,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

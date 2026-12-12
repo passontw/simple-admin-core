@@ -64,6 +64,10 @@ type (
 	PlanInfo                 = core.PlanInfo
 	PlanListReq              = core.PlanListReq
 	PlanListResp             = core.PlanListResp
+	PlanMenuAuthorityReq     = core.PlanMenuAuthorityReq
+	PlanMenuAuthorityResp    = core.PlanMenuAuthorityResp
+	PlanApiAuthorityReq      = core.PlanApiAuthorityReq
+	PlanApiAuthorityResp     = core.PlanApiAuthorityResp
 	TokenListResp            = core.TokenListResp
 	UUIDReq                  = core.UUIDReq
 	UUIDsReq                 = core.UUIDsReq
@@ -159,6 +163,11 @@ type (
 		GetPlanList(ctx context.Context, in *PlanListReq, opts ...grpc.CallOption) (*PlanListResp, error)
 		GetPlanById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanInfo, error)
 		DeletePlan(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
+		// Plan authority management
+		CreateOrUpdatePlanMenuAuthority(ctx context.Context, in *PlanMenuAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error)
+		GetPlanMenuAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanMenuAuthorityResp, error)
+		CreateOrUpdatePlanApiAuthority(ctx context.Context, in *PlanApiAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error)
+		GetPlanApiAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanApiAuthorityResp, error)
 	}
 
 	defaultCore struct {
@@ -550,4 +559,24 @@ func (m *defaultCore) GetPlanById(ctx context.Context, in *IDReq, opts ...grpc.C
 func (m *defaultCore) DeletePlan(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error) {
 	client := core.NewCoreClient(m.cli.Conn())
 	return client.DeletePlan(ctx, in, opts...)
+}
+
+func (m *defaultCore) CreateOrUpdatePlanMenuAuthority(ctx context.Context, in *PlanMenuAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.CreateOrUpdatePlanMenuAuthority(ctx, in, opts...)
+}
+
+func (m *defaultCore) GetPlanMenuAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanMenuAuthorityResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.GetPlanMenuAuthority(ctx, in, opts...)
+}
+
+func (m *defaultCore) CreateOrUpdatePlanApiAuthority(ctx context.Context, in *PlanApiAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.CreateOrUpdatePlanApiAuthority(ctx, in, opts...)
+}
+
+func (m *defaultCore) GetPlanApiAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanApiAuthorityResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.GetPlanApiAuthority(ctx, in, opts...)
 }

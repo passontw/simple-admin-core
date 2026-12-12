@@ -63,6 +63,52 @@ type (
         // The menu authorization data | 菜单授权信息数据
         Data MenuAuthorityInfoReq `json:"data"`
     }
+
+    // Set plan menu authorization request | 設定套餐可用選單請求
+    PlanMenuAuthorityReq {
+        // Plan ID | 套餐ID
+        PlanId  uint64   `json:"planId" validate:"required"`
+
+        // Menu ID array | 選單ID數組
+        MenuIds []uint64 `json:"menuIds" validate:"required"`
+    }
+
+    // Plan menu authorization response | 套餐可用選單回應
+    PlanMenuAuthorityResp {
+        BaseDataInfo
+
+        // Menu IDs | 選單ID列表
+        Data PlanMenuAuthorityInfo `json:"data"`
+    }
+
+    // Plan menu authorization data | 套餐選單授權數據
+    PlanMenuAuthorityInfo {
+        // Menu IDs | 選單ID列表
+        MenuIds []uint64 `json:"menuIds"`
+    }
+
+    // Set plan API authorization request | 設定套餐可用API請求
+    PlanApiAuthorityReq {
+        // Plan ID | 套餐ID
+        PlanId  uint64   `json:"planId" validate:"required"`
+
+        // API ID array | APIID數組
+        ApiIds []uint64 `json:"apiIds" validate:"required"`
+    }
+
+    // Plan API authorization response | 套餐可用API回應
+    PlanApiAuthorityResp {
+        BaseDataInfo
+
+        // API IDs | APIID列表
+        Data PlanApiAuthorityInfo `json:"data"`
+    }
+
+    // Plan API authorization data | 套餐API授權數據
+    PlanApiAuthorityInfo {
+        // API IDs | APIID列表
+        ApiIds []uint64 `json:"apiIds"`
+    }
 )
 
 @server(
@@ -87,4 +133,20 @@ service Core {
     // Get role's menu authorization list | 获取角色菜单权限列表
     @handler getMenuAuthority
     post /authority/menu/role (IDReq) returns (MenuAuthorityInfoResp)
+
+    // Create or update plan menu authorization | 設定套餐可用選單
+    @handler createOrUpdatePlanMenuAuthority
+    post /authority/menu/plan (PlanMenuAuthorityReq) returns (BaseMsgResp)
+
+    // Get plan's menu authorization list | 獲取套餐可用選單列表
+    @handler getPlanMenuAuthority
+    post /authority/menu/plan/list (IDReq) returns (PlanMenuAuthorityResp)
+
+    // Create or update plan api authorization | 設定套餐可用API
+    @handler createOrUpdatePlanApiAuthority
+    post /authority/api/plan (PlanApiAuthorityReq) returns (BaseMsgResp)
+
+    // Get plan's api authorization list | 獲取套餐可用API列表
+    @handler getPlanApiAuthority
+    post /authority/api/plan/list (IDReq) returns (PlanApiAuthorityResp)
 }
