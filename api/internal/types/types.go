@@ -773,6 +773,40 @@ type TaskLogListResp struct {
 	Data TaskLogListInfo `json:"data"`
 }
 
+type TenantInfo struct {
+	BaseIDInfo
+	Status        *uint32 `json:"status,optional" validate:"omitempty,lt=20"`
+	Name          *string `json:"name,optional" validate:"omitempty,max=100"`
+	ContactName   *string `json:"contactName,optional" validate:"omitempty,max=50"`
+	ContactMobile *string `json:"contactMobile,optional" validate:"omitempty,max=20"`
+	Email         *string `json:"email,optional" validate:"omitempty,email,max=100"`
+	Remark        *string `json:"remark,optional" validate:"omitempty,max=200"`
+	ExpiredAt     *int64  `json:"expiredAt,optional"`
+	PlanId        *uint64 `json:"planId,optional"`
+	AdminRoleCode *string `json:"adminRoleCode,optional" validate:"omitempty,max=20"`
+}
+
+type TenantInfoResp struct {
+	BaseDataInfo
+	Data TenantInfo `json:"data"`
+}
+
+type TenantListInfo struct {
+	BaseListInfo
+	Data []TenantInfo `json:"data"`
+}
+
+type TenantListReq struct {
+	PageInfo
+	Name   *string `json:"name,optional"`
+	Status *uint32 `json:"status,optional"`
+}
+
+type TenantListResp struct {
+	BaseDataInfo
+	Data TenantListInfo `json:"data"`
+}
+
 type TokenInfo struct {
 	BaseUUIDInfo
 	Status    *uint32 `json:"status,optional"`

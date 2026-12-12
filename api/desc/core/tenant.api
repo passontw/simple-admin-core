@@ -1,0 +1,98 @@
+import "../base.api"
+
+type (
+    // The response data of tenant information | 租戶信息
+    TenantInfo {
+        BaseIDInfo
+
+        // Status | 状态
+        Status *uint32 `json:"status,optional" validate:"omitempty,lt=20"`
+
+        // Name | 租戶名稱
+        Name *string `json:"name,optional" validate:"omitempty,max=100"`
+
+        // Contact Name | 聯絡人姓名
+        ContactName *string `json:"contactName,optional" validate:"omitempty,max=50"`
+
+        // Contact Mobile | 聯絡人手機
+        ContactMobile *string `json:"contactMobile,optional" validate:"omitempty,max=20"`
+
+        // Email | 電子信箱
+        Email *string `json:"email,optional" validate:"omitempty,email,max=100"`
+
+        // Remark | 備註
+        Remark *string `json:"remark,optional" validate:"omitempty,max=200"`
+
+        // Expired At | 到期時間（毫秒時間戳）
+        ExpiredAt *int64 `json:"expiredAt,optional"`
+
+        // Plan ID | 套餐ID
+        PlanId *uint64 `json:"planId,optional"`
+
+        // Admin Role Code | 管理員角色碼
+        AdminRoleCode *string `json:"adminRoleCode,optional" validate:"omitempty,max=20"`
+    }
+
+    // The response data of tenant list | 租戶列表数据
+    TenantListResp {
+        BaseDataInfo
+
+        // Tenant list data | 租戶列表数据
+        Data TenantListInfo `json:"data"`
+    }
+
+    // Tenant list data | 租戶列表数据
+    TenantListInfo {
+        BaseListInfo
+
+        // The tenant list data | 租戶列表数据
+        Data  []TenantInfo  `json:"data"`
+    }
+
+    // Get tenant list request params | 租戶列表請求參數
+    TenantListReq {
+        PageInfo
+
+        // Name | 租戶名稱
+        Name *string `json:"name,optional"`
+
+        // Status | 状态
+        Status *uint32 `json:"status,optional"`
+    }
+
+    // Tenant information response | 租戶信息返回體
+    TenantInfoResp {
+        BaseDataInfo
+
+        // Tenant information | 租戶数据
+        Data TenantInfo `json:"data"`
+    }
+)
+
+@server(
+    jwt: Auth
+    group: tenant
+    middleware: Authority
+)
+
+service Core {
+    // Create tenant information | 建立租戶
+    @handler createTenant
+    post /tenant/create (TenantInfo) returns (BaseMsgResp)
+
+    // Update tenant information | 更新租戶
+    @handler updateTenant
+    post /tenant/update (TenantInfo) returns (BaseMsgResp)
+
+    // Delete tenant information | 刪除租戶信息
+    @handler deleteTenant
+    post /tenant/delete (IDsReq) returns (BaseMsgResp)
+
+    // Get tenant list | 獲取租戶列表
+    @handler getTenantList
+    post /tenant/list (TenantListReq) returns (TenantListResp)
+
+    // Get tenant by ID | 通過ID獲取租戶
+    @handler getTenantById
+    post /tenant (IDReq) returns (TenantInfoResp)
+}
