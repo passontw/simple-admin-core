@@ -432,6 +432,29 @@ message TenantListResp {
   repeated TenantInfo data = 2;
 }
 
+message PlanInfo {
+  optional uint64 id = 1;
+  optional int64 created_at = 2;
+  optional int64 updated_at = 3;
+  optional uint32 status = 4;
+  optional string name = 5;
+  optional string description = 6;
+  optional uint32 price = 7;
+  optional string remark = 8;
+}
+
+message PlanListReq {
+  uint64 page = 1;
+  uint64 page_size = 2;
+  optional string name = 3;
+  optional uint32 status = 4;
+}
+
+message PlanListResp {
+  uint64 total = 1;
+  repeated PlanInfo data = 2;
+}
+
 service Core {
   //  API management
   //  group: api
@@ -582,5 +605,16 @@ service Core {
   rpc deleteTenant(IDsReq) returns (BaseResp);
   //  group: tenant
   rpc getTenantByName(TenantNameReq) returns (TenantInfo);
+  //  Plan management
+  //  group: plan
+  rpc createPlan(PlanInfo) returns (BaseIDResp);
+  //  group: plan
+  rpc updatePlan(PlanInfo) returns (BaseResp);
+  //  group: plan
+  rpc getPlanList(PlanListReq) returns (PlanListResp);
+  //  group: plan
+  rpc getPlanById(IDReq) returns (PlanInfo);
+  //  group: plan
+  rpc deletePlan(IDsReq) returns (BaseResp);
 }
 

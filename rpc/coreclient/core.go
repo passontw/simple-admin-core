@@ -61,6 +61,9 @@ type (
 	TenantListReq            = core.TenantListReq
 	TenantListResp           = core.TenantListResp
 	TenantNameReq            = core.TenantNameReq
+	PlanInfo                 = core.PlanInfo
+	PlanListReq              = core.PlanListReq
+	PlanListResp             = core.PlanListResp
 	TokenListResp            = core.TokenListResp
 	UUIDReq                  = core.UUIDReq
 	UUIDsReq                 = core.UUIDsReq
@@ -150,6 +153,12 @@ type (
 		GetTenantById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantInfo, error)
 		DeleteTenant(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
 		GetTenantByName(ctx context.Context, in *TenantNameReq, opts ...grpc.CallOption) (*TenantInfo, error)
+		// Plan management
+		CreatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
+		UpdatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseResp, error)
+		GetPlanList(ctx context.Context, in *PlanListReq, opts ...grpc.CallOption) (*PlanListResp, error)
+		GetPlanById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanInfo, error)
+		DeletePlan(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
 	}
 
 	defaultCore struct {
@@ -516,4 +525,29 @@ func (m *defaultCore) DeleteTenant(ctx context.Context, in *IDsReq, opts ...grpc
 func (m *defaultCore) GetTenantByName(ctx context.Context, in *TenantNameReq, opts ...grpc.CallOption) (*TenantInfo, error) {
 	client := core.NewCoreClient(m.cli.Conn())
 	return client.GetTenantByName(ctx, in, opts...)
+}
+
+func (m *defaultCore) CreatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseIDResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.CreatePlan(ctx, in, opts...)
+}
+
+func (m *defaultCore) UpdatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.UpdatePlan(ctx, in, opts...)
+}
+
+func (m *defaultCore) GetPlanList(ctx context.Context, in *PlanListReq, opts ...grpc.CallOption) (*PlanListResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.GetPlanList(ctx, in, opts...)
+}
+
+func (m *defaultCore) GetPlanById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanInfo, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.GetPlanById(ctx, in, opts...)
+}
+
+func (m *defaultCore) DeletePlan(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.DeletePlan(ctx, in, opts...)
 }

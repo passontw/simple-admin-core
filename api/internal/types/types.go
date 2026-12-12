@@ -501,6 +501,36 @@ type PermCodeResp struct {
 	Data []string `json:"data"`
 }
 
+type PlanInfo struct {
+	BaseIDInfo
+	Status      *uint32 `json:"status,optional" validate:"omitempty,lt=20"`
+	Name        *string `json:"name,optional" validate:"omitempty,max=100"`
+	Description *string `json:"description,optional" validate:"omitempty,max=500"`
+	Price       *uint32 `json:"price,optional"`
+	Remark      *string `json:"remark,optional" validate:"omitempty,max=200"`
+}
+
+type PlanInfoResp struct {
+	BaseDataInfo
+	Data PlanInfo `json:"data"`
+}
+
+type PlanListInfo struct {
+	BaseListInfo
+	Data []PlanInfo `json:"data"`
+}
+
+type PlanListReq struct {
+	PageInfo
+	Name   *string `json:"name,optional"`
+	Status *uint32 `json:"status,optional"`
+}
+
+type PlanListResp struct {
+	BaseDataInfo
+	Data PlanListInfo `json:"data"`
+}
+
 type PositionInfo struct {
 	BaseIDInfo
 	Trans  string  `json:"trans,optional"`

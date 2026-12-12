@@ -17,6 +17,7 @@ import (
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/oauthprovider"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/position"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/role"
+	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/plan"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/tenant"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/token"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/user"
@@ -389,4 +390,30 @@ func (s *CoreServer) DeleteTenant(ctx context.Context, in *core.IDsReq) (*core.B
 func (s *CoreServer) GetTenantByName(ctx context.Context, in *core.TenantNameReq) (*core.TenantInfo, error) {
 	l := tenant.NewGetTenantByNameLogic(ctx, s.svcCtx)
 	return l.GetTenantByName(in)
+}
+
+// Plan management
+func (s *CoreServer) CreatePlan(ctx context.Context, in *core.PlanInfo) (*core.BaseIDResp, error) {
+	l := plan.NewCreatePlanLogic(ctx, s.svcCtx)
+	return l.CreatePlan(in)
+}
+
+func (s *CoreServer) UpdatePlan(ctx context.Context, in *core.PlanInfo) (*core.BaseResp, error) {
+	l := plan.NewUpdatePlanLogic(ctx, s.svcCtx)
+	return l.UpdatePlan(in)
+}
+
+func (s *CoreServer) GetPlanList(ctx context.Context, in *core.PlanListReq) (*core.PlanListResp, error) {
+	l := plan.NewGetPlanListLogic(ctx, s.svcCtx)
+	return l.GetPlanList(in)
+}
+
+func (s *CoreServer) GetPlanById(ctx context.Context, in *core.IDReq) (*core.PlanInfo, error) {
+	l := plan.NewGetPlanByIdLogic(ctx, s.svcCtx)
+	return l.GetPlanById(in)
+}
+
+func (s *CoreServer) DeletePlan(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
+	l := plan.NewDeletePlanLogic(ctx, s.svcCtx)
+	return l.DeletePlan(in)
 }

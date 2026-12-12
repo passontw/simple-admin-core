@@ -19,6 +19,7 @@ import (
 	menu "github.com/suyuan32/simple-admin-core/api/internal/handler/menu"
 	messagesender "github.com/suyuan32/simple-admin-core/api/internal/handler/messagesender"
 	oauthprovider "github.com/suyuan32/simple-admin-core/api/internal/handler/oauthprovider"
+	plan "github.com/suyuan32/simple-admin-core/api/internal/handler/plan"
 	position "github.com/suyuan32/simple-admin-core/api/internal/handler/position"
 	publicapi "github.com/suyuan32/simple-admin-core/api/internal/handler/publicapi"
 	publicuser "github.com/suyuan32/simple-admin-core/api/internal/handler/publicuser"
@@ -470,6 +471,40 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
+					Path:    "/plan",
+					Handler: plan.GetPlanByIdHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/plan/create",
+					Handler: plan.CreatePlanHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/plan/delete",
+					Handler: plan.DeletePlanHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/plan/list",
+					Handler: plan.GetPlanListHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/plan/update",
+					Handler: plan.UpdatePlanHandler(serverCtx),
+				},
+			}...,
+		),
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.Authority},
+			[]rest.Route{
+				{
+					Method:  http.MethodPost,
 					Path:    "/position",
 					Handler: position.GetPositionByIdHandler(serverCtx),
 				},
@@ -502,8 +537,8 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		[]rest.Route{
 			{
 				Method:  http.MethodGet,
-				Path:    "/configuration/system/list",
-				Handler: publicapi.GetPublicSystemConfigurationListHandler(serverCtx),
+				Path:    "/dict/public/:name",
+				Handler: publicapi.GetPublicDictionaryDetailByDictionaryNameHandler(serverCtx),
 			},
 		},
 	)
@@ -512,8 +547,8 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 		[]rest.Route{
 			{
 				Method:  http.MethodGet,
-				Path:    "/dict/public/:name",
-				Handler: publicapi.GetPublicDictionaryDetailByDictionaryNameHandler(serverCtx),
+				Path:    "/configuration/system/list",
+				Handler: publicapi.GetPublicSystemConfigurationListHandler(serverCtx),
 			},
 		},
 	)

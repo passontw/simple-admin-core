@@ -88,6 +88,11 @@ const (
 	Core_GetTenantById_FullMethodName                       = "/core.Core/getTenantById"
 	Core_DeleteTenant_FullMethodName                        = "/core.Core/deleteTenant"
 	Core_GetTenantByName_FullMethodName                     = "/core.Core/getTenantByName"
+	Core_CreatePlan_FullMethodName                          = "/core.Core/createPlan"
+	Core_UpdatePlan_FullMethodName                          = "/core.Core/updatePlan"
+	Core_GetPlanList_FullMethodName                         = "/core.Core/getPlanList"
+	Core_GetPlanById_FullMethodName                         = "/core.Core/getPlanById"
+	Core_DeletePlan_FullMethodName                          = "/core.Core/deletePlan"
 )
 
 // CoreClient is the client API for Core service.
@@ -243,6 +248,17 @@ type CoreClient interface {
 	DeleteTenant(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
 	// group: tenant
 	GetTenantByName(ctx context.Context, in *TenantNameReq, opts ...grpc.CallOption) (*TenantInfo, error)
+	// Plan management
+	// group: plan
+	CreatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
+	// group: plan
+	UpdatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseResp, error)
+	// group: plan
+	GetPlanList(ctx context.Context, in *PlanListReq, opts ...grpc.CallOption) (*PlanListResp, error)
+	// group: plan
+	GetPlanById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanInfo, error)
+	// group: plan
+	DeletePlan(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
 }
 
 type coreClient struct {
@@ -943,6 +959,56 @@ func (c *coreClient) GetTenantByName(ctx context.Context, in *TenantNameReq, opt
 	return out, nil
 }
 
+func (c *coreClient) CreatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseIDResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BaseIDResp)
+	err := c.cc.Invoke(ctx, Core_CreatePlan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *coreClient) UpdatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BaseResp)
+	err := c.cc.Invoke(ctx, Core_UpdatePlan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *coreClient) GetPlanList(ctx context.Context, in *PlanListReq, opts ...grpc.CallOption) (*PlanListResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlanListResp)
+	err := c.cc.Invoke(ctx, Core_GetPlanList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *coreClient) GetPlanById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanInfo, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlanInfo)
+	err := c.cc.Invoke(ctx, Core_GetPlanById_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *coreClient) DeletePlan(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BaseResp)
+	err := c.cc.Invoke(ctx, Core_DeletePlan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CoreServer is the server API for Core service.
 // All implementations must embed UnimplementedCoreServer
 // for forward compatibility.
@@ -1096,6 +1162,17 @@ type CoreServer interface {
 	DeleteTenant(context.Context, *IDsReq) (*BaseResp, error)
 	// group: tenant
 	GetTenantByName(context.Context, *TenantNameReq) (*TenantInfo, error)
+	// Plan management
+	// group: plan
+	CreatePlan(context.Context, *PlanInfo) (*BaseIDResp, error)
+	// group: plan
+	UpdatePlan(context.Context, *PlanInfo) (*BaseResp, error)
+	// group: plan
+	GetPlanList(context.Context, *PlanListReq) (*PlanListResp, error)
+	// group: plan
+	GetPlanById(context.Context, *IDReq) (*PlanInfo, error)
+	// group: plan
+	DeletePlan(context.Context, *IDsReq) (*BaseResp, error)
 	mustEmbedUnimplementedCoreServer()
 }
 
@@ -1312,6 +1389,21 @@ func (UnimplementedCoreServer) DeleteTenant(context.Context, *IDsReq) (*BaseResp
 }
 func (UnimplementedCoreServer) GetTenantByName(context.Context, *TenantNameReq) (*TenantInfo, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetTenantByName not implemented")
+}
+func (UnimplementedCoreServer) CreatePlan(context.Context, *PlanInfo) (*BaseIDResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreatePlan not implemented")
+}
+func (UnimplementedCoreServer) UpdatePlan(context.Context, *PlanInfo) (*BaseResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdatePlan not implemented")
+}
+func (UnimplementedCoreServer) GetPlanList(context.Context, *PlanListReq) (*PlanListResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPlanList not implemented")
+}
+func (UnimplementedCoreServer) GetPlanById(context.Context, *IDReq) (*PlanInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPlanById not implemented")
+}
+func (UnimplementedCoreServer) DeletePlan(context.Context, *IDsReq) (*BaseResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeletePlan not implemented")
 }
 func (UnimplementedCoreServer) mustEmbedUnimplementedCoreServer() {}
 func (UnimplementedCoreServer) testEmbeddedByValue()              {}
@@ -2576,6 +2668,96 @@ func _Core_GetTenantByName_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Core_CreatePlan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PlanInfo)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CoreServer).CreatePlan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Core_CreatePlan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CoreServer).CreatePlan(ctx, req.(*PlanInfo))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Core_UpdatePlan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PlanInfo)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CoreServer).UpdatePlan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Core_UpdatePlan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CoreServer).UpdatePlan(ctx, req.(*PlanInfo))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Core_GetPlanList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PlanListReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CoreServer).GetPlanList(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Core_GetPlanList_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CoreServer).GetPlanList(ctx, req.(*PlanListReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Core_GetPlanById_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IDReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CoreServer).GetPlanById(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Core_GetPlanById_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CoreServer).GetPlanById(ctx, req.(*IDReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Core_DeletePlan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IDsReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CoreServer).DeletePlan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Core_DeletePlan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CoreServer).DeletePlan(ctx, req.(*IDsReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Core_ServiceDesc is the grpc.ServiceDesc for Core service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -2858,6 +3040,26 @@ var Core_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "getTenantByName",
 			Handler:    _Core_GetTenantByName_Handler,
+		},
+		{
+			MethodName: "createPlan",
+			Handler:    _Core_CreatePlan_Handler,
+		},
+		{
+			MethodName: "updatePlan",
+			Handler:    _Core_UpdatePlan_Handler,
+		},
+		{
+			MethodName: "getPlanList",
+			Handler:    _Core_GetPlanList_Handler,
+		},
+		{
+			MethodName: "getPlanById",
+			Handler:    _Core_GetPlanById_Handler,
+		},
+		{
+			MethodName: "deletePlan",
+			Handler:    _Core_DeletePlan_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
