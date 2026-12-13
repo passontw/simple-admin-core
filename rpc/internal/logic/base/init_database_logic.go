@@ -182,6 +182,20 @@ func (l *InitDatabaseLogic) insertRoleData() error {
 		SetSort(2),
 	)
 
+	roles = append(roles, l.svcCtx.DB.Role.Create().
+		SetName("role.tenantAdmin").
+		SetCode("010").
+		SetRemark("租戶管理員").
+		SetSort(10),
+	)
+
+	roles = append(roles, l.svcCtx.DB.Role.Create().
+		SetName("role.tenantUser").
+		SetCode("011").
+		SetRemark("租戶一般用戶").
+		SetSort(11),
+	)
+
 	err := l.svcCtx.DB.Role.CreateBulk(roles...).Exec(l.ctx)
 	if err != nil {
 		logx.Errorw(err.Error())
