@@ -1,6 +1,11 @@
 import { http } from './http';
 
-const withPage = (params) => ({ page: 1, pageSize: 1000, ...params });
+// 搜尋表單留空代表不過濾，空字串不送往後端
+const withPage = (params) => ({
+    page: 1,
+    pageSize: 1000,
+    ...Object.fromEntries(Object.entries(params ?? {}).filter(([, value]) => value !== ''))
+});
 
 // 後端以 1000000 代表根菜單，前端表單以 0 表示
 const ROOT_MENU_PARENT_ID = 1000000;

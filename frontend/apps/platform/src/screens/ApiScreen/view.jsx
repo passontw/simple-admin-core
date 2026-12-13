@@ -34,6 +34,9 @@ const FIELDS = [
     { name: 'isRequired', label: '必須', type: 'radio', options: YES_NO_OPTIONS, defaultValue: false }
 ];
 
-const ApiView = (props) => <CrudView noun="接口" columns={COLUMNS} searchFields={SEARCH} fields={FIELDS} {...props} />;
+/** 方法留空時不送出，後端採預設值 */
+const fromForm = ({ method, ...values }) => ({ ...values, ...(method !== '' && { method }) });
+
+const ApiView = (props) => <CrudView noun="接口" columns={COLUMNS} searchFields={SEARCH} fields={FIELDS} fromForm={fromForm} {...props} />;
 
 export default ApiView;
