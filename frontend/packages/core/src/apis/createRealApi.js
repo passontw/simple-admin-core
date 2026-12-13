@@ -14,8 +14,11 @@ const toMenuPayload = ({ parentId, ...values }) => ({
     ...(parentId !== undefined && { parentId: parentId === 0 ? ROOT_MENU_PARENT_ID : parentId })
 });
 
+// 後端空清單的 data 為 null，正規化為空陣列
+const normalizeList = (res) => ({ ...res, data: { ...res.data, data: res.data?.data ?? [], total: res.data?.total ?? 0 } });
+
 const crud = (resource, { idKey = 'id', listMethod = 'post', getByIdPath } = {}) => ({
-    list: (params) => http[listMethod](`/${resource}/list`, withPage(params)),
+    list: (params) => http[listMethod](`/${resource}/list`, withPage(params)).then(normalizeList),
     getById: (id) => http.post(getByIdPath ?? `/${resource}`, { [idKey]: id }),
     create: (values) => http.post(`/${resource}/create`, values),
     update: (values) => http.post(`/${resource}/update`, values),
@@ -123,7 +126,7 @@ export const createRealApi = (scope) => {
         department: crud('department'),
         position: crud('position'),
         menu: {
-            list: () => http.get('/menu/list'),
+            list: () => http.get('/menu/list').then(normalizeList),
             getById: () => Promise.resolve({ code: 0, msg: '成功', data: {} }),
             create: (values) => http.post('/menu/create', toMenuPayload(values)),
             update: (values) => http.post('/menu/update', toMenuPayload(values)),
