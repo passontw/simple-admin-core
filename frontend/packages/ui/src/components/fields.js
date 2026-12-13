@@ -51,11 +51,13 @@ const fieldSchema = (field, row) => {
 
 export const buildSchema = (fields, row) => Yup.object(Object.fromEntries(fields.map((field) => [field.name, fieldSchema(field, row)])));
 
-/** 送出前將數字欄位由字串轉回數字 */
+/** 送出前將數字欄位由字串轉回數字；留空的數字欄位不送出，由後端採預設值 */
 export const castValues = (fields, values) =>
     Object.fromEntries(
-        fields.map((field) => {
-            const value = values[field.name];
-            return [field.name, field.type === 'number' && value !== '' ? Number(value) : value];
-        })
+        fields
+            .filter((field) => !(field.type === 'number' && values[field.name] === ''))
+            .map((field) => {
+                const value = values[field.name];
+                return [field.name, field.type === 'number' ? Number(value) : value];
+            })
     );

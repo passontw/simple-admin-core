@@ -2,6 +2,13 @@ import { http } from './http';
 
 const withPage = (params) => ({ page: 1, pageSize: 1000, ...params });
 
+// 後端以 1000000 代表根菜單，前端表單以 0 表示
+const ROOT_MENU_PARENT_ID = 1000000;
+const toMenuPayload = ({ parentId, ...values }) => ({
+    ...values,
+    ...(parentId !== undefined && { parentId: parentId === 0 ? ROOT_MENU_PARENT_ID : parentId })
+});
+
 const crud = (resource, { idKey = 'id', listMethod = 'post', getByIdPath } = {}) => ({
     list: (params) => http[listMethod](`/${resource}/list`, withPage(params)),
     getById: (id) => http.post(getByIdPath ?? `/${resource}`, { [idKey]: id }),
@@ -113,8 +120,8 @@ export const createRealApi = (scope) => {
         menu: {
             list: () => http.get('/menu/list'),
             getById: () => Promise.resolve({ code: 0, msg: '成功', data: {} }),
-            create: (values) => http.post('/menu/create', values),
-            update: (values) => http.post('/menu/update', values),
+            create: (values) => http.post('/menu/create', toMenuPayload(values)),
+            update: (values) => http.post('/menu/update', toMenuPayload(values)),
             remove: (ids) => http.post('/menu/delete', { ids })
         },
         endpoint: crud('api'),
