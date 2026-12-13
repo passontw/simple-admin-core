@@ -3,6 +3,7 @@ import { getServer } from './index';
 const call = (name) => (...args) => getServer().auth[name](...args);
 
 export const authApi = {
+    getCaptcha: call('getCaptcha'),
     getSmsCaptcha: call('getSmsCaptcha'),
     getEmailCaptcha: call('getEmailCaptcha'),
     login: call('login'),

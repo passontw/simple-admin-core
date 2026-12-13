@@ -1,5 +1,6 @@
 export { configureStore } from './store/configureStore';
 export { API_GROUP_LABELS } from './constants/apiGroups';
+export { authApi } from './apis/auth';
 export * from './selectors';
 export * from './actions/authActions';
 export * from './actions/authorityActions';

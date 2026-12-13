@@ -79,7 +79,7 @@ RedisConf:
   Db: 0
 
 CoreRpc:
-  Target: k8s://default/core-rpc-svc:9101
+  Target: 127.0.0.1:9101
   Enabled: true
 
 JobRpc:

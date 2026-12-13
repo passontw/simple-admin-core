@@ -178,7 +178,7 @@ export const ModeTabs = ({ modes = AUTH_MODES, value, onChange }) => (
 const SEND_TARGETS = { phone: 'phoneNumber', email: 'email' };
 
 /** 帳號模式顯示圖形驗證碼，手機與信箱模式可寄送驗證碼 */
-export const CodeField = ({ mode, onSend }) => {
+export const CodeField = ({ mode, onSend, captchaAction }) => {
     const { values } = useFormikContext();
     const target = SEND_TARGETS[mode];
 
@@ -193,9 +193,11 @@ export const CodeField = ({ mode, onSend }) => {
                         取得驗證碼
                     </AuthOutlineButton>
                 ) : (
-                    <AuthOutlineButton sx={{ width: 132, borderStyle: 'dashed' }}>
-                        圖形驗證碼
-                    </AuthOutlineButton>
+                    captchaAction || (
+                        <AuthOutlineButton sx={{ width: 132, borderStyle: 'dashed' }}>
+                            圖形驗證碼
+                        </AuthOutlineButton>
+                    )
                 )
             }
         />

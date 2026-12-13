@@ -28,7 +28,7 @@ const MainLayoutView = ({
     }, [title, company]);
 
     useEffect(() => {
-        document.title = `${title}（${company}）`;
+        document.title = company ? `${title}（${company}）` : title;
     }, [title, company]);
 
     return (
