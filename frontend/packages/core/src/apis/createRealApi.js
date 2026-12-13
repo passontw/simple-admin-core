@@ -104,7 +104,11 @@ const authApi = (scope) => ({
 
     getProfile: () => http.get('/user/profile'),
 
-    updateProfile: (profile) => http.post('/user/profile', profile),
+    // 後端要求欄位齊全，未填欄位以現值補齊
+    updateProfile: async (profile) => {
+        const current = await http.get('/user/profile');
+        return http.post('/user/profile', { ...current.data, ...profile });
+    },
 
     accessToken: () =>
         http.get('/user/access_token').then((res) => ({
