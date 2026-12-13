@@ -12,12 +12,11 @@ const COLUMNS = [
 
 const SEARCH = [{ name: 'name', label: '名稱' }];
 
+// 對應後端 data_scope：0=全部 1=本部門 2=自定義
 const DATA_SCOPES = [
-    { value: 'all', label: '全部資料' },
-    { value: 'custom', label: '自訂部門' },
-    { value: 'departmentAndBelow', label: '本部門及以下' },
-    { value: 'department', label: '本部門' },
-    { value: 'self', label: '僅本人' }
+    { value: 0, label: '全部資料' },
+    { value: 1, label: '本部門' },
+    { value: 2, label: '自訂部門' }
 ];
 
 const FIELDS = [
@@ -25,17 +24,22 @@ const FIELDS = [
     { name: 'code', label: '角色代碼', required: true },
     { name: 'remark', label: '備註', blankOnEdit: true },
     { name: 'sort', label: '排序', type: 'number', required: true, blankOnEdit: true },
-    // 後端 RoleInfo 尚無此欄位
     { name: 'dataScope', label: '資料權限', type: 'select', options: DATA_SCOPES, blankOnEdit: true },
     statusField
 ];
+
+/** select 值為字串，後端 dataScope 為數字；留空代表不異動 */
+const fromForm = ({ dataScope, ...values }) => ({
+    ...values,
+    ...(dataScope !== '' && { dataScope: Number(dataScope) })
+});
 
 const RoleView = (props) => {
     const permissions = usePermissionActions('role');
 
     return (
         <>
-            <CrudView noun="角色" columns={COLUMNS} searchFields={SEARCH} fields={FIELDS} actions={permissions.actions} {...props} />
+            <CrudView noun="角色" columns={COLUMNS} searchFields={SEARCH} fields={FIELDS} fromForm={fromForm} actions={permissions.actions} {...props} />
             {permissions.dialog}
         </>
     );
