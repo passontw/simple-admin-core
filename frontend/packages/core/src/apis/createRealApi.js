@@ -1,7 +1,9 @@
 import { http } from './http';
 
+const withPage = (params) => ({ page: 1, pageSize: 1000, ...params });
+
 const crud = (resource, { idKey = 'id', listMethod = 'post', getByIdPath } = {}) => ({
-    list: (params) => http[listMethod](`/${resource}/list`, params),
+    list: (params) => http[listMethod](`/${resource}/list`, withPage(params)),
     getById: (id) => http.post(getByIdPath ?? `/${resource}`, { [idKey]: id }),
     create: (values) => http.post(`/${resource}/create`, values),
     update: (values) => http.post(`/${resource}/update`, values),
@@ -102,14 +104,12 @@ export const createRealApi = (scope) => {
         dashboard: { get: () => http.get('/version').then((res) => ({ ...res, data: { version: res.data?.version ?? '' } })) },
         user: {
             ...crud('user', { idKey: 'id' }),
-            list: (params) => http.post('/user/list', params),
             getById: (id) => http.post('/user', { id }),
-            remove: (ids) => http.post('/user/delete', { ids }),
             forceLogout: (id) => http.post('/token/logout', { id })
         },
         role: crud('role'),
-        department: { ...crud('department'), list: (params) => http.post('/department/list', params) },
-        position: { ...crud('position'), list: (params) => http.post('/position/list', params) },
+        department: crud('department'),
+        position: crud('position'),
         menu: {
             list: () => http.get('/menu/list'),
             getById: () => Promise.resolve({ code: 0, msg: '成功', data: {} }),
@@ -126,16 +126,11 @@ export const createRealApi = (scope) => {
     return {
         ...shared,
         dictionary: crud('dictionary'),
-        dictionaryDetail: {
-            ...crud('dictionary_detail'),
-            list: (params) => http.post('/dictionary_detail/list', params)
-        },
+        dictionaryDetail: crud('dictionary_detail'),
         oauthProvider: crud('oauth_provider'),
         token: {
             ...crud('token', { idKey: 'id' }),
-            list: (params) => http.post('/token/list', params),
-            getById: (id) => http.post('/token', { id }),
-            remove: (ids) => http.post('/token/delete', { ids })
+            getById: (id) => http.post('/token', { id })
         },
         tenant: {
             ...crud('tenant'),
