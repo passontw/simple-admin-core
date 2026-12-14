@@ -84,6 +84,10 @@ const LoginView = ({
 
     useEffect(() => { loadCaptcha(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+    useEffect(() => {
+        if (error && mode === 'account') loadCaptcha();
+    }, [error]); // eslint-disable-line react-hooks/exhaustive-deps
+
     const submit = ({ remember, ...values }) => {
         onRemember(remember ? Object.fromEntries(REMEMBERED.map((key) => [key, values[key]])) : null);
         const payload = isTenant
