@@ -4471,6 +4471,58 @@ func (x *PlanApiAuthorityResp) GetApiIds() []uint64 {
 	return nil
 }
 
+type TenantAdminPoliciesResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RoleCode      string                 `protobuf:"bytes,1,opt,name=role_code,json=roleCode,proto3" json:"role_code,omitempty"`
+	ApiPolicies   []*ApiInfo             `protobuf:"bytes,2,rep,name=api_policies,json=apiPolicies,proto3" json:"api_policies,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TenantAdminPoliciesResp) Reset() {
+	*x = TenantAdminPoliciesResp{}
+	mi := &file_rpc_core_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TenantAdminPoliciesResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TenantAdminPoliciesResp) ProtoMessage() {}
+
+func (x *TenantAdminPoliciesResp) ProtoReflect() protoreflect.Message {
+	mi := &file_rpc_core_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TenantAdminPoliciesResp.ProtoReflect.Descriptor instead.
+func (*TenantAdminPoliciesResp) Descriptor() ([]byte, []int) {
+	return file_rpc_core_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *TenantAdminPoliciesResp) GetRoleCode() string {
+	if x != nil {
+		return x.RoleCode
+	}
+	return ""
+}
+
+func (x *TenantAdminPoliciesResp) GetApiPolicies() []*ApiInfo {
+	if x != nil {
+		return x.ApiPolicies
+	}
+	return nil
+}
+
 var File_rpc_core_proto protoreflect.FileDescriptor
 
 const file_rpc_core_proto_rawDesc = "" +
@@ -5073,7 +5125,10 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\aplan_id\x18\x01 \x01(\x04R\x06planId\x12\x17\n" +
 	"\aapi_ids\x18\x02 \x03(\x04R\x06apiIds\"/\n" +
 	"\x14PlanApiAuthorityResp\x12\x17\n" +
-	"\aapi_ids\x18\x01 \x03(\x04R\x06apiIds2\xba\"\n" +
+	"\aapi_ids\x18\x01 \x03(\x04R\x06apiIds\"h\n" +
+	"\x17TenantAdminPoliciesResp\x12\x1b\n" +
+	"\trole_code\x18\x01 \x01(\tR\broleCode\x120\n" +
+	"\fapi_policies\x18\x02 \x03(\v2\r.core.ApiInfoR\vapiPolicies2\x80#\n" +
 	"\x04Core\x12,\n" +
 	"\tcreateApi\x12\r.core.ApiInfo\x1a\x10.core.BaseIDResp\x12*\n" +
 	"\tupdateApi\x12\r.core.ApiInfo\x1a\x0e.core.BaseResp\x121\n" +
@@ -5155,7 +5210,8 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\rgetTenantList\x12\x13.core.TenantListReq\x1a\x14.core.TenantListResp\x12.\n" +
 	"\rgetTenantById\x12\v.core.IDReq\x1a\x10.core.TenantInfo\x12,\n" +
 	"\fdeleteTenant\x12\f.core.IDsReq\x1a\x0e.core.BaseResp\x128\n" +
-	"\x0fgetTenantByName\x12\x13.core.TenantNameReq\x1a\x10.core.TenantInfo\x12.\n" +
+	"\x0fgetTenantByName\x12\x13.core.TenantNameReq\x1a\x10.core.TenantInfo\x12D\n" +
+	"\x16reauthorizeTenantAdmin\x12\v.core.IDReq\x1a\x1d.core.TenantAdminPoliciesResp\x12.\n" +
 	"\n" +
 	"createPlan\x12\x0e.core.PlanInfo\x1a\x10.core.BaseIDResp\x12,\n" +
 	"\n" +
@@ -5181,7 +5237,7 @@ func file_rpc_core_proto_rawDescGZIP() []byte {
 	return file_rpc_core_proto_rawDescData
 }
 
-var file_rpc_core_proto_msgTypes = make([]protoimpl.MessageInfo, 62)
+var file_rpc_core_proto_msgTypes = make([]protoimpl.MessageInfo, 63)
 var file_rpc_core_proto_goTypes = []any{
 	(*ApiInfo)(nil),                  // 0: core.ApiInfo
 	(*ApiListReq)(nil),               // 1: core.ApiListReq
@@ -5245,6 +5301,7 @@ var file_rpc_core_proto_goTypes = []any{
 	(*PlanMenuAuthorityResp)(nil),    // 59: core.PlanMenuAuthorityResp
 	(*PlanApiAuthorityReq)(nil),      // 60: core.PlanApiAuthorityReq
 	(*PlanApiAuthorityResp)(nil),     // 61: core.PlanApiAuthorityResp
+	(*TenantAdminPoliciesResp)(nil),  // 62: core.TenantAdminPoliciesResp
 }
 var file_rpc_core_proto_depIdxs = []int32{
 	0,  // 0: core.ApiListResp.data:type_name -> core.ApiInfo
@@ -5262,167 +5319,170 @@ var file_rpc_core_proto_depIdxs = []int32{
 	47, // 12: core.UserListResp.data:type_name -> core.UserInfo
 	52, // 13: core.TenantListResp.data:type_name -> core.TenantInfo
 	55, // 14: core.PlanListResp.data:type_name -> core.PlanInfo
-	0,  // 15: core.Core.createApi:input_type -> core.ApiInfo
-	0,  // 16: core.Core.updateApi:input_type -> core.ApiInfo
-	1,  // 17: core.Core.getApiList:input_type -> core.ApiListReq
-	21, // 18: core.Core.getApiById:input_type -> core.IDReq
-	22, // 19: core.Core.deleteApi:input_type -> core.IDsReq
-	21, // 20: core.Core.getMenuAuthority:input_type -> core.IDReq
-	40, // 21: core.Core.createOrUpdateMenuAuthority:input_type -> core.RoleMenuAuthorityReq
-	20, // 22: core.Core.initDatabase:input_type -> core.Empty
-	8,  // 23: core.Core.createConfiguration:input_type -> core.ConfigurationInfo
-	8,  // 24: core.Core.updateConfiguration:input_type -> core.ConfigurationInfo
-	9,  // 25: core.Core.getConfigurationList:input_type -> core.ConfigurationListReq
-	21, // 26: core.Core.getConfigurationById:input_type -> core.IDReq
-	22, // 27: core.Core.deleteConfiguration:input_type -> core.IDsReq
-	11, // 28: core.Core.createDepartment:input_type -> core.DepartmentInfo
-	11, // 29: core.Core.updateDepartment:input_type -> core.DepartmentInfo
-	12, // 30: core.Core.getDepartmentList:input_type -> core.DepartmentListReq
-	21, // 31: core.Core.getDepartmentById:input_type -> core.IDReq
-	22, // 32: core.Core.deleteDepartment:input_type -> core.IDsReq
-	17, // 33: core.Core.createDictionary:input_type -> core.DictionaryInfo
-	17, // 34: core.Core.updateDictionary:input_type -> core.DictionaryInfo
-	18, // 35: core.Core.getDictionaryList:input_type -> core.DictionaryListReq
-	21, // 36: core.Core.getDictionaryById:input_type -> core.IDReq
-	22, // 37: core.Core.deleteDictionary:input_type -> core.IDsReq
-	14, // 38: core.Core.createDictionaryDetail:input_type -> core.DictionaryDetailInfo
-	14, // 39: core.Core.updateDictionaryDetail:input_type -> core.DictionaryDetailInfo
-	15, // 40: core.Core.getDictionaryDetailList:input_type -> core.DictionaryDetailListReq
-	21, // 41: core.Core.getDictionaryDetailById:input_type -> core.IDReq
-	22, // 42: core.Core.deleteDictionaryDetail:input_type -> core.IDsReq
-	4,  // 43: core.Core.getDictionaryDetailByDictionaryName:input_type -> core.BaseMsg
-	23, // 44: core.Core.createMenu:input_type -> core.MenuInfo
-	23, // 45: core.Core.updateMenu:input_type -> core.MenuInfo
-	22, // 46: core.Core.deleteMenu:input_type -> core.IDsReq
-	4,  // 47: core.Core.getMenuListByRole:input_type -> core.BaseMsg
-	33, // 48: core.Core.getMenuList:input_type -> core.PageInfoReq
-	29, // 49: core.Core.createOauthProvider:input_type -> core.OauthProviderInfo
-	29, // 50: core.Core.updateOauthProvider:input_type -> core.OauthProviderInfo
-	30, // 51: core.Core.getOauthProviderList:input_type -> core.OauthProviderListReq
-	21, // 52: core.Core.getOauthProviderById:input_type -> core.IDReq
-	22, // 53: core.Core.deleteOauthProvider:input_type -> core.IDsReq
-	28, // 54: core.Core.oauthLogin:input_type -> core.OauthLoginReq
-	7,  // 55: core.Core.oauthCallback:input_type -> core.CallbackReq
-	34, // 56: core.Core.createPosition:input_type -> core.PositionInfo
-	34, // 57: core.Core.updatePosition:input_type -> core.PositionInfo
-	35, // 58: core.Core.getPositionList:input_type -> core.PositionListReq
-	21, // 59: core.Core.getPositionById:input_type -> core.IDReq
-	22, // 60: core.Core.deletePosition:input_type -> core.IDsReq
-	37, // 61: core.Core.createRole:input_type -> core.RoleInfo
-	37, // 62: core.Core.updateRole:input_type -> core.RoleInfo
-	38, // 63: core.Core.getRoleList:input_type -> core.RoleListReq
-	21, // 64: core.Core.getRoleById:input_type -> core.IDReq
-	22, // 65: core.Core.deleteRole:input_type -> core.IDsReq
-	42, // 66: core.Core.createToken:input_type -> core.TokenInfo
-	46, // 67: core.Core.deleteToken:input_type -> core.UUIDsReq
-	43, // 68: core.Core.getTokenList:input_type -> core.TokenListReq
-	45, // 69: core.Core.getTokenById:input_type -> core.UUIDReq
-	45, // 70: core.Core.blockUserAllToken:input_type -> core.UUIDReq
-	42, // 71: core.Core.updateToken:input_type -> core.TokenInfo
-	47, // 72: core.Core.createUser:input_type -> core.UserInfo
-	47, // 73: core.Core.updateUser:input_type -> core.UserInfo
-	48, // 74: core.Core.getUserList:input_type -> core.UserListReq
-	45, // 75: core.Core.getUserById:input_type -> core.UUIDReq
-	50, // 76: core.Core.getUserByUsername:input_type -> core.UsernameReq
-	46, // 77: core.Core.deleteUser:input_type -> core.UUIDsReq
-	52, // 78: core.Core.createTenant:input_type -> core.TenantInfo
-	52, // 79: core.Core.updateTenant:input_type -> core.TenantInfo
-	53, // 80: core.Core.getTenantList:input_type -> core.TenantListReq
-	21, // 81: core.Core.getTenantById:input_type -> core.IDReq
-	22, // 82: core.Core.deleteTenant:input_type -> core.IDsReq
-	51, // 83: core.Core.getTenantByName:input_type -> core.TenantNameReq
-	55, // 84: core.Core.createPlan:input_type -> core.PlanInfo
-	55, // 85: core.Core.updatePlan:input_type -> core.PlanInfo
-	56, // 86: core.Core.getPlanList:input_type -> core.PlanListReq
-	21, // 87: core.Core.getPlanById:input_type -> core.IDReq
-	22, // 88: core.Core.deletePlan:input_type -> core.IDsReq
-	58, // 89: core.Core.createOrUpdatePlanMenuAuthority:input_type -> core.PlanMenuAuthorityReq
-	21, // 90: core.Core.getPlanMenuAuthority:input_type -> core.IDReq
-	60, // 91: core.Core.createOrUpdatePlanApiAuthority:input_type -> core.PlanApiAuthorityReq
-	21, // 92: core.Core.getPlanApiAuthority:input_type -> core.IDReq
-	3,  // 93: core.Core.createApi:output_type -> core.BaseIDResp
-	5,  // 94: core.Core.updateApi:output_type -> core.BaseResp
-	2,  // 95: core.Core.getApiList:output_type -> core.ApiListResp
-	0,  // 96: core.Core.getApiById:output_type -> core.ApiInfo
-	5,  // 97: core.Core.deleteApi:output_type -> core.BaseResp
-	41, // 98: core.Core.getMenuAuthority:output_type -> core.RoleMenuAuthorityResp
-	5,  // 99: core.Core.createOrUpdateMenuAuthority:output_type -> core.BaseResp
-	5,  // 100: core.Core.initDatabase:output_type -> core.BaseResp
-	3,  // 101: core.Core.createConfiguration:output_type -> core.BaseIDResp
-	5,  // 102: core.Core.updateConfiguration:output_type -> core.BaseResp
-	10, // 103: core.Core.getConfigurationList:output_type -> core.ConfigurationListResp
-	8,  // 104: core.Core.getConfigurationById:output_type -> core.ConfigurationInfo
-	5,  // 105: core.Core.deleteConfiguration:output_type -> core.BaseResp
-	3,  // 106: core.Core.createDepartment:output_type -> core.BaseIDResp
-	5,  // 107: core.Core.updateDepartment:output_type -> core.BaseResp
-	13, // 108: core.Core.getDepartmentList:output_type -> core.DepartmentListResp
-	11, // 109: core.Core.getDepartmentById:output_type -> core.DepartmentInfo
-	5,  // 110: core.Core.deleteDepartment:output_type -> core.BaseResp
-	3,  // 111: core.Core.createDictionary:output_type -> core.BaseIDResp
-	5,  // 112: core.Core.updateDictionary:output_type -> core.BaseResp
-	19, // 113: core.Core.getDictionaryList:output_type -> core.DictionaryListResp
-	17, // 114: core.Core.getDictionaryById:output_type -> core.DictionaryInfo
-	5,  // 115: core.Core.deleteDictionary:output_type -> core.BaseResp
-	3,  // 116: core.Core.createDictionaryDetail:output_type -> core.BaseIDResp
-	5,  // 117: core.Core.updateDictionaryDetail:output_type -> core.BaseResp
-	16, // 118: core.Core.getDictionaryDetailList:output_type -> core.DictionaryDetailListResp
-	14, // 119: core.Core.getDictionaryDetailById:output_type -> core.DictionaryDetailInfo
-	5,  // 120: core.Core.deleteDictionaryDetail:output_type -> core.BaseResp
-	16, // 121: core.Core.getDictionaryDetailByDictionaryName:output_type -> core.DictionaryDetailListResp
-	3,  // 122: core.Core.createMenu:output_type -> core.BaseIDResp
-	5,  // 123: core.Core.updateMenu:output_type -> core.BaseResp
-	5,  // 124: core.Core.deleteMenu:output_type -> core.BaseResp
-	24, // 125: core.Core.getMenuListByRole:output_type -> core.MenuInfoList
-	24, // 126: core.Core.getMenuList:output_type -> core.MenuInfoList
-	3,  // 127: core.Core.createOauthProvider:output_type -> core.BaseIDResp
-	5,  // 128: core.Core.updateOauthProvider:output_type -> core.BaseResp
-	31, // 129: core.Core.getOauthProviderList:output_type -> core.OauthProviderListResp
-	29, // 130: core.Core.getOauthProviderById:output_type -> core.OauthProviderInfo
-	5,  // 131: core.Core.deleteOauthProvider:output_type -> core.BaseResp
-	32, // 132: core.Core.oauthLogin:output_type -> core.OauthRedirectResp
-	47, // 133: core.Core.oauthCallback:output_type -> core.UserInfo
-	3,  // 134: core.Core.createPosition:output_type -> core.BaseIDResp
-	5,  // 135: core.Core.updatePosition:output_type -> core.BaseResp
-	36, // 136: core.Core.getPositionList:output_type -> core.PositionListResp
-	34, // 137: core.Core.getPositionById:output_type -> core.PositionInfo
-	5,  // 138: core.Core.deletePosition:output_type -> core.BaseResp
-	3,  // 139: core.Core.createRole:output_type -> core.BaseIDResp
-	5,  // 140: core.Core.updateRole:output_type -> core.BaseResp
-	39, // 141: core.Core.getRoleList:output_type -> core.RoleListResp
-	37, // 142: core.Core.getRoleById:output_type -> core.RoleInfo
-	5,  // 143: core.Core.deleteRole:output_type -> core.BaseResp
-	6,  // 144: core.Core.createToken:output_type -> core.BaseUUIDResp
-	5,  // 145: core.Core.deleteToken:output_type -> core.BaseResp
-	44, // 146: core.Core.getTokenList:output_type -> core.TokenListResp
-	42, // 147: core.Core.getTokenById:output_type -> core.TokenInfo
-	5,  // 148: core.Core.blockUserAllToken:output_type -> core.BaseResp
-	5,  // 149: core.Core.updateToken:output_type -> core.BaseResp
-	6,  // 150: core.Core.createUser:output_type -> core.BaseUUIDResp
-	5,  // 151: core.Core.updateUser:output_type -> core.BaseResp
-	49, // 152: core.Core.getUserList:output_type -> core.UserListResp
-	47, // 153: core.Core.getUserById:output_type -> core.UserInfo
-	47, // 154: core.Core.getUserByUsername:output_type -> core.UserInfo
-	5,  // 155: core.Core.deleteUser:output_type -> core.BaseResp
-	3,  // 156: core.Core.createTenant:output_type -> core.BaseIDResp
-	5,  // 157: core.Core.updateTenant:output_type -> core.BaseResp
-	54, // 158: core.Core.getTenantList:output_type -> core.TenantListResp
-	52, // 159: core.Core.getTenantById:output_type -> core.TenantInfo
-	5,  // 160: core.Core.deleteTenant:output_type -> core.BaseResp
-	52, // 161: core.Core.getTenantByName:output_type -> core.TenantInfo
-	3,  // 162: core.Core.createPlan:output_type -> core.BaseIDResp
-	5,  // 163: core.Core.updatePlan:output_type -> core.BaseResp
-	57, // 164: core.Core.getPlanList:output_type -> core.PlanListResp
-	55, // 165: core.Core.getPlanById:output_type -> core.PlanInfo
-	5,  // 166: core.Core.deletePlan:output_type -> core.BaseResp
-	5,  // 167: core.Core.createOrUpdatePlanMenuAuthority:output_type -> core.BaseResp
-	59, // 168: core.Core.getPlanMenuAuthority:output_type -> core.PlanMenuAuthorityResp
-	5,  // 169: core.Core.createOrUpdatePlanApiAuthority:output_type -> core.BaseResp
-	61, // 170: core.Core.getPlanApiAuthority:output_type -> core.PlanApiAuthorityResp
-	93, // [93:171] is the sub-list for method output_type
-	15, // [15:93] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	0,  // 15: core.TenantAdminPoliciesResp.api_policies:type_name -> core.ApiInfo
+	0,  // 16: core.Core.createApi:input_type -> core.ApiInfo
+	0,  // 17: core.Core.updateApi:input_type -> core.ApiInfo
+	1,  // 18: core.Core.getApiList:input_type -> core.ApiListReq
+	21, // 19: core.Core.getApiById:input_type -> core.IDReq
+	22, // 20: core.Core.deleteApi:input_type -> core.IDsReq
+	21, // 21: core.Core.getMenuAuthority:input_type -> core.IDReq
+	40, // 22: core.Core.createOrUpdateMenuAuthority:input_type -> core.RoleMenuAuthorityReq
+	20, // 23: core.Core.initDatabase:input_type -> core.Empty
+	8,  // 24: core.Core.createConfiguration:input_type -> core.ConfigurationInfo
+	8,  // 25: core.Core.updateConfiguration:input_type -> core.ConfigurationInfo
+	9,  // 26: core.Core.getConfigurationList:input_type -> core.ConfigurationListReq
+	21, // 27: core.Core.getConfigurationById:input_type -> core.IDReq
+	22, // 28: core.Core.deleteConfiguration:input_type -> core.IDsReq
+	11, // 29: core.Core.createDepartment:input_type -> core.DepartmentInfo
+	11, // 30: core.Core.updateDepartment:input_type -> core.DepartmentInfo
+	12, // 31: core.Core.getDepartmentList:input_type -> core.DepartmentListReq
+	21, // 32: core.Core.getDepartmentById:input_type -> core.IDReq
+	22, // 33: core.Core.deleteDepartment:input_type -> core.IDsReq
+	17, // 34: core.Core.createDictionary:input_type -> core.DictionaryInfo
+	17, // 35: core.Core.updateDictionary:input_type -> core.DictionaryInfo
+	18, // 36: core.Core.getDictionaryList:input_type -> core.DictionaryListReq
+	21, // 37: core.Core.getDictionaryById:input_type -> core.IDReq
+	22, // 38: core.Core.deleteDictionary:input_type -> core.IDsReq
+	14, // 39: core.Core.createDictionaryDetail:input_type -> core.DictionaryDetailInfo
+	14, // 40: core.Core.updateDictionaryDetail:input_type -> core.DictionaryDetailInfo
+	15, // 41: core.Core.getDictionaryDetailList:input_type -> core.DictionaryDetailListReq
+	21, // 42: core.Core.getDictionaryDetailById:input_type -> core.IDReq
+	22, // 43: core.Core.deleteDictionaryDetail:input_type -> core.IDsReq
+	4,  // 44: core.Core.getDictionaryDetailByDictionaryName:input_type -> core.BaseMsg
+	23, // 45: core.Core.createMenu:input_type -> core.MenuInfo
+	23, // 46: core.Core.updateMenu:input_type -> core.MenuInfo
+	22, // 47: core.Core.deleteMenu:input_type -> core.IDsReq
+	4,  // 48: core.Core.getMenuListByRole:input_type -> core.BaseMsg
+	33, // 49: core.Core.getMenuList:input_type -> core.PageInfoReq
+	29, // 50: core.Core.createOauthProvider:input_type -> core.OauthProviderInfo
+	29, // 51: core.Core.updateOauthProvider:input_type -> core.OauthProviderInfo
+	30, // 52: core.Core.getOauthProviderList:input_type -> core.OauthProviderListReq
+	21, // 53: core.Core.getOauthProviderById:input_type -> core.IDReq
+	22, // 54: core.Core.deleteOauthProvider:input_type -> core.IDsReq
+	28, // 55: core.Core.oauthLogin:input_type -> core.OauthLoginReq
+	7,  // 56: core.Core.oauthCallback:input_type -> core.CallbackReq
+	34, // 57: core.Core.createPosition:input_type -> core.PositionInfo
+	34, // 58: core.Core.updatePosition:input_type -> core.PositionInfo
+	35, // 59: core.Core.getPositionList:input_type -> core.PositionListReq
+	21, // 60: core.Core.getPositionById:input_type -> core.IDReq
+	22, // 61: core.Core.deletePosition:input_type -> core.IDsReq
+	37, // 62: core.Core.createRole:input_type -> core.RoleInfo
+	37, // 63: core.Core.updateRole:input_type -> core.RoleInfo
+	38, // 64: core.Core.getRoleList:input_type -> core.RoleListReq
+	21, // 65: core.Core.getRoleById:input_type -> core.IDReq
+	22, // 66: core.Core.deleteRole:input_type -> core.IDsReq
+	42, // 67: core.Core.createToken:input_type -> core.TokenInfo
+	46, // 68: core.Core.deleteToken:input_type -> core.UUIDsReq
+	43, // 69: core.Core.getTokenList:input_type -> core.TokenListReq
+	45, // 70: core.Core.getTokenById:input_type -> core.UUIDReq
+	45, // 71: core.Core.blockUserAllToken:input_type -> core.UUIDReq
+	42, // 72: core.Core.updateToken:input_type -> core.TokenInfo
+	47, // 73: core.Core.createUser:input_type -> core.UserInfo
+	47, // 74: core.Core.updateUser:input_type -> core.UserInfo
+	48, // 75: core.Core.getUserList:input_type -> core.UserListReq
+	45, // 76: core.Core.getUserById:input_type -> core.UUIDReq
+	50, // 77: core.Core.getUserByUsername:input_type -> core.UsernameReq
+	46, // 78: core.Core.deleteUser:input_type -> core.UUIDsReq
+	52, // 79: core.Core.createTenant:input_type -> core.TenantInfo
+	52, // 80: core.Core.updateTenant:input_type -> core.TenantInfo
+	53, // 81: core.Core.getTenantList:input_type -> core.TenantListReq
+	21, // 82: core.Core.getTenantById:input_type -> core.IDReq
+	22, // 83: core.Core.deleteTenant:input_type -> core.IDsReq
+	51, // 84: core.Core.getTenantByName:input_type -> core.TenantNameReq
+	21, // 85: core.Core.reauthorizeTenantAdmin:input_type -> core.IDReq
+	55, // 86: core.Core.createPlan:input_type -> core.PlanInfo
+	55, // 87: core.Core.updatePlan:input_type -> core.PlanInfo
+	56, // 88: core.Core.getPlanList:input_type -> core.PlanListReq
+	21, // 89: core.Core.getPlanById:input_type -> core.IDReq
+	22, // 90: core.Core.deletePlan:input_type -> core.IDsReq
+	58, // 91: core.Core.createOrUpdatePlanMenuAuthority:input_type -> core.PlanMenuAuthorityReq
+	21, // 92: core.Core.getPlanMenuAuthority:input_type -> core.IDReq
+	60, // 93: core.Core.createOrUpdatePlanApiAuthority:input_type -> core.PlanApiAuthorityReq
+	21, // 94: core.Core.getPlanApiAuthority:input_type -> core.IDReq
+	3,  // 95: core.Core.createApi:output_type -> core.BaseIDResp
+	5,  // 96: core.Core.updateApi:output_type -> core.BaseResp
+	2,  // 97: core.Core.getApiList:output_type -> core.ApiListResp
+	0,  // 98: core.Core.getApiById:output_type -> core.ApiInfo
+	5,  // 99: core.Core.deleteApi:output_type -> core.BaseResp
+	41, // 100: core.Core.getMenuAuthority:output_type -> core.RoleMenuAuthorityResp
+	5,  // 101: core.Core.createOrUpdateMenuAuthority:output_type -> core.BaseResp
+	5,  // 102: core.Core.initDatabase:output_type -> core.BaseResp
+	3,  // 103: core.Core.createConfiguration:output_type -> core.BaseIDResp
+	5,  // 104: core.Core.updateConfiguration:output_type -> core.BaseResp
+	10, // 105: core.Core.getConfigurationList:output_type -> core.ConfigurationListResp
+	8,  // 106: core.Core.getConfigurationById:output_type -> core.ConfigurationInfo
+	5,  // 107: core.Core.deleteConfiguration:output_type -> core.BaseResp
+	3,  // 108: core.Core.createDepartment:output_type -> core.BaseIDResp
+	5,  // 109: core.Core.updateDepartment:output_type -> core.BaseResp
+	13, // 110: core.Core.getDepartmentList:output_type -> core.DepartmentListResp
+	11, // 111: core.Core.getDepartmentById:output_type -> core.DepartmentInfo
+	5,  // 112: core.Core.deleteDepartment:output_type -> core.BaseResp
+	3,  // 113: core.Core.createDictionary:output_type -> core.BaseIDResp
+	5,  // 114: core.Core.updateDictionary:output_type -> core.BaseResp
+	19, // 115: core.Core.getDictionaryList:output_type -> core.DictionaryListResp
+	17, // 116: core.Core.getDictionaryById:output_type -> core.DictionaryInfo
+	5,  // 117: core.Core.deleteDictionary:output_type -> core.BaseResp
+	3,  // 118: core.Core.createDictionaryDetail:output_type -> core.BaseIDResp
+	5,  // 119: core.Core.updateDictionaryDetail:output_type -> core.BaseResp
+	16, // 120: core.Core.getDictionaryDetailList:output_type -> core.DictionaryDetailListResp
+	14, // 121: core.Core.getDictionaryDetailById:output_type -> core.DictionaryDetailInfo
+	5,  // 122: core.Core.deleteDictionaryDetail:output_type -> core.BaseResp
+	16, // 123: core.Core.getDictionaryDetailByDictionaryName:output_type -> core.DictionaryDetailListResp
+	3,  // 124: core.Core.createMenu:output_type -> core.BaseIDResp
+	5,  // 125: core.Core.updateMenu:output_type -> core.BaseResp
+	5,  // 126: core.Core.deleteMenu:output_type -> core.BaseResp
+	24, // 127: core.Core.getMenuListByRole:output_type -> core.MenuInfoList
+	24, // 128: core.Core.getMenuList:output_type -> core.MenuInfoList
+	3,  // 129: core.Core.createOauthProvider:output_type -> core.BaseIDResp
+	5,  // 130: core.Core.updateOauthProvider:output_type -> core.BaseResp
+	31, // 131: core.Core.getOauthProviderList:output_type -> core.OauthProviderListResp
+	29, // 132: core.Core.getOauthProviderById:output_type -> core.OauthProviderInfo
+	5,  // 133: core.Core.deleteOauthProvider:output_type -> core.BaseResp
+	32, // 134: core.Core.oauthLogin:output_type -> core.OauthRedirectResp
+	47, // 135: core.Core.oauthCallback:output_type -> core.UserInfo
+	3,  // 136: core.Core.createPosition:output_type -> core.BaseIDResp
+	5,  // 137: core.Core.updatePosition:output_type -> core.BaseResp
+	36, // 138: core.Core.getPositionList:output_type -> core.PositionListResp
+	34, // 139: core.Core.getPositionById:output_type -> core.PositionInfo
+	5,  // 140: core.Core.deletePosition:output_type -> core.BaseResp
+	3,  // 141: core.Core.createRole:output_type -> core.BaseIDResp
+	5,  // 142: core.Core.updateRole:output_type -> core.BaseResp
+	39, // 143: core.Core.getRoleList:output_type -> core.RoleListResp
+	37, // 144: core.Core.getRoleById:output_type -> core.RoleInfo
+	5,  // 145: core.Core.deleteRole:output_type -> core.BaseResp
+	6,  // 146: core.Core.createToken:output_type -> core.BaseUUIDResp
+	5,  // 147: core.Core.deleteToken:output_type -> core.BaseResp
+	44, // 148: core.Core.getTokenList:output_type -> core.TokenListResp
+	42, // 149: core.Core.getTokenById:output_type -> core.TokenInfo
+	5,  // 150: core.Core.blockUserAllToken:output_type -> core.BaseResp
+	5,  // 151: core.Core.updateToken:output_type -> core.BaseResp
+	6,  // 152: core.Core.createUser:output_type -> core.BaseUUIDResp
+	5,  // 153: core.Core.updateUser:output_type -> core.BaseResp
+	49, // 154: core.Core.getUserList:output_type -> core.UserListResp
+	47, // 155: core.Core.getUserById:output_type -> core.UserInfo
+	47, // 156: core.Core.getUserByUsername:output_type -> core.UserInfo
+	5,  // 157: core.Core.deleteUser:output_type -> core.BaseResp
+	3,  // 158: core.Core.createTenant:output_type -> core.BaseIDResp
+	5,  // 159: core.Core.updateTenant:output_type -> core.BaseResp
+	54, // 160: core.Core.getTenantList:output_type -> core.TenantListResp
+	52, // 161: core.Core.getTenantById:output_type -> core.TenantInfo
+	5,  // 162: core.Core.deleteTenant:output_type -> core.BaseResp
+	52, // 163: core.Core.getTenantByName:output_type -> core.TenantInfo
+	62, // 164: core.Core.reauthorizeTenantAdmin:output_type -> core.TenantAdminPoliciesResp
+	3,  // 165: core.Core.createPlan:output_type -> core.BaseIDResp
+	5,  // 166: core.Core.updatePlan:output_type -> core.BaseResp
+	57, // 167: core.Core.getPlanList:output_type -> core.PlanListResp
+	55, // 168: core.Core.getPlanById:output_type -> core.PlanInfo
+	5,  // 169: core.Core.deletePlan:output_type -> core.BaseResp
+	5,  // 170: core.Core.createOrUpdatePlanMenuAuthority:output_type -> core.BaseResp
+	59, // 171: core.Core.getPlanMenuAuthority:output_type -> core.PlanMenuAuthorityResp
+	5,  // 172: core.Core.createOrUpdatePlanApiAuthority:output_type -> core.BaseResp
+	61, // 173: core.Core.getPlanApiAuthority:output_type -> core.PlanApiAuthorityResp
+	95, // [95:174] is the sub-list for method output_type
+	16, // [16:95] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_rpc_core_proto_init() }
@@ -5463,7 +5523,7 @@ func file_rpc_core_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_rpc_core_proto_rawDesc), len(file_rpc_core_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   62,
+			NumMessages:   63,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

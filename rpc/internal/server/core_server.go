@@ -437,3 +437,9 @@ func (s *CoreServer) GetPlanApiAuthority(ctx context.Context, in *core.IDReq) (*
 	l := authority.NewGetPlanApiAuthorityLogic(ctx, s.svcCtx)
 	return l.GetPlanApiAuthority(in)
 }
+
+// group: tenant
+func (s *CoreServer) ReauthorizeTenantAdmin(ctx context.Context, in *core.IDReq) (*core.TenantAdminPoliciesResp, error) {
+	l := tenant.NewReauthorizeTenantAdminLogic(ctx, s.svcCtx)
+	return l.ReauthorizeTenantAdmin(in)
+}

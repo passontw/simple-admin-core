@@ -95,4 +95,8 @@ service Core {
     // Get tenant by ID | 通過ID獲取租戶
     @handler getTenantById
     post /tenant (IDReq) returns (TenantInfoResp)
+
+    // Reauthorize tenant admin permissions | 重置租戶管理員權限
+    @handler reauthorizeTenantAdmin
+    post /tenant/reauthorize (IDReq) returns (BaseMsgResp)
 }

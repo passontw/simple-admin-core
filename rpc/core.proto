@@ -474,6 +474,11 @@ message PlanApiAuthorityResp {
   repeated uint64 api_ids = 1;
 }
 
+message TenantAdminPoliciesResp {
+  string role_code = 1;
+  repeated ApiInfo api_policies = 2;
+}
+
 service Core {
   //  API management
   //  group: api
@@ -624,6 +629,8 @@ service Core {
   rpc deleteTenant(IDsReq) returns (BaseResp);
   //  group: tenant
   rpc getTenantByName(TenantNameReq) returns (TenantInfo);
+  //  group: tenant
+  rpc reauthorizeTenantAdmin(IDReq) returns (TenantAdminPoliciesResp);
   //  Plan management
   //  group: plan
   rpc createPlan(PlanInfo) returns (BaseIDResp);

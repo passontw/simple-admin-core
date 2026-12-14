@@ -153,7 +153,7 @@ export const createRealApi = (scope) => {
         },
         tenant: {
             ...crud('tenant'),
-            reauthorizeAdmin: () => Promise.resolve({ code: 0, msg: '功能尚未實作', data: undefined })
+            reauthorizeAdmin: (id) => http.post('/tenant/reauthorize', { id })
         },
         plan: crud('plan'),
         planAuthority: planAuthorityApi()

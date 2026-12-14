@@ -61,6 +61,7 @@ type (
 	TenantListReq            = core.TenantListReq
 	TenantListResp           = core.TenantListResp
 	TenantNameReq            = core.TenantNameReq
+	TenantAdminPoliciesResp  = core.TenantAdminPoliciesResp
 	PlanInfo                 = core.PlanInfo
 	PlanListReq              = core.PlanListReq
 	PlanListResp             = core.PlanListResp
@@ -157,6 +158,7 @@ type (
 		GetTenantById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantInfo, error)
 		DeleteTenant(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
 		GetTenantByName(ctx context.Context, in *TenantNameReq, opts ...grpc.CallOption) (*TenantInfo, error)
+	ReauthorizeTenantAdmin(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantAdminPoliciesResp, error)
 		// Plan management
 		CreatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
 		UpdatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseResp, error)
@@ -579,4 +581,9 @@ func (m *defaultCore) CreateOrUpdatePlanApiAuthority(ctx context.Context, in *Pl
 func (m *defaultCore) GetPlanApiAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanApiAuthorityResp, error) {
 	client := core.NewCoreClient(m.cli.Conn())
 	return client.GetPlanApiAuthority(ctx, in, opts...)
+}
+
+func (m *defaultCore) ReauthorizeTenantAdmin(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantAdminPoliciesResp, error) {
+	client := core.NewCoreClient(m.cli.Conn())
+	return client.ReauthorizeTenantAdmin(ctx, in, opts...)
 }

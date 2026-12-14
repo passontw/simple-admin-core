@@ -88,6 +88,7 @@ const (
 	Core_GetTenantById_FullMethodName                       = "/core.Core/getTenantById"
 	Core_DeleteTenant_FullMethodName                        = "/core.Core/deleteTenant"
 	Core_GetTenantByName_FullMethodName                     = "/core.Core/getTenantByName"
+	Core_ReauthorizeTenantAdmin_FullMethodName              = "/core.Core/reauthorizeTenantAdmin"
 	Core_CreatePlan_FullMethodName                          = "/core.Core/createPlan"
 	Core_UpdatePlan_FullMethodName                          = "/core.Core/updatePlan"
 	Core_GetPlanList_FullMethodName                         = "/core.Core/getPlanList"
@@ -252,6 +253,8 @@ type CoreClient interface {
 	DeleteTenant(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
 	// group: tenant
 	GetTenantByName(ctx context.Context, in *TenantNameReq, opts ...grpc.CallOption) (*TenantInfo, error)
+	// group: tenant
+	ReauthorizeTenantAdmin(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantAdminPoliciesResp, error)
 	// Plan management
 	// group: plan
 	CreatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
@@ -972,6 +975,16 @@ func (c *coreClient) GetTenantByName(ctx context.Context, in *TenantNameReq, opt
 	return out, nil
 }
 
+func (c *coreClient) ReauthorizeTenantAdmin(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantAdminPoliciesResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TenantAdminPoliciesResp)
+	err := c.cc.Invoke(ctx, Core_ReauthorizeTenantAdmin_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *coreClient) CreatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseIDResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(BaseIDResp)
@@ -1215,6 +1228,8 @@ type CoreServer interface {
 	DeleteTenant(context.Context, *IDsReq) (*BaseResp, error)
 	// group: tenant
 	GetTenantByName(context.Context, *TenantNameReq) (*TenantInfo, error)
+	// group: tenant
+	ReauthorizeTenantAdmin(context.Context, *IDReq) (*TenantAdminPoliciesResp, error)
 	// Plan management
 	// group: plan
 	CreatePlan(context.Context, *PlanInfo) (*BaseIDResp, error)
@@ -1451,6 +1466,9 @@ func (UnimplementedCoreServer) DeleteTenant(context.Context, *IDsReq) (*BaseResp
 }
 func (UnimplementedCoreServer) GetTenantByName(context.Context, *TenantNameReq) (*TenantInfo, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetTenantByName not implemented")
+}
+func (UnimplementedCoreServer) ReauthorizeTenantAdmin(context.Context, *IDReq) (*TenantAdminPoliciesResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReauthorizeTenantAdmin not implemented")
 }
 func (UnimplementedCoreServer) CreatePlan(context.Context, *PlanInfo) (*BaseIDResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreatePlan not implemented")
@@ -2742,6 +2760,24 @@ func _Core_GetTenantByName_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Core_ReauthorizeTenantAdmin_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IDReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CoreServer).ReauthorizeTenantAdmin(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Core_ReauthorizeTenantAdmin_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CoreServer).ReauthorizeTenantAdmin(ctx, req.(*IDReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Core_CreatePlan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(PlanInfo)
 	if err := dec(in); err != nil {
@@ -3186,6 +3222,10 @@ var Core_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "getTenantByName",
 			Handler:    _Core_GetTenantByName_Handler,
+		},
+		{
+			MethodName: "reauthorizeTenantAdmin",
+			Handler:    _Core_ReauthorizeTenantAdmin_Handler,
 		},
 		{
 			MethodName: "createPlan",

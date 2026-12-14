@@ -414,8 +414,8 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
-					Path:    "/sms/send",
-					Handler: messagesender.SendSmsHandler(serverCtx),
+					Path:    "/email/send",
+					Handler: messagesender.SendEmailHandler(serverCtx),
 				},
 			}...,
 		),
@@ -428,8 +428,8 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
-					Path:    "/email/send",
-					Handler: messagesender.SendEmailHandler(serverCtx),
+					Path:    "/sms/send",
+					Handler: messagesender.SendSmsHandler(serverCtx),
 				},
 			}...,
 		),
@@ -821,6 +821,11 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Method:  http.MethodPost,
 					Path:    "/tenant/list",
 					Handler: tenant.GetTenantListHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/tenant/reauthorize",
+					Handler: tenant.ReauthorizeTenantAdminHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
