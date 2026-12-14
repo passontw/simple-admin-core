@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import { Alert, Box } from '@mui/material';
@@ -32,7 +32,7 @@ const makeSchemas = (scope) => ({
     email: { email: Yup.string().email('電子信箱格式不正確').required(REQUIRED) }
 });
 
-const EMPTY = { companyName: '', username: '', password: '', phoneNumber: '', email: '', captcha: '', captchaId: '' };
+const EMPTY = { companyName: '', username: '', password: '', phoneNumber: '', email: '', captcha: '' };
 
 const CaptchaButton = ({ imgPath, loading, onClick }) => (
     <AuthOutlineButton
@@ -61,30 +61,35 @@ const LoginView = ({
 }) => {
     const [mode, setMode] = useState('account');
     const [captchaImg, setCaptchaImg] = useState('');
+    const [captchaId, setCaptchaId] = useState('');
     const [captchaLoading, setCaptchaLoading] = useState(false);
     const [remembered] = useState(rememberedAccount);
 
     const isTenant = scope === 'tenant';
     const SCHEMAS = makeSchemas(scope);
 
-    const submit = ({ remember, ...values }) => {
-        onRemember(remember ? Object.fromEntries(REMEMBERED.map((key) => [key, values[key]])) : null);
-        const payload = isTenant ? values : { ...values, companyName: undefined };
-        onSignIn(mode, payload);
-    };
-
-    const handleGetCaptcha = async (setFieldValue) => {
+    const loadCaptcha = async () => {
         setCaptchaLoading(true);
         try {
             const res = await onGetCaptcha();
             const data = res?.data ?? res;
             setCaptchaImg(data?.imgPath ?? '');
-            setFieldValue('captchaId', data?.captchaId ?? '');
+            setCaptchaId(data?.captchaId ?? '');
         } catch {
             onNotify('載入驗證碼失敗，請稍後再試');
         } finally {
             setCaptchaLoading(false);
         }
+    };
+
+    useEffect(() => { loadCaptcha(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+    const submit = ({ remember, ...values }) => {
+        onRemember(remember ? Object.fromEntries(REMEMBERED.map((key) => [key, values[key]])) : null);
+        const payload = isTenant
+            ? { ...values, captchaId }
+            : { ...values, captchaId, companyName: undefined };
+        onSignIn(mode, payload);
     };
 
     const companySchema = isTenant
@@ -98,7 +103,7 @@ const LoginView = ({
                 validationSchema={Yup.object({ ...companySchema, captcha: Yup.string().required(REQUIRED), ...SCHEMAS[mode] })}
                 onSubmit={submit}
             >
-                {({ values, handleChange, setFieldValue }) => (
+                {({ values, handleChange }) => (
                     <Box component={Form} noValidate sx={{ display: 'contents' }}>
                         {isTenant && <AuthTextField name="companyName" label="企業名稱" placeholder="請輸入企業名稱" />}
                         <ModeTabs value={mode} onChange={setMode} />
@@ -114,7 +119,7 @@ const LoginView = ({
                                         <CaptchaButton
                                             imgPath={captchaImg}
                                             loading={captchaLoading}
-                                            onClick={() => handleGetCaptcha(setFieldValue)}
+                                            onClick={loadCaptcha}
                                         />
                                     ) : undefined
                                 }
