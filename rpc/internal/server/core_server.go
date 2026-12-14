@@ -11,11 +11,7 @@ import (
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/base"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/configuration"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/department"
-	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/dictionary"
-	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/dictionarydetail"
-	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/menu"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/oauthprovider"
-	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/position"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/role"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/plan"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/tenant"
@@ -36,30 +32,14 @@ func NewCoreServer(svcCtx *svc.ServiceContext) *CoreServer {
 	}
 }
 
-// API management
 func (s *CoreServer) CreateApi(ctx context.Context, in *core.ApiInfo) (*core.BaseIDResp, error) {
 	l := api.NewCreateApiLogic(ctx, s.svcCtx)
 	return l.CreateApi(in)
 }
 
-func (s *CoreServer) UpdateApi(ctx context.Context, in *core.ApiInfo) (*core.BaseResp, error) {
-	l := api.NewUpdateApiLogic(ctx, s.svcCtx)
-	return l.UpdateApi(in)
-}
-
 func (s *CoreServer) GetApiList(ctx context.Context, in *core.ApiListReq) (*core.ApiListResp, error) {
 	l := api.NewGetApiListLogic(ctx, s.svcCtx)
 	return l.GetApiList(in)
-}
-
-func (s *CoreServer) GetApiById(ctx context.Context, in *core.IDReq) (*core.ApiInfo, error) {
-	l := api.NewGetApiByIdLogic(ctx, s.svcCtx)
-	return l.GetApiById(in)
-}
-
-func (s *CoreServer) DeleteApi(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
-	l := api.NewDeleteApiLogic(ctx, s.svcCtx)
-	return l.DeleteApi(in)
 }
 
 func (s *CoreServer) GetMenuAuthority(ctx context.Context, in *core.IDReq) (*core.RoleMenuAuthorityResp, error) {
@@ -129,88 +109,6 @@ func (s *CoreServer) DeleteDepartment(ctx context.Context, in *core.IDsReq) (*co
 	return l.DeleteDepartment(in)
 }
 
-// Dictionary management
-func (s *CoreServer) CreateDictionary(ctx context.Context, in *core.DictionaryInfo) (*core.BaseIDResp, error) {
-	l := dictionary.NewCreateDictionaryLogic(ctx, s.svcCtx)
-	return l.CreateDictionary(in)
-}
-
-func (s *CoreServer) UpdateDictionary(ctx context.Context, in *core.DictionaryInfo) (*core.BaseResp, error) {
-	l := dictionary.NewUpdateDictionaryLogic(ctx, s.svcCtx)
-	return l.UpdateDictionary(in)
-}
-
-func (s *CoreServer) GetDictionaryList(ctx context.Context, in *core.DictionaryListReq) (*core.DictionaryListResp, error) {
-	l := dictionary.NewGetDictionaryListLogic(ctx, s.svcCtx)
-	return l.GetDictionaryList(in)
-}
-
-func (s *CoreServer) GetDictionaryById(ctx context.Context, in *core.IDReq) (*core.DictionaryInfo, error) {
-	l := dictionary.NewGetDictionaryByIdLogic(ctx, s.svcCtx)
-	return l.GetDictionaryById(in)
-}
-
-func (s *CoreServer) DeleteDictionary(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
-	l := dictionary.NewDeleteDictionaryLogic(ctx, s.svcCtx)
-	return l.DeleteDictionary(in)
-}
-
-// DictionaryDetail management
-func (s *CoreServer) CreateDictionaryDetail(ctx context.Context, in *core.DictionaryDetailInfo) (*core.BaseIDResp, error) {
-	l := dictionarydetail.NewCreateDictionaryDetailLogic(ctx, s.svcCtx)
-	return l.CreateDictionaryDetail(in)
-}
-
-func (s *CoreServer) UpdateDictionaryDetail(ctx context.Context, in *core.DictionaryDetailInfo) (*core.BaseResp, error) {
-	l := dictionarydetail.NewUpdateDictionaryDetailLogic(ctx, s.svcCtx)
-	return l.UpdateDictionaryDetail(in)
-}
-
-func (s *CoreServer) GetDictionaryDetailList(ctx context.Context, in *core.DictionaryDetailListReq) (*core.DictionaryDetailListResp, error) {
-	l := dictionarydetail.NewGetDictionaryDetailListLogic(ctx, s.svcCtx)
-	return l.GetDictionaryDetailList(in)
-}
-
-func (s *CoreServer) GetDictionaryDetailById(ctx context.Context, in *core.IDReq) (*core.DictionaryDetailInfo, error) {
-	l := dictionarydetail.NewGetDictionaryDetailByIdLogic(ctx, s.svcCtx)
-	return l.GetDictionaryDetailById(in)
-}
-
-func (s *CoreServer) DeleteDictionaryDetail(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
-	l := dictionarydetail.NewDeleteDictionaryDetailLogic(ctx, s.svcCtx)
-	return l.DeleteDictionaryDetail(in)
-}
-
-func (s *CoreServer) GetDictionaryDetailByDictionaryName(ctx context.Context, in *core.BaseMsg) (*core.DictionaryDetailListResp, error) {
-	l := dictionarydetail.NewGetDictionaryDetailByDictionaryNameLogic(ctx, s.svcCtx)
-	return l.GetDictionaryDetailByDictionaryName(in)
-}
-
-func (s *CoreServer) CreateMenu(ctx context.Context, in *core.MenuInfo) (*core.BaseIDResp, error) {
-	l := menu.NewCreateMenuLogic(ctx, s.svcCtx)
-	return l.CreateMenu(in)
-}
-
-func (s *CoreServer) UpdateMenu(ctx context.Context, in *core.MenuInfo) (*core.BaseResp, error) {
-	l := menu.NewUpdateMenuLogic(ctx, s.svcCtx)
-	return l.UpdateMenu(in)
-}
-
-func (s *CoreServer) DeleteMenu(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
-	l := menu.NewDeleteMenuLogic(ctx, s.svcCtx)
-	return l.DeleteMenu(in)
-}
-
-func (s *CoreServer) GetMenuListByRole(ctx context.Context, in *core.BaseMsg) (*core.MenuInfoList, error) {
-	l := menu.NewGetMenuListByRoleLogic(ctx, s.svcCtx)
-	return l.GetMenuListByRole(in)
-}
-
-func (s *CoreServer) GetMenuList(ctx context.Context, in *core.PageInfoReq) (*core.MenuInfoList, error) {
-	l := menu.NewGetMenuListLogic(ctx, s.svcCtx)
-	return l.GetMenuList(in)
-}
-
 // OauthProvider management
 func (s *CoreServer) CreateOauthProvider(ctx context.Context, in *core.OauthProviderInfo) (*core.BaseIDResp, error) {
 	l := oauthprovider.NewCreateOauthProviderLogic(ctx, s.svcCtx)
@@ -247,32 +145,6 @@ func (s *CoreServer) OauthCallback(ctx context.Context, in *core.CallbackReq) (*
 	return l.OauthCallback(in)
 }
 
-// Position management
-func (s *CoreServer) CreatePosition(ctx context.Context, in *core.PositionInfo) (*core.BaseIDResp, error) {
-	l := position.NewCreatePositionLogic(ctx, s.svcCtx)
-	return l.CreatePosition(in)
-}
-
-func (s *CoreServer) UpdatePosition(ctx context.Context, in *core.PositionInfo) (*core.BaseResp, error) {
-	l := position.NewUpdatePositionLogic(ctx, s.svcCtx)
-	return l.UpdatePosition(in)
-}
-
-func (s *CoreServer) GetPositionList(ctx context.Context, in *core.PositionListReq) (*core.PositionListResp, error) {
-	l := position.NewGetPositionListLogic(ctx, s.svcCtx)
-	return l.GetPositionList(in)
-}
-
-func (s *CoreServer) GetPositionById(ctx context.Context, in *core.IDReq) (*core.PositionInfo, error) {
-	l := position.NewGetPositionByIdLogic(ctx, s.svcCtx)
-	return l.GetPositionById(in)
-}
-
-func (s *CoreServer) DeletePosition(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
-	l := position.NewDeletePositionLogic(ctx, s.svcCtx)
-	return l.DeletePosition(in)
-}
-
 // Role management
 func (s *CoreServer) CreateRole(ctx context.Context, in *core.RoleInfo) (*core.BaseIDResp, error) {
 	l := role.NewCreateRoleLogic(ctx, s.svcCtx)
@@ -299,35 +171,14 @@ func (s *CoreServer) DeleteRole(ctx context.Context, in *core.IDsReq) (*core.Bas
 	return l.DeleteRole(in)
 }
 
-// Token management
 func (s *CoreServer) CreateToken(ctx context.Context, in *core.TokenInfo) (*core.BaseUUIDResp, error) {
 	l := token.NewCreateTokenLogic(ctx, s.svcCtx)
 	return l.CreateToken(in)
 }
 
-func (s *CoreServer) DeleteToken(ctx context.Context, in *core.UUIDsReq) (*core.BaseResp, error) {
-	l := token.NewDeleteTokenLogic(ctx, s.svcCtx)
-	return l.DeleteToken(in)
-}
-
-func (s *CoreServer) GetTokenList(ctx context.Context, in *core.TokenListReq) (*core.TokenListResp, error) {
-	l := token.NewGetTokenListLogic(ctx, s.svcCtx)
-	return l.GetTokenList(in)
-}
-
-func (s *CoreServer) GetTokenById(ctx context.Context, in *core.UUIDReq) (*core.TokenInfo, error) {
-	l := token.NewGetTokenByIdLogic(ctx, s.svcCtx)
-	return l.GetTokenById(in)
-}
-
 func (s *CoreServer) BlockUserAllToken(ctx context.Context, in *core.UUIDReq) (*core.BaseResp, error) {
 	l := token.NewBlockUserAllTokenLogic(ctx, s.svcCtx)
 	return l.BlockUserAllToken(in)
-}
-
-func (s *CoreServer) UpdateToken(ctx context.Context, in *core.TokenInfo) (*core.BaseResp, error) {
-	l := token.NewUpdateTokenLogic(ctx, s.svcCtx)
-	return l.UpdateToken(in)
 }
 
 // User management

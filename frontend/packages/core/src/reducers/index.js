@@ -7,20 +7,14 @@ import authority from './authorityReducer';
 import customization from './customizationReducer';
 import dashboard from './dashboardReducer';
 import department from './departmentReducer';
-import dictionary from './dictionaryReducer';
-import dictionaryDetail from './dictionaryDetailReducer';
-import endpoint from './endpointReducer';
 import fetching from './fetchingReducer';
-import menu from './menuReducer';
 import notification from './notificationReducer';
 import oauthProvider from './oauthProviderReducer';
 import plan from './planReducer';
-import position from './positionReducer';
 import profile from './profileReducer';
 import rememberedAccount from './rememberedAccountReducer';
 import role from './roleReducer';
 import tenant from './tenantReducer';
-import token from './tokenReducer';
 import user from './userReducer';
 
 const createCombinedReducer = (auth) => combineReducers({
@@ -30,20 +24,14 @@ const createCombinedReducer = (auth) => combineReducers({
     customization,
     dashboard,
     department,
-    dictionary,
-    dictionaryDetail,
-    endpoint,
     fetching,
-    menu,
     notification,
     oauthProvider,
     plan,
-    position,
     profile,
     rememberedAccount,
     role,
     tenant,
-    token,
     user
 });
 

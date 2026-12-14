@@ -7,13 +7,6 @@ const withPage = (params) => ({
     ...Object.fromEntries(Object.entries(params ?? {}).filter(([, value]) => value !== ''))
 });
 
-// 後端以 1000000 代表根菜單，前端表單以 0 表示
-const ROOT_MENU_PARENT_ID = 1000000;
-const toMenuPayload = ({ parentId, ...values }) => ({
-    ...values,
-    ...(parentId !== undefined && { parentId: parentId === 0 ? ROOT_MENU_PARENT_ID : parentId })
-});
-
 // 後端空清單的 data 為 null，正規化為空陣列
 const normalizeList = (res) => ({ ...res, data: { ...res.data, data: res.data?.data ?? [], total: res.data?.total ?? 0 } });
 
@@ -123,20 +116,10 @@ export const createRealApi = (scope) => {
         dashboard: { get: () => http.get('/version').then((res) => ({ ...res, data: { version: res.data?.version ?? '' } })) },
         user: {
             ...crud('user', { idKey: 'id' }),
-            getById: (id) => http.post('/user', { id }),
-            forceLogout: (id) => http.post('/token/logout', { id })
+            getById: (id) => http.post('/user', { id })
         },
         role: crud('role'),
         department: crud('department'),
-        position: crud('position'),
-        menu: {
-            list: () => http.get('/menu/list').then(normalizeList),
-            getById: () => Promise.resolve({ code: 0, msg: '成功', data: {} }),
-            create: (values) => http.post('/menu/create', toMenuPayload(values)),
-            update: (values) => http.post('/menu/update', toMenuPayload(values)),
-            remove: (ids) => http.post('/menu/delete', { ids })
-        },
-        endpoint: crud('api'),
         roleAuthority: roleAuthorityApi()
     };
 
@@ -144,13 +127,7 @@ export const createRealApi = (scope) => {
 
     return {
         ...shared,
-        dictionary: crud('dictionary'),
-        dictionaryDetail: crud('dictionary_detail'),
         oauthProvider: crud('oauth_provider'),
-        token: {
-            ...crud('token', { idKey: 'id' }),
-            getById: (id) => http.post('/token', { id })
-        },
         tenant: {
             ...crud('tenant'),
             reauthorizeAdmin: (id) => http.post('/tenant/reauthorize', { id })

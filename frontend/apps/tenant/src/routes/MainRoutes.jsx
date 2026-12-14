@@ -1,4 +1,4 @@
-import { DepartmentScreen, PositionScreen, ProfileScreen, ProtectedRoute, RoleScreen, UserScreen } from '@sa/features';
+import { DepartmentScreen, ProfileScreen, ProtectedRoute, RoleScreen, UserScreen } from '@sa/features';
 
 import FeatureRoute from '../components/FeatureRoute';
 import TenantLayout from '../layout/TenantLayout';
@@ -7,10 +7,9 @@ import DashboardScreen from '../screens/DashboardScreen';
 import NoAccessScreen from '../screens/NoAccessScreen';
 
 const ELEMENTS = {
-    user: <UserScreen requirePosition={false} formHint="套餐未開通職位管理時，職位可留空。" />,
+    user: <UserScreen />,
     role: <RoleScreen />,
-    department: <DepartmentScreen />,
-    position: <PositionScreen />
+    department: <DepartmentScreen />
 };
 
 const route = (path, title, element, feature) => ({ path, element, handle: { title, feature } });

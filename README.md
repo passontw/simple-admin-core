@@ -73,3 +73,4 @@ frontend/
 - `DatabaseConf.Type` 改為 `postgres`，埠 5432
 - docker-compose 的環境變數改為 `POSTGRESQL_DATABASE`
 - 前端見 `frontend/README.md`（由 react-skelton 產生）
+

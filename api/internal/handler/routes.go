@@ -6,21 +6,16 @@ package handler
 import (
 	"net/http"
 
-	api "github.com/suyuan32/simple-admin-core/api/internal/handler/api"
 	authority "github.com/suyuan32/simple-admin-core/api/internal/handler/authority"
 	base "github.com/suyuan32/simple-admin-core/api/internal/handler/base"
 	captcha "github.com/suyuan32/simple-admin-core/api/internal/handler/captcha"
 	configuration "github.com/suyuan32/simple-admin-core/api/internal/handler/configuration"
 	department "github.com/suyuan32/simple-admin-core/api/internal/handler/department"
-	dictionary "github.com/suyuan32/simple-admin-core/api/internal/handler/dictionary"
-	dictionarydetail "github.com/suyuan32/simple-admin-core/api/internal/handler/dictionarydetail"
 	emaillog "github.com/suyuan32/simple-admin-core/api/internal/handler/emaillog"
 	emailprovider "github.com/suyuan32/simple-admin-core/api/internal/handler/emailprovider"
-	menu "github.com/suyuan32/simple-admin-core/api/internal/handler/menu"
 	messagesender "github.com/suyuan32/simple-admin-core/api/internal/handler/messagesender"
 	oauthprovider "github.com/suyuan32/simple-admin-core/api/internal/handler/oauthprovider"
 	plan "github.com/suyuan32/simple-admin-core/api/internal/handler/plan"
-	position "github.com/suyuan32/simple-admin-core/api/internal/handler/position"
 	publicapi "github.com/suyuan32/simple-admin-core/api/internal/handler/publicapi"
 	publicuser "github.com/suyuan32/simple-admin-core/api/internal/handler/publicuser"
 	role "github.com/suyuan32/simple-admin-core/api/internal/handler/role"
@@ -29,7 +24,6 @@ import (
 	task "github.com/suyuan32/simple-admin-core/api/internal/handler/task"
 	tasklog "github.com/suyuan32/simple-admin-core/api/internal/handler/tasklog"
 	tenant "github.com/suyuan32/simple-admin-core/api/internal/handler/tenant"
-	token "github.com/suyuan32/simple-admin-core/api/internal/handler/token"
 	user "github.com/suyuan32/simple-admin-core/api/internal/handler/user"
 	"github.com/suyuan32/simple-admin-core/api/internal/svc"
 
@@ -37,40 +31,6 @@ import (
 )
 
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
-	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.Authority},
-			[]rest.Route{
-				{
-					Method:  http.MethodPost,
-					Path:    "/api",
-					Handler: api.GetApiByIdHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/api/create",
-					Handler: api.CreateApiHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/api/delete",
-					Handler: api.DeleteApiHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/api/list",
-					Handler: api.GetApiListHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/api/update",
-					Handler: api.UpdateApiHandler(serverCtx),
-				},
-			}...,
-		),
-		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-	)
-
 	server.AddRoutes(
 		rest.WithMiddlewares(
 			[]rest.Middleware{serverCtx.Authority},
@@ -239,79 +199,6 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
-					Path:    "/dictionary",
-					Handler: dictionary.GetDictionaryByIdHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/dictionary/create",
-					Handler: dictionary.CreateDictionaryHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/dictionary/delete",
-					Handler: dictionary.DeleteDictionaryHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/dictionary/list",
-					Handler: dictionary.GetDictionaryListHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/dictionary/update",
-					Handler: dictionary.UpdateDictionaryHandler(serverCtx),
-				},
-			}...,
-		),
-		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-	)
-
-	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.Authority},
-			[]rest.Route{
-				{
-					Method:  http.MethodGet,
-					Path:    "/dict/:name",
-					Handler: dictionarydetail.GetDictionaryDetailByDictionaryNameHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/dictionary_detail",
-					Handler: dictionarydetail.GetDictionaryDetailByIdHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/dictionary_detail/create",
-					Handler: dictionarydetail.CreateDictionaryDetailHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/dictionary_detail/delete",
-					Handler: dictionarydetail.DeleteDictionaryDetailHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/dictionary_detail/list",
-					Handler: dictionarydetail.GetDictionaryDetailListHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/dictionary_detail/update",
-					Handler: dictionarydetail.UpdateDictionaryDetailHandler(serverCtx),
-				},
-			}...,
-		),
-		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-	)
-
-	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.Authority},
-			[]rest.Route{
-				{
-					Method:  http.MethodPost,
 					Path:    "/email_log",
 					Handler: emaillog.GetEmailLogByIdHandler(serverCtx),
 				},
@@ -368,40 +255,6 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Method:  http.MethodPost,
 					Path:    "/email_provider/update",
 					Handler: emailprovider.UpdateEmailProviderHandler(serverCtx),
-				},
-			}...,
-		),
-		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-	)
-
-	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.Authority},
-			[]rest.Route{
-				{
-					Method:  http.MethodPost,
-					Path:    "/menu/create",
-					Handler: menu.CreateMenuHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/menu/delete",
-					Handler: menu.DeleteMenuHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodGet,
-					Path:    "/menu/list",
-					Handler: menu.GetMenuListHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodGet,
-					Path:    "/menu/role/list",
-					Handler: menu.GetMenuListByRoleHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/menu/update",
-					Handler: menu.UpdateMenuHandler(serverCtx),
 				},
 			}...,
 		),
@@ -520,55 +373,11 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	)
 
 	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.Authority},
-			[]rest.Route{
-				{
-					Method:  http.MethodPost,
-					Path:    "/position",
-					Handler: position.GetPositionByIdHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/position/create",
-					Handler: position.CreatePositionHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/position/delete",
-					Handler: position.DeletePositionHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/position/list",
-					Handler: position.GetPositionListHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/position/update",
-					Handler: position.UpdatePositionHandler(serverCtx),
-				},
-			}...,
-		),
-		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-	)
-
-	server.AddRoutes(
 		[]rest.Route{
 			{
 				Method:  http.MethodGet,
 				Path:    "/configuration/system/list",
 				Handler: publicapi.GetPublicSystemConfigurationListHandler(serverCtx),
-			},
-		},
-	)
-
-	server.AddRoutes(
-		[]rest.Route{
-			{
-				Method:  http.MethodGet,
-				Path:    "/dict/public/:name",
-				Handler: publicapi.GetPublicDictionaryDetailByDictionaryNameHandler(serverCtx),
 			},
 		},
 	)
@@ -831,45 +640,6 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Method:  http.MethodPost,
 					Path:    "/tenant/update",
 					Handler: tenant.UpdateTenantHandler(serverCtx),
-				},
-			}...,
-		),
-		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-	)
-
-	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.Authority},
-			[]rest.Route{
-				{
-					Method:  http.MethodPost,
-					Path:    "/token",
-					Handler: token.GetTokenByIdHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/token/create",
-					Handler: token.CreateTokenHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/token/delete",
-					Handler: token.DeleteTokenHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/token/list",
-					Handler: token.GetTokenListHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/token/logout",
-					Handler: token.LogoutHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/token/update",
-					Handler: token.UpdateTokenHandler(serverCtx),
 				},
 			}...,
 		),

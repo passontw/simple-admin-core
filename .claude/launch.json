@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "platform",
+      "runtimeExecutable": "yarn",
+      "runtimeArgs": ["--cwd", "/Users/tomaslin/Projects/simple-admin-passontw/frontend", "dev:platform"],
+      "port": 5173,
+      "url": "http://localhost:5173"
+    }
+  ]
+}

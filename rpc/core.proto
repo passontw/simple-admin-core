@@ -480,17 +480,10 @@ message TenantAdminPoliciesResp {
 }
 
 service Core {
-  //  API management
   //  group: api
   rpc createApi(ApiInfo) returns (BaseIDResp);
   //  group: api
-  rpc updateApi(ApiInfo) returns (BaseResp);
-  //  group: api
   rpc getApiList(ApiListReq) returns (ApiListResp);
-  //  group: api
-  rpc getApiById(IDReq) returns (ApiInfo);
-  //  group: api
-  rpc deleteApi(IDsReq) returns (BaseResp);
   //  group: authority
   rpc getMenuAuthority(IDReq) returns (RoleMenuAuthorityResp);
   //  group: authority
@@ -519,40 +512,6 @@ service Core {
   rpc getDepartmentById(IDReq) returns (DepartmentInfo);
   //  group: department
   rpc deleteDepartment(IDsReq) returns (BaseResp);
-  //  Dictionary management
-  //  group: dictionary
-  rpc createDictionary(DictionaryInfo) returns (BaseIDResp);
-  //  group: dictionary
-  rpc updateDictionary(DictionaryInfo) returns (BaseResp);
-  //  group: dictionary
-  rpc getDictionaryList(DictionaryListReq) returns (DictionaryListResp);
-  //  group: dictionary
-  rpc getDictionaryById(IDReq) returns (DictionaryInfo);
-  //  group: dictionary
-  rpc deleteDictionary(IDsReq) returns (BaseResp);
-  //  DictionaryDetail management
-  //  group: dictionarydetail
-  rpc createDictionaryDetail(DictionaryDetailInfo) returns (BaseIDResp);
-  //  group: dictionarydetail
-  rpc updateDictionaryDetail(DictionaryDetailInfo) returns (BaseResp);
-  //  group: dictionarydetail
-  rpc getDictionaryDetailList(DictionaryDetailListReq) returns (DictionaryDetailListResp);
-  //  group: dictionarydetail
-  rpc getDictionaryDetailById(IDReq) returns (DictionaryDetailInfo);
-  //  group: dictionarydetail
-  rpc deleteDictionaryDetail(IDsReq) returns (BaseResp);
-  //  group: dictionarydetail
-  rpc getDictionaryDetailByDictionaryName(BaseMsg) returns (DictionaryDetailListResp);
-  //  group: menu
-  rpc createMenu(MenuInfo) returns (BaseIDResp);
-  //  group: menu
-  rpc updateMenu(MenuInfo) returns (BaseResp);
-  //  group: menu
-  rpc deleteMenu(IDsReq) returns (BaseResp);
-  //  group: menu
-  rpc getMenuListByRole(BaseMsg) returns (MenuInfoList);
-  //  group: menu
-  rpc getMenuList(PageInfoReq) returns (MenuInfoList);
   //  OauthProvider management
   //  group: oauthprovider
   rpc createOauthProvider(OauthProviderInfo) returns (BaseIDResp);
@@ -568,17 +527,6 @@ service Core {
   rpc oauthLogin(OauthLoginReq) returns (OauthRedirectResp);
   //  group: oauthprovider
   rpc oauthCallback(CallbackReq) returns (UserInfo);
-  //  Position management
-  //  group: position
-  rpc createPosition(PositionInfo) returns (BaseIDResp);
-  //  group: position
-  rpc updatePosition(PositionInfo) returns (BaseResp);
-  //  group: position
-  rpc getPositionList(PositionListReq) returns (PositionListResp);
-  //  group: position
-  rpc getPositionById(IDReq) returns (PositionInfo);
-  //  group: position
-  rpc deletePosition(IDsReq) returns (BaseResp);
   //  Role management
   //  group: role
   rpc createRole(RoleInfo) returns (BaseIDResp);
@@ -590,19 +538,10 @@ service Core {
   rpc getRoleById(IDReq) returns (RoleInfo);
   //  group: role
   rpc deleteRole(IDsReq) returns (BaseResp);
-  //  Token management
   //  group: token
   rpc createToken(TokenInfo) returns (BaseUUIDResp);
   //  group: token
-  rpc deleteToken(UUIDsReq) returns (BaseResp);
-  //  group: token
-  rpc getTokenList(TokenListReq) returns (TokenListResp);
-  //  group: token
-  rpc getTokenById(UUIDReq) returns (TokenInfo);
-  //  group: token
   rpc blockUserAllToken(UUIDReq) returns (BaseResp);
-  //  group: token
-  rpc updateToken(TokenInfo) returns (BaseResp);
   //  User management
   //  group: user
   rpc createUser(UserInfo) returns (BaseUUIDResp);

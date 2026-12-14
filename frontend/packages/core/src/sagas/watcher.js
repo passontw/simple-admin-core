@@ -14,30 +14,18 @@ import { getAuthoritySaga, saveAuthoritySaga } from './authoritySagas';
 import { clearCacheSaga, copyCustomizationSaga } from './customizationSagas';
 import { getDashboardSaga } from './dashboardSagas';
 import { departmentSagas } from './departmentSagas';
-import { dictionaryDetailSagas } from './dictionaryDetailSagas';
-import { dictionarySagas, getDictionarySaga } from './dictionarySagas';
-import { endpointSagas } from './endpointSagas';
-import { menuSagas } from './menuSagas';
 import { oauthProviderSagas } from './oauthProviderSagas';
 import { planSagas } from './planSagas';
-import { positionSagas } from './positionSagas';
 import { changePasswordSaga, copyAccessTokenSaga, getProfileSaga, updateProfileSaga } from './profileSagas';
 import { roleSagas } from './roleSagas';
 import { reauthorizeAdminSaga, tenantSagas } from './tenantSagas';
-import { tokenSagas } from './tokenSagas';
 import { forceLogoutSaga, userSagas } from './userSagas';
 
 const crudSagas = [
     userSagas,
     roleSagas,
     departmentSagas,
-    positionSagas,
-    menuSagas,
-    endpointSagas,
-    dictionarySagas,
-    dictionaryDetailSagas,
     oauthProviderSagas,
-    tokenSagas,
     tenantSagas,
     planSagas
 ];
@@ -71,7 +59,6 @@ export function* watchFeatureSaga() {
     yield takeLatest(types.CACHE_CLEAR, clearCacheSaga);
     yield takeEvery(types.USER_FORCE_LOGOUT, forceLogoutSaga);
     yield takeEvery(types.TENANT_REAUTHORIZE, reauthorizeAdminSaga);
-    yield takeLatest(types.DICTIONARY_GET, getDictionarySaga);
     yield takeLatest(types.AUTHORITY_GET, getAuthoritySaga);
     yield takeEvery(types.AUTHORITY_SAVE, saveAuthoritySaga);
 }

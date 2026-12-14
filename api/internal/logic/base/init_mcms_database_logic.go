@@ -3,7 +3,6 @@ package base
 import (
 	"context"
 
-	"github.com/suyuan32/simple-admin-common/enum/common"
 	"github.com/suyuan32/simple-admin-common/i18n"
 	"github.com/suyuan32/simple-admin-common/utils/pointy"
 	"github.com/suyuan32/simple-admin-message-center/types/mcms"
@@ -54,11 +53,6 @@ func (l *InitMcmsDatabaseLogic) InitMcmsDatabase() (resp *types.BaseMsgResp, err
 
 	// insert api and menu data
 	err = l.InsertApiData()
-	if err != nil {
-		return nil, err
-	}
-
-	err = l.InsertMenuData()
 	if err != nil {
 		return nil, err
 	}
@@ -349,60 +343,3 @@ func (l *InitMcmsDatabaseLogic) InsertApiData() error {
 	return nil
 }
 
-func (l *InitMcmsDatabaseLogic) InsertMenuData() error {
-	menuData, err := l.svcCtx.CoreRpc.CreateMenu(l.ctx, &core.MenuInfo{
-		Level:       pointy.GetPointer(uint32(1)),
-		ParentId:    pointy.GetPointer(common.DefaultParentId),
-		Path:        pointy.GetPointer("/mcms_dir"),
-		Name:        pointy.GetPointer("MessageCenterManagement"),
-		Component:   pointy.GetPointer("LAYOUT"),
-		Sort:        pointy.GetPointer(uint32(4)),
-		ServiceName: pointy.GetPointer("Mcms"),
-		Meta: &core.Meta{
-			Title: pointy.GetPointer("route.messageCenterManagement"),
-			Icon:  pointy.GetPointer("clarity:email-line"),
-		},
-		MenuType: pointy.GetPointer(uint32(1)),
-	})
-	if err != nil {
-		return err
-	}
-
-	_, err = l.svcCtx.CoreRpc.CreateMenu(l.ctx, &core.MenuInfo{
-		Level:       pointy.GetPointer(uint32(2)),
-		ParentId:    pointy.GetPointer(menuData.Id),
-		Path:        pointy.GetPointer("/mcms_email_provider"),
-		Name:        pointy.GetPointer("EmailProviderManagement"),
-		Component:   pointy.GetPointer("/mcms/emailProvider/index"),
-		Sort:        pointy.GetPointer(uint32(1)),
-		ServiceName: pointy.GetPointer("Mcms"),
-		Meta: &core.Meta{
-			Title: pointy.GetPointer("route.emailProviderManagement"),
-			Icon:  pointy.GetPointer("clarity:email-line"),
-		},
-		MenuType: pointy.GetPointer(uint32(2)),
-	})
-	if err != nil {
-		return err
-	}
-
-	_, err = l.svcCtx.CoreRpc.CreateMenu(l.ctx, &core.MenuInfo{
-		Level:       pointy.GetPointer(uint32(2)),
-		ParentId:    pointy.GetPointer(menuData.Id),
-		Path:        pointy.GetPointer("/mcms_sms_provider"),
-		Name:        pointy.GetPointer("SmsProviderManagement"),
-		Component:   pointy.GetPointer("/mcms/smsProvider/index"),
-		Sort:        pointy.GetPointer(uint32(2)),
-		ServiceName: pointy.GetPointer("Mcms"),
-		Meta: &core.Meta{
-			Title: pointy.GetPointer("route.smsProviderManagement"),
-			Icon:  pointy.GetPointer("clarity:mobile-line"),
-		},
-		MenuType: pointy.GetPointer(uint32(2)),
-	})
-	if err != nil {
-		return err
-	}
-
-	return err
-}
