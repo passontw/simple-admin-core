@@ -6,6 +6,6 @@ export { PAGES };
 
 export const NAV_ITEMS = [dashboard, system];
 
-const { user, role, menu, api, dictionary, oauth, tenant, plan } = PAGES;
+const { user, role, department, oauth, tenant, plan } = PAGES;
 
-export const QUICK_LINKS = [user, role, menu, api, dictionary, oauth, tenant, plan];
+export const QUICK_LINKS = [user, role, department, oauth, tenant, plan];

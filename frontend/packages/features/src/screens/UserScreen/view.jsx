@@ -60,12 +60,9 @@ const DepartmentFilter = ({ departments, selected, onSelect }) => (
 const UserView = ({
     roles,
     departments,
-    positions,
     loadRoles,
     loadDepartments,
-    loadPositions,
     onForceLogout,
-    requirePosition = true,
     formHint,
     ...crud
 }) => {
@@ -75,8 +72,7 @@ const UserView = ({
     useEffect(() => {
         loadRoles();
         loadDepartments();
-        loadPositions();
-    }, [loadRoles, loadDepartments, loadPositions]);
+    }, [loadRoles, loadDepartments]);
 
     const roleOptions = toOptions(roles);
     const searchFields = [
@@ -98,7 +94,6 @@ const UserView = ({
         { name: 'password', label: '密碼', type: 'password' },
         { name: 'roleIds', label: '角色', type: 'select', required: true, options: roleOptions, blankOnEdit: true },
         { name: 'departmentId', label: '所屬部門', type: 'select', required: true, options: toOptions(departments), blankOnEdit: true },
-        { name: 'positionId', label: '職位', type: 'select', required: requirePosition, options: toOptions(positions), blankOnEdit: true },
         { name: 'expiredAt', label: '過期時間', type: 'date', blankOnEdit: true },
         { ...statusField, required: true }
     ];
@@ -115,7 +110,6 @@ const UserView = ({
             fromForm={(values, row) => ({
                 ...values,
                 roleIds: toList(values.roleIds),
-                positionId: toList(values.positionId),
                 expiredAt: dateInputToTimestamp(values.expiredAt, row?.expiredAt)
             })}
             actions={[
