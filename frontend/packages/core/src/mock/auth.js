@@ -1,5 +1,5 @@
 import { fail, respond } from './response';
-import { DEV_CREDENTIALS, MOCK_CAPTCHA, TENANT_FEATURES } from './seed';
+import { MOCK_CAPTCHA } from './seed';
 
 const TOKEN_LIFETIME = 24 * 60 * 60 * 1000;
 const DEFAULT_ROLE_ID = 2;
@@ -11,7 +11,6 @@ const IDENTITY = {
 };
 
 export const createAuthApi = ({ scope, db, users, getToken }) => {
-    const companyName = DEV_CREDENTIALS[scope].companyName;
     const sentMessage = `驗證碼已送出（示範固定值 ${MOCK_CAPTCHA}）`;
 
     const currentUser = () => {
@@ -24,8 +23,7 @@ export const createAuthApi = ({ scope, db, users, getToken }) => {
         return user ? task(user) : fail('登入已失效，請重新登入', 401);
     };
 
-    const checkCompanyAndCaptcha = (values) => {
-        if (values.companyName !== undefined && values.companyName !== companyName) return '找不到此企業';
+    const checkCaptcha = (values) => {
         if (values.captcha !== MOCK_CAPTCHA) return '驗證碼錯誤';
         return null;
     };
@@ -36,7 +34,7 @@ export const createAuthApi = ({ scope, db, users, getToken }) => {
         getEmailCaptcha: () => respond(undefined, sentMessage),
 
         login: (mode, values) => {
-            const error = checkCompanyAndCaptcha(values);
+            const error = checkCaptcha(values);
             if (error) return fail(error);
             const user = db.users.find((item) => IDENTITY[mode](item, values));
             if (!user) return fail(mode === 'account' ? '帳號或密碼錯誤' : '找不到對應的帳號');
@@ -44,8 +42,8 @@ export const createAuthApi = ({ scope, db, users, getToken }) => {
             return respond({ userId: user.id, token: `mock|${scope}|${user.id}`, expire: Date.now() + TOKEN_LIFETIME });
         },
 
-        register: async (mode, { companyName: company, captcha, username, password, email, phoneNumber }) => {
-            const error = checkCompanyAndCaptcha({ companyName: company, captcha });
+        register: async (mode, { captcha, username, password, email, phoneNumber }) => {
+            const error = checkCaptcha({ captcha });
             if (error) return fail(error);
             await users.create({
                 username,
@@ -56,7 +54,6 @@ export const createAuthApi = ({ scope, db, users, getToken }) => {
                 avatar: '',
                 homePath: '/dashboard',
                 roleIds: [DEFAULT_ROLE_ID],
-                departmentId: db.departments[0]?.id,
                 positionId: [],
                 status: 1
             });
@@ -64,7 +61,7 @@ export const createAuthApi = ({ scope, db, users, getToken }) => {
         },
 
         resetPassword: (mode, values) => {
-            const error = checkCompanyAndCaptcha({ captcha: values.captcha });
+            const error = checkCaptcha({ captcha: values.captcha });
             if (error) return fail(error);
             const user = db.users.find((item) => IDENTITY[mode](item, values));
             if (!user) return fail('找不到對應的帳號');
@@ -80,10 +77,7 @@ export const createAuthApi = ({ scope, db, users, getToken }) => {
                     nickname: user.nickname,
                     avatar: user.avatar,
                     homePath: user.homePath,
-                    roleName: db.roles.filter((role) => user.roleIds.includes(role.id)).map((role) => role.name),
-                    departmentName: db.departments.find((department) => department.id === user.departmentId)?.name ?? '',
-                    // 後端尚未提供，租戶端的功能授權清單
-                    ...(scope === 'tenant' && { features: TENANT_FEATURES })
+                    roleName: db.roles.filter((role) => user.roleIds.includes(role.id)).map((role) => role.name)
                 })
             ),
 

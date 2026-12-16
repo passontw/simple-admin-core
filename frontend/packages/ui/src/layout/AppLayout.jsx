@@ -29,6 +29,7 @@ const DarkScope = ({ enabled, preferences, children }) => {
 
 const AppLayout = ({
     navItems,
+    version,
     title,
     company,
     user,
@@ -79,7 +80,7 @@ const AppLayout = ({
             sx={[designVarsSx, { position: 'relative', display: 'flex', flexWrap: 'wrap', minHeight: 'max(100vh, 900px)', bgcolor: 'var(--ui-bg)' }]}
         >
             <DarkScope enabled={preferences.darkSidebar} preferences={preferences}>
-                <Sidebar items={navItems} />
+                <Sidebar items={navItems} version={version} />
             </DarkScope>
 
             <Box sx={{ flex: '999 1 560px', minWidth: 0, display: 'flex', flexDirection: 'column' }}>

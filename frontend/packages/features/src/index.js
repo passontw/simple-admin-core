@@ -8,7 +8,6 @@ export { default as RegisterScreen } from './screens/RegisterScreen';
 export { default as DashboardScreen } from './screens/DashboardScreen';
 export { default as UserScreen } from './screens/UserScreen';
 export { default as RoleScreen } from './screens/RoleScreen';
-export { default as DepartmentScreen } from './screens/DepartmentScreen';
 export { default as ProfileScreen } from './screens/ProfileScreen';
 export * from './utils/options';
 export { crudDispatch } from './utils/crudProps';

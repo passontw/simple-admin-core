@@ -63,7 +63,7 @@ const NavGroup = ({ item }) => {
 };
 
 /** 寬度不足時與內容區上下排列 */
-const Sidebar = ({ items }) => (
+const Sidebar = ({ items, version }) => (
     <Box
         component="aside"
         aria-label="主選單"
@@ -83,7 +83,10 @@ const Sidebar = ({ items }) => (
             }
         ]}
     >
-        <Box sx={{ fontSize: 20, fontWeight: 700, p: '0 12px 16px' }}>Simple Admin</Box>
+        <Box sx={{ fontSize: 20, fontWeight: 700, p: '0 12px 8px' }}>Simple Admin</Box>
+        {version && (
+            <Box sx={{ fontSize: 11, color: 'var(--ui-text-muted, #888)', p: '0 12px 12px' }}>{version}</Box>
+        )}
         {items.map((item) => (item.children ? <NavGroup key={item.title} item={item} /> : <NavItem key={item.path} item={item} />))}
     </Box>
 );

@@ -1,8 +1,8 @@
 import { PAGES } from './pages';
 
-const { role, user, department, oauth, tenant, plan } = PAGES;
+const { role, user } = PAGES;
 
 export default {
     title: '系統管理',
-    children: [role, user, department, oauth, tenant, plan]
+    children: [role, user]
 };

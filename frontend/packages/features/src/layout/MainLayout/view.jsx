@@ -8,6 +8,7 @@ const DOCS_URL = 'https://doc.ryansu.tech/zh';
 const MainLayoutView = ({
     navItems,
     titleOverride,
+    version,
     session,
     locked,
     unlockError,
@@ -34,6 +35,7 @@ const MainLayoutView = ({
     return (
         <AppLayout
             navItems={navItems}
+            version={version}
             title={title}
             company={company}
             user={{ name: user.nickname, roles: user.roleName, department: user.departmentName }}

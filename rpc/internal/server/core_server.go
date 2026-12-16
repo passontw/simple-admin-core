@@ -7,14 +7,9 @@ import (
 	"context"
 
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/api"
-	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/authority"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/base"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/configuration"
-	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/department"
-	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/oauthprovider"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/role"
-	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/plan"
-	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/tenant"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/token"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/user"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/svc"
@@ -40,16 +35,6 @@ func (s *CoreServer) CreateApi(ctx context.Context, in *core.ApiInfo) (*core.Bas
 func (s *CoreServer) GetApiList(ctx context.Context, in *core.ApiListReq) (*core.ApiListResp, error) {
 	l := api.NewGetApiListLogic(ctx, s.svcCtx)
 	return l.GetApiList(in)
-}
-
-func (s *CoreServer) GetMenuAuthority(ctx context.Context, in *core.IDReq) (*core.RoleMenuAuthorityResp, error) {
-	l := authority.NewGetMenuAuthorityLogic(ctx, s.svcCtx)
-	return l.GetMenuAuthority(in)
-}
-
-func (s *CoreServer) CreateOrUpdateMenuAuthority(ctx context.Context, in *core.RoleMenuAuthorityReq) (*core.BaseResp, error) {
-	l := authority.NewCreateOrUpdateMenuAuthorityLogic(ctx, s.svcCtx)
-	return l.CreateOrUpdateMenuAuthority(in)
 }
 
 func (s *CoreServer) InitDatabase(ctx context.Context, in *core.Empty) (*core.BaseResp, error) {
@@ -81,68 +66,6 @@ func (s *CoreServer) GetConfigurationById(ctx context.Context, in *core.IDReq) (
 func (s *CoreServer) DeleteConfiguration(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
 	l := configuration.NewDeleteConfigurationLogic(ctx, s.svcCtx)
 	return l.DeleteConfiguration(in)
-}
-
-// Department management
-func (s *CoreServer) CreateDepartment(ctx context.Context, in *core.DepartmentInfo) (*core.BaseIDResp, error) {
-	l := department.NewCreateDepartmentLogic(ctx, s.svcCtx)
-	return l.CreateDepartment(in)
-}
-
-func (s *CoreServer) UpdateDepartment(ctx context.Context, in *core.DepartmentInfo) (*core.BaseResp, error) {
-	l := department.NewUpdateDepartmentLogic(ctx, s.svcCtx)
-	return l.UpdateDepartment(in)
-}
-
-func (s *CoreServer) GetDepartmentList(ctx context.Context, in *core.DepartmentListReq) (*core.DepartmentListResp, error) {
-	l := department.NewGetDepartmentListLogic(ctx, s.svcCtx)
-	return l.GetDepartmentList(in)
-}
-
-func (s *CoreServer) GetDepartmentById(ctx context.Context, in *core.IDReq) (*core.DepartmentInfo, error) {
-	l := department.NewGetDepartmentByIdLogic(ctx, s.svcCtx)
-	return l.GetDepartmentById(in)
-}
-
-func (s *CoreServer) DeleteDepartment(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
-	l := department.NewDeleteDepartmentLogic(ctx, s.svcCtx)
-	return l.DeleteDepartment(in)
-}
-
-// OauthProvider management
-func (s *CoreServer) CreateOauthProvider(ctx context.Context, in *core.OauthProviderInfo) (*core.BaseIDResp, error) {
-	l := oauthprovider.NewCreateOauthProviderLogic(ctx, s.svcCtx)
-	return l.CreateOauthProvider(in)
-}
-
-func (s *CoreServer) UpdateOauthProvider(ctx context.Context, in *core.OauthProviderInfo) (*core.BaseResp, error) {
-	l := oauthprovider.NewUpdateOauthProviderLogic(ctx, s.svcCtx)
-	return l.UpdateOauthProvider(in)
-}
-
-func (s *CoreServer) GetOauthProviderList(ctx context.Context, in *core.OauthProviderListReq) (*core.OauthProviderListResp, error) {
-	l := oauthprovider.NewGetOauthProviderListLogic(ctx, s.svcCtx)
-	return l.GetOauthProviderList(in)
-}
-
-func (s *CoreServer) GetOauthProviderById(ctx context.Context, in *core.IDReq) (*core.OauthProviderInfo, error) {
-	l := oauthprovider.NewGetOauthProviderByIdLogic(ctx, s.svcCtx)
-	return l.GetOauthProviderById(in)
-}
-
-func (s *CoreServer) DeleteOauthProvider(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
-	l := oauthprovider.NewDeleteOauthProviderLogic(ctx, s.svcCtx)
-	return l.DeleteOauthProvider(in)
-}
-
-func (s *CoreServer) OauthLogin(ctx context.Context, in *core.OauthLoginReq) (*core.OauthRedirectResp, error) {
-	l := oauthprovider.NewOauthLoginLogic(ctx, s.svcCtx)
-	return l.OauthLogin(in)
-}
-
-func (s *CoreServer) OauthCallback(ctx context.Context, in *core.CallbackReq) (*core.UserInfo, error) {
-	l := oauthprovider.NewOauthCallbackLogic(ctx, s.svcCtx)
-	return l.OauthCallback(in)
 }
 
 // Role management
@@ -210,87 +133,4 @@ func (s *CoreServer) GetUserByUsername(ctx context.Context, in *core.UsernameReq
 func (s *CoreServer) DeleteUser(ctx context.Context, in *core.UUIDsReq) (*core.BaseResp, error) {
 	l := user.NewDeleteUserLogic(ctx, s.svcCtx)
 	return l.DeleteUser(in)
-}
-
-// Tenant management
-func (s *CoreServer) CreateTenant(ctx context.Context, in *core.TenantInfo) (*core.BaseIDResp, error) {
-	l := tenant.NewCreateTenantLogic(ctx, s.svcCtx)
-	return l.CreateTenant(in)
-}
-
-func (s *CoreServer) UpdateTenant(ctx context.Context, in *core.TenantInfo) (*core.BaseResp, error) {
-	l := tenant.NewUpdateTenantLogic(ctx, s.svcCtx)
-	return l.UpdateTenant(in)
-}
-
-func (s *CoreServer) GetTenantList(ctx context.Context, in *core.TenantListReq) (*core.TenantListResp, error) {
-	l := tenant.NewGetTenantListLogic(ctx, s.svcCtx)
-	return l.GetTenantList(in)
-}
-
-func (s *CoreServer) GetTenantById(ctx context.Context, in *core.IDReq) (*core.TenantInfo, error) {
-	l := tenant.NewGetTenantByIdLogic(ctx, s.svcCtx)
-	return l.GetTenantById(in)
-}
-
-func (s *CoreServer) DeleteTenant(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
-	l := tenant.NewDeleteTenantLogic(ctx, s.svcCtx)
-	return l.DeleteTenant(in)
-}
-
-func (s *CoreServer) GetTenantByName(ctx context.Context, in *core.TenantNameReq) (*core.TenantInfo, error) {
-	l := tenant.NewGetTenantByNameLogic(ctx, s.svcCtx)
-	return l.GetTenantByName(in)
-}
-
-// Plan management
-func (s *CoreServer) CreatePlan(ctx context.Context, in *core.PlanInfo) (*core.BaseIDResp, error) {
-	l := plan.NewCreatePlanLogic(ctx, s.svcCtx)
-	return l.CreatePlan(in)
-}
-
-func (s *CoreServer) UpdatePlan(ctx context.Context, in *core.PlanInfo) (*core.BaseResp, error) {
-	l := plan.NewUpdatePlanLogic(ctx, s.svcCtx)
-	return l.UpdatePlan(in)
-}
-
-func (s *CoreServer) GetPlanList(ctx context.Context, in *core.PlanListReq) (*core.PlanListResp, error) {
-	l := plan.NewGetPlanListLogic(ctx, s.svcCtx)
-	return l.GetPlanList(in)
-}
-
-func (s *CoreServer) GetPlanById(ctx context.Context, in *core.IDReq) (*core.PlanInfo, error) {
-	l := plan.NewGetPlanByIdLogic(ctx, s.svcCtx)
-	return l.GetPlanById(in)
-}
-
-func (s *CoreServer) DeletePlan(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
-	l := plan.NewDeletePlanLogic(ctx, s.svcCtx)
-	return l.DeletePlan(in)
-}
-
-func (s *CoreServer) CreateOrUpdatePlanMenuAuthority(ctx context.Context, in *core.PlanMenuAuthorityReq) (*core.BaseResp, error) {
-	l := authority.NewCreateOrUpdatePlanMenuAuthorityLogic(ctx, s.svcCtx)
-	return l.CreateOrUpdatePlanMenuAuthority(in)
-}
-
-func (s *CoreServer) GetPlanMenuAuthority(ctx context.Context, in *core.IDReq) (*core.PlanMenuAuthorityResp, error) {
-	l := authority.NewGetPlanMenuAuthorityLogic(ctx, s.svcCtx)
-	return l.GetPlanMenuAuthority(in)
-}
-
-func (s *CoreServer) CreateOrUpdatePlanApiAuthority(ctx context.Context, in *core.PlanApiAuthorityReq) (*core.BaseResp, error) {
-	l := authority.NewCreateOrUpdatePlanApiAuthorityLogic(ctx, s.svcCtx)
-	return l.CreateOrUpdatePlanApiAuthority(in)
-}
-
-func (s *CoreServer) GetPlanApiAuthority(ctx context.Context, in *core.IDReq) (*core.PlanApiAuthorityResp, error) {
-	l := authority.NewGetPlanApiAuthorityLogic(ctx, s.svcCtx)
-	return l.GetPlanApiAuthority(in)
-}
-
-// group: tenant
-func (s *CoreServer) ReauthorizeTenantAdmin(ctx context.Context, in *core.IDReq) (*core.TenantAdminPoliciesResp, error) {
-	l := tenant.NewReauthorizeTenantAdminLogic(ctx, s.svcCtx)
-	return l.ReauthorizeTenantAdmin(in)
 }

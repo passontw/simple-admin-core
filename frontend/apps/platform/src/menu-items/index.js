@@ -1,11 +1,6 @@
 import dashboard from './dashboard';
 import system from './system';
-import { PAGES } from './pages';
 
-export { PAGES };
+export { PAGES } from './pages';
 
 export const NAV_ITEMS = [dashboard, system];
-
-const { user, role, department, oauth, tenant, plan } = PAGES;
-
-export const QUICK_LINKS = [user, role, department, oauth, tenant, plan];

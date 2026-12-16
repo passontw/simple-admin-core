@@ -1,6 +1,6 @@
 # simple-admin-passontw
 
-以 [simple-admin-core](https://github.com/suyuan32/simple-admin-core) 為基礎精簡的後台骨架，保留 `api`、`rpc` 兩個服務，資料庫使用 PostgreSQL。已移除菜單、接口、令牌、職位、字典管理模組，只保留核心的使用者、角色、部門、OAuth、租戶、套餐功能。
+以 [simple-admin-core](https://github.com/suyuan32/simple-admin-core) 為基礎精簡的後台骨架，保留 `api`、`rpc` 兩個服務，資料庫使用 PostgreSQL。已移除部門、第三方登入、租戶、套餐等管理模組，只保留核心的使用者與角色功能，適合作為新專案的起點。
 
 ## 架構
 
@@ -14,7 +14,7 @@
 
 請求流程：`handler → api logic → RPC client → rpc logic → Ent → PostgreSQL`。
 
-前端目前使用 mock data，尚未串接後端。多租戶的後端仍在規劃階段。
+前端目前使用 mock data，尚未串接後端。
 
 ## 目錄結構
 
@@ -32,23 +32,14 @@ rpc/
   etc/core.yaml    RPC 設定
 
 frontend/
-  apps/platform    平台後台：選單、路由、專屬畫面
-  apps/tenant      租戶後台：選單、路由、專屬畫面
+  apps/platform    平台後台：選單、路由、專屬畫面（儀表板、使用者、角色）
+  apps/tenant      租戶後台：選單、路由、專屬畫面（使用者、角色）
   packages/ui      主題、版面、純呈現元件
   packages/core    actions、reducers、sagas、apis、store、mock
-  packages/features 兩個後台共用的畫面
+  packages/features 兩個後台共用的畫面（登入、使用者、角色等）
 ```
 
 前端依賴方向：`apps → features → core、ui`。
-
-### 前端畫面分布
-
-| 畫面 | 位置 |
-|------|------|
-| 第三方登入、租戶、套餐 | `apps/platform` |
-| 租戶註冊、無權限 | `apps/tenant` |
-| 登入、忘記密碼、使用者、角色、部門、個人資料 | `packages/features` |
-| 儀表板 | 兩個 app 各自的 `screens/`，共用部分在 `packages/features` |
 
 ## 啟動後端
 
