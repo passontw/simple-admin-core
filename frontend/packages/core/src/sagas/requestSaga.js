@@ -16,6 +16,10 @@ export function* requestSaga(type, effect, { message, after, onSuccess, onError 
         if (after) yield* after(response);
         onSuccess?.();
     } catch (error) {
+        if (error.code === 16 || error.code === 7) {
+            yield put({ type: types.LOGOUT_REQUEST });
+            return;
+        }
         const text = getSagaErrorMessage(error);
         yield put({ type: types[`${type}_ERROR`], payload: { message: text } });
         yield put(notifyError(text));
