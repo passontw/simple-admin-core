@@ -1,4 +1,4 @@
-import { DepartmentScreen, ProfileScreen, ProtectedRoute, RoleScreen, UserScreen } from '@sa/features';
+import { ProfileScreen, ProtectedRoute, RoleScreen, UserScreen } from '@sa/features';
 
 import FeatureRoute from '../components/FeatureRoute';
 import TenantLayout from '../layout/TenantLayout';
@@ -8,8 +8,7 @@ import NoAccessScreen from '../screens/NoAccessScreen';
 
 const ELEMENTS = {
     user: <UserScreen />,
-    role: <RoleScreen />,
-    department: <DepartmentScreen />
+    role: <RoleScreen />
 };
 
 const route = (path, title, element, feature) => ({ path, element, handle: { title, feature } });

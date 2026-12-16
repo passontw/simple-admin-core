@@ -1,6 +1,6 @@
 # 專案架構
 
-以 simple-admin-core 為基礎的後台系統。Go module 名稱為 `github.com/suyuan32/simple-admin-core`。
+以 simple-admin-core 為基礎的後台骨架系統。Go module 名稱為 `github.com/suyuan32/simple-admin-core`。
 
 ## 組成
 
@@ -8,7 +8,7 @@
 |------|------|------|------|
 | API | `api/` | go-zero REST | 埠 9100，JWT 與 Casbin 授權，透過 gRPC 呼叫 RPC |
 | RPC | `rpc/` | go-zero zRPC、Ent、Casbin | 埠 9101，唯一存取資料庫的業務層 |
-| 前端 | `frontend/` | React、Vite、MUI、Redux Saga、yarn workspaces | `apps/platform`（埠 5173）與 `apps/tenant`（埠 5174）兩個後台，使用 mock data，尚未串接本後端 |
+| 前端 | `frontend/` | React 19、Vite、MUI 9、Redux Saga、yarn workspaces | `apps/platform`（埠 5173）與 `apps/tenant`（埠 5174）兩個後台，使用 mock data，尚未串接本後端 |
 | 部署 | `deploy/docker-compose/` | Docker Compose | 只提供 PostgreSQL 與 Redis |
 
 JobRpc 與 McmsRpc 預設停用。
@@ -27,6 +27,28 @@ rpc/etc/core.yaml    RPC 設定
 
 請求流程：`handler -> api logic -> RPC client -> rpc logic -> Ent`。
 
+## 後端功能模組
+
+已保留的模組：
+- **使用者管理**（User）：建立、查詢、更新、刪除使用者
+- **角色管理**（Role）：角色與 Casbin 授權
+- **API 授權**（Authority）：角色與 API 的授權對應
+- **設定管理**（Configuration）
+- **郵件**（EmailLog、EmailProvider）
+- **簡訊**（SmsLog、SmsProvider）
+- **任務**（Task、TaskLog）
+- **公開使用者**（PublicUser）：登入、註冊、忘記密碼
+
+已移除的模組（與原始 simple-admin-core 相比）：
+- 菜單管理、接口管理（menu、api endpoint 管理頁面）
+- 令牌管理（token 管理頁面）
+- 職位管理（position）
+- 字典管理（dictionary，後端仍保留）
+- 部門管理（department）
+- 第三方登入管理（OAuth Provider）
+- 租戶管理（Tenant）
+- 套餐管理（Plan）
+
 ## 前端目錄
 
 ```text
@@ -43,6 +65,14 @@ frontend/packages/features 兩個後台共用的 screens
 - 清單類功能使用 `createCrudActions`、`createCrudReducer`、`createCrudSagas`、`createCrudApi`。
 - 接後端時只替換 `packages/core/src/apis`。
 
+## 前端畫面分布
+
+| 畫面 | 位置 |
+|------|------|
+| 儀表板（chart 範例）、使用者、角色 | `apps/platform/src/screens/` |
+| 無權限頁面 | `apps/tenant/src/screens/` |
+| 登入、忘記密碼、使用者、角色、個人資料 | `packages/features/src/screens/` |
+
 ## API 回應格式
 
 - 成功：HTTP 200 `{ code: 0, msg, data }`。錯誤：`{ code, msg }`，HTTP 狀態依 code：3=400、16=401、7=403、5=404、6/9/10=409、8=429、14=503，其餘 500。
@@ -50,6 +80,7 @@ frontend/packages/features 兩個後台共用的 screens
 - 路由不存在、逾時、panic 等框架層錯誤由 `errorresponse.NewRouter` 轉為相同格式。
 - 中文訊息一律使用繁體。欄位驗證訊息由 `api/internal/utils/validation` 以 `go:linkname` 取代框架內建的簡體翻譯，升級 go-zero 時需確認其測試通過。
 - 實作於 `api/internal/utils/errorresponse`。logic 以回傳 `error` 表示失敗，不得以 `Code` 非 0 的成功回應表示。
+- JWT 過期（code 16）或無權限（code 7）時，前端自動登出。
 
 ## 授權規則
 
@@ -80,7 +111,6 @@ frontend/packages/features 兩個後台共用的 screens
 | P1 | 初始化資料庫端點不需登入，且會刪除欄位與索引 |
 | P1 | RPC 只以共用權杖 `RPC_AUTH_TOKEN` 驗證呼叫端，沒有 mTLS，權杖以明文在網路上傳送 |
 | P1 | `rpc/internal/logic/role/update_role_logic.go` 以字串組 SQL |
-| P2 | OAuth 以 email 或手機對應帳號，且不檢查帳號狀態 |
 
 - `api/etc/core.yaml` 的 `I18nConf.Dir` 為空值，直接載入會失敗，需改為 `""` 或實際路徑。
 - `go vet` 在 `api/internal/types/types.go` 有 2 個既有問題。
@@ -88,4 +118,4 @@ frontend/packages/features 兩個後台共用的 screens
 
 ## 尚未實作
 
-多租戶（租戶、套餐、資料隔離）的後端仍在規劃階段，目前後端沒有任何租戶隔離；前端的租戶與套餐只存在於 mock data。
+多租戶（租戶、套餐、資料隔離）的後端仍在規劃階段，目前後端沒有任何租戶隔離。

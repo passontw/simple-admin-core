@@ -6,15 +6,11 @@ import authReducer from './authReducer';
 import authority from './authorityReducer';
 import customization from './customizationReducer';
 import dashboard from './dashboardReducer';
-import department from './departmentReducer';
 import fetching from './fetchingReducer';
 import notification from './notificationReducer';
-import oauthProvider from './oauthProviderReducer';
-import plan from './planReducer';
 import profile from './profileReducer';
 import rememberedAccount from './rememberedAccountReducer';
 import role from './roleReducer';
-import tenant from './tenantReducer';
 import user from './userReducer';
 
 const createCombinedReducer = (auth) => combineReducers({
@@ -23,15 +19,11 @@ const createCombinedReducer = (auth) => combineReducers({
     authority,
     customization,
     dashboard,
-    department,
     fetching,
     notification,
-    oauthProvider,
-    plan,
     profile,
     rememberedAccount,
     role,
-    tenant,
     user
 });
 

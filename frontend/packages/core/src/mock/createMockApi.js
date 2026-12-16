@@ -1,6 +1,6 @@
 import { createAuthApi } from './auth';
 import { createResource } from './resource';
-import { fail, respond } from './response';
+import { respond } from './response';
 import { createSeed, SYSTEM_VERSION } from './seed';
 
 const authorityApi = (menus, apis) => ({
@@ -24,7 +24,7 @@ const hasChildren = (ids, rows) =>
  * 資料只存在於本次頁面載入期間。
  */
 export const createMockApi = (scope, { getToken = () => null } = {}) => {
-    const db = createSeed(scope);
+    const db = createSeed();
 
     const users = createResource(db.users, {
         createId: () => crypto.randomUUID(),
@@ -32,7 +32,14 @@ export const createMockApi = (scope, { getToken = () => null } = {}) => {
         hidden: ['password']
     });
 
-    const shared = {
+    const ownerMatches = (field) => (token, value) =>
+        String(db.users.find((user) => user.id === token.uuid)?.[field] ?? '')
+            .toLowerCase()
+            .includes(value.toLowerCase());
+
+    const dictionaries = createResource(db.dictionaries, { unique: [['name']] });
+
+    return {
         auth: createAuthApi({ scope, db, users, getToken }),
         dashboard: { get: () => respond({ version: SYSTEM_VERSION }) },
         user: {
@@ -43,25 +50,9 @@ export const createMockApi = (scope, { getToken = () => null } = {}) => {
             }
         },
         role: createResource(db.roles, { unique: [['code']] }),
-        department: createResource(db.departments, { validateRemove: hasChildren }),
-        position: createResource(db.positions, { unique: [['code']] }),
         menu: createResource(db.menus, { validateRemove: hasChildren }),
         endpoint: createResource(db.apis, { unique: [['path', 'method']] }),
-        roleAuthority: authorityApi(db.roleMenus, db.roleApis)
-    };
-
-    if (scope !== 'platform') return shared;
-
-    const ownerMatches = (field) => (token, value) =>
-        String(db.users.find((user) => user.id === token.uuid)?.[field] ?? '')
-            .toLowerCase()
-            .includes(value.toLowerCase());
-
-    const dictionaries = createResource(db.dictionaries, { unique: [['name']] });
-    const tenants = createResource(db.tenants, { unique: [['name']] });
-
-    return {
-        ...shared,
+        roleAuthority: authorityApi(db.roleMenus, db.roleApis),
         dictionary: {
             ...dictionaries,
             remove: async (ids) => {
@@ -75,20 +66,12 @@ export const createMockApi = (scope, { getToken = () => null } = {}) => {
             unique: [['dictionaryId', 'key']],
             filters: { dictionaryId: (row, value) => row.dictionaryId === value }
         }),
-        oauthProvider: createResource(db.oauthProviders, { unique: [['name']] }),
         token: createResource(db.tokens, {
             createId: () => crypto.randomUUID(),
             filters: {
                 nickname: ownerMatches('nickname'),
                 email: ownerMatches('email')
             }
-        }),
-        tenant: {
-            ...tenants,
-            reauthorizeAdmin: (id) =>
-                db.tenants.some((tenant) => tenant.id === id) ? respond(undefined, '已重置租戶管理員權限') : fail('找不到租戶')
-        },
-        plan: createResource(db.plans, { unique: [['name']] }),
-        planAuthority: authorityApi(db.planMenus, db.planApis)
+        })
     };
 };

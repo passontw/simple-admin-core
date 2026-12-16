@@ -3,11 +3,12 @@ import { changeCustomization, clearCache, copyCustomization, lock, logout, unloc
 
 import MainLayoutView from './view';
 
-const mapState = ({ auth, customization }) => ({
+const mapState = ({ auth, customization, dashboard }) => ({
     session: auth.session,
     locked: auth.locked,
     unlockError: auth.unlockError,
-    customization
+    customization,
+    version: dashboard.version
 });
 
 export default connect(mapState, {

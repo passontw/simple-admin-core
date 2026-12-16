@@ -10,12 +10,9 @@ import (
 	base "github.com/suyuan32/simple-admin-core/api/internal/handler/base"
 	captcha "github.com/suyuan32/simple-admin-core/api/internal/handler/captcha"
 	configuration "github.com/suyuan32/simple-admin-core/api/internal/handler/configuration"
-	department "github.com/suyuan32/simple-admin-core/api/internal/handler/department"
 	emaillog "github.com/suyuan32/simple-admin-core/api/internal/handler/emaillog"
 	emailprovider "github.com/suyuan32/simple-admin-core/api/internal/handler/emailprovider"
 	messagesender "github.com/suyuan32/simple-admin-core/api/internal/handler/messagesender"
-	oauthprovider "github.com/suyuan32/simple-admin-core/api/internal/handler/oauthprovider"
-	plan "github.com/suyuan32/simple-admin-core/api/internal/handler/plan"
 	publicapi "github.com/suyuan32/simple-admin-core/api/internal/handler/publicapi"
 	publicuser "github.com/suyuan32/simple-admin-core/api/internal/handler/publicuser"
 	role "github.com/suyuan32/simple-admin-core/api/internal/handler/role"
@@ -23,7 +20,6 @@ import (
 	smsprovider "github.com/suyuan32/simple-admin-core/api/internal/handler/smsprovider"
 	task "github.com/suyuan32/simple-admin-core/api/internal/handler/task"
 	tasklog "github.com/suyuan32/simple-admin-core/api/internal/handler/tasklog"
-	tenant "github.com/suyuan32/simple-admin-core/api/internal/handler/tenant"
 	user "github.com/suyuan32/simple-admin-core/api/internal/handler/user"
 	"github.com/suyuan32/simple-admin-core/api/internal/svc"
 
@@ -42,38 +38,8 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/authority/api/plan",
-					Handler: authority.CreateOrUpdatePlanApiAuthorityHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/authority/api/plan/list",
-					Handler: authority.GetPlanApiAuthorityHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
 					Path:    "/authority/api/role",
 					Handler: authority.GetApiAuthorityHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/authority/menu/create_or_update",
-					Handler: authority.CreateOrUpdateMenuAuthorityHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/authority/menu/plan",
-					Handler: authority.CreateOrUpdatePlanMenuAuthorityHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/authority/menu/plan/list",
-					Handler: authority.GetPlanMenuAuthorityHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/authority/menu/role",
-					Handler: authority.GetMenuAuthorityHandler(serverCtx),
 				},
 			}...,
 		),
@@ -153,40 +119,6 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Method:  http.MethodPost,
 					Path:    "/configuration/update",
 					Handler: configuration.UpdateConfigurationHandler(serverCtx),
-				},
-			}...,
-		),
-		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-	)
-
-	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.Authority},
-			[]rest.Route{
-				{
-					Method:  http.MethodPost,
-					Path:    "/department",
-					Handler: department.GetDepartmentByIdHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/department/create",
-					Handler: department.CreateDepartmentHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/department/delete",
-					Handler: department.DeleteDepartmentHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/department/list",
-					Handler: department.GetDepartmentListHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/department/update",
-					Handler: department.UpdateDepartmentHandler(serverCtx),
 				},
 			}...,
 		),
@@ -283,89 +215,6 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Method:  http.MethodPost,
 					Path:    "/sms/send",
 					Handler: messagesender.SendSmsHandler(serverCtx),
-				},
-			}...,
-		),
-		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-	)
-
-	server.AddRoutes(
-		[]rest.Route{
-			{
-				Method:  http.MethodPost,
-				Path:    "/oauth/login",
-				Handler: oauthprovider.OauthLoginHandler(serverCtx),
-			},
-			{
-				Method:  http.MethodGet,
-				Path:    "/oauth/login/callback",
-				Handler: oauthprovider.OauthCallbackHandler(serverCtx),
-			},
-		},
-	)
-
-	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.Authority},
-			[]rest.Route{
-				{
-					Method:  http.MethodPost,
-					Path:    "/oauth_provider",
-					Handler: oauthprovider.GetOauthProviderByIdHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/oauth_provider/create",
-					Handler: oauthprovider.CreateOauthProviderHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/oauth_provider/delete",
-					Handler: oauthprovider.DeleteOauthProviderHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/oauth_provider/list",
-					Handler: oauthprovider.GetOauthProviderListHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/oauth_provider/update",
-					Handler: oauthprovider.UpdateOauthProviderHandler(serverCtx),
-				},
-			}...,
-		),
-		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-	)
-
-	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.Authority},
-			[]rest.Route{
-				{
-					Method:  http.MethodPost,
-					Path:    "/plan",
-					Handler: plan.GetPlanByIdHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/plan/create",
-					Handler: plan.CreatePlanHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/plan/delete",
-					Handler: plan.DeletePlanHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/plan/list",
-					Handler: plan.GetPlanListHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/plan/update",
-					Handler: plan.UpdatePlanHandler(serverCtx),
 				},
 			}...,
 		),
@@ -601,45 +450,6 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Method:  http.MethodPost,
 					Path:    "/task_log/update",
 					Handler: tasklog.UpdateTaskLogHandler(serverCtx),
-				},
-			}...,
-		),
-		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
-	)
-
-	server.AddRoutes(
-		rest.WithMiddlewares(
-			[]rest.Middleware{serverCtx.Authority},
-			[]rest.Route{
-				{
-					Method:  http.MethodPost,
-					Path:    "/tenant",
-					Handler: tenant.GetTenantByIdHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/tenant/create",
-					Handler: tenant.CreateTenantHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/tenant/delete",
-					Handler: tenant.DeleteTenantHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/tenant/list",
-					Handler: tenant.GetTenantListHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/tenant/reauthorize",
-					Handler: tenant.ReauthorizeTenantAdminHandler(serverCtx),
-				},
-				{
-					Method:  http.MethodPost,
-					Path:    "/tenant/update",
-					Handler: tenant.UpdateTenantHandler(serverCtx),
 				},
 			}...,
 		),
