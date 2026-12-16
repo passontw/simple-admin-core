@@ -8,9 +8,8 @@
     "packages/*"
   ],
   "scripts": {
-    "dev:platform": "yarn workspace @sa/platform dev",
-    "dev:tenant": "yarn workspace @sa/tenant dev",
-    "build": "yarn workspace @sa/platform build && yarn workspace @sa/tenant build",
+    "dev": "yarn workspace @sa/tenant dev",
+    "build": "yarn workspace @sa/tenant build",
     "lint": "oxlint",
     "test": "vitest run"
   },

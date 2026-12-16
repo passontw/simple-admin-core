@@ -101,7 +101,7 @@ const LoginView = ({
         : {};
 
     return (
-        <AuthLayout documentTitle={isTenant ? '多租戶登入' : '後台登入'} title="歡迎回來" subtitle="輸入帳號資訊，登入您的工作空間">
+        <AuthLayout documentTitle={isTenant ? '多租戶登入' : '後台登入'} title="歡迎回來" subtitle={isTenant ? '輸入企業名稱與帳號資訊，登入您的工作空間' : '輸入帳號資訊，登入您的工作空間'}>
             <Formik
                 initialValues={{ ...EMPTY, ...remembered, ...(isTenant ? {} : { companyName: '' }), remember: Boolean(remembered) }}
                 validationSchema={Yup.object({ ...companySchema, captcha: Yup.string().required(REQUIRED), ...SCHEMAS[mode] })}
@@ -150,14 +150,6 @@ const LoginView = ({
                     </Box>
                 )}
             </Formik>
-            <Box sx={{ textAlign: 'center', fontSize: 13, color: 'var(--auth-sub)' }}>其他登入方式</Box>
-            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
-                {['GitHub', 'Google'].map((provider) => (
-                    <AuthOutlineButton key={provider} onClick={() => onNotify(`示範模式尚未串接 ${provider} 登入`)}>
-                        {provider}
-                    </AuthOutlineButton>
-                ))}
-            </Box>
             <AuthFooterLink prompt="還沒有帳號？" to="/register">
                 建立帳號
             </AuthFooterLink>

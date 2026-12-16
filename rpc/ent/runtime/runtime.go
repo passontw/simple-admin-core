@@ -12,7 +12,6 @@ import (
 	"github.com/suyuan32/simple-admin-core/rpc/ent/dictionary"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/dictionarydetail"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/menu"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/oauthprovider"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/plan"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/position"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/role"
@@ -254,21 +253,6 @@ func init() {
 	menuDescRealPath := menuFields[21].Descriptor()
 	// menu.DefaultRealPath holds the default value on creation for the real_path field.
 	menu.DefaultRealPath = menuDescRealPath.Default.(string)
-	oauthproviderMixin := schema.OauthProvider{}.Mixin()
-	oauthproviderMixinFields0 := oauthproviderMixin[0].Fields()
-	_ = oauthproviderMixinFields0
-	oauthproviderFields := schema.OauthProvider{}.Fields()
-	_ = oauthproviderFields
-	// oauthproviderDescCreatedAt is the schema descriptor for created_at field.
-	oauthproviderDescCreatedAt := oauthproviderMixinFields0[1].Descriptor()
-	// oauthprovider.DefaultCreatedAt holds the default value on creation for the created_at field.
-	oauthprovider.DefaultCreatedAt = oauthproviderDescCreatedAt.Default.(func() time.Time)
-	// oauthproviderDescUpdatedAt is the schema descriptor for updated_at field.
-	oauthproviderDescUpdatedAt := oauthproviderMixinFields0[2].Descriptor()
-	// oauthprovider.DefaultUpdatedAt holds the default value on creation for the updated_at field.
-	oauthprovider.DefaultUpdatedAt = oauthproviderDescUpdatedAt.Default.(func() time.Time)
-	// oauthprovider.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
-	oauthprovider.UpdateDefaultUpdatedAt = oauthproviderDescUpdatedAt.UpdateDefault.(func() time.Time)
 	planMixin := schema.Plan{}.Mixin()
 	planMixinFields0 := planMixin[0].Fields()
 	_ = planMixinFields0
