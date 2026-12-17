@@ -8,7 +8,7 @@ import { routes } from '../routes';
 
 const signedInContext = async () => {
     const context = configureStore('tenant');
-    context.store.dispatch(signIn('account', { ...DEV_CREDENTIALS.tenant, captcha: MOCK_CAPTCHA }));
+    context.store.dispatch(signIn({ ...DEV_CREDENTIALS.tenant, captcha: MOCK_CAPTCHA }));
     await vi.waitFor(() => expect(selectIsAuthenticated(context.store.getState())).toBe(true));
     return context;
 };
@@ -35,7 +35,7 @@ describe('tenant route gating', () => {
         expect(await screen.findByRole('button', { name: '新增用戶' })).toBeInTheDocument();
     });
 
-    it.each(['/role', '/department', '/position', '/menu', '/tenant', '/dictionary/1'])(
+    it.each(['/oauth', '/tenant', '/plan'])(
         'should show the plan notice for %s',
         async (path) => {
             open(await signedInContext(), path);

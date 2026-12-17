@@ -77,6 +77,7 @@ export const createAuthApi = ({ scope, db, users, getToken }) => {
                     nickname: user.nickname,
                     avatar: user.avatar,
                     homePath: user.homePath,
+                    features: user.features ?? [],
                     roleName: db.roles.filter((role) => user.roleIds.includes(role.id)).map((role) => role.name)
                 })
             ),
