@@ -1,4 +1,4 @@
-import { call, put, select } from 'redux-saga/effects';
+import { call, put } from 'redux-saga/effects';
 
 import types from '../constants/actionTypes';
 import { authApi } from '../apis/auth';
@@ -11,11 +11,10 @@ const SEND_TARGETS = {
     email: { label: '電子信箱', send: authApi.getEmailCaptcha }
 };
 
-export function* signInSaga({ payload: { mode, values } }) {
+export function* signInSaga({ payload: { values } }) {
     try {
-        const scope = yield select((state) => state.app.scope);
-        const { data } = yield call(authApi.login, mode, values);
-        yield put({ type: types.SIGN_IN_TOKEN, payload: { token: data.token, scope, company: values.companyName } });
+        const { data } = yield call(authApi.login, values);
+        yield put({ type: types.SIGN_IN_TOKEN, payload: { token: data.token } });
         const info = yield call(authApi.getUserInfo);
         yield put({ type: types.SIGN_IN_SUCCESS, payload: info.data });
     } catch (error) {

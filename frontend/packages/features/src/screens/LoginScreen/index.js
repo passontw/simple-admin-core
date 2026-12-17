@@ -1,19 +1,17 @@
 import { connect } from 'react-redux';
-import { authApi, notifyInfo, rememberAccount, sendCaptcha, signIn } from '@sa/core';
+import { authApi, notifyInfo, rememberAccount, signIn } from '@sa/core';
 
 import LoginView from './view';
 
-const mapState = ({ auth, rememberedAccount, app }) => ({
+const mapState = ({ auth, rememberedAccount }) => ({
     pending: auth.pending,
     error: auth.error,
-    rememberedAccount,
-    scope: app.scope
+    rememberedAccount
 });
 
 const mapDispatch = (dispatch) => ({
     onRemember: (data) => dispatch(rememberAccount(data)),
-    onSignIn: (mode, values) => dispatch(signIn(mode, values)),
-    onSendCaptcha: (mode, target) => dispatch(sendCaptcha(mode, target)),
+    onSignIn: (values) => dispatch(signIn(values)),
     onNotify: (msg) => dispatch(notifyInfo(msg)),
     onGetCaptcha: () => authApi.getCaptcha()
 });
