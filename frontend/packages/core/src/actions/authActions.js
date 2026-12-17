@@ -1,6 +1,6 @@
 import types from '../constants/actionTypes';
 
-export const signIn = (mode, values) => ({ type: types.SIGN_IN, payload: { mode, values } });
+export const signIn = (values) => ({ type: types.SIGN_IN, payload: { values } });
 export const logout = () => ({ type: types.LOGOUT_REQUEST });
 export const refreshUser = () => ({ type: types.USER_INFO_GET });
 export const lock = () => ({ type: types.LOCK });

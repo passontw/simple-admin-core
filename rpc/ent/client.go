@@ -22,7 +22,6 @@ import (
 	"github.com/suyuan32/simple-admin-core/rpc/ent/dictionary"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/dictionarydetail"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/menu"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/oauthprovider"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/plan"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/position"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/role"
@@ -50,8 +49,6 @@ type Client struct {
 	DictionaryDetail *DictionaryDetailClient
 	// Menu is the client for interacting with the Menu builders.
 	Menu *MenuClient
-	// OauthProvider is the client for interacting with the OauthProvider builders.
-	OauthProvider *OauthProviderClient
 	// Plan is the client for interacting with the Plan builders.
 	Plan *PlanClient
 	// Position is the client for interacting with the Position builders.
@@ -81,7 +78,6 @@ func (c *Client) init() {
 	c.Dictionary = NewDictionaryClient(c.config)
 	c.DictionaryDetail = NewDictionaryDetailClient(c.config)
 	c.Menu = NewMenuClient(c.config)
-	c.OauthProvider = NewOauthProviderClient(c.config)
 	c.Plan = NewPlanClient(c.config)
 	c.Position = NewPositionClient(c.config)
 	c.Role = NewRoleClient(c.config)
@@ -186,7 +182,6 @@ func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 		Dictionary:       NewDictionaryClient(cfg),
 		DictionaryDetail: NewDictionaryDetailClient(cfg),
 		Menu:             NewMenuClient(cfg),
-		OauthProvider:    NewOauthProviderClient(cfg),
 		Plan:             NewPlanClient(cfg),
 		Position:         NewPositionClient(cfg),
 		Role:             NewRoleClient(cfg),
@@ -218,7 +213,6 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 		Dictionary:       NewDictionaryClient(cfg),
 		DictionaryDetail: NewDictionaryDetailClient(cfg),
 		Menu:             NewMenuClient(cfg),
-		OauthProvider:    NewOauthProviderClient(cfg),
 		Plan:             NewPlanClient(cfg),
 		Position:         NewPositionClient(cfg),
 		Role:             NewRoleClient(cfg),
@@ -255,7 +249,7 @@ func (c *Client) Close() error {
 func (c *Client) Use(hooks ...Hook) {
 	for _, n := range []interface{ Use(...Hook) }{
 		c.API, c.Configuration, c.Department, c.Dictionary, c.DictionaryDetail, c.Menu,
-		c.OauthProvider, c.Plan, c.Position, c.Role, c.Tenant, c.Token, c.User,
+		c.Plan, c.Position, c.Role, c.Tenant, c.Token, c.User,
 	} {
 		n.Use(hooks...)
 	}
@@ -266,7 +260,7 @@ func (c *Client) Use(hooks ...Hook) {
 func (c *Client) Intercept(interceptors ...Interceptor) {
 	for _, n := range []interface{ Intercept(...Interceptor) }{
 		c.API, c.Configuration, c.Department, c.Dictionary, c.DictionaryDetail, c.Menu,
-		c.OauthProvider, c.Plan, c.Position, c.Role, c.Tenant, c.Token, c.User,
+		c.Plan, c.Position, c.Role, c.Tenant, c.Token, c.User,
 	} {
 		n.Intercept(interceptors...)
 	}
@@ -287,8 +281,6 @@ func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 		return c.DictionaryDetail.mutate(ctx, m)
 	case *MenuMutation:
 		return c.Menu.mutate(ctx, m)
-	case *OauthProviderMutation:
-		return c.OauthProvider.mutate(ctx, m)
 	case *PlanMutation:
 		return c.Plan.mutate(ctx, m)
 	case *PositionMutation:
@@ -1264,139 +1256,6 @@ func (c *MenuClient) mutate(ctx context.Context, m *MenuMutation) (Value, error)
 	}
 }
 
-// OauthProviderClient is a client for the OauthProvider schema.
-type OauthProviderClient struct {
-	config
-}
-
-// NewOauthProviderClient returns a client for the OauthProvider from the given config.
-func NewOauthProviderClient(c config) *OauthProviderClient {
-	return &OauthProviderClient{config: c}
-}
-
-// Use adds a list of mutation hooks to the hooks stack.
-// A call to `Use(f, g, h)` equals to `oauthprovider.Hooks(f(g(h())))`.
-func (c *OauthProviderClient) Use(hooks ...Hook) {
-	c.hooks.OauthProvider = append(c.hooks.OauthProvider, hooks...)
-}
-
-// Intercept adds a list of query interceptors to the interceptors stack.
-// A call to `Intercept(f, g, h)` equals to `oauthprovider.Intercept(f(g(h())))`.
-func (c *OauthProviderClient) Intercept(interceptors ...Interceptor) {
-	c.inters.OauthProvider = append(c.inters.OauthProvider, interceptors...)
-}
-
-// Create returns a builder for creating a OauthProvider entity.
-func (c *OauthProviderClient) Create() *OauthProviderCreate {
-	mutation := newOauthProviderMutation(c.config, OpCreate)
-	return &OauthProviderCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// CreateBulk returns a builder for creating a bulk of OauthProvider entities.
-func (c *OauthProviderClient) CreateBulk(builders ...*OauthProviderCreate) *OauthProviderCreateBulk {
-	return &OauthProviderCreateBulk{config: c.config, builders: builders}
-}
-
-// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
-// a builder and applies setFunc on it.
-func (c *OauthProviderClient) MapCreateBulk(slice any, setFunc func(*OauthProviderCreate, int)) *OauthProviderCreateBulk {
-	rv := reflect.ValueOf(slice)
-	if rv.Kind() != reflect.Slice {
-		return &OauthProviderCreateBulk{err: fmt.Errorf("calling to OauthProviderClient.MapCreateBulk with wrong type %T, need slice", slice)}
-	}
-	builders := make([]*OauthProviderCreate, rv.Len())
-	for i := 0; i < rv.Len(); i++ {
-		builders[i] = c.Create()
-		setFunc(builders[i], i)
-	}
-	return &OauthProviderCreateBulk{config: c.config, builders: builders}
-}
-
-// Update returns an update builder for OauthProvider.
-func (c *OauthProviderClient) Update() *OauthProviderUpdate {
-	mutation := newOauthProviderMutation(c.config, OpUpdate)
-	return &OauthProviderUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// UpdateOne returns an update builder for the given entity.
-func (c *OauthProviderClient) UpdateOne(_m *OauthProvider) *OauthProviderUpdateOne {
-	mutation := newOauthProviderMutation(c.config, OpUpdateOne, withOauthProvider(_m))
-	return &OauthProviderUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// UpdateOneID returns an update builder for the given id.
-func (c *OauthProviderClient) UpdateOneID(id uint64) *OauthProviderUpdateOne {
-	mutation := newOauthProviderMutation(c.config, OpUpdateOne, withOauthProviderID(id))
-	return &OauthProviderUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// Delete returns a delete builder for OauthProvider.
-func (c *OauthProviderClient) Delete() *OauthProviderDelete {
-	mutation := newOauthProviderMutation(c.config, OpDelete)
-	return &OauthProviderDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
-}
-
-// DeleteOne returns a builder for deleting the given entity.
-func (c *OauthProviderClient) DeleteOne(_m *OauthProvider) *OauthProviderDeleteOne {
-	return c.DeleteOneID(_m.ID)
-}
-
-// DeleteOneID returns a builder for deleting the given entity by its id.
-func (c *OauthProviderClient) DeleteOneID(id uint64) *OauthProviderDeleteOne {
-	builder := c.Delete().Where(oauthprovider.ID(id))
-	builder.mutation.id = &id
-	builder.mutation.op = OpDeleteOne
-	return &OauthProviderDeleteOne{builder}
-}
-
-// Query returns a query builder for OauthProvider.
-func (c *OauthProviderClient) Query() *OauthProviderQuery {
-	return &OauthProviderQuery{
-		config: c.config,
-		ctx:    &QueryContext{Type: TypeOauthProvider},
-		inters: c.Interceptors(),
-	}
-}
-
-// Get returns a OauthProvider entity by its id.
-func (c *OauthProviderClient) Get(ctx context.Context, id uint64) (*OauthProvider, error) {
-	return c.Query().Where(oauthprovider.ID(id)).Only(ctx)
-}
-
-// GetX is like Get, but panics if an error occurs.
-func (c *OauthProviderClient) GetX(ctx context.Context, id uint64) *OauthProvider {
-	obj, err := c.Get(ctx, id)
-	if err != nil {
-		panic(err)
-	}
-	return obj
-}
-
-// Hooks returns the client hooks.
-func (c *OauthProviderClient) Hooks() []Hook {
-	return c.hooks.OauthProvider
-}
-
-// Interceptors returns the client interceptors.
-func (c *OauthProviderClient) Interceptors() []Interceptor {
-	return c.inters.OauthProvider
-}
-
-func (c *OauthProviderClient) mutate(ctx context.Context, m *OauthProviderMutation) (Value, error) {
-	switch m.Op() {
-	case OpCreate:
-		return (&OauthProviderCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
-	case OpUpdate:
-		return (&OauthProviderUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
-	case OpUpdateOne:
-		return (&OauthProviderUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
-	case OpDelete, OpDeleteOne:
-		return (&OauthProviderDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
-	default:
-		return nil, fmt.Errorf("ent: unknown OauthProvider mutation op: %q", m.Op())
-	}
-}
-
 // PlanClient is a client for the Plan schema.
 type PlanClient struct {
 	config
@@ -2344,12 +2203,12 @@ func (c *UserClient) mutate(ctx context.Context, m *UserMutation) (Value, error)
 // hooks and interceptors per client, for fast access.
 type (
 	hooks struct {
-		API, Configuration, Department, Dictionary, DictionaryDetail, Menu,
-		OauthProvider, Plan, Position, Role, Tenant, Token, User []ent.Hook
+		API, Configuration, Department, Dictionary, DictionaryDetail, Menu, Plan,
+		Position, Role, Tenant, Token, User []ent.Hook
 	}
 	inters struct {
-		API, Configuration, Department, Dictionary, DictionaryDetail, Menu,
-		OauthProvider, Plan, Position, Role, Tenant, Token, User []ent.Interceptor
+		API, Configuration, Department, Dictionary, DictionaryDetail, Menu, Plan,
+		Position, Role, Tenant, Token, User []ent.Interceptor
 	}
 )
 

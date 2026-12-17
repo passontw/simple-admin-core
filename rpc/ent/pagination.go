@@ -12,7 +12,6 @@ import (
 	"github.com/suyuan32/simple-admin-core/rpc/ent/dictionary"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/dictionarydetail"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/menu"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/oauthprovider"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/plan"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/position"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/role"
@@ -541,87 +540,6 @@ func (_m *MenuQuery) Page(
 		_m = _m.Order(pager.Order)
 	} else {
 		_m = _m.Order(DefaultMenuOrder)
-	}
-
-	_m = _m.Offset(int((pageNum - 1) * pageSize)).Limit(int(pageSize))
-	list, err := _m.All(ctx)
-	if err != nil {
-		return nil, err
-	}
-	ret.List = list
-
-	return ret, nil
-}
-
-type OauthProviderPager struct {
-	Order  oauthprovider.OrderOption
-	Filter func(*OauthProviderQuery) (*OauthProviderQuery, error)
-}
-
-// OauthProviderPaginateOption enables pagination customization.
-type OauthProviderPaginateOption func(*OauthProviderPager)
-
-// DefaultOauthProviderOrder is the default ordering of OauthProvider.
-var DefaultOauthProviderOrder = Desc(oauthprovider.FieldID)
-
-func newOauthProviderPager(opts []OauthProviderPaginateOption) (*OauthProviderPager, error) {
-	pager := &OauthProviderPager{}
-	for _, opt := range opts {
-		opt(pager)
-	}
-	if pager.Order == nil {
-		pager.Order = DefaultOauthProviderOrder
-	}
-	return pager, nil
-}
-
-func (p *OauthProviderPager) ApplyFilter(query *OauthProviderQuery) (*OauthProviderQuery, error) {
-	if p.Filter != nil {
-		return p.Filter(query)
-	}
-	return query, nil
-}
-
-// OauthProviderPageList is OauthProvider PageList result.
-type OauthProviderPageList struct {
-	List        []*OauthProvider `json:"list"`
-	PageDetails *PageDetails     `json:"pageDetails"`
-}
-
-func (_m *OauthProviderQuery) Page(
-	ctx context.Context, pageNum uint64, pageSize uint64, opts ...OauthProviderPaginateOption,
-) (*OauthProviderPageList, error) {
-
-	pager, err := newOauthProviderPager(opts)
-	if err != nil {
-		return nil, err
-	}
-
-	if _m, err = pager.ApplyFilter(_m); err != nil {
-		return nil, err
-	}
-
-	ret := &OauthProviderPageList{}
-
-	ret.PageDetails = &PageDetails{
-		Page: pageNum,
-		Size: pageSize,
-	}
-
-	query := _m.Clone()
-	query.ctx.Fields = nil
-	count, err := query.Count(ctx)
-
-	if err != nil {
-		return nil, err
-	}
-
-	ret.PageDetails.Total = uint64(count)
-
-	if pager.Order != nil {
-		_m = _m.Order(pager.Order)
-	} else {
-		_m = _m.Order(DefaultOauthProviderOrder)
 	}
 
 	_m = _m.Offset(int((pageNum - 1) * pageSize)).Limit(int(pageSize))

@@ -1,17 +1,7 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
-import { Box } from '@mui/material';
-import { buildTree, buttonSx, CrudView, dateInputToTimestamp, designSx, LogoutIcon } from '@sa/ui';
+import { useEffect } from 'react';
+import { CrudView, dateInputToTimestamp, LogoutIcon } from '@sa/ui';
 
 import { statusField, toOptions } from '../../utils/options';
-
-const departmentPanelSx = {
-    flex: '1 0 200px',
-    maxWidth: 220,
-    p: '16px',
-    bgcolor: 'var(--ui-card)',
-    border: '1px solid var(--ui-line)',
-    borderRadius: '12px'
-};
 
 const COLUMNS = [
     { key: 'username', label: '用戶名' },
@@ -21,58 +11,18 @@ const COLUMNS = [
     { key: 'createdAt', label: '建立時間', type: 'datetime' }
 ];
 
-/** 單選控制項對應多值欄位 */
 const toList = (value) => (value === '' ? [] : [value]);
-
-const departmentButtonSx = (active, level) => [
-    buttonSx,
-    { width: '100%' },
-    level > 0 && { pl: `${16 + level * 16}px` },
-    active && { bgcolor: 'var(--ui-active)', color: 'var(--ui-accent)' }
-];
-
-const DepartmentButton = ({ active, level = 0, children, onClick }) => (
-    <Box component="button" type="button" aria-pressed={active} onClick={onClick} sx={departmentButtonSx(active, level)}>
-        {children}
-    </Box>
-);
-
-const DepartmentItems = ({ nodes, selected, onSelect, level = 0 }) =>
-    nodes.map((node) => (
-        <Fragment key={node.id}>
-            <DepartmentButton active={selected === node.id} level={level} onClick={() => onSelect(selected === node.id ? null : node.id)}>
-                {node.name}
-            </DepartmentButton>
-            <DepartmentItems nodes={node.children} selected={selected} onSelect={onSelect} level={level + 1} />
-        </Fragment>
-    ));
-
-/** 部門篩選。再次點選已選取的部門即取消篩選 */
-const DepartmentFilter = ({ departments, selected, onSelect }) => (
-    <Box component="section" sx={[designSx, departmentPanelSx]}>
-        <Box component="h2" sx={{ m: '0 0 8px', fontSize: 15, fontWeight: 700 }}>
-            所屬部門
-        </Box>
-        <DepartmentItems nodes={buildTree(departments)} selected={selected} onSelect={onSelect} />
-    </Box>
-);
 
 const UserView = ({
     roles,
-    departments,
     loadRoles,
-    loadDepartments,
     onForceLogout,
     formHint,
     ...crud
 }) => {
-    const [departmentId, setDepartmentId] = useState(null);
-    const params = useMemo(() => (departmentId ? { departmentId } : {}), [departmentId]);
-
     useEffect(() => {
         loadRoles();
-        loadDepartments();
-    }, [loadRoles, loadDepartments]);
+    }, [loadRoles]);
 
     const roleOptions = toOptions(roles);
     const searchFields = [
@@ -93,7 +43,6 @@ const UserView = ({
         { name: 'email', label: '信箱', type: 'email' },
         { name: 'password', label: '密碼', type: 'password' },
         { name: 'roleIds', label: '角色', type: 'select', required: true, options: roleOptions, blankOnEdit: true },
-        { name: 'departmentId', label: '所屬部門', type: 'select', required: true, options: toOptions(departments), blankOnEdit: true },
         { name: 'expiredAt', label: '過期時間', type: 'date', blankOnEdit: true },
         { ...statusField, required: true }
     ];
@@ -105,7 +54,6 @@ const UserView = ({
             columns={COLUMNS}
             searchFields={searchFields}
             fields={fields}
-            params={params}
             formHint={formHint}
             fromForm={(values, row) => ({
                 ...values,
@@ -125,7 +73,6 @@ const UserView = ({
                     }
                 }
             ]}
-            aside={<DepartmentFilter departments={departments} selected={departmentId} onSelect={setDepartmentId} />}
         />
     );
 };

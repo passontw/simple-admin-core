@@ -2,7 +2,8 @@ import { API_GROUPS } from '../constants/apiGroups';
 
 /** 僅供本機開發使用的固定帳密與驗證碼，只在此定義 */
 export const DEV_CREDENTIALS = {
-    platform: { username: 'admin', password: 'Dev-pass123!', phoneNumber: '0900000000', email: 'admin@example.com' }
+    platform: { username: 'admin', password: 'Dev-pass123!', phoneNumber: '0900000000', email: 'admin@example.com' },
+    tenant: { username: 'admin', password: 'Dev-pass123!' }
 };
 
 export const MOCK_CAPTCHA = '12345';
@@ -82,6 +83,7 @@ const organization = (userId, createdAt, credentials) => ({
             email: credentials.email,
             password: credentials.password,
             roleIds: [1],
+            features: ['user', 'role'],
             departmentId: null,
             positionId: [],
             expiredAt: null,

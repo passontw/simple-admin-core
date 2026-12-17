@@ -41,18 +41,13 @@ const authApi = (scope) => ({
     getSmsCaptcha: (phoneNumber) => http.post('/captcha/sms', { phoneNumber }),
     getEmailCaptcha: (email) => http.post('/captcha/email', { email }),
 
-    login: (mode, values) => {
-        if (mode === 'phone') return http.post('/user/login_by_sms', { phoneNumber: values.phoneNumber, captcha: values.captcha });
-        if (mode === 'email') return http.post('/user/login_by_email', { email: values.email, captcha: values.captcha });
-        return http.post('/user/login', {
-            username: values.username,
-            password: values.password,
-            captchaId: values.captchaId,
-            captcha: values.captcha,
-            ...(values.companyName && { companyName: values.companyName }),
-            ...(values.lockScreen && { lockScreen: values.lockScreen })
-        });
-    },
+    login: (values) => http.post('/user/login', {
+        username: values.username,
+        password: values.password,
+        captchaId: values.captchaId,
+        captcha: values.captcha,
+        ...(values.lockScreen && { lockScreen: values.lockScreen })
+    }),
 
     register: (mode, values) => {
         if (mode === 'phone') return http.post('/user/register_by_sms', { username: values.username, password: values.password, captcha: values.captcha, phoneNumber: values.phoneNumber });

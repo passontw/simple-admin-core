@@ -24,9 +24,6 @@ type DictionaryDetail func(*sql.Selector)
 // Menu is the predicate function for menu builders.
 type Menu func(*sql.Selector)
 
-// OauthProvider is the predicate function for oauthprovider builders.
-type OauthProvider func(*sql.Selector)
-
 // Plan is the predicate function for plan builders.
 type Plan func(*sql.Selector)
 

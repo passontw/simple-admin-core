@@ -26,8 +26,6 @@ type Tx struct {
 	DictionaryDetail *DictionaryDetailClient
 	// Menu is the client for interacting with the Menu builders.
 	Menu *MenuClient
-	// OauthProvider is the client for interacting with the OauthProvider builders.
-	OauthProvider *OauthProviderClient
 	// Plan is the client for interacting with the Plan builders.
 	Plan *PlanClient
 	// Position is the client for interacting with the Position builders.
@@ -177,7 +175,6 @@ func (tx *Tx) init() {
 	tx.Dictionary = NewDictionaryClient(tx.config)
 	tx.DictionaryDetail = NewDictionaryDetailClient(tx.config)
 	tx.Menu = NewMenuClient(tx.config)
-	tx.OauthProvider = NewOauthProviderClient(tx.config)
 	tx.Plan = NewPlanClient(tx.config)
 	tx.Position = NewPositionClient(tx.config)
 	tx.Role = NewRoleClient(tx.config)

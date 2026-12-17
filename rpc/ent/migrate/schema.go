@@ -194,28 +194,6 @@ var (
 			},
 		},
 	}
-	// SysOauthProvidersColumns holds the columns for the "sys_oauth_providers" table.
-	SysOauthProvidersColumns = []*schema.Column{
-		{Name: "id", Type: field.TypeUint64, Increment: true},
-		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
-		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
-		{Name: "name", Type: field.TypeString, Unique: true, Comment: "The provider's name | 提供商名称"},
-		{Name: "client_id", Type: field.TypeString, Comment: "The client id | 客户端 id"},
-		{Name: "client_secret", Type: field.TypeString, Comment: "The client secret | 客户端密钥"},
-		{Name: "redirect_url", Type: field.TypeString, Comment: "The redirect url | 跳转地址"},
-		{Name: "scopes", Type: field.TypeString, Comment: "The scopes | 权限范围"},
-		{Name: "auth_url", Type: field.TypeString, Comment: "The auth url of the provider | 认证地址"},
-		{Name: "token_url", Type: field.TypeString, Comment: "The token url of the provider | 获取 token地址"},
-		{Name: "auth_style", Type: field.TypeUint64, Comment: "The auth style, 0: auto detect 1: third party log in 2: log in with username and password | 鉴权方式 0 自动 1 第三方登录 2 使用用户名密码"},
-		{Name: "info_url", Type: field.TypeString, Comment: "The URL to request user information by token | 用户信息请求地址"},
-	}
-	// SysOauthProvidersTable holds the schema information for the "sys_oauth_providers" table.
-	SysOauthProvidersTable = &schema.Table{
-		Name:       "sys_oauth_providers",
-		Comment:    "Oauth Provider Configuration Table | 三方登录配置表",
-		Columns:    SysOauthProvidersColumns,
-		PrimaryKey: []*schema.Column{SysOauthProvidersColumns[0]},
-	}
 	// SysPlansColumns holds the columns for the "sys_plans" table.
 	SysPlansColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeUint64, Increment: true},
@@ -528,7 +506,6 @@ var (
 		SysDictionariesTable,
 		SysDictionaryDetailsTable,
 		SysMenusTable,
-		SysOauthProvidersTable,
 		SysPlansTable,
 		SysPositionsTable,
 		SysRolesTable,
@@ -564,9 +541,6 @@ func init() {
 	SysMenusTable.ForeignKeys[0].RefTable = SysMenusTable
 	SysMenusTable.Annotation = &entsql.Annotation{
 		Table: "sys_menus",
-	}
-	SysOauthProvidersTable.Annotation = &entsql.Annotation{
-		Table: "sys_oauth_providers",
 	}
 	SysPlansTable.Annotation = &entsql.Annotation{
 		Table: "sys_plans",

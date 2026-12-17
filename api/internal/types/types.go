@@ -454,44 +454,6 @@ type Meta struct {
 	RealPath           *string `json:"realPath,optional"`
 }
 
-type OauthLoginReq struct {
-	State    string `json:"state" validate:"required,max=30"`
-	Provider string `json:"provider" validate:"required,max=40"`
-}
-
-type OauthProviderInfo struct {
-	BaseIDInfo
-	Name         *string `json:"name,optional" validate:"omitempty,max=30"`
-	ClientId     *string `json:"clientId,optional" validate:"omitempty,max=80"`
-	ClientSecret *string `json:"clientSecret,optional" validate:"omitempty,max=100"`
-	RedirectUrl  *string `json:"redirectUrl,optional" validate:"omitempty,max=300"`
-	Scopes       *string `json:"scopes,optional" validate:"omitempty,max=100"`
-	AuthUrl      *string `json:"authUrl,optional" validate:"omitempty,max=300"`
-	TokenUrl     *string `json:"tokenUrl,optional" validate:"omitempty,max=300"`
-	AuthStyle    *uint64 `json:"authStyle,optional" validate:"omitempty,lt=20"`
-	InfoUrl      *string `json:"infoUrl,optional" validate:"omitempty,max=300"`
-}
-
-type OauthProviderInfoResp struct {
-	BaseDataInfo
-	Data OauthProviderInfo `json:"data"`
-}
-
-type OauthProviderListInfo struct {
-	BaseListInfo
-	Data []OauthProviderInfo `json:"data"`
-}
-
-type OauthProviderListReq struct {
-	PageInfo
-	Name *string `json:"name,optional" validate:"omitempty,max=30"`
-}
-
-type OauthProviderListResp struct {
-	BaseDataInfo
-	Data OauthProviderListInfo `json:"data"`
-}
-
 type PageInfo struct {
 	Page     uint64 `json:"page" validate:"required,number,gt=0"`
 	PageSize uint64 `json:"pageSize" validate:"required,number,lt=100000"`
