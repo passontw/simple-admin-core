@@ -56,32 +56,22 @@ func (l *InitDatabaseLogic) InitDatabase(_ *core.Empty) (*core.BaseResp, error) 
 
 	defer lock.Release(l.ctx)
 
+	// 先判斷是否已初始化，避免對已初始化的資料庫重跑帶 drop 的遷移
+	check, err := l.svcCtx.DB.API.Query().Count(l.ctx)
+	if err == nil && check != 0 {
+		if redisErr := l.svcCtx.Redis.Set(l.ctx, "INIT:DATABASE:STATE", "1", 24*time.Hour).Err(); redisErr != nil {
+			logx.Errorw(logmsg.RedisError, logx.Field("detail", redisErr.Error()))
+			return nil, errorx.NewInternalError(i18n.RedisError)
+		}
+		return &core.BaseResp{Msg: i18n.AlreadyInit}, nil
+	}
+
 	// initialize table structure
 	if err := l.svcCtx.DB.Schema.Create(l.ctx, schema.WithForeignKeys(false), schema.WithDropColumn(true),
 		schema.WithDropIndex(true)); err != nil {
 		logx.Errorw(logmsg.DatabaseError, logx.Field("detail", err.Error()))
 		_ = l.svcCtx.Redis.Set(l.ctx, "INIT:DATABASE:ERROR", err.Error(), 300*time.Second).Err()
 		return nil, errorx.NewInternalError(err.Error())
-	}
-
-	// force update casbin policy to avoid super administrator cannot log in when updating policy failed
-	err = l.insertCasbinPoliciesData()
-	if err != nil {
-		logx.Errorw(logmsg.DatabaseError, logx.Field("detail", err.Error()))
-		_ = l.svcCtx.Redis.Set(l.ctx, "INIT:DATABASE:ERROR", err.Error(), 300*time.Second).Err()
-		return nil, errorx.NewInternalError(err.Error())
-	}
-
-	// judge if the initialization had been done
-	check, err := l.svcCtx.DB.API.Query().Count(l.ctx)
-
-	if check != 0 {
-		err := l.svcCtx.Redis.Set(l.ctx, "INIT:DATABASE:STATE", "1", 24*time.Hour).Err()
-		if err != nil {
-			logx.Errorw(logmsg.RedisError, logx.Field("detail", err.Error()))
-			return nil, errorx.NewInternalError(i18n.RedisError)
-		}
-		return &core.BaseResp{Msg: i18n.AlreadyInit}, nil
 	}
 
 	// set default state value

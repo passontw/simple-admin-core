@@ -2,7 +2,9 @@ package role
 
 import (
 	"context"
-	"fmt"
+	"regexp"
+
+	entsql "entgo.io/ent/dialect/sql"
 
 	"github.com/suyuan32/simple-admin-core/rpc/ent"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/utils/entx"
@@ -13,10 +15,13 @@ import (
 	"github.com/suyuan32/simple-admin-core/rpc/internal/utils/dberrorhandler"
 	"github.com/suyuan32/simple-admin-core/rpc/types/core"
 
+	"github.com/zeromicro/go-zero/core/errorx"
 	"github.com/zeromicro/go-zero/core/logx"
 
 	"github.com/suyuan32/simple-admin-common/i18n"
 )
+
+var roleCodePattern = regexp.MustCompile(`^[a-zA-Z0-9]{1,15}$`)
 
 type UpdateRoleLogic struct {
 	ctx    context.Context
@@ -33,6 +38,10 @@ func NewUpdateRoleLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Update
 }
 
 func (l *UpdateRoleLogic) UpdateRole(in *core.RoleInfo) (*core.BaseResp, error) {
+	if in.Code != nil && !roleCodePattern.MatchString(*in.Code) {
+		return nil, errorx.NewInvalidArgumentError("role.codeInvalid")
+	}
+
 	err := entx.WithTx(l.ctx, l.svcCtx.DB, func(tx *ent.Tx) error {
 		origin, err := tx.Role.Get(l.ctx, *in.Id)
 		if err != nil {
@@ -52,7 +61,9 @@ func (l *UpdateRoleLogic) UpdateRole(in *core.RoleInfo) (*core.BaseResp, error) 
 		}
 
 		if in.Code != nil && origin.Code != *in.Code {
-			_, err = tx.QueryContext(l.ctx, fmt.Sprintf("update casbin_rules set v0='%s' WHERE v0='%s'", *in.Code, origin.Code))
+			query, args := entsql.Dialect(l.svcCtx.Config.DatabaseConf.Type).
+				Update("casbin_rules").Set("v0", *in.Code).Where(entsql.EQ("v0", origin.Code)).Query()
+			_, err = tx.ExecContext(l.ctx, query, args...)
 			if err != nil {
 				return err
 			}
