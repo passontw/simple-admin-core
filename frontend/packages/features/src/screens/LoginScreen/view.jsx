@@ -11,28 +11,16 @@ import {
     AuthSubmitButton,
     AuthTextField,
     AuthTextLink,
-    CodeField,
-    ModeTabs
+    CodeField
 } from '../../components/AuthFields';
 
 const REQUIRED = '此欄位為必填';
-const FIELDS = {
-    account: [
-        { name: 'username', label: '使用者名稱', placeholder: '請輸入使用者名稱' },
-        { name: 'password', label: '密碼', type: 'password', placeholder: '請輸入密碼' }
-    ],
-    phone: [{ name: 'phoneNumber', label: '手機號碼', type: 'tel', placeholder: '請輸入手機號碼' }],
-    email: [{ name: 'email', label: '電子信箱', type: 'email', placeholder: '請輸入電子信箱' }]
-};
-const REMEMBERED = ['companyName', 'username', 'phoneNumber', 'email'];
-
-const makeSchemas = (scope) => ({
-    account: { username: Yup.string().required(REQUIRED), password: Yup.string().min(6, '密碼至少 6 個字元').required(REQUIRED) },
-    phone: { phoneNumber: Yup.string().matches(/^\d{8,18}$/, '請輸入 8 到 18 位數字').required(REQUIRED) },
-    email: { email: Yup.string().email('電子信箱格式不正確').required(REQUIRED) }
-});
-
-const EMPTY = { companyName: '', username: '', password: '', phoneNumber: '', email: '', captcha: '' };
+const FIELDS = [
+    { name: 'username', label: '帳號', placeholder: '請輸入帳號' },
+    { name: 'password', label: '密碼', type: 'password', placeholder: '請輸入密碼' }
+];
+const REMEMBERED = ['username'];
+const EMPTY = { username: '', password: '', captcha: '' };
 
 const CaptchaButton = ({ imgPath, loading, onClick }) => (
     <AuthOutlineButton
@@ -51,22 +39,16 @@ const CaptchaButton = ({ imgPath, loading, onClick }) => (
 const LoginView = ({
     pending,
     error,
-    scope,
     rememberedAccount,
     onRemember,
     onSignIn,
-    onSendCaptcha,
     onGetCaptcha,
     onNotify
 }) => {
-    const [mode, setMode] = useState('account');
     const [captchaImg, setCaptchaImg] = useState('');
     const [captchaId, setCaptchaId] = useState('');
     const [captchaLoading, setCaptchaLoading] = useState(false);
     const [remembered] = useState(rememberedAccount);
-
-    const isTenant = scope === 'tenant';
-    const SCHEMAS = makeSchemas(scope);
 
     const loadCaptcha = async () => {
         setCaptchaLoading(true);
@@ -85,47 +67,39 @@ const LoginView = ({
     useEffect(() => { loadCaptcha(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
-        if (error && mode === 'account') loadCaptcha();
+        if (error) loadCaptcha();
     }, [error]); // eslint-disable-line react-hooks/exhaustive-deps
 
     const submit = ({ remember, ...values }) => {
         onRemember(remember ? Object.fromEntries(REMEMBERED.map((key) => [key, values[key]])) : null);
-        const payload = isTenant
-            ? { ...values, captchaId }
-            : { ...values, captchaId, companyName: undefined };
-        onSignIn(mode, payload);
+        onSignIn({ ...values, captchaId });
     };
 
-    const companySchema = isTenant
-        ? { companyName: Yup.string().required(REQUIRED) }
-        : {};
-
     return (
-        <AuthLayout documentTitle={isTenant ? '多租戶登入' : '後台登入'} title="歡迎回來" subtitle={isTenant ? '輸入企業名稱與帳號資訊，登入您的工作空間' : '輸入帳號資訊，登入您的工作空間'}>
+        <AuthLayout documentTitle="後台登入" title="歡迎回來" subtitle="輸入帳號資訊，登入您的工作空間">
             <Formik
-                initialValues={{ ...EMPTY, ...remembered, ...(isTenant ? {} : { companyName: '' }), remember: Boolean(remembered) }}
-                validationSchema={Yup.object({ ...companySchema, captcha: Yup.string().required(REQUIRED), ...SCHEMAS[mode] })}
+                initialValues={{ ...EMPTY, ...remembered, remember: Boolean(remembered) }}
+                validationSchema={Yup.object({
+                    username: Yup.string().required(REQUIRED),
+                    password: Yup.string().min(6, '密碼至少 6 個字元').required(REQUIRED),
+                    captcha: Yup.string().required(REQUIRED)
+                })}
                 onSubmit={submit}
             >
                 {({ values, handleChange }) => (
                     <Box component={Form} noValidate sx={{ display: 'contents' }}>
-                        {isTenant && <AuthTextField name="companyName" label="企業名稱" placeholder="請輸入企業名稱" />}
-                        <ModeTabs value={mode} onChange={setMode} />
                         <AuthPanel>
-                            {FIELDS[mode].map((field) => (
+                            {FIELDS.map((field) => (
                                 <AuthTextField key={field.name} {...field} />
                             ))}
                             <CodeField
-                                mode={mode}
-                                onSend={onSendCaptcha}
+                                mode="account"
                                 captchaAction={
-                                    mode === 'account' ? (
-                                        <CaptchaButton
-                                            imgPath={captchaImg}
-                                            loading={captchaLoading}
-                                            onClick={loadCaptcha}
-                                        />
-                                    ) : undefined
+                                    <CaptchaButton
+                                        imgPath={captchaImg}
+                                        loading={captchaLoading}
+                                        onClick={loadCaptcha}
+                                    />
                                 }
                             />
                         </AuthPanel>

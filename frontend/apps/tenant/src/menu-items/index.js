@@ -8,7 +8,8 @@ export const PLATFORM_ONLY_PATHS = ['/oauth', '/tenant', '/plan'];
 
 export const NO_ACCESS_TITLE = '未開通的功能';
 
-export const authorizedFeatures = (user) => FEATURES.filter((feature) => user.features?.includes(feature.key));
+export const authorizedFeatures = (user) =>
+    user.features?.length ? FEATURES.filter((feature) => user.features.includes(feature.key)) : FEATURES;
 
 export const navItemsFor = (user) => {
     const features = authorizedFeatures(user);
