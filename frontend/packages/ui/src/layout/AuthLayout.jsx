@@ -69,10 +69,10 @@ const AuthLayout = ({ title, documentTitle = title, subtitle, children }) => {
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: '28px', maxWidth: 440 }}>
                     <Illustration />
                     <Box component="h2" sx={{ m: 0, fontSize: 34, lineHeight: 1.35 }}>
-                        多租戶後台管理系統
+                        後台管理系統
                     </Box>
                     <Box component="p" sx={{ m: 0, fontSize: 16, lineHeight: 1.7, color: '#bdc8f0' }}>
-                        各企業以企業名稱進入自己的工作空間，帳號、部門、角色與選單彼此獨立。
+                        集中管理使用者、角色與授權，快速建立安全的後台工作空間。
                     </Box>
                 </Box>
                 <Box sx={{ fontSize: 13, color: '#8492c4' }}>Copyright © 2024 Simple Admin</Box>

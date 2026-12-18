@@ -20,12 +20,6 @@ const FIELDS = [
     { name: 'password', label: '密碼', type: 'password', placeholder: '請輸入密碼' }
 ];
 const REMEMBERED = ['username'];
-
-const schema = {
-    username: Yup.string().required(REQUIRED),
-    password: Yup.string().min(6, '密碼至少 6 個字元').required(REQUIRED)
-};
-
 const EMPTY = { username: '', password: '', captcha: '' };
 
 const CaptchaButton = ({ imgPath, loading, onClick }) => (
@@ -85,7 +79,11 @@ const LoginView = ({
         <AuthLayout documentTitle="後台登入" title="歡迎回來" subtitle="輸入帳號資訊，登入您的工作空間">
             <Formik
                 initialValues={{ ...EMPTY, ...remembered, remember: Boolean(remembered) }}
-                validationSchema={Yup.object({ captcha: Yup.string().required(REQUIRED), ...schema })}
+                validationSchema={Yup.object({
+                    username: Yup.string().required(REQUIRED),
+                    password: Yup.string().min(6, '密碼至少 6 個字元').required(REQUIRED),
+                    captcha: Yup.string().required(REQUIRED)
+                })}
                 onSubmit={submit}
             >
                 {({ values, handleChange }) => (
@@ -95,6 +93,7 @@ const LoginView = ({
                                 <AuthTextField key={field.name} {...field} />
                             ))}
                             <CodeField
+                                mode="account"
                                 captchaAction={
                                     <CaptchaButton
                                         imgPath={captchaImg}
