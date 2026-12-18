@@ -18,42 +18,6 @@ type ApiAuthorityListResp struct {
 	Data ApiAuthorityListInfo `json:"data"`
 }
 
-type ApiInfo struct {
-	BaseIDInfo
-	Trans       string  `json:"trans,optional"`
-	Path        *string `json:"path,optional" validate:"omitempty,min=1,max=80"`
-	Description *string `json:"description,optional" validate:"omitempty,max=100"`
-	Group       *string `json:"group,optional" validate:"omitempty,min=1,max=80"`
-	Method      *string `json:"method,optional" validate:"omitempty,uppercase,min=3,max=7"`
-	IsRequired  *bool   `json:"isRequired,optional"`
-	ServiceName *string `json:"serviceName,optional"`
-}
-
-type ApiInfoResp struct {
-	BaseDataInfo
-	Data ApiInfo `json:"data"`
-}
-
-type ApiListInfo struct {
-	BaseListInfo
-	Data []ApiInfo `json:"data"`
-}
-
-type ApiListReq struct {
-	PageInfo
-	Path        *string `json:"path,optional" validate:"omitempty,max=200"`
-	Description *string `json:"description,optional" validate:"omitempty,max=100"`
-	Group       *string `json:"group,optional" validate:"omitempty,max=80"`
-	Method      *string `json:"method,optional" validate:"omitempty,uppercase,min=3,max=7"`
-	IsRequired  *bool   `json:"isRequired,optional"`
-	ServiceName *string `json:"serviceName,optional"`
-}
-
-type ApiListResp struct {
-	BaseDataInfo
-	Data ApiListInfo `json:"data"`
-}
-
 type BaseDataInfo struct {
 	Code int    `json:"code"`
 	Msg  string `json:"msg"`
@@ -80,13 +44,6 @@ type BaseUUIDInfo struct {
 	Id        *string `json:"id,optional"`
 	CreatedAt *int64  `json:"createdAt,optional"`
 	UpdatedAt *int64  `json:"updatedAt,optional"`
-}
-
-type CallbackResp struct {
-	UserId string         `json:"userId"`
-	Role   RoleInfoSimple `json:"role"`
-	Token  string         `json:"token"`
-	Expire uint64         `json:"expire"`
 }
 
 type CaptchaInfo struct {
@@ -176,72 +133,6 @@ type DepartmentListReq struct {
 type DepartmentListResp struct {
 	BaseDataInfo
 	Data DepartmentListInfo `json:"data"`
-}
-
-type DictionaryDetailInfo struct {
-	BaseIDInfo
-	Status       *uint32 `json:"status,optional" validate:"omitempty,lt=20"`
-	Title        *string `json:"title,optional" validate:"omitempty,max=50"`
-	Key          *string `json:"key,optional" validate:"omitempty,max=80"`
-	Value        *string `json:"value,optional" validate:"omitempty,max=100"`
-	DictionaryId *uint64 `json:"dictionaryId,optional"`
-	Sort         *uint32 `json:"sort,optional" validate:"omitempty,lt=10000"`
-	Trans        string  `json:"trans,optional"`
-}
-
-type DictionaryDetailInfoResp struct {
-	BaseDataInfo
-	Data DictionaryDetailInfo `json:"data"`
-}
-
-type DictionaryDetailListInfo struct {
-	BaseListInfo
-	Data []DictionaryDetailInfo `json:"data"`
-}
-
-type DictionaryDetailListReq struct {
-	PageInfo
-	Key          *string `json:"key,optional" validate:"omitempty,max=80"`
-	DictionaryId *uint64 `json:"dictionaryId,optional"`
-}
-
-type DictionaryDetailListResp struct {
-	BaseDataInfo
-	Data DictionaryDetailListInfo `json:"data"`
-}
-
-type DictionaryInfo struct {
-	BaseIDInfo
-	Trans    string  `json:"trans,optional"`
-	Title    *string `json:"title,optional" validate:"omitempty,min=1,max=50"`
-	Name     *string `json:"name,optional" validate:"omitempty,min=1,max=50"`
-	Status   *uint32 `json:"status,optional" validate:"omitempty,lt=20"`
-	Desc     *string `json:"desc,optional" validate:"omitempty,max=200"`
-	IsPublic *bool   `json:"isPublic,optional"`
-}
-
-type DictionaryInfoResp struct {
-	BaseDataInfo
-	Data DictionaryInfo `json:"data"`
-}
-
-type DictionaryListInfo struct {
-	BaseListInfo
-	Data []DictionaryInfo `json:"data"`
-}
-
-type DictionaryListReq struct {
-	PageInfo
-	Name *string `json:"name,optional" validate:"omitempty,max=50"`
-}
-
-type DictionaryListResp struct {
-	BaseDataInfo
-	Data DictionaryListInfo `json:"data"`
-}
-
-type DictionaryNameReq struct {
-	Name *string `path:"name"`
 }
 
 type EmailCaptchaReq struct {
@@ -367,93 +258,6 @@ type MenuAuthorityInfoResp struct {
 	Data MenuAuthorityInfoReq `json:"data"`
 }
 
-type MenuInfo struct {
-	BaseIDInfo
-	Trans       string  `json:"trans,optional"`
-	Level       *uint32 `json:"level,optional"`
-	ParentId    *uint64 `json:"parentId,optional"`
-	Path        *string `json:"path,optional"`
-	Name        *string `json:"name,optional"`
-	Redirect    *string `json:"redirect,optional"`
-	Component   *string `json:"component,optional"`
-	Sort        *uint32 `json:"sort,optional"`
-	Disabled    *bool   `json:"disabled,optional"`
-	Meta        Meta    `json:"meta"`
-	MenuType    *uint32 `json:"menuType,optional"`
-	ServiceName *string `json:"serviceName,optional"`
-	Permission  *string `json:"permission,optional"`
-}
-
-type MenuInfoResp struct {
-	BaseDataInfo
-	Data MenuInfo `json:"data"`
-}
-
-type MenuListInfo struct {
-	BaseListInfo
-	Data []MenuInfo `json:"data"`
-}
-
-type MenuListResp struct {
-	BaseDataInfo
-	Data MenuListInfo `json:"data"`
-}
-
-type MenuPlainInfo struct {
-	Id                 *uint64 `json:"id,optional"`
-	CreatedAt          *int64  `json:"createdAt,optional"`
-	UpdatedAt          *int64  `json:"updatedAt,optional"`
-	Trans              *string `json:"trans,optional"`
-	Level              *uint32 `json:"level,optional" validate:"omitempty,lt=20"`
-	ParentId           *uint64 `json:"parentId,optional"`
-	Path               *string `json:"path,optional" validate:"omitempty,max=200"`
-	Name               *string `json:"name,optional" validate:"omitempty,max=100"`
-	Redirect           *string `json:"redirect,optional" validate:"omitempty,max=300"`
-	Component          *string `json:"component,optional" validate:"omitempty,max=80"`
-	Sort               *uint32 `json:"sort,optional" validate:"omitempty,lt=10000"`
-	Disabled           *bool   `json:"disabled,optional"`
-	MenuType           *uint32 `json:"menuType,optional" validate:"omitempty,lt=10"`
-	ServiceName        *string `json:"serviceName,optional"`
-	Permission         *string `json:"permission,optional"`
-	Title              *string `json:"title" validate:"omitempty,max=50"`
-	Icon               *string `json:"icon" validate:"omitempty,max=50"`
-	HideMenu           *bool   `json:"hideMenu" validate:"omitempty,boolean"`
-	HideBreadcrumb     *bool   `json:"hideBreadcrumb,optional" validate:"omitempty,boolean"`
-	IgnoreKeepAlive    *bool   `json:"ignoreKeepAlive,optional" validate:"omitempty,boolean"`
-	HideTab            *bool   `json:"hideTab,optional" validate:"omitempty,boolean"`
-	FrameSrc           *string `json:"frameSrc,optional" validate:"omitempty,max=300"`
-	CarryParam         *bool   `json:"carryParam,optional" validate:"omitempty,boolean"`
-	HideChildrenInMenu *bool   `json:"hideChildrenInMenu,optional" validate:"omitempty,boolean"`
-	Affix              *bool   `json:"affix,optional" validate:"omitempty,boolean"`
-	DynamicLevel       *uint32 `json:"dynamicLevel,optional" validate:"omitempty,number,lt=30"`
-	RealPath           *string `json:"realPath,optional"`
-}
-
-type MenuPlainInfoList struct {
-	BaseListInfo
-	Data []MenuPlainInfo `json:"data"`
-}
-
-type MenuPlainInfoListResp struct {
-	BaseDataInfo
-	Data MenuPlainInfoList `json:"data"`
-}
-
-type Meta struct {
-	Title              *string `json:"title" validate:"max=50"`
-	Icon               *string `json:"icon" validate:"max=50"`
-	HideMenu           *bool   `json:"hideMenu" validate:"omitempty,boolean"`
-	HideBreadcrumb     *bool   `json:"hideBreadcrumb,optional" validate:"omitempty,boolean"`
-	IgnoreKeepAlive    *bool   `json:"ignoreKeepAlive,optional" validate:"omitempty,boolean"`
-	HideTab            *bool   `json:"hideTab,optional" validate:"omitempty,boolean"`
-	FrameSrc           *string `json:"frameSrc,optional"`
-	CarryParam         *bool   `json:"carryParam,optional" validate:"omitempty,boolean"`
-	HideChildrenInMenu *bool   `json:"hideChildrenInMenu,optional" validate:"omitempty,boolean"`
-	Affix              *bool   `json:"affix,optional" validate:"omitempty,boolean"`
-	DynamicLevel       *uint32 `json:"dynamicLevel" validate:"number,lt=30"`
-	RealPath           *string `json:"realPath,optional"`
-}
-
 type PageInfo struct {
 	Page     uint64 `json:"page" validate:"required,number,gt=0"`
 	PageSize uint64 `json:"pageSize" validate:"required,number,lt=100000"`
@@ -522,38 +326,6 @@ type PlanMenuAuthorityResp struct {
 	Data PlanMenuAuthorityInfo `json:"data"`
 }
 
-type PositionInfo struct {
-	BaseIDInfo
-	Trans  string  `json:"trans,optional"`
-	Status *uint32 `json:"status,optional" validate:"omitempty,lt=20"`
-	Sort   *uint32 `json:"sort,optional" validate:"omitempty,lt=10000"`
-	Name   *string `json:"name,optional" validate:"omitempty,max=50"`
-	Code   *string `json:"code,optional" validate:"omitempty,max=20"`
-	Remark *string `json:"remark,optional" validate:"omitempty,max=200"`
-}
-
-type PositionInfoResp struct {
-	BaseDataInfo
-	Data PositionInfo `json:"data"`
-}
-
-type PositionListInfo struct {
-	BaseListInfo
-	Data []PositionInfo `json:"data"`
-}
-
-type PositionListReq struct {
-	PageInfo
-	Name   *string `json:"name,optional" validate:"omitempty,max=50"`
-	Code   *string `json:"code,optional" validate:"omitempty,max=20"`
-	Remark *string `json:"remark,optional" validate:"omitempty,max=200"`
-}
-
-type PositionListResp struct {
-	BaseDataInfo
-	Data PositionListInfo `json:"data"`
-}
-
 type ProfileInfo struct {
 	Nickname *string `json:"nickname" validate:"omitempty,alphanumunicode,max=10"`
 	Avatar   *string `json:"avatar" validate:"omitempty,max=300"`
@@ -564,15 +336,6 @@ type ProfileInfo struct {
 type ProfileResp struct {
 	BaseDataInfo
 	Data ProfileInfo `json:"data"`
-}
-
-type RedirectInfo struct {
-	URL string `json:"URL"`
-}
-
-type RedirectResp struct {
-	BaseDataInfo
-	Data RedirectInfo `json:"data"`
 }
 
 type RefreshTokenInfo struct {
@@ -827,39 +590,6 @@ type TenantListReq struct {
 type TenantListResp struct {
 	BaseDataInfo
 	Data TenantListInfo `json:"data"`
-}
-
-type TokenInfo struct {
-	BaseUUIDInfo
-	Status    *uint32 `json:"status,optional"`
-	Uuid      *string `json:"uuid,optional"`
-	Token     *string `json:"token,optional"`
-	Source    *string `json:"source,optional"`
-	Username  *string `json:"username,optional"`
-	ExpiredAt *int64  `json:"expiredAt,optional"`
-}
-
-type TokenInfoResp struct {
-	BaseDataInfo
-	Data TokenInfo `json:"data"`
-}
-
-type TokenListInfo struct {
-	BaseListInfo
-	Data []TokenInfo `json:"data"`
-}
-
-type TokenListReq struct {
-	PageInfo
-	Username *string `json:"username,optional"`
-	Nickname *string `json:"nickname,optional"`
-	Email    *string `json:"email,optional"`
-	Uuid     *string `json:"uuid,optional"`
-}
-
-type TokenListResp struct {
-	BaseDataInfo
-	Data TokenListInfo `json:"data"`
 }
 
 type UUIDReq struct {
