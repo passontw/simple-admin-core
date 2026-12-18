@@ -9,8 +9,8 @@ Auth:
 
 Log:
   ServiceName: coreApiLogger
-  Mode: file
-  Path: /home/data/logs/core/api
+  Mode: console
+  Path: /tmp/logs/core/api
   Level: info
   Compress: false
   KeepDays: 7
@@ -27,8 +27,8 @@ DatabaseConf:
   Host: 127.0.0.1
   Port: 5432
   DBName: simple_admin
-  Username: # set your username
-  Password: # set your password
+  Username: postgres
+  Password: change_me_postgres
   MaxOpenConn: 100
   SSLMode: disable
   CacheTime: 5
@@ -76,6 +76,7 @@ CROSConf:
 
 RedisConf:
   Host: 127.0.0.1:6379
+  Pass: change_me_redis
   Db: 0
 
 CoreRpc:
