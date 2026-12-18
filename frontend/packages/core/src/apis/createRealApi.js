@@ -115,5 +115,8 @@ export const createRealApi = (scope) => ({
     },
     role: crud('role'),
     department: crud('department'),
-    roleAuthority: roleAuthorityApi()
+    roleAuthority: roleAuthorityApi(),
+    api: {
+        list: () => http.get('/api/list').then((res) => ({ ...res, data: res.data?.data ?? [] }))
+    }
 });

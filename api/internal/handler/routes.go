@@ -6,6 +6,7 @@ package handler
 import (
 	"net/http"
 
+	apihandler "github.com/suyuan32/simple-admin-core/api/internal/handler/api"
 	authority "github.com/suyuan32/simple-admin-core/api/internal/handler/authority"
 	base "github.com/suyuan32/simple-admin-core/api/internal/handler/base"
 	captcha "github.com/suyuan32/simple-admin-core/api/internal/handler/captcha"
@@ -73,6 +74,11 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Method:  http.MethodPost,
 					Path:    "/authority/menu/role",
 					Handler: authority.GetMenuAuthorityHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodGet,
+					Path:    "/api/list",
+					Handler: apihandler.GetApiListHandler(serverCtx),
 				},
 			}...,
 		),

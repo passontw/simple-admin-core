@@ -42,6 +42,9 @@ export const createMockApi = (scope, { getToken = () => null } = {}) => {
     return {
         auth: createAuthApi({ scope, db, users, getToken }),
         dashboard: { get: () => respond({ version: SYSTEM_VERSION }) },
+        api: {
+            list: () => respond(db.apis.map(({ path, method, description, serviceName, group }) => ({ path, method, description, serviceName, group })))
+        },
         user: {
             ...users,
             forceLogout: (id) => {

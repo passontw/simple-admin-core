@@ -8,6 +8,24 @@ type ApiAuthorityInfo struct {
 	Method string `json:"method" validate="required,min=3,max=4"`
 }
 
+type ApiListItem struct {
+	Path        string `json:"path"`
+	Method      string `json:"method"`
+	Description string `json:"description"`
+	ServiceName string `json:"serviceName"`
+	Group       string `json:"group"`
+}
+
+type ApiListInfo struct {
+	BaseListInfo
+	Data []ApiListItem `json:"data"`
+}
+
+type ApiListResp struct {
+	BaseDataInfo
+	Data ApiListInfo `json:"data"`
+}
+
 type ApiAuthorityListInfo struct {
 	BaseListInfo
 	Data []ApiAuthorityInfo `json:"data"`
@@ -258,96 +276,6 @@ type MenuAuthorityInfoResp struct {
 	Data MenuAuthorityInfoReq `json:"data"`
 }
 
-<<<<<<< HEAD
-type MenuInfo struct {
-	BaseIDInfo
-	Trans       string  `json:"trans,optional"`
-	Level       *uint32 `json:"level,optional"`
-	ParentId    *uint64 `json:"parentId,optional"`
-	Path        *string `json:"path,optional"`
-	Name        *string `json:"name,optional"`
-	Redirect    *string `json:"redirect,optional"`
-	Component   *string `json:"component,optional"`
-	Sort        *uint32 `json:"sort,optional"`
-	Disabled    *bool   `json:"disabled,optional"`
-	Meta        Meta    `json:"meta"`
-	MenuType    *uint32 `json:"menuType,optional"`
-	ServiceName *string `json:"serviceName,optional"`
-	Permission  *string `json:"permission,optional"`
-}
-
-type MenuInfoResp struct {
-	BaseDataInfo
-	Data MenuInfo `json:"data"`
-}
-
-type MenuListInfo struct {
-	BaseListInfo
-	Data []MenuInfo `json:"data"`
-}
-
-type MenuListResp struct {
-	BaseDataInfo
-	Data MenuListInfo `json:"data"`
-}
-
-type MenuPlainInfo struct {
-	Id                 *uint64 `json:"id,optional"`
-	CreatedAt          *int64  `json:"createdAt,optional"`
-	UpdatedAt          *int64  `json:"updatedAt,optional"`
-	Trans              *string `json:"trans,optional"`
-	Level              *uint32 `json:"level,optional" validate:"omitempty,lt=20"`
-	ParentId           *uint64 `json:"parentId,optional"`
-	Path               *string `json:"path,optional" validate:"omitempty,max=200"`
-	Name               *string `json:"name,optional" validate:"omitempty,max=100"`
-	Redirect           *string `json:"redirect,optional" validate:"omitempty,max=300"`
-	Component          *string `json:"component,optional" validate:"omitempty,max=80"`
-	Sort               *uint32 `json:"sort,optional" validate:"omitempty,lt=10000"`
-	Disabled           *bool   `json:"disabled,optional"`
-	MenuType           *uint32 `json:"menuType,optional" validate:"omitempty,lt=10"`
-	ServiceName        *string `json:"serviceName,optional"`
-	Permission         *string `json:"permission,optional"`
-	Title              *string `json:"title" validate:"omitempty,max=50"`
-	Icon               *string `json:"icon" validate:"omitempty,max=50"`
-	HideMenu           *bool   `json:"hideMenu" validate:"omitempty,boolean"`
-	HideBreadcrumb     *bool   `json:"hideBreadcrumb,optional" validate:"omitempty,boolean"`
-	IgnoreKeepAlive    *bool   `json:"ignoreKeepAlive,optional" validate:"omitempty,boolean"`
-	HideTab            *bool   `json:"hideTab,optional" validate:"omitempty,boolean"`
-	FrameSrc           *string `json:"frameSrc,optional" validate:"omitempty,max=300"`
-	CarryParam         *bool   `json:"carryParam,optional" validate:"omitempty,boolean"`
-	HideChildrenInMenu *bool   `json:"hideChildrenInMenu,optional" validate:"omitempty,boolean"`
-	Affix              *bool   `json:"affix,optional" validate:"omitempty,boolean"`
-	DynamicLevel       *uint32 `json:"dynamicLevel,optional" validate:"omitempty,number,lt=30"`
-	RealPath           *string `json:"realPath,optional"`
-}
-
-type MenuPlainInfoList struct {
-	BaseListInfo
-	Data []MenuPlainInfo `json:"data"`
-}
-
-type MenuPlainInfoListResp struct {
-	BaseDataInfo
-	Data MenuPlainInfoList `json:"data"`
-}
-
-type Meta struct {
-	Title              *string `json:"title" validate:"max=50"`
-	Icon               *string `json:"icon" validate:"max=50"`
-	HideMenu           *bool   `json:"hideMenu" validate:"omitempty,boolean"`
-	HideBreadcrumb     *bool   `json:"hideBreadcrumb,optional" validate:"omitempty,boolean"`
-	IgnoreKeepAlive    *bool   `json:"ignoreKeepAlive,optional" validate:"omitempty,boolean"`
-	HideTab            *bool   `json:"hideTab,optional" validate:"omitempty,boolean"`
-	FrameSrc           *string `json:"frameSrc,optional"`
-	CarryParam         *bool   `json:"carryParam,optional" validate:"omitempty,boolean"`
-	HideChildrenInMenu *bool   `json:"hideChildrenInMenu,optional" validate:"omitempty,boolean"`
-	Affix              *bool   `json:"affix,optional" validate:"omitempty,boolean"`
-	DynamicLevel       *uint32 `json:"dynamicLevel" validate:"number,lt=30"`
-	RealPath           *string `json:"realPath,optional"`
-}
-
-=======
->>>>>>> 60ae52ecab6610cafe40e0ea8cd206623be9266b
 type PageInfo struct {
 	Page     uint64 `json:"page" validate:"required,number,gt=0"`
 	PageSize uint64 `json:"pageSize" validate:"required,number,lt=100000"`
