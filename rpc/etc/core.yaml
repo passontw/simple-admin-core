@@ -1,5 +1,5 @@
 Name: core.rpc
-ListenOn: 0.0.0.0:9101
+ListenOn: 127.0.0.1:9101
 
 DatabaseConf:
   Type: postgres

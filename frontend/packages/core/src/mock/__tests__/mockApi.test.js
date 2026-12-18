@@ -46,7 +46,7 @@ describe('mock API', () => {
         expect(admin).not.toHaveProperty('password');
 
         await api.user.update({ id: admin.id, password: '' });
-        const login = await api.auth.login('account', { ...DEV_CREDENTIALS.platform, captcha: MOCK_CAPTCHA });
+        const login = await api.auth.login({ ...DEV_CREDENTIALS.platform, captcha: MOCK_CAPTCHA });
 
         token = login.data.token;
         expect((await api.auth.getUserInfo()).data.username).toBe('admin');
@@ -56,15 +56,15 @@ describe('mock API', () => {
         const api = createMockApi('platform');
         const values = { ...DEV_CREDENTIALS.platform, captcha: MOCK_CAPTCHA };
 
-        await expect(api.auth.login('account', { ...values, password: 'wrong-password' })).rejects.toThrow('帳號或密碼錯誤');
-        await expect(api.auth.login('account', { ...values, captcha: '00000' })).rejects.toThrow('驗證碼錯誤');
+        await expect(api.auth.login({ ...values, password: 'wrong-password' })).rejects.toThrow('帳號或密碼錯誤');
+        await expect(api.auth.login({ ...values, captcha: '00000' })).rejects.toThrow('驗證碼錯誤');
     });
 
     it('should not accept a token issued for the other application', async () => {
         let token;
         const platform = createMockApi('platform');
         const tenant = createMockApi('tenant', { getToken: () => token });
-        token = (await platform.auth.login('account', { ...DEV_CREDENTIALS.platform, captcha: MOCK_CAPTCHA })).data.token;
+        token = (await platform.auth.login({ ...DEV_CREDENTIALS.platform, captcha: MOCK_CAPTCHA })).data.token;
 
         await expect(tenant.auth.getUserInfo()).rejects.toMatchObject({ code: 401 });
     });

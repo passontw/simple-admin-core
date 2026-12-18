@@ -33,11 +33,11 @@ export const createAuthApi = ({ scope, db, users, getToken }) => {
         getSmsCaptcha: () => respond(undefined, sentMessage),
         getEmailCaptcha: () => respond(undefined, sentMessage),
 
-        login: (mode, values) => {
+        login: (values) => {
             const error = checkCaptcha(values);
             if (error) return fail(error);
-            const user = db.users.find((item) => IDENTITY[mode](item, values));
-            if (!user) return fail(mode === 'account' ? '帳號或密碼錯誤' : '找不到對應的帳號');
+            const user = db.users.find((item) => IDENTITY.account(item, values));
+            if (!user) return fail('帳號或密碼錯誤');
             if (user.status !== 1) return fail('帳號已停用');
             return respond({ userId: user.id, token: `mock|${scope}|${user.id}`, expire: Date.now() + TOKEN_LIFETIME });
         },
@@ -77,6 +77,7 @@ export const createAuthApi = ({ scope, db, users, getToken }) => {
                     nickname: user.nickname,
                     avatar: user.avatar,
                     homePath: user.homePath,
+                    features: user.features ?? [],
                     roleName: db.roles.filter((role) => user.roleIds.includes(role.id)).map((role) => role.name)
                 })
             ),

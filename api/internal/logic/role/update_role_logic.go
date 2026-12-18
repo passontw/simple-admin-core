@@ -41,6 +41,13 @@ func (l *UpdateRoleLogic) UpdateRole(req *types.RoleInfo) (resp *types.BaseMsgRe
 		return nil, err
 	}
 
+	// code 更名後同步重載記憶體中的 Casbin enforcer（RPC 直接改 casbin_rules，繞過 watcher）
+	if req.Code != nil {
+		if err := l.svcCtx.Casbin.LoadPolicy(); err != nil {
+			logx.Errorf("failed to reload casbin policy after role code change: %v", err)
+		}
+	}
+
 	if req.Status != nil && uint8(*req.Status) == common.StatusBanned {
 		roleData, err := l.svcCtx.CoreRpc.GetRoleById(l.ctx, &core.IDReq{Id: *req.Id})
 		if err != nil {

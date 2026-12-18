@@ -105,29 +105,15 @@ const authApi = (scope) => ({
         }))
 });
 
-export const createRealApi = (scope) => {
-    const shared = {
-        auth: authApi(scope),
-        dashboard: { get: () => http.get('/version').then((res) => ({ ...res, data: { version: res.data?.version ?? '' } })) },
-        user: {
-            ...crud('user', { idKey: 'id' }),
-            getById: (id) => http.post('/user', { id })
-        },
-        role: crud('role'),
-        department: crud('department'),
-        roleAuthority: roleAuthorityApi()
-    };
-
-    if (scope !== 'platform') return shared;
-
-    return {
-        ...shared,
-        oauthProvider: crud('oauth_provider'),
-        tenant: {
-            ...crud('tenant'),
-            reauthorizeAdmin: (id) => http.post('/tenant/reauthorize', { id })
-        },
-        plan: crud('plan'),
-        planAuthority: planAuthorityApi()
-    };
-};
+export const createRealApi = (scope) => ({
+    auth: authApi(scope),
+    dashboard: { get: () => http.get('/version').then((res) => ({ ...res, data: { version: res.data?.version ?? '' } })) },
+    user: {
+        ...crud('user', { idKey: 'id' }),
+        getById: (id) => http.post('/user', { id }),
+        forceLogout: (id) => http.post('/user/force_logout', { id })
+    },
+    role: crud('role'),
+    department: crud('department'),
+    roleAuthority: roleAuthorityApi()
+});

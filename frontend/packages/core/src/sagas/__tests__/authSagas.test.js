@@ -9,13 +9,13 @@ import rootReducer from '../../reducers';
 import { selectIsAuthenticated } from '../../selectors';
 import { logoutSaga, signInSaga, unlockSaga } from '../authSagas';
 
-const values = { companyName: '測試企業', username: 'admin' };
+const values = { username: 'admin', password: 'Dev-pass123!', captchaId: 'id-1', captcha: '12345' };
 const user = { userId: '1', nickname: 'admin' };
 
 describe('signInSaga', () => {
     it('should store a session bound to the application scope', async () => {
         const initial = rootReducer(undefined, { type: '@@INIT' });
-        const { storeState } = await expectSaga(signInSaga, signIn('account', values))
+        const { storeState } = await expectSaga(signInSaga, signIn(values))
             .withReducer(rootReducer, { ...initial, app: { scope: 'tenant' } })
             .provide({
                 call(effect, next) {
@@ -26,15 +26,15 @@ describe('signInSaga', () => {
             })
             .run();
 
-        expect(storeState.auth.session).toEqual({ token: 'token-1', scope: 'tenant', company: '測試企業', user });
+        expect(storeState.auth.session).toEqual({ token: 'token-1', scope: 'tenant', user });
         expect(selectIsAuthenticated(storeState)).toBe(true);
         expect(selectIsAuthenticated({ ...storeState, app: { scope: 'platform' } })).toBe(false);
     });
 
     it('should report the failure message', () =>
-        expectSaga(signInSaga, signIn('account', values))
+        expectSaga(signInSaga, signIn(values))
             .withState({ app: { scope: 'tenant' } })
-            .provide([[call(authApi.login, 'account', values), throwError(new Error('帳號或密碼錯誤'))]])
+            .provide([[call(authApi.login, values), throwError(new Error('帳號或密碼錯誤'))]])
             .put({ type: types.SIGN_IN_ERROR, payload: { message: '帳號或密碼錯誤' } })
             .run());
 });
