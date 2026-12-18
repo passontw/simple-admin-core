@@ -69,7 +69,7 @@ CasbinConf:
     m = r.sub == p.sub && keyMatch2(r.obj,p.obj) && r.act == p.act
 
 I18nConf:
-  Dir: # set the path of locale if you need to load files
+  Dir: ""
 
 CROSConf:
   Address: '*'    # if it is *, allow all ip and address. e.g. http://example.com

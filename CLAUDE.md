@@ -106,13 +106,6 @@ frontend/packages/features 兩個後台共用的 screens
 
 ## 已知問題
 
-| 嚴重度 | 問題 |
-|--------|------|
-| P1 | 初始化資料庫端點不需登入，且會刪除欄位與索引 |
-| P1 | RPC 只以共用權杖 `RPC_AUTH_TOKEN` 驗證呼叫端，沒有 mTLS，權杖以明文在網路上傳送 |
-| P1 | `rpc/internal/logic/role/update_role_logic.go` 以字串組 SQL |
-
-- `api/etc/core.yaml` 的 `I18nConf.Dir` 為空值，直接載入會失敗，需改為 `""` 或實際路徑。
 - `go vet` 在 `api/internal/types/types.go` 有 2 個既有問題。
 - `make test` 的路徑寫成 `/..`，不會遞迴執行測試。
 
