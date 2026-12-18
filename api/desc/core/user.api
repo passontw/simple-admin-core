@@ -417,6 +417,10 @@ service Core {
     @handler updateUserProfile
     post /user/profile (ProfileInfo) returns (BaseMsgResp)
 
+    // Force logout a user by UUID (admin only) | 強制登出指定使用者
+    @handler forceLogout
+    post /user/force_logout (UUIDReq) returns (BaseMsgResp)
+
     // Log out | 退出登陆
     @handler logout
     get /user/logout returns (BaseMsgResp)

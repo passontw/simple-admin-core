@@ -8,7 +8,7 @@
 |------|------|------|------|
 | API | `api/` | go-zero REST | 埠 9100，JWT 與 Casbin 授權，透過 gRPC 呼叫 RPC |
 | RPC | `rpc/` | go-zero zRPC、Ent、Casbin | 埠 9101，唯一存取資料庫的業務層 |
-| 前端 | `frontend/` | React 19、Vite、MUI 9、Redux Saga、yarn workspaces | `apps/platform`（埠 5173）與 `apps/tenant`（埠 5174）兩個後台，使用 mock data，尚未串接本後端 |
+| 前端 | `frontend/` | React 19、Vite、MUI 9、Redux Saga、yarn workspaces | `apps/tenant`（埠 5174）租戶後台；`apps/platform` 已移除；已串接後端（`frontend/.env` 設 `VITE_DOMAIN_URL=http://localhost:9100`） |
 | 部署 | `deploy/docker-compose/` | Docker Compose | 只提供 PostgreSQL 與 Redis |
 
 JobRpc 與 McmsRpc 預設停用。
@@ -118,4 +118,4 @@ frontend/packages/features 兩個後台共用的 screens
 
 ## 尚未實作
 
-多租戶（租戶、套餐、資料隔離）的後端仍在規劃階段，目前後端沒有任何租戶隔離。
+多租戶（租戶、套餐、資料隔離）的後端仍在規劃階段，目前後端沒有任何租戶隔離。`api/desc/core/` 保留 tenant/plan/department 路由定義，但前端 `tenant` 應用不使用租戶與套餐功能。
