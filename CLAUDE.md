@@ -8,7 +8,7 @@
 |------|------|------|------|
 | API | `api/` | go-zero REST | 埠 9100，JWT 與 Casbin 授權，透過 gRPC 呼叫 RPC |
 | RPC | `rpc/` | go-zero zRPC、Ent、Casbin | 埠 9101，唯一存取資料庫的業務層 |
-| 前端 | `frontend/` | React 19、Vite、MUI 9、Redux Saga、yarn workspaces | `apps/tenant`（埠 5174）租戶後台；`apps/platform` 已移除；已串接後端（`frontend/.env` 設 `VITE_DOMAIN_URL=http://localhost:9100`） |
+| 前端 | `frontend/` | React 19、Vite、MUI 9、Redux Saga、yarn workspaces | `apps/tenant`（埠 5174）租戶後台；`apps/platform` 已移除；一律呼叫真實後端（`frontend/.env` 設 `VITE_DOMAIN_URL=http://localhost:9100`） |
 | 部署 | `deploy/docker-compose/` | Docker Compose | 只提供 PostgreSQL 與 Redis |
 
 JobRpc 與 McmsRpc 預設停用。
@@ -52,26 +52,24 @@ rpc/etc/core.yaml    RPC 設定
 ## 前端目錄
 
 ```text
-frontend/apps/platform     平台營運後台
-frontend/apps/tenant       租戶後台，頁面依套餐功能開放
+frontend/apps/tenant       租戶後台
 frontend/packages/ui       主題、版面、純呈現元件
-frontend/packages/core     actions、reducers、sagas、apis、store、mock
-frontend/packages/features 兩個後台共用的 screens
+frontend/packages/core     actions、reducers、sagas、apis、store
+frontend/packages/features 後台共用的 screens
 ```
 
 分層依 react-skelton。資料流為 `view -> screens/XxxScreen/index.js -> action -> saga -> apis -> reducer -> store`。
 
-- view 與元件不得直接呼叫 apis 或 mock。
+- view 與元件不得直接呼叫 apis。
 - 清單類功能使用 `createCrudActions`、`createCrudReducer`、`createCrudSagas`、`createCrudApi`。
-- 接後端時只替換 `packages/core/src/apis`。
+- API 一律透過 `createRealApi`，無 mock 模式。
 
 ## 前端畫面分布
 
 | 畫面 | 位置 |
 |------|------|
-| 儀表板（chart 範例）、使用者、角色 | `apps/platform/src/screens/` |
-| 無權限頁面 | `apps/tenant/src/screens/` |
-| 登入、忘記密碼、使用者、角色、個人資料 | `packages/features/src/screens/` |
+| 儀表板、無權限頁面 | `apps/tenant/src/screens/` |
+| 登入、忘記密碼、註冊、使用者、角色、個人資料 | `packages/features/src/screens/` |
 
 ## API 回應格式
 
@@ -99,14 +97,20 @@ frontend/packages/features 兩個後台共用的 screens
 | 產生 API 程式碼 | `make gen-api` |
 | 產生 RPC 程式碼 | `make gen-rpc` |
 | 產生 Ent 程式碼 | `make gen-ent` |
-| 前端開發、建置、檢查、測試 | 在 `frontend/` 執行 `yarn dev:platform`、`yarn dev:tenant`、`yarn build`、`yarn lint`、`yarn test` |
+| 前端開發、建置、檢查、測試 | 在 `frontend/` 執行 `yarn dev`、`yarn build`、`yarn lint`、`yarn test` |
 
 - Ent 程式碼只能用 `make gen-ent` 產生。`go generate` 缺少 `intercept` 等 feature 與樣板。
 - 初始化資料庫端點為 `GET /core/init/database`。
 
+## Git 工作流程
+
+- 所有功能開發在 feature branch 進行，命名為 `feat/<簡述>`。
+- 完成後開 PR 合併至 main，PR merge 後刪除來源分支。
+- 不直接 push 到 main。
+
 ## 已知問題
 
-- `go vet` 在 `api/internal/types/types.go` 有 2 個既有問題。
+- `go vet` 在 `api/internal/types/types.go` 有 2 個既有問題（`ApiAuthorityInfo` 的 validate tag 語法）。
 - `make test` 的路徑寫成 `/..`，不會遞迴執行測試。
 
 ## 尚未實作
