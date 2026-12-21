@@ -62,182 +62,6 @@ var (
 			},
 		},
 	}
-	// SysDepartmentsColumns holds the columns for the "sys_departments" table.
-	SysDepartmentsColumns = []*schema.Column{
-		{Name: "id", Type: field.TypeUint64, Increment: true},
-		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
-		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
-		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
-		{Name: "sort", Type: field.TypeUint32, Comment: "Sort Number | 排序编号", Default: 1},
-		{Name: "tenant_id", Type: field.TypeUint64, Comment: "Tenant ID | 租户 ID", Default: 1},
-		{Name: "name", Type: field.TypeString, Comment: "Department name | 部门名称"},
-		{Name: "ancestors", Type: field.TypeString, Nullable: true, Comment: "Parents' IDs | 父级列表"},
-		{Name: "leader", Type: field.TypeString, Nullable: true, Comment: "Department leader | 部门负责人"},
-		{Name: "phone", Type: field.TypeString, Nullable: true, Comment: "Leader's phone number | 负责人电话"},
-		{Name: "email", Type: field.TypeString, Nullable: true, Comment: "Leader's email | 部门负责人电子邮箱"},
-		{Name: "remark", Type: field.TypeString, Nullable: true, Comment: "Remark | 备注"},
-		{Name: "parent_id", Type: field.TypeUint64, Nullable: true, Comment: "Parent department ID | 父级部门ID", Default: 0},
-	}
-	// SysDepartmentsTable holds the schema information for the "sys_departments" table.
-	SysDepartmentsTable = &schema.Table{
-		Name:       "sys_departments",
-		Comment:    "Department Table | 部门表",
-		Columns:    SysDepartmentsColumns,
-		PrimaryKey: []*schema.Column{SysDepartmentsColumns[0]},
-		ForeignKeys: []*schema.ForeignKey{
-			{
-				Symbol:     "sys_departments_sys_departments_children",
-				Columns:    []*schema.Column{SysDepartmentsColumns[12]},
-				RefColumns: []*schema.Column{SysDepartmentsColumns[0]},
-				OnDelete:   schema.SetNull,
-			},
-		},
-	}
-	// SysDictionariesColumns holds the columns for the "sys_dictionaries" table.
-	SysDictionariesColumns = []*schema.Column{
-		{Name: "id", Type: field.TypeUint64, Increment: true},
-		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
-		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
-		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
-		{Name: "title", Type: field.TypeString, Comment: "The title shown in the ui | 展示名称 （建议配合i18n）"},
-		{Name: "name", Type: field.TypeString, Unique: true, Comment: "The name of dictionary for search | 字典搜索名称"},
-		{Name: "desc", Type: field.TypeString, Nullable: true, Comment: "The description of dictionary | 字典的描述"},
-		{Name: "is_public", Type: field.TypeBool, Comment: "Whether to be public for everyone | 是否公开词典，无需登录即可访问", Default: false},
-	}
-	// SysDictionariesTable holds the schema information for the "sys_dictionaries" table.
-	SysDictionariesTable = &schema.Table{
-		Name:       "sys_dictionaries",
-		Comment:    "Dictionary Table | 字典信息表",
-		Columns:    SysDictionariesColumns,
-		PrimaryKey: []*schema.Column{SysDictionariesColumns[0]},
-	}
-	// SysDictionaryDetailsColumns holds the columns for the "sys_dictionary_details" table.
-	SysDictionaryDetailsColumns = []*schema.Column{
-		{Name: "id", Type: field.TypeUint64, Increment: true},
-		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
-		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
-		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
-		{Name: "sort", Type: field.TypeUint32, Comment: "Sort Number | 排序编号", Default: 1},
-		{Name: "title", Type: field.TypeString, Comment: "The title shown in the ui | 展示名称 （建议配合i18n）"},
-		{Name: "key", Type: field.TypeString, Comment: "key | 键"},
-		{Name: "value", Type: field.TypeString, Comment: "value | 值"},
-		{Name: "dictionary_id", Type: field.TypeUint64, Nullable: true, Comment: "Dictionary ID | 字典ID"},
-	}
-	// SysDictionaryDetailsTable holds the schema information for the "sys_dictionary_details" table.
-	SysDictionaryDetailsTable = &schema.Table{
-		Name:       "sys_dictionary_details",
-		Comment:    "Dictionary Key/Value Table | 字典键值表",
-		Columns:    SysDictionaryDetailsColumns,
-		PrimaryKey: []*schema.Column{SysDictionaryDetailsColumns[0]},
-		ForeignKeys: []*schema.ForeignKey{
-			{
-				Symbol:     "sys_dictionary_details_sys_dictionaries_dictionary_details",
-				Columns:    []*schema.Column{SysDictionaryDetailsColumns[8]},
-				RefColumns: []*schema.Column{SysDictionariesColumns[0]},
-				OnDelete:   schema.SetNull,
-			},
-		},
-	}
-	// SysMenusColumns holds the columns for the "sys_menus" table.
-	SysMenusColumns = []*schema.Column{
-		{Name: "id", Type: field.TypeUint64, Increment: true},
-		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
-		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
-		{Name: "sort", Type: field.TypeUint32, Comment: "Sort Number | 排序编号", Default: 1},
-		{Name: "menu_level", Type: field.TypeUint32, Comment: "Menu level | 菜单层级"},
-		{Name: "menu_type", Type: field.TypeUint32, Comment: "Menu type | 菜单类型 （菜单或目录）0 目录 1 菜单"},
-		{Name: "path", Type: field.TypeString, Nullable: true, Comment: "Index path | 菜单路由路径", Default: ""},
-		{Name: "name", Type: field.TypeString, Comment: "Index name | 菜单名称"},
-		{Name: "redirect", Type: field.TypeString, Nullable: true, Comment: "Redirect path | 跳转路径 （外链）", Default: ""},
-		{Name: "component", Type: field.TypeString, Nullable: true, Comment: "The path of vue file | 组件路径", Default: ""},
-		{Name: "disabled", Type: field.TypeBool, Nullable: true, Comment: "Disable status | 是否停用", Default: false},
-		{Name: "service_name", Type: field.TypeString, Nullable: true, Comment: "Service Name | 服务名称", Default: "Other"},
-		{Name: "permission", Type: field.TypeString, Nullable: true, Comment: "Permission symbol | 权限标识"},
-		{Name: "title", Type: field.TypeString, Comment: "Menu name | 菜单显示标题"},
-		{Name: "icon", Type: field.TypeString, Comment: "Menu icon | 菜单图标"},
-		{Name: "hide_menu", Type: field.TypeBool, Nullable: true, Comment: "Hide menu | 是否隐藏菜单", Default: false},
-		{Name: "hide_breadcrumb", Type: field.TypeBool, Nullable: true, Comment: "Hide the breadcrumb | 隐藏面包屑", Default: false},
-		{Name: "ignore_keep_alive", Type: field.TypeBool, Nullable: true, Comment: "Do not keep alive the tab | 取消页面缓存", Default: false},
-		{Name: "hide_tab", Type: field.TypeBool, Nullable: true, Comment: "Hide the tab header | 隐藏页头", Default: false},
-		{Name: "frame_src", Type: field.TypeString, Nullable: true, Comment: "Show iframe | 内嵌 iframe", Default: ""},
-		{Name: "carry_param", Type: field.TypeBool, Nullable: true, Comment: "The route carries parameters or not | 携带参数", Default: false},
-		{Name: "hide_children_in_menu", Type: field.TypeBool, Nullable: true, Comment: "Hide children menu or not | 隐藏所有子菜单", Default: false},
-		{Name: "affix", Type: field.TypeBool, Nullable: true, Comment: "Affix tab | Tab 固定", Default: false},
-		{Name: "dynamic_level", Type: field.TypeUint32, Nullable: true, Comment: "The maximum number of pages the router can open | 能打开的子TAB数", Default: 20},
-		{Name: "real_path", Type: field.TypeString, Nullable: true, Comment: "The real path of the route without dynamic part | 菜单路由不包含参数部分", Default: ""},
-		{Name: "parent_id", Type: field.TypeUint64, Nullable: true, Comment: "Parent menu ID | 父菜单ID", Default: 100000},
-	}
-	// SysMenusTable holds the schema information for the "sys_menus" table.
-	SysMenusTable = &schema.Table{
-		Name:       "sys_menus",
-		Comment:    "Menu Table | 菜单表",
-		Columns:    SysMenusColumns,
-		PrimaryKey: []*schema.Column{SysMenusColumns[0]},
-		ForeignKeys: []*schema.ForeignKey{
-			{
-				Symbol:     "sys_menus_sys_menus_children",
-				Columns:    []*schema.Column{SysMenusColumns[25]},
-				RefColumns: []*schema.Column{SysMenusColumns[0]},
-				OnDelete:   schema.SetNull,
-			},
-		},
-		Indexes: []*schema.Index{
-			{
-				Name:    "menu_name",
-				Unique:  true,
-				Columns: []*schema.Column{SysMenusColumns[7]},
-			},
-			{
-				Name:    "menu_path",
-				Unique:  true,
-				Columns: []*schema.Column{SysMenusColumns[6]},
-			},
-		},
-	}
-	// SysPlansColumns holds the columns for the "sys_plans" table.
-	SysPlansColumns = []*schema.Column{
-		{Name: "id", Type: field.TypeUint64, Increment: true},
-		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
-		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
-		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
-		{Name: "name", Type: field.TypeString, Unique: true, Comment: "Plan name | 套餐名稱"},
-		{Name: "description", Type: field.TypeString, Comment: "The description of plan | 套餐描述"},
-		{Name: "price", Type: field.TypeUint32, Comment: "Price | 價格"},
-		{Name: "remark", Type: field.TypeString, Nullable: true, Comment: "Remark | 備註"},
-	}
-	// SysPlansTable holds the schema information for the "sys_plans" table.
-	SysPlansTable = &schema.Table{
-		Name:       "sys_plans",
-		Comment:    "Plan Table | 套餐表",
-		Columns:    SysPlansColumns,
-		PrimaryKey: []*schema.Column{SysPlansColumns[0]},
-	}
-	// SysPositionsColumns holds the columns for the "sys_positions" table.
-	SysPositionsColumns = []*schema.Column{
-		{Name: "id", Type: field.TypeUint64, Increment: true},
-		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
-		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
-		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
-		{Name: "sort", Type: field.TypeUint32, Comment: "Sort Number | 排序编号", Default: 1},
-		{Name: "tenant_id", Type: field.TypeUint64, Comment: "Tenant ID | 租户 ID", Default: 1},
-		{Name: "name", Type: field.TypeString, Comment: "Position Name | 职位名称"},
-		{Name: "code", Type: field.TypeString, Comment: "The code of position | 职位编码"},
-		{Name: "remark", Type: field.TypeString, Nullable: true, Comment: "Remark | 备注"},
-	}
-	// SysPositionsTable holds the schema information for the "sys_positions" table.
-	SysPositionsTable = &schema.Table{
-		Name:       "sys_positions",
-		Comment:    "Position Table | 职位信息表",
-		Columns:    SysPositionsColumns,
-		PrimaryKey: []*schema.Column{SysPositionsColumns[0]},
-		Indexes: []*schema.Index{
-			{
-				Name:    "position_tenant_id_code",
-				Unique:  true,
-				Columns: []*schema.Column{SysPositionsColumns[5], SysPositionsColumns[7]},
-			},
-		},
-	}
 	// SysRolesColumns holds the columns for the "sys_roles" table.
 	SysRolesColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeUint64, Increment: true},
@@ -262,36 +86,6 @@ var (
 				Name:    "role_code",
 				Unique:  true,
 				Columns: []*schema.Column{SysRolesColumns[6]},
-			},
-		},
-	}
-	// SysTenantsColumns holds the columns for the "sys_tenants" table.
-	SysTenantsColumns = []*schema.Column{
-		{Name: "id", Type: field.TypeUint64, Increment: true},
-		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
-		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
-		{Name: "status", Type: field.TypeUint8, Nullable: true, Comment: "Status 1: normal 2: ban | 状态 1 正常 2 禁用", Default: 1},
-		{Name: "name", Type: field.TypeString, Unique: true, Comment: "Tenant name | 租戶名稱"},
-		{Name: "contact_name", Type: field.TypeString, Comment: "Contact name | 聯絡人"},
-		{Name: "contact_mobile", Type: field.TypeString, Comment: "Contact mobile number | 聯絡人手機號"},
-		{Name: "email", Type: field.TypeString, Nullable: true, Comment: "Email | 電子郵件"},
-		{Name: "remark", Type: field.TypeString, Nullable: true, Comment: "Remark | 備註"},
-		{Name: "expired_at", Type: field.TypeTime, Comment: "The expired time | 到期時間", SchemaType: map[string]string{"mysql": "datetime"}},
-		{Name: "admin_role_code", Type: field.TypeString, Nullable: true, Comment: "Admin role code | 管理員角色碼"},
-		{Name: "plan_id", Type: field.TypeUint64, Comment: "Plan ID | 套餐 ID"},
-	}
-	// SysTenantsTable holds the schema information for the "sys_tenants" table.
-	SysTenantsTable = &schema.Table{
-		Name:       "sys_tenants",
-		Comment:    "Tenant Table | 租戶表",
-		Columns:    SysTenantsColumns,
-		PrimaryKey: []*schema.Column{SysTenantsColumns[0]},
-		ForeignKeys: []*schema.ForeignKey{
-			{
-				Symbol:     "sys_tenants_sys_plans_plan",
-				Columns:    []*schema.Column{SysTenantsColumns[11]},
-				RefColumns: []*schema.Column{SysPlansColumns[0]},
-				OnDelete:   schema.NoAction,
 			},
 		},
 	}
@@ -344,7 +138,6 @@ var (
 		{Name: "email", Type: field.TypeString, Nullable: true, Comment: "Email | 邮箱号"},
 		{Name: "avatar", Type: field.TypeString, Nullable: true, Comment: "Avatar | 头像路径", SchemaType: map[string]string{"mysql": "varchar(512)"}},
 		{Name: "expired_at", Type: field.TypeTime, Nullable: true, Comment: "The expired time | 到期时间", SchemaType: map[string]string{"mysql": "datetime"}},
-		{Name: "department_id", Type: field.TypeUint64, Nullable: true, Comment: "Department ID | 部门ID", Default: 1},
 	}
 	// SysUsersTable holds the schema information for the "sys_users" table.
 	SysUsersTable = &schema.Table{
@@ -352,14 +145,6 @@ var (
 		Comment:    "User Table | 用户信息表",
 		Columns:    SysUsersColumns,
 		PrimaryKey: []*schema.Column{SysUsersColumns[0]},
-		ForeignKeys: []*schema.ForeignKey{
-			{
-				Symbol:     "sys_users_sys_departments_departments",
-				Columns:    []*schema.Column{SysUsersColumns[15]},
-				RefColumns: []*schema.Column{SysDepartmentsColumns[0]},
-				OnDelete:   schema.SetNull,
-			},
-		},
 		Indexes: []*schema.Index{
 			{
 				Name:    "user_tenant_id_username",
@@ -370,106 +155,6 @@ var (
 				Name:    "user_tenant_id_nickname",
 				Unique:  true,
 				Columns: []*schema.Column{SysUsersColumns[5], SysUsersColumns[8]},
-			},
-		},
-	}
-	// PlanMenusColumns holds the columns for the "plan_menus" table.
-	PlanMenusColumns = []*schema.Column{
-		{Name: "plan_id", Type: field.TypeUint64},
-		{Name: "menu_id", Type: field.TypeUint64},
-	}
-	// PlanMenusTable holds the schema information for the "plan_menus" table.
-	PlanMenusTable = &schema.Table{
-		Name:       "plan_menus",
-		Columns:    PlanMenusColumns,
-		PrimaryKey: []*schema.Column{PlanMenusColumns[0], PlanMenusColumns[1]},
-		ForeignKeys: []*schema.ForeignKey{
-			{
-				Symbol:     "plan_menus_plan_id",
-				Columns:    []*schema.Column{PlanMenusColumns[0]},
-				RefColumns: []*schema.Column{SysPlansColumns[0]},
-				OnDelete:   schema.Cascade,
-			},
-			{
-				Symbol:     "plan_menus_menu_id",
-				Columns:    []*schema.Column{PlanMenusColumns[1]},
-				RefColumns: []*schema.Column{SysMenusColumns[0]},
-				OnDelete:   schema.Cascade,
-			},
-		},
-	}
-	// PlanApisColumns holds the columns for the "plan_apis" table.
-	PlanApisColumns = []*schema.Column{
-		{Name: "plan_id", Type: field.TypeUint64},
-		{Name: "api_id", Type: field.TypeUint64},
-	}
-	// PlanApisTable holds the schema information for the "plan_apis" table.
-	PlanApisTable = &schema.Table{
-		Name:       "plan_apis",
-		Columns:    PlanApisColumns,
-		PrimaryKey: []*schema.Column{PlanApisColumns[0], PlanApisColumns[1]},
-		ForeignKeys: []*schema.ForeignKey{
-			{
-				Symbol:     "plan_apis_plan_id",
-				Columns:    []*schema.Column{PlanApisColumns[0]},
-				RefColumns: []*schema.Column{SysPlansColumns[0]},
-				OnDelete:   schema.Cascade,
-			},
-			{
-				Symbol:     "plan_apis_api_id",
-				Columns:    []*schema.Column{PlanApisColumns[1]},
-				RefColumns: []*schema.Column{SysApisColumns[0]},
-				OnDelete:   schema.Cascade,
-			},
-		},
-	}
-	// RoleMenusColumns holds the columns for the "role_menus" table.
-	RoleMenusColumns = []*schema.Column{
-		{Name: "role_id", Type: field.TypeUint64},
-		{Name: "menu_id", Type: field.TypeUint64},
-	}
-	// RoleMenusTable holds the schema information for the "role_menus" table.
-	RoleMenusTable = &schema.Table{
-		Name:       "role_menus",
-		Columns:    RoleMenusColumns,
-		PrimaryKey: []*schema.Column{RoleMenusColumns[0], RoleMenusColumns[1]},
-		ForeignKeys: []*schema.ForeignKey{
-			{
-				Symbol:     "role_menus_role_id",
-				Columns:    []*schema.Column{RoleMenusColumns[0]},
-				RefColumns: []*schema.Column{SysRolesColumns[0]},
-				OnDelete:   schema.Cascade,
-			},
-			{
-				Symbol:     "role_menus_menu_id",
-				Columns:    []*schema.Column{RoleMenusColumns[1]},
-				RefColumns: []*schema.Column{SysMenusColumns[0]},
-				OnDelete:   schema.Cascade,
-			},
-		},
-	}
-	// UserPositionsColumns holds the columns for the "user_positions" table.
-	UserPositionsColumns = []*schema.Column{
-		{Name: "user_id", Type: field.TypeUUID},
-		{Name: "position_id", Type: field.TypeUint64},
-	}
-	// UserPositionsTable holds the schema information for the "user_positions" table.
-	UserPositionsTable = &schema.Table{
-		Name:       "user_positions",
-		Columns:    UserPositionsColumns,
-		PrimaryKey: []*schema.Column{UserPositionsColumns[0], UserPositionsColumns[1]},
-		ForeignKeys: []*schema.ForeignKey{
-			{
-				Symbol:     "user_positions_user_id",
-				Columns:    []*schema.Column{UserPositionsColumns[0]},
-				RefColumns: []*schema.Column{SysUsersColumns[0]},
-				OnDelete:   schema.Cascade,
-			},
-			{
-				Symbol:     "user_positions_position_id",
-				Columns:    []*schema.Column{UserPositionsColumns[1]},
-				RefColumns: []*schema.Column{SysPositionsColumns[0]},
-				OnDelete:   schema.Cascade,
 			},
 		},
 	}
@@ -502,20 +187,9 @@ var (
 	Tables = []*schema.Table{
 		SysApisTable,
 		SysConfigurationTable,
-		SysDepartmentsTable,
-		SysDictionariesTable,
-		SysDictionaryDetailsTable,
-		SysMenusTable,
-		SysPlansTable,
-		SysPositionsTable,
 		SysRolesTable,
-		SysTenantsTable,
 		SysTokensTable,
 		SysUsersTable,
-		PlanMenusTable,
-		PlanApisTable,
-		RoleMenusTable,
-		UserPositionsTable,
 		UserRolesTable,
 	}
 )
@@ -527,49 +201,15 @@ func init() {
 	SysConfigurationTable.Annotation = &entsql.Annotation{
 		Table: "sys_configuration",
 	}
-	SysDepartmentsTable.ForeignKeys[0].RefTable = SysDepartmentsTable
-	SysDepartmentsTable.Annotation = &entsql.Annotation{
-		Table: "sys_departments",
-	}
-	SysDictionariesTable.Annotation = &entsql.Annotation{
-		Table: "sys_dictionaries",
-	}
-	SysDictionaryDetailsTable.ForeignKeys[0].RefTable = SysDictionariesTable
-	SysDictionaryDetailsTable.Annotation = &entsql.Annotation{
-		Table: "sys_dictionary_details",
-	}
-	SysMenusTable.ForeignKeys[0].RefTable = SysMenusTable
-	SysMenusTable.Annotation = &entsql.Annotation{
-		Table: "sys_menus",
-	}
-	SysPlansTable.Annotation = &entsql.Annotation{
-		Table: "sys_plans",
-	}
-	SysPositionsTable.Annotation = &entsql.Annotation{
-		Table: "sys_positions",
-	}
 	SysRolesTable.Annotation = &entsql.Annotation{
 		Table: "sys_roles",
-	}
-	SysTenantsTable.ForeignKeys[0].RefTable = SysPlansTable
-	SysTenantsTable.Annotation = &entsql.Annotation{
-		Table: "sys_tenants",
 	}
 	SysTokensTable.Annotation = &entsql.Annotation{
 		Table: "sys_tokens",
 	}
-	SysUsersTable.ForeignKeys[0].RefTable = SysDepartmentsTable
 	SysUsersTable.Annotation = &entsql.Annotation{
 		Table: "sys_users",
 	}
-	PlanMenusTable.ForeignKeys[0].RefTable = SysPlansTable
-	PlanMenusTable.ForeignKeys[1].RefTable = SysMenusTable
-	PlanApisTable.ForeignKeys[0].RefTable = SysPlansTable
-	PlanApisTable.ForeignKeys[1].RefTable = SysApisTable
-	RoleMenusTable.ForeignKeys[0].RefTable = SysRolesTable
-	RoleMenusTable.ForeignKeys[1].RefTable = SysMenusTable
-	UserPositionsTable.ForeignKeys[0].RefTable = SysUsersTable
-	UserPositionsTable.ForeignKeys[1].RefTable = SysPositionsTable
 	UserRolesTable.ForeignKeys[0].RefTable = SysUsersTable
 	UserRolesTable.ForeignKeys[1].RefTable = SysRolesTable
 }

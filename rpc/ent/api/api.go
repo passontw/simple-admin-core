@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"entgo.io/ent/dialect/sql"
-	"entgo.io/ent/dialect/sql/sqlgraph"
 )
 
 const (
@@ -30,15 +29,8 @@ const (
 	FieldMethod = "method"
 	// FieldIsRequired holds the string denoting the is_required field in the database.
 	FieldIsRequired = "is_required"
-	// EdgePlans holds the string denoting the plans edge name in mutations.
-	EdgePlans = "plans"
 	// Table holds the table name of the api in the database.
 	Table = "sys_apis"
-	// PlansTable is the table that holds the plans relation/edge. The primary key declared below.
-	PlansTable = "plan_apis"
-	// PlansInverseTable is the table name for the Plan entity.
-	// It exists in this package in order to avoid circular dependency with the "plan" package.
-	PlansInverseTable = "sys_plans"
 )
 
 // Columns holds all SQL columns for api fields.
@@ -53,12 +45,6 @@ var Columns = []string{
 	FieldMethod,
 	FieldIsRequired,
 }
-
-var (
-	// PlansPrimaryKey and PlansColumn2 are the table columns denoting the
-	// primary key for the plans relation (M2M).
-	PlansPrimaryKey = []string{"plan_id", "api_id"}
-)
 
 // ValidColumn reports if the column name is valid (part of the table columns).
 func ValidColumn(column string) bool {
@@ -131,25 +117,4 @@ func ByMethod(opts ...sql.OrderTermOption) OrderOption {
 // ByIsRequired orders the results by the is_required field.
 func ByIsRequired(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldIsRequired, opts...).ToFunc()
-}
-
-// ByPlansCount orders the results by plans count.
-func ByPlansCount(opts ...sql.OrderTermOption) OrderOption {
-	return func(s *sql.Selector) {
-		sqlgraph.OrderByNeighborsCount(s, newPlansStep(), opts...)
-	}
-}
-
-// ByPlans orders the results by plans terms.
-func ByPlans(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
-	return func(s *sql.Selector) {
-		sqlgraph.OrderByNeighborTerms(s, newPlansStep(), append([]sql.OrderTerm{term}, terms...)...)
-	}
-}
-func newPlansStep() *sqlgraph.Step {
-	return sqlgraph.NewStep(
-		sqlgraph.From(Table, FieldID),
-		sqlgraph.To(PlansInverseTable, FieldID),
-		sqlgraph.Edge(sqlgraph.M2M, true, PlansTable, PlansPrimaryKey...),
-	)
 }

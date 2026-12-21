@@ -11,8 +11,6 @@ import (
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/department"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/position"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/predicate"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/role"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/user"
@@ -221,26 +219,6 @@ func (_u *UserUpdate) ClearAvatar() *UserUpdate {
 	return _u
 }
 
-// SetDepartmentID sets the "department_id" field.
-func (_u *UserUpdate) SetDepartmentID(v uint64) *UserUpdate {
-	_u.mutation.SetDepartmentID(v)
-	return _u
-}
-
-// SetNillableDepartmentID sets the "department_id" field if the given value is not nil.
-func (_u *UserUpdate) SetNillableDepartmentID(v *uint64) *UserUpdate {
-	if v != nil {
-		_u.SetDepartmentID(*v)
-	}
-	return _u
-}
-
-// ClearDepartmentID clears the value of the "department_id" field.
-func (_u *UserUpdate) ClearDepartmentID() *UserUpdate {
-	_u.mutation.ClearDepartmentID()
-	return _u
-}
-
 // SetExpiredAt sets the "expired_at" field.
 func (_u *UserUpdate) SetExpiredAt(v time.Time) *UserUpdate {
 	_u.mutation.SetExpiredAt(v)
@@ -261,40 +239,6 @@ func (_u *UserUpdate) ClearExpiredAt() *UserUpdate {
 	return _u
 }
 
-// SetDepartmentsID sets the "departments" edge to the Department entity by ID.
-func (_u *UserUpdate) SetDepartmentsID(id uint64) *UserUpdate {
-	_u.mutation.SetDepartmentsID(id)
-	return _u
-}
-
-// SetNillableDepartmentsID sets the "departments" edge to the Department entity by ID if the given value is not nil.
-func (_u *UserUpdate) SetNillableDepartmentsID(id *uint64) *UserUpdate {
-	if id != nil {
-		_u = _u.SetDepartmentsID(*id)
-	}
-	return _u
-}
-
-// SetDepartments sets the "departments" edge to the Department entity.
-func (_u *UserUpdate) SetDepartments(v *Department) *UserUpdate {
-	return _u.SetDepartmentsID(v.ID)
-}
-
-// AddPositionIDs adds the "positions" edge to the Position entity by IDs.
-func (_u *UserUpdate) AddPositionIDs(ids ...uint64) *UserUpdate {
-	_u.mutation.AddPositionIDs(ids...)
-	return _u
-}
-
-// AddPositions adds the "positions" edges to the Position entity.
-func (_u *UserUpdate) AddPositions(v ...*Position) *UserUpdate {
-	ids := make([]uint64, len(v))
-	for i := range v {
-		ids[i] = v[i].ID
-	}
-	return _u.AddPositionIDs(ids...)
-}
-
 // AddRoleIDs adds the "roles" edge to the Role entity by IDs.
 func (_u *UserUpdate) AddRoleIDs(ids ...uint64) *UserUpdate {
 	_u.mutation.AddRoleIDs(ids...)
@@ -313,33 +257,6 @@ func (_u *UserUpdate) AddRoles(v ...*Role) *UserUpdate {
 // Mutation returns the UserMutation object of the builder.
 func (_u *UserUpdate) Mutation() *UserMutation {
 	return _u.mutation
-}
-
-// ClearDepartments clears the "departments" edge to the Department entity.
-func (_u *UserUpdate) ClearDepartments() *UserUpdate {
-	_u.mutation.ClearDepartments()
-	return _u
-}
-
-// ClearPositions clears all "positions" edges to the Position entity.
-func (_u *UserUpdate) ClearPositions() *UserUpdate {
-	_u.mutation.ClearPositions()
-	return _u
-}
-
-// RemovePositionIDs removes the "positions" edge to Position entities by IDs.
-func (_u *UserUpdate) RemovePositionIDs(ids ...uint64) *UserUpdate {
-	_u.mutation.RemovePositionIDs(ids...)
-	return _u
-}
-
-// RemovePositions removes "positions" edges to Position entities.
-func (_u *UserUpdate) RemovePositions(v ...*Position) *UserUpdate {
-	ids := make([]uint64, len(v))
-	for i := range v {
-		ids[i] = v[i].ID
-	}
-	return _u.RemovePositionIDs(ids...)
 }
 
 // ClearRoles clears all "roles" edges to the Role entity.
@@ -479,80 +396,6 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if _u.mutation.ExpiredAtCleared() {
 		_spec.ClearField(user.FieldExpiredAt, field.TypeTime)
-	}
-	if _u.mutation.DepartmentsCleared() {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2O,
-			Inverse: false,
-			Table:   user.DepartmentsTable,
-			Columns: []string{user.DepartmentsColumn},
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(department.FieldID, field.TypeUint64),
-			},
-		}
-		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
-	}
-	if nodes := _u.mutation.DepartmentsIDs(); len(nodes) > 0 {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2O,
-			Inverse: false,
-			Table:   user.DepartmentsTable,
-			Columns: []string{user.DepartmentsColumn},
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(department.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_spec.Edges.Add = append(_spec.Edges.Add, edge)
-	}
-	if _u.mutation.PositionsCleared() {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: false,
-			Table:   user.PositionsTable,
-			Columns: user.PositionsPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(position.FieldID, field.TypeUint64),
-			},
-		}
-		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
-	}
-	if nodes := _u.mutation.RemovedPositionsIDs(); len(nodes) > 0 && !_u.mutation.PositionsCleared() {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: false,
-			Table:   user.PositionsTable,
-			Columns: user.PositionsPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(position.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
-	}
-	if nodes := _u.mutation.PositionsIDs(); len(nodes) > 0 {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: false,
-			Table:   user.PositionsTable,
-			Columns: user.PositionsPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(position.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
 	if _u.mutation.RolesCleared() {
 		edge := &sqlgraph.EdgeSpec{
@@ -810,26 +653,6 @@ func (_u *UserUpdateOne) ClearAvatar() *UserUpdateOne {
 	return _u
 }
 
-// SetDepartmentID sets the "department_id" field.
-func (_u *UserUpdateOne) SetDepartmentID(v uint64) *UserUpdateOne {
-	_u.mutation.SetDepartmentID(v)
-	return _u
-}
-
-// SetNillableDepartmentID sets the "department_id" field if the given value is not nil.
-func (_u *UserUpdateOne) SetNillableDepartmentID(v *uint64) *UserUpdateOne {
-	if v != nil {
-		_u.SetDepartmentID(*v)
-	}
-	return _u
-}
-
-// ClearDepartmentID clears the value of the "department_id" field.
-func (_u *UserUpdateOne) ClearDepartmentID() *UserUpdateOne {
-	_u.mutation.ClearDepartmentID()
-	return _u
-}
-
 // SetExpiredAt sets the "expired_at" field.
 func (_u *UserUpdateOne) SetExpiredAt(v time.Time) *UserUpdateOne {
 	_u.mutation.SetExpiredAt(v)
@@ -850,40 +673,6 @@ func (_u *UserUpdateOne) ClearExpiredAt() *UserUpdateOne {
 	return _u
 }
 
-// SetDepartmentsID sets the "departments" edge to the Department entity by ID.
-func (_u *UserUpdateOne) SetDepartmentsID(id uint64) *UserUpdateOne {
-	_u.mutation.SetDepartmentsID(id)
-	return _u
-}
-
-// SetNillableDepartmentsID sets the "departments" edge to the Department entity by ID if the given value is not nil.
-func (_u *UserUpdateOne) SetNillableDepartmentsID(id *uint64) *UserUpdateOne {
-	if id != nil {
-		_u = _u.SetDepartmentsID(*id)
-	}
-	return _u
-}
-
-// SetDepartments sets the "departments" edge to the Department entity.
-func (_u *UserUpdateOne) SetDepartments(v *Department) *UserUpdateOne {
-	return _u.SetDepartmentsID(v.ID)
-}
-
-// AddPositionIDs adds the "positions" edge to the Position entity by IDs.
-func (_u *UserUpdateOne) AddPositionIDs(ids ...uint64) *UserUpdateOne {
-	_u.mutation.AddPositionIDs(ids...)
-	return _u
-}
-
-// AddPositions adds the "positions" edges to the Position entity.
-func (_u *UserUpdateOne) AddPositions(v ...*Position) *UserUpdateOne {
-	ids := make([]uint64, len(v))
-	for i := range v {
-		ids[i] = v[i].ID
-	}
-	return _u.AddPositionIDs(ids...)
-}
-
 // AddRoleIDs adds the "roles" edge to the Role entity by IDs.
 func (_u *UserUpdateOne) AddRoleIDs(ids ...uint64) *UserUpdateOne {
 	_u.mutation.AddRoleIDs(ids...)
@@ -902,33 +691,6 @@ func (_u *UserUpdateOne) AddRoles(v ...*Role) *UserUpdateOne {
 // Mutation returns the UserMutation object of the builder.
 func (_u *UserUpdateOne) Mutation() *UserMutation {
 	return _u.mutation
-}
-
-// ClearDepartments clears the "departments" edge to the Department entity.
-func (_u *UserUpdateOne) ClearDepartments() *UserUpdateOne {
-	_u.mutation.ClearDepartments()
-	return _u
-}
-
-// ClearPositions clears all "positions" edges to the Position entity.
-func (_u *UserUpdateOne) ClearPositions() *UserUpdateOne {
-	_u.mutation.ClearPositions()
-	return _u
-}
-
-// RemovePositionIDs removes the "positions" edge to Position entities by IDs.
-func (_u *UserUpdateOne) RemovePositionIDs(ids ...uint64) *UserUpdateOne {
-	_u.mutation.RemovePositionIDs(ids...)
-	return _u
-}
-
-// RemovePositions removes "positions" edges to Position entities.
-func (_u *UserUpdateOne) RemovePositions(v ...*Position) *UserUpdateOne {
-	ids := make([]uint64, len(v))
-	for i := range v {
-		ids[i] = v[i].ID
-	}
-	return _u.RemovePositionIDs(ids...)
 }
 
 // ClearRoles clears all "roles" edges to the Role entity.
@@ -1098,80 +860,6 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	}
 	if _u.mutation.ExpiredAtCleared() {
 		_spec.ClearField(user.FieldExpiredAt, field.TypeTime)
-	}
-	if _u.mutation.DepartmentsCleared() {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2O,
-			Inverse: false,
-			Table:   user.DepartmentsTable,
-			Columns: []string{user.DepartmentsColumn},
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(department.FieldID, field.TypeUint64),
-			},
-		}
-		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
-	}
-	if nodes := _u.mutation.DepartmentsIDs(); len(nodes) > 0 {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2O,
-			Inverse: false,
-			Table:   user.DepartmentsTable,
-			Columns: []string{user.DepartmentsColumn},
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(department.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_spec.Edges.Add = append(_spec.Edges.Add, edge)
-	}
-	if _u.mutation.PositionsCleared() {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: false,
-			Table:   user.PositionsTable,
-			Columns: user.PositionsPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(position.FieldID, field.TypeUint64),
-			},
-		}
-		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
-	}
-	if nodes := _u.mutation.RemovedPositionsIDs(); len(nodes) > 0 && !_u.mutation.PositionsCleared() {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: false,
-			Table:   user.PositionsTable,
-			Columns: user.PositionsPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(position.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
-	}
-	if nodes := _u.mutation.PositionsIDs(); len(nodes) > 0 {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: false,
-			Table:   user.PositionsTable,
-			Columns: user.PositionsPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(position.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
 	if _u.mutation.RolesCleared() {
 		edge := &sqlgraph.EdgeSpec{

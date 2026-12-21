@@ -12,7 +12,6 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/api"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/plan"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/predicate"
 )
 
@@ -120,45 +119,9 @@ func (_u *APIUpdate) SetNillableIsRequired(v *bool) *APIUpdate {
 	return _u
 }
 
-// AddPlanIDs adds the "plans" edge to the Plan entity by IDs.
-func (_u *APIUpdate) AddPlanIDs(ids ...uint64) *APIUpdate {
-	_u.mutation.AddPlanIDs(ids...)
-	return _u
-}
-
-// AddPlans adds the "plans" edges to the Plan entity.
-func (_u *APIUpdate) AddPlans(v ...*Plan) *APIUpdate {
-	ids := make([]uint64, len(v))
-	for i := range v {
-		ids[i] = v[i].ID
-	}
-	return _u.AddPlanIDs(ids...)
-}
-
 // Mutation returns the APIMutation object of the builder.
 func (_u *APIUpdate) Mutation() *APIMutation {
 	return _u.mutation
-}
-
-// ClearPlans clears all "plans" edges to the Plan entity.
-func (_u *APIUpdate) ClearPlans() *APIUpdate {
-	_u.mutation.ClearPlans()
-	return _u
-}
-
-// RemovePlanIDs removes the "plans" edge to Plan entities by IDs.
-func (_u *APIUpdate) RemovePlanIDs(ids ...uint64) *APIUpdate {
-	_u.mutation.RemovePlanIDs(ids...)
-	return _u
-}
-
-// RemovePlans removes "plans" edges to Plan entities.
-func (_u *APIUpdate) RemovePlans(v ...*Plan) *APIUpdate {
-	ids := make([]uint64, len(v))
-	for i := range v {
-		ids[i] = v[i].ID
-	}
-	return _u.RemovePlanIDs(ids...)
 }
 
 // Save executes the query and returns the number of nodes affected by the update operation.
@@ -232,51 +195,6 @@ func (_u *APIUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.IsRequired(); ok {
 		_spec.SetField(api.FieldIsRequired, field.TypeBool, value)
-	}
-	if _u.mutation.PlansCleared() {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: true,
-			Table:   api.PlansTable,
-			Columns: api.PlansPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(plan.FieldID, field.TypeUint64),
-			},
-		}
-		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
-	}
-	if nodes := _u.mutation.RemovedPlansIDs(); len(nodes) > 0 && !_u.mutation.PlansCleared() {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: true,
-			Table:   api.PlansTable,
-			Columns: api.PlansPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(plan.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
-	}
-	if nodes := _u.mutation.PlansIDs(); len(nodes) > 0 {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: true,
-			Table:   api.PlansTable,
-			Columns: api.PlansPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(plan.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
@@ -390,45 +308,9 @@ func (_u *APIUpdateOne) SetNillableIsRequired(v *bool) *APIUpdateOne {
 	return _u
 }
 
-// AddPlanIDs adds the "plans" edge to the Plan entity by IDs.
-func (_u *APIUpdateOne) AddPlanIDs(ids ...uint64) *APIUpdateOne {
-	_u.mutation.AddPlanIDs(ids...)
-	return _u
-}
-
-// AddPlans adds the "plans" edges to the Plan entity.
-func (_u *APIUpdateOne) AddPlans(v ...*Plan) *APIUpdateOne {
-	ids := make([]uint64, len(v))
-	for i := range v {
-		ids[i] = v[i].ID
-	}
-	return _u.AddPlanIDs(ids...)
-}
-
 // Mutation returns the APIMutation object of the builder.
 func (_u *APIUpdateOne) Mutation() *APIMutation {
 	return _u.mutation
-}
-
-// ClearPlans clears all "plans" edges to the Plan entity.
-func (_u *APIUpdateOne) ClearPlans() *APIUpdateOne {
-	_u.mutation.ClearPlans()
-	return _u
-}
-
-// RemovePlanIDs removes the "plans" edge to Plan entities by IDs.
-func (_u *APIUpdateOne) RemovePlanIDs(ids ...uint64) *APIUpdateOne {
-	_u.mutation.RemovePlanIDs(ids...)
-	return _u
-}
-
-// RemovePlans removes "plans" edges to Plan entities.
-func (_u *APIUpdateOne) RemovePlans(v ...*Plan) *APIUpdateOne {
-	ids := make([]uint64, len(v))
-	for i := range v {
-		ids[i] = v[i].ID
-	}
-	return _u.RemovePlanIDs(ids...)
 }
 
 // Where appends a list predicates to the APIUpdate builder.
@@ -532,51 +414,6 @@ func (_u *APIUpdateOne) sqlSave(ctx context.Context) (_node *API, err error) {
 	}
 	if value, ok := _u.mutation.IsRequired(); ok {
 		_spec.SetField(api.FieldIsRequired, field.TypeBool, value)
-	}
-	if _u.mutation.PlansCleared() {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: true,
-			Table:   api.PlansTable,
-			Columns: api.PlansPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(plan.FieldID, field.TypeUint64),
-			},
-		}
-		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
-	}
-	if nodes := _u.mutation.RemovedPlansIDs(); len(nodes) > 0 && !_u.mutation.PlansCleared() {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: true,
-			Table:   api.PlansTable,
-			Columns: api.PlansPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(plan.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
-	}
-	if nodes := _u.mutation.PlansIDs(); len(nodes) > 0 {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: true,
-			Table:   api.PlansTable,
-			Columns: api.PlansPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(plan.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &API{config: _u.config}

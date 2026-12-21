@@ -10,7 +10,6 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	uuid "github.com/gofrs/uuid/v5"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/department"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/user"
 )
 
@@ -46,8 +45,6 @@ type User struct {
 	Email string `json:"email,omitempty"`
 	// Avatar | 头像路径
 	Avatar string `json:"avatar,omitempty"`
-	// Department ID | 部门ID
-	DepartmentID uint64 `json:"department_id,omitempty"`
 	// The expired time | 到期时间
 	ExpiredAt time.Time `json:"expired_at,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
@@ -58,41 +55,17 @@ type User struct {
 
 // UserEdges holds the relations/edges for other nodes in the graph.
 type UserEdges struct {
-	// Departments holds the value of the departments edge.
-	Departments *Department `json:"departments,omitempty"`
-	// Positions holds the value of the positions edge.
-	Positions []*Position `json:"positions,omitempty"`
 	// Roles holds the value of the roles edge.
 	Roles []*Role `json:"roles,omitempty"`
 	// loadedTypes holds the information for reporting if a
 	// type was loaded (or requested) in eager-loading or not.
-	loadedTypes [3]bool
-}
-
-// DepartmentsOrErr returns the Departments value or an error if the edge
-// was not loaded in eager-loading, or loaded but was not found.
-func (e UserEdges) DepartmentsOrErr() (*Department, error) {
-	if e.Departments != nil {
-		return e.Departments, nil
-	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: department.Label}
-	}
-	return nil, &NotLoadedError{edge: "departments"}
-}
-
-// PositionsOrErr returns the Positions value or an error if the edge
-// was not loaded in eager-loading.
-func (e UserEdges) PositionsOrErr() ([]*Position, error) {
-	if e.loadedTypes[1] {
-		return e.Positions, nil
-	}
-	return nil, &NotLoadedError{edge: "positions"}
+	loadedTypes [1]bool
 }
 
 // RolesOrErr returns the Roles value or an error if the edge
 // was not loaded in eager-loading.
 func (e UserEdges) RolesOrErr() ([]*Role, error) {
-	if e.loadedTypes[2] {
+	if e.loadedTypes[0] {
 		return e.Roles, nil
 	}
 	return nil, &NotLoadedError{edge: "roles"}
@@ -103,7 +76,7 @@ func (*User) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case user.FieldStatus, user.FieldTenantID, user.FieldDepartmentID:
+		case user.FieldStatus, user.FieldTenantID:
 			values[i] = new(sql.NullInt64)
 		case user.FieldUsername, user.FieldPassword, user.FieldNickname, user.FieldDescription, user.FieldHomePath, user.FieldMobile, user.FieldEmail, user.FieldAvatar:
 			values[i] = new(sql.NullString)
@@ -210,12 +183,6 @@ func (_m *User) assignValues(columns []string, values []any) error {
 			} else if value.Valid {
 				_m.Avatar = value.String
 			}
-		case user.FieldDepartmentID:
-			if value, ok := values[i].(*sql.NullInt64); !ok {
-				return fmt.Errorf("unexpected type %T for field department_id", values[i])
-			} else if value.Valid {
-				_m.DepartmentID = uint64(value.Int64)
-			}
 		case user.FieldExpiredAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field expired_at", values[i])
@@ -233,16 +200,6 @@ func (_m *User) assignValues(columns []string, values []any) error {
 // This includes values selected through modifiers, order, etc.
 func (_m *User) Value(name string) (ent.Value, error) {
 	return _m.selectValues.Get(name)
-}
-
-// QueryDepartments queries the "departments" edge of the User entity.
-func (_m *User) QueryDepartments() *DepartmentQuery {
-	return NewUserClient(_m.config).QueryDepartments(_m)
-}
-
-// QueryPositions queries the "positions" edge of the User entity.
-func (_m *User) QueryPositions() *PositionQuery {
-	return NewUserClient(_m.config).QueryPositions(_m)
 }
 
 // QueryRoles queries the "roles" edge of the User entity.
@@ -311,9 +268,6 @@ func (_m *User) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("avatar=")
 	builder.WriteString(_m.Avatar)
-	builder.WriteString(", ")
-	builder.WriteString("department_id=")
-	builder.WriteString(fmt.Sprintf("%v", _m.DepartmentID))
 	builder.WriteString(", ")
 	builder.WriteString("expired_at=")
 	builder.WriteString(_m.ExpiredAt.Format(time.ANSIC))

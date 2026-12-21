@@ -10,7 +10,6 @@ import (
 	"github.com/suyuan32/simple-admin-core/rpc/ent/role"
 
 	"entgo.io/ent/dialect/sql/schema"
-	"github.com/suyuan32/simple-admin-common/enum/common"
 	"github.com/suyuan32/simple-admin-common/i18n"
 	"github.com/suyuan32/simple-admin-common/msg/logmsg"
 	"github.com/suyuan32/simple-admin-common/utils/encrypt"
@@ -94,27 +93,7 @@ func (l *InitDatabaseLogic) InitDatabase(_ *core.Empty) (*core.BaseResp, error) 
 		return errHandler(err)
 	}
 
-	err = l.insertMenuData()
-	if err != nil {
-		return errHandler(err)
-	}
-
 	err = l.insertApiData()
-	if err != nil {
-		return errHandler(err)
-	}
-
-	err = l.insertRoleMenuAuthorityData()
-	if err != nil {
-		return errHandler(err)
-	}
-
-	err = l.insertDepartmentData()
-	if err != nil {
-		return errHandler(err)
-	}
-
-	err = l.insertPositionData()
 	if err != nil {
 		return errHandler(err)
 	}
@@ -136,9 +115,7 @@ func (l *InitDatabaseLogic) insertUserData() error {
 		SetNickname("admin").
 		SetPassword(encrypt.BcryptEncrypt("simple-admin")).
 		SetEmail("simple_admin@gmail.com").
-		AddRoleIDs(1).
-		SetDepartmentID(1).
-		AddPositionIDs(1),
+		AddRoleIDs(1),
 	)
 
 	err := l.svcCtx.DB.User.CreateBulk(users...).Exec(l.ctx)
@@ -188,31 +165,6 @@ func (l *InitDatabaseLogic) insertRoleData() error {
 	}
 
 	return nil
-}
-
-// insert initial admin menu authority data
-func (l *InitDatabaseLogic) insertRoleMenuAuthorityData() error {
-	count, err := l.svcCtx.DB.Menu.Query().Count(l.ctx)
-	if err != nil {
-		logx.Errorw(err.Error())
-		return errorx.NewInternalError(err.Error())
-	}
-
-	var menuIds []uint64
-	menuIds = make([]uint64, count)
-
-	for i := range menuIds {
-		menuIds[i] = uint64(i + 1)
-	}
-
-	err = l.svcCtx.DB.Role.Update().AddMenuIDs(menuIds...).Exec(l.ctx)
-
-	if err != nil {
-		logx.Errorw(err.Error())
-		return errorx.NewInternalError(err.Error())
-	} else {
-		return nil
-	}
 }
 
 // insert initial Casbin policies
@@ -272,45 +224,5 @@ func (l *InitDatabaseLogic) insertCasbinPoliciesData() error {
 		return nil
 	} else {
 		return errorx.NewInternalError(err.Error())
-	}
-}
-
-// insert initial department data
-func (l *InitDatabaseLogic) insertDepartmentData() error {
-	var departments []*ent.DepartmentCreate
-	departments = append(departments, l.svcCtx.DB.Department.Create().
-		SetName("department.managementDepartment").
-		SetAncestors("").
-		SetLeader("admin").
-		SetEmail("simpleadmin@gmail.com").
-		SetPhone("18888888888").
-		SetRemark("Super Administrator").
-		SetSort(1).
-		SetParentID(common.DefaultParentId),
-	)
-
-	err := l.svcCtx.DB.Department.CreateBulk(departments...).Exec(l.ctx)
-	if err != nil {
-		logx.Errorw(err.Error())
-		return errorx.NewInternalError(err.Error())
-	} else {
-		return nil
-	}
-}
-
-// insert initial position data
-func (l *InitDatabaseLogic) insertPositionData() error {
-	var posts []*ent.PositionCreate
-	posts = append(posts, l.svcCtx.DB.Position.Create().
-		SetName("position.ceo").
-		SetRemark("CEO").SetCode("001").SetSort(1),
-	)
-
-	err := l.svcCtx.DB.Position.CreateBulk(posts...).Exec(l.ctx)
-	if err != nil {
-		logx.Errorw(err.Error())
-		return errorx.NewInternalError(err.Error())
-	} else {
-		return nil
 	}
 }

@@ -47,7 +47,6 @@ func (l *UpdateUserLogic) UpdateUser(in *core.UserInfo) (*core.BaseResp, error) 
 			SetNotNilAvatar(in.Avatar).
 			SetNotNilHomePath(in.HomePath).
 			SetNotNilDescription(in.Description).
-			SetNotNilDepartmentID(in.DepartmentId).
 			SetNotNilStatus(pointy.GetStatusPointer(in.Status)).
 			SetNotNilExpiredAt(pointy.GetTimeMilliPointer(in.ExpiredAt))
 
@@ -64,16 +63,7 @@ func (l *UpdateUserLogic) UpdateUser(in *core.UserInfo) (*core.BaseResp, error) 
 			updateQuery = updateQuery.AddRoleIDs(in.RoleIds...)
 		}
 
-		if in.PositionIds != nil {
-			err := tx.User.UpdateOneID(uuidx.ParseUUIDString(*in.Id)).ClearPositions().Exec(l.ctx)
-			if err != nil {
-				return err
-			}
-
-			updateQuery = updateQuery.AddPositionIDs(in.PositionIds...)
-		}
-
-		if in.Password != nil || in.RoleIds != nil || in.PositionIds != nil || (in.Status != nil && uint8(*in.Status) != common.StatusNormal) {
+		if in.Password != nil || in.RoleIds != nil || (in.Status != nil && uint8(*in.Status) != common.StatusNormal) {
 			_, err := token.NewBlockUserAllTokenLogic(l.ctx, l.svcCtx).BlockUserAllToken(&core.UUIDReq{Id: *in.Id})
 			if err != nil {
 				return err

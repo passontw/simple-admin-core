@@ -11,8 +11,6 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	uuid "github.com/gofrs/uuid/v5"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/department"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/position"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/role"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/user"
 )
@@ -182,20 +180,6 @@ func (_c *UserCreate) SetNillableAvatar(v *string) *UserCreate {
 	return _c
 }
 
-// SetDepartmentID sets the "department_id" field.
-func (_c *UserCreate) SetDepartmentID(v uint64) *UserCreate {
-	_c.mutation.SetDepartmentID(v)
-	return _c
-}
-
-// SetNillableDepartmentID sets the "department_id" field if the given value is not nil.
-func (_c *UserCreate) SetNillableDepartmentID(v *uint64) *UserCreate {
-	if v != nil {
-		_c.SetDepartmentID(*v)
-	}
-	return _c
-}
-
 // SetExpiredAt sets the "expired_at" field.
 func (_c *UserCreate) SetExpiredAt(v time.Time) *UserCreate {
 	_c.mutation.SetExpiredAt(v)
@@ -222,40 +206,6 @@ func (_c *UserCreate) SetNillableID(v *uuid.UUID) *UserCreate {
 		_c.SetID(*v)
 	}
 	return _c
-}
-
-// SetDepartmentsID sets the "departments" edge to the Department entity by ID.
-func (_c *UserCreate) SetDepartmentsID(id uint64) *UserCreate {
-	_c.mutation.SetDepartmentsID(id)
-	return _c
-}
-
-// SetNillableDepartmentsID sets the "departments" edge to the Department entity by ID if the given value is not nil.
-func (_c *UserCreate) SetNillableDepartmentsID(id *uint64) *UserCreate {
-	if id != nil {
-		_c = _c.SetDepartmentsID(*id)
-	}
-	return _c
-}
-
-// SetDepartments sets the "departments" edge to the Department entity.
-func (_c *UserCreate) SetDepartments(v *Department) *UserCreate {
-	return _c.SetDepartmentsID(v.ID)
-}
-
-// AddPositionIDs adds the "positions" edge to the Position entity by IDs.
-func (_c *UserCreate) AddPositionIDs(ids ...uint64) *UserCreate {
-	_c.mutation.AddPositionIDs(ids...)
-	return _c
-}
-
-// AddPositions adds the "positions" edges to the Position entity.
-func (_c *UserCreate) AddPositions(v ...*Position) *UserCreate {
-	ids := make([]uint64, len(v))
-	for i := range v {
-		ids[i] = v[i].ID
-	}
-	return _c.AddPositionIDs(ids...)
 }
 
 // AddRoleIDs adds the "roles" edge to the Role entity by IDs.
@@ -335,10 +285,6 @@ func (_c *UserCreate) defaults() error {
 	if _, ok := _c.mutation.HomePath(); !ok {
 		v := user.DefaultHomePath
 		_c.mutation.SetHomePath(v)
-	}
-	if _, ok := _c.mutation.DepartmentID(); !ok {
-		v := user.DefaultDepartmentID
-		_c.mutation.SetDepartmentID(v)
 	}
 	if _, ok := _c.mutation.ID(); !ok {
 		if user.DefaultID == nil {
@@ -463,39 +409,6 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.ExpiredAt(); ok {
 		_spec.SetField(user.FieldExpiredAt, field.TypeTime, value)
 		_node.ExpiredAt = value
-	}
-	if nodes := _c.mutation.DepartmentsIDs(); len(nodes) > 0 {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2O,
-			Inverse: false,
-			Table:   user.DepartmentsTable,
-			Columns: []string{user.DepartmentsColumn},
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(department.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_node.DepartmentID = nodes[0]
-		_spec.Edges = append(_spec.Edges, edge)
-	}
-	if nodes := _c.mutation.PositionsIDs(); len(nodes) > 0 {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: false,
-			Table:   user.PositionsTable,
-			Columns: user.PositionsPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(position.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_spec.Edges = append(_spec.Edges, edge)
 	}
 	if nodes := _c.mutation.RolesIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
