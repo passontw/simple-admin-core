@@ -43,28 +43,17 @@ type Role struct {
 
 // RoleEdges holds the relations/edges for other nodes in the graph.
 type RoleEdges struct {
-	// Menus holds the value of the menus edge.
-	Menus []*Menu `json:"menus,omitempty"`
 	// Users holds the value of the users edge.
 	Users []*User `json:"users,omitempty"`
 	// loadedTypes holds the information for reporting if a
 	// type was loaded (or requested) in eager-loading or not.
-	loadedTypes [2]bool
-}
-
-// MenusOrErr returns the Menus value or an error if the edge
-// was not loaded in eager-loading.
-func (e RoleEdges) MenusOrErr() ([]*Menu, error) {
-	if e.loadedTypes[0] {
-		return e.Menus, nil
-	}
-	return nil, &NotLoadedError{edge: "menus"}
+	loadedTypes [1]bool
 }
 
 // UsersOrErr returns the Users value or an error if the edge
 // was not loaded in eager-loading.
 func (e RoleEdges) UsersOrErr() ([]*User, error) {
-	if e.loadedTypes[1] {
+	if e.loadedTypes[0] {
 		return e.Users, nil
 	}
 	return nil, &NotLoadedError{edge: "users"}
@@ -167,11 +156,6 @@ func (_m *Role) assignValues(columns []string, values []any) error {
 // This includes values selected through modifiers, order, etc.
 func (_m *Role) Value(name string) (ent.Value, error) {
 	return _m.selectValues.Get(name)
-}
-
-// QueryMenus queries the "menus" edge of the Role entity.
-func (_m *Role) QueryMenus() *MenuQuery {
-	return NewRoleClient(_m.config).QueryMenus(_m)
 }
 
 // QueryUsers queries the "users" edge of the Role entity.

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useMount } from '@sa/ui';
 import { Form, Formik } from 'formik';
 import { Box, LinearProgress } from '@mui/material';
 import * as Yup from 'yup';
@@ -56,10 +57,7 @@ const submitWith =
 const ProfileView = ({ profile, onLoad, onReset, onUpdate, onChangePassword, onCopyToken }) => {
     const [copying, setCopying] = useState(false);
 
-    useEffect(() => {
-        onLoad();
-        return () => onReset();
-    }, [onLoad, onReset]);
+    useMount(() => { onReset(); onLoad(); });
 
     if (!profile) return <LinearProgress />;
 

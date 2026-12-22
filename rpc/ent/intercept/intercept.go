@@ -10,15 +10,8 @@ import (
 	"github.com/suyuan32/simple-admin-core/rpc/ent"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/api"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/configuration"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/department"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/dictionary"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/dictionarydetail"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/menu"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/plan"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/position"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/predicate"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/role"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/tenant"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/token"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/user"
 )
@@ -133,168 +126,6 @@ func (f TraverseConfiguration) Traverse(ctx context.Context, q ent.Query) error 
 	return fmt.Errorf("unexpected query type %T. expect *ent.ConfigurationQuery", q)
 }
 
-// The DepartmentFunc type is an adapter to allow the use of ordinary function as a Querier.
-type DepartmentFunc func(context.Context, *ent.DepartmentQuery) (ent.Value, error)
-
-// Query calls f(ctx, q).
-func (f DepartmentFunc) Query(ctx context.Context, q ent.Query) (ent.Value, error) {
-	if q, ok := q.(*ent.DepartmentQuery); ok {
-		return f(ctx, q)
-	}
-	return nil, fmt.Errorf("unexpected query type %T. expect *ent.DepartmentQuery", q)
-}
-
-// The TraverseDepartment type is an adapter to allow the use of ordinary function as Traverser.
-type TraverseDepartment func(context.Context, *ent.DepartmentQuery) error
-
-// Intercept is a dummy implementation of Intercept that returns the next Querier in the pipeline.
-func (f TraverseDepartment) Intercept(next ent.Querier) ent.Querier {
-	return next
-}
-
-// Traverse calls f(ctx, q).
-func (f TraverseDepartment) Traverse(ctx context.Context, q ent.Query) error {
-	if q, ok := q.(*ent.DepartmentQuery); ok {
-		return f(ctx, q)
-	}
-	return fmt.Errorf("unexpected query type %T. expect *ent.DepartmentQuery", q)
-}
-
-// The DictionaryFunc type is an adapter to allow the use of ordinary function as a Querier.
-type DictionaryFunc func(context.Context, *ent.DictionaryQuery) (ent.Value, error)
-
-// Query calls f(ctx, q).
-func (f DictionaryFunc) Query(ctx context.Context, q ent.Query) (ent.Value, error) {
-	if q, ok := q.(*ent.DictionaryQuery); ok {
-		return f(ctx, q)
-	}
-	return nil, fmt.Errorf("unexpected query type %T. expect *ent.DictionaryQuery", q)
-}
-
-// The TraverseDictionary type is an adapter to allow the use of ordinary function as Traverser.
-type TraverseDictionary func(context.Context, *ent.DictionaryQuery) error
-
-// Intercept is a dummy implementation of Intercept that returns the next Querier in the pipeline.
-func (f TraverseDictionary) Intercept(next ent.Querier) ent.Querier {
-	return next
-}
-
-// Traverse calls f(ctx, q).
-func (f TraverseDictionary) Traverse(ctx context.Context, q ent.Query) error {
-	if q, ok := q.(*ent.DictionaryQuery); ok {
-		return f(ctx, q)
-	}
-	return fmt.Errorf("unexpected query type %T. expect *ent.DictionaryQuery", q)
-}
-
-// The DictionaryDetailFunc type is an adapter to allow the use of ordinary function as a Querier.
-type DictionaryDetailFunc func(context.Context, *ent.DictionaryDetailQuery) (ent.Value, error)
-
-// Query calls f(ctx, q).
-func (f DictionaryDetailFunc) Query(ctx context.Context, q ent.Query) (ent.Value, error) {
-	if q, ok := q.(*ent.DictionaryDetailQuery); ok {
-		return f(ctx, q)
-	}
-	return nil, fmt.Errorf("unexpected query type %T. expect *ent.DictionaryDetailQuery", q)
-}
-
-// The TraverseDictionaryDetail type is an adapter to allow the use of ordinary function as Traverser.
-type TraverseDictionaryDetail func(context.Context, *ent.DictionaryDetailQuery) error
-
-// Intercept is a dummy implementation of Intercept that returns the next Querier in the pipeline.
-func (f TraverseDictionaryDetail) Intercept(next ent.Querier) ent.Querier {
-	return next
-}
-
-// Traverse calls f(ctx, q).
-func (f TraverseDictionaryDetail) Traverse(ctx context.Context, q ent.Query) error {
-	if q, ok := q.(*ent.DictionaryDetailQuery); ok {
-		return f(ctx, q)
-	}
-	return fmt.Errorf("unexpected query type %T. expect *ent.DictionaryDetailQuery", q)
-}
-
-// The MenuFunc type is an adapter to allow the use of ordinary function as a Querier.
-type MenuFunc func(context.Context, *ent.MenuQuery) (ent.Value, error)
-
-// Query calls f(ctx, q).
-func (f MenuFunc) Query(ctx context.Context, q ent.Query) (ent.Value, error) {
-	if q, ok := q.(*ent.MenuQuery); ok {
-		return f(ctx, q)
-	}
-	return nil, fmt.Errorf("unexpected query type %T. expect *ent.MenuQuery", q)
-}
-
-// The TraverseMenu type is an adapter to allow the use of ordinary function as Traverser.
-type TraverseMenu func(context.Context, *ent.MenuQuery) error
-
-// Intercept is a dummy implementation of Intercept that returns the next Querier in the pipeline.
-func (f TraverseMenu) Intercept(next ent.Querier) ent.Querier {
-	return next
-}
-
-// Traverse calls f(ctx, q).
-func (f TraverseMenu) Traverse(ctx context.Context, q ent.Query) error {
-	if q, ok := q.(*ent.MenuQuery); ok {
-		return f(ctx, q)
-	}
-	return fmt.Errorf("unexpected query type %T. expect *ent.MenuQuery", q)
-}
-
-// The PlanFunc type is an adapter to allow the use of ordinary function as a Querier.
-type PlanFunc func(context.Context, *ent.PlanQuery) (ent.Value, error)
-
-// Query calls f(ctx, q).
-func (f PlanFunc) Query(ctx context.Context, q ent.Query) (ent.Value, error) {
-	if q, ok := q.(*ent.PlanQuery); ok {
-		return f(ctx, q)
-	}
-	return nil, fmt.Errorf("unexpected query type %T. expect *ent.PlanQuery", q)
-}
-
-// The TraversePlan type is an adapter to allow the use of ordinary function as Traverser.
-type TraversePlan func(context.Context, *ent.PlanQuery) error
-
-// Intercept is a dummy implementation of Intercept that returns the next Querier in the pipeline.
-func (f TraversePlan) Intercept(next ent.Querier) ent.Querier {
-	return next
-}
-
-// Traverse calls f(ctx, q).
-func (f TraversePlan) Traverse(ctx context.Context, q ent.Query) error {
-	if q, ok := q.(*ent.PlanQuery); ok {
-		return f(ctx, q)
-	}
-	return fmt.Errorf("unexpected query type %T. expect *ent.PlanQuery", q)
-}
-
-// The PositionFunc type is an adapter to allow the use of ordinary function as a Querier.
-type PositionFunc func(context.Context, *ent.PositionQuery) (ent.Value, error)
-
-// Query calls f(ctx, q).
-func (f PositionFunc) Query(ctx context.Context, q ent.Query) (ent.Value, error) {
-	if q, ok := q.(*ent.PositionQuery); ok {
-		return f(ctx, q)
-	}
-	return nil, fmt.Errorf("unexpected query type %T. expect *ent.PositionQuery", q)
-}
-
-// The TraversePosition type is an adapter to allow the use of ordinary function as Traverser.
-type TraversePosition func(context.Context, *ent.PositionQuery) error
-
-// Intercept is a dummy implementation of Intercept that returns the next Querier in the pipeline.
-func (f TraversePosition) Intercept(next ent.Querier) ent.Querier {
-	return next
-}
-
-// Traverse calls f(ctx, q).
-func (f TraversePosition) Traverse(ctx context.Context, q ent.Query) error {
-	if q, ok := q.(*ent.PositionQuery); ok {
-		return f(ctx, q)
-	}
-	return fmt.Errorf("unexpected query type %T. expect *ent.PositionQuery", q)
-}
-
 // The RoleFunc type is an adapter to allow the use of ordinary function as a Querier.
 type RoleFunc func(context.Context, *ent.RoleQuery) (ent.Value, error)
 
@@ -320,33 +151,6 @@ func (f TraverseRole) Traverse(ctx context.Context, q ent.Query) error {
 		return f(ctx, q)
 	}
 	return fmt.Errorf("unexpected query type %T. expect *ent.RoleQuery", q)
-}
-
-// The TenantFunc type is an adapter to allow the use of ordinary function as a Querier.
-type TenantFunc func(context.Context, *ent.TenantQuery) (ent.Value, error)
-
-// Query calls f(ctx, q).
-func (f TenantFunc) Query(ctx context.Context, q ent.Query) (ent.Value, error) {
-	if q, ok := q.(*ent.TenantQuery); ok {
-		return f(ctx, q)
-	}
-	return nil, fmt.Errorf("unexpected query type %T. expect *ent.TenantQuery", q)
-}
-
-// The TraverseTenant type is an adapter to allow the use of ordinary function as Traverser.
-type TraverseTenant func(context.Context, *ent.TenantQuery) error
-
-// Intercept is a dummy implementation of Intercept that returns the next Querier in the pipeline.
-func (f TraverseTenant) Intercept(next ent.Querier) ent.Querier {
-	return next
-}
-
-// Traverse calls f(ctx, q).
-func (f TraverseTenant) Traverse(ctx context.Context, q ent.Query) error {
-	if q, ok := q.(*ent.TenantQuery); ok {
-		return f(ctx, q)
-	}
-	return fmt.Errorf("unexpected query type %T. expect *ent.TenantQuery", q)
 }
 
 // The TokenFunc type is an adapter to allow the use of ordinary function as a Querier.
@@ -410,22 +214,8 @@ func NewQuery(q ent.Query) (Query, error) {
 		return &query[*ent.APIQuery, predicate.API, api.OrderOption]{typ: ent.TypeAPI, tq: q}, nil
 	case *ent.ConfigurationQuery:
 		return &query[*ent.ConfigurationQuery, predicate.Configuration, configuration.OrderOption]{typ: ent.TypeConfiguration, tq: q}, nil
-	case *ent.DepartmentQuery:
-		return &query[*ent.DepartmentQuery, predicate.Department, department.OrderOption]{typ: ent.TypeDepartment, tq: q}, nil
-	case *ent.DictionaryQuery:
-		return &query[*ent.DictionaryQuery, predicate.Dictionary, dictionary.OrderOption]{typ: ent.TypeDictionary, tq: q}, nil
-	case *ent.DictionaryDetailQuery:
-		return &query[*ent.DictionaryDetailQuery, predicate.DictionaryDetail, dictionarydetail.OrderOption]{typ: ent.TypeDictionaryDetail, tq: q}, nil
-	case *ent.MenuQuery:
-		return &query[*ent.MenuQuery, predicate.Menu, menu.OrderOption]{typ: ent.TypeMenu, tq: q}, nil
-	case *ent.PlanQuery:
-		return &query[*ent.PlanQuery, predicate.Plan, plan.OrderOption]{typ: ent.TypePlan, tq: q}, nil
-	case *ent.PositionQuery:
-		return &query[*ent.PositionQuery, predicate.Position, position.OrderOption]{typ: ent.TypePosition, tq: q}, nil
 	case *ent.RoleQuery:
 		return &query[*ent.RoleQuery, predicate.Role, role.OrderOption]{typ: ent.TypeRole, tq: q}, nil
-	case *ent.TenantQuery:
-		return &query[*ent.TenantQuery, predicate.Tenant, tenant.OrderOption]{typ: ent.TypeTenant, tq: q}, nil
 	case *ent.TokenQuery:
 		return &query[*ent.TokenQuery, predicate.Token, token.OrderOption]{typ: ent.TypeToken, tq: q}, nil
 	case *ent.UserQuery:

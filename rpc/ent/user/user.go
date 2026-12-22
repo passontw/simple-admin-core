@@ -42,30 +42,12 @@ const (
 	FieldEmail = "email"
 	// FieldAvatar holds the string denoting the avatar field in the database.
 	FieldAvatar = "avatar"
-	// FieldDepartmentID holds the string denoting the department_id field in the database.
-	FieldDepartmentID = "department_id"
 	// FieldExpiredAt holds the string denoting the expired_at field in the database.
 	FieldExpiredAt = "expired_at"
-	// EdgeDepartments holds the string denoting the departments edge name in mutations.
-	EdgeDepartments = "departments"
-	// EdgePositions holds the string denoting the positions edge name in mutations.
-	EdgePositions = "positions"
 	// EdgeRoles holds the string denoting the roles edge name in mutations.
 	EdgeRoles = "roles"
 	// Table holds the table name of the user in the database.
 	Table = "sys_users"
-	// DepartmentsTable is the table that holds the departments relation/edge.
-	DepartmentsTable = "sys_users"
-	// DepartmentsInverseTable is the table name for the Department entity.
-	// It exists in this package in order to avoid circular dependency with the "department" package.
-	DepartmentsInverseTable = "sys_departments"
-	// DepartmentsColumn is the table column denoting the departments relation/edge.
-	DepartmentsColumn = "department_id"
-	// PositionsTable is the table that holds the positions relation/edge. The primary key declared below.
-	PositionsTable = "user_positions"
-	// PositionsInverseTable is the table name for the Position entity.
-	// It exists in this package in order to avoid circular dependency with the "position" package.
-	PositionsInverseTable = "sys_positions"
 	// RolesTable is the table that holds the roles relation/edge. The primary key declared below.
 	RolesTable = "user_roles"
 	// RolesInverseTable is the table name for the Role entity.
@@ -89,14 +71,10 @@ var Columns = []string{
 	FieldMobile,
 	FieldEmail,
 	FieldAvatar,
-	FieldDepartmentID,
 	FieldExpiredAt,
 }
 
 var (
-	// PositionsPrimaryKey and PositionsColumn2 are the table columns denoting the
-	// primary key for the positions relation (M2M).
-	PositionsPrimaryKey = []string{"user_id", "position_id"}
 	// RolesPrimaryKey and RolesColumn2 are the table columns denoting the
 	// primary key for the roles relation (M2M).
 	RolesPrimaryKey = []string{"user_id", "role_id"}
@@ -132,8 +110,6 @@ var (
 	DefaultTenantID uint64
 	// DefaultHomePath holds the default value on creation for the "home_path" field.
 	DefaultHomePath string
-	// DefaultDepartmentID holds the default value on creation for the "department_id" field.
-	DefaultDepartmentID uint64
 	// DefaultID holds the default value on creation for the "id" field.
 	DefaultID func() uuid.UUID
 )
@@ -211,35 +187,9 @@ func ByAvatar(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldAvatar, opts...).ToFunc()
 }
 
-// ByDepartmentID orders the results by the department_id field.
-func ByDepartmentID(opts ...sql.OrderTermOption) OrderOption {
-	return sql.OrderByField(FieldDepartmentID, opts...).ToFunc()
-}
-
 // ByExpiredAt orders the results by the expired_at field.
 func ByExpiredAt(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldExpiredAt, opts...).ToFunc()
-}
-
-// ByDepartmentsField orders the results by departments field.
-func ByDepartmentsField(field string, opts ...sql.OrderTermOption) OrderOption {
-	return func(s *sql.Selector) {
-		sqlgraph.OrderByNeighborTerms(s, newDepartmentsStep(), sql.OrderByField(field, opts...))
-	}
-}
-
-// ByPositionsCount orders the results by positions count.
-func ByPositionsCount(opts ...sql.OrderTermOption) OrderOption {
-	return func(s *sql.Selector) {
-		sqlgraph.OrderByNeighborsCount(s, newPositionsStep(), opts...)
-	}
-}
-
-// ByPositions orders the results by positions terms.
-func ByPositions(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
-	return func(s *sql.Selector) {
-		sqlgraph.OrderByNeighborTerms(s, newPositionsStep(), append([]sql.OrderTerm{term}, terms...)...)
-	}
 }
 
 // ByRolesCount orders the results by roles count.
@@ -254,20 +204,6 @@ func ByRoles(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
 	return func(s *sql.Selector) {
 		sqlgraph.OrderByNeighborTerms(s, newRolesStep(), append([]sql.OrderTerm{term}, terms...)...)
 	}
-}
-func newDepartmentsStep() *sqlgraph.Step {
-	return sqlgraph.NewStep(
-		sqlgraph.From(Table, FieldID),
-		sqlgraph.To(DepartmentsInverseTable, FieldID),
-		sqlgraph.Edge(sqlgraph.M2O, false, DepartmentsTable, DepartmentsColumn),
-	)
-}
-func newPositionsStep() *sqlgraph.Step {
-	return sqlgraph.NewStep(
-		sqlgraph.From(Table, FieldID),
-		sqlgraph.To(PositionsInverseTable, FieldID),
-		sqlgraph.Edge(sqlgraph.M2M, false, PositionsTable, PositionsPrimaryKey...),
-	)
 }
 func newRolesStep() *sqlgraph.Step {
 	return sqlgraph.NewStep(

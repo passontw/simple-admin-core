@@ -11,7 +11,6 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	uuid "github.com/gofrs/uuid/v5"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/menu"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/role"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/user"
 )
@@ -137,21 +136,6 @@ func (_c *RoleCreate) SetNillableDataScope(v *uint32) *RoleCreate {
 func (_c *RoleCreate) SetID(v uint64) *RoleCreate {
 	_c.mutation.SetID(v)
 	return _c
-}
-
-// AddMenuIDs adds the "menus" edge to the Menu entity by IDs.
-func (_c *RoleCreate) AddMenuIDs(ids ...uint64) *RoleCreate {
-	_c.mutation.AddMenuIDs(ids...)
-	return _c
-}
-
-// AddMenus adds the "menus" edges to the Menu entity.
-func (_c *RoleCreate) AddMenus(v ...*Menu) *RoleCreate {
-	ids := make([]uint64, len(v))
-	for i := range v {
-		ids[i] = v[i].ID
-	}
-	return _c.AddMenuIDs(ids...)
 }
 
 // AddUserIDs adds the "users" edge to the User entity by IDs.
@@ -327,22 +311,6 @@ func (_c *RoleCreate) createSpec() (*Role, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.DataScope(); ok {
 		_spec.SetField(role.FieldDataScope, field.TypeUint32, value)
 		_node.DataScope = value
-	}
-	if nodes := _c.mutation.MenusIDs(); len(nodes) > 0 {
-		edge := &sqlgraph.EdgeSpec{
-			Rel:     sqlgraph.M2M,
-			Inverse: false,
-			Table:   role.MenusTable,
-			Columns: role.MenusPrimaryKey,
-			Bidi:    false,
-			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(menu.FieldID, field.TypeUint64),
-			},
-		}
-		for _, k := range nodes {
-			edge.Target.Nodes = append(edge.Target.Nodes, k)
-		}
-		_spec.Edges = append(_spec.Edges, edge)
 	}
 	if nodes := _c.mutation.UsersIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{

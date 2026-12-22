@@ -33,78 +33,6 @@ func (f ConfigurationFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Valu
 	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.ConfigurationMutation", m)
 }
 
-// The DepartmentFunc type is an adapter to allow the use of ordinary
-// function as Department mutator.
-type DepartmentFunc func(context.Context, *ent.DepartmentMutation) (ent.Value, error)
-
-// Mutate calls f(ctx, m).
-func (f DepartmentFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-	if mv, ok := m.(*ent.DepartmentMutation); ok {
-		return f(ctx, mv)
-	}
-	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.DepartmentMutation", m)
-}
-
-// The DictionaryFunc type is an adapter to allow the use of ordinary
-// function as Dictionary mutator.
-type DictionaryFunc func(context.Context, *ent.DictionaryMutation) (ent.Value, error)
-
-// Mutate calls f(ctx, m).
-func (f DictionaryFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-	if mv, ok := m.(*ent.DictionaryMutation); ok {
-		return f(ctx, mv)
-	}
-	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.DictionaryMutation", m)
-}
-
-// The DictionaryDetailFunc type is an adapter to allow the use of ordinary
-// function as DictionaryDetail mutator.
-type DictionaryDetailFunc func(context.Context, *ent.DictionaryDetailMutation) (ent.Value, error)
-
-// Mutate calls f(ctx, m).
-func (f DictionaryDetailFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-	if mv, ok := m.(*ent.DictionaryDetailMutation); ok {
-		return f(ctx, mv)
-	}
-	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.DictionaryDetailMutation", m)
-}
-
-// The MenuFunc type is an adapter to allow the use of ordinary
-// function as Menu mutator.
-type MenuFunc func(context.Context, *ent.MenuMutation) (ent.Value, error)
-
-// Mutate calls f(ctx, m).
-func (f MenuFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-	if mv, ok := m.(*ent.MenuMutation); ok {
-		return f(ctx, mv)
-	}
-	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.MenuMutation", m)
-}
-
-// The PlanFunc type is an adapter to allow the use of ordinary
-// function as Plan mutator.
-type PlanFunc func(context.Context, *ent.PlanMutation) (ent.Value, error)
-
-// Mutate calls f(ctx, m).
-func (f PlanFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-	if mv, ok := m.(*ent.PlanMutation); ok {
-		return f(ctx, mv)
-	}
-	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.PlanMutation", m)
-}
-
-// The PositionFunc type is an adapter to allow the use of ordinary
-// function as Position mutator.
-type PositionFunc func(context.Context, *ent.PositionMutation) (ent.Value, error)
-
-// Mutate calls f(ctx, m).
-func (f PositionFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-	if mv, ok := m.(*ent.PositionMutation); ok {
-		return f(ctx, mv)
-	}
-	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.PositionMutation", m)
-}
-
 // The RoleFunc type is an adapter to allow the use of ordinary
 // function as Role mutator.
 type RoleFunc func(context.Context, *ent.RoleMutation) (ent.Value, error)
@@ -115,18 +43,6 @@ func (f RoleFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, error)
 		return f(ctx, mv)
 	}
 	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.RoleMutation", m)
-}
-
-// The TenantFunc type is an adapter to allow the use of ordinary
-// function as Tenant mutator.
-type TenantFunc func(context.Context, *ent.TenantMutation) (ent.Value, error)
-
-// Mutate calls f(ctx, m).
-func (f TenantFunc) Mutate(ctx context.Context, m ent.Mutation) (ent.Value, error) {
-	if mv, ok := m.(*ent.TenantMutation); ok {
-		return f(ctx, mv)
-	}
-	return nil, fmt.Errorf("unexpected mutation type %T. expect *ent.TenantMutation", m)
 }
 
 // The TokenFunc type is an adapter to allow the use of ordinary

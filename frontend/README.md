@@ -26,6 +26,43 @@ yarn workspaces monorepo（Vite、React 19、Redux、redux-saga、MUI Berry 主�
 
 `VITE_TENANT_APP_URL` 設定平台端「登入租戶後台」的目標網址（預設 `http://localhost:5174`），寫在本目錄的 `.env`。
 
+## E2E 測試
+
+使用 Playwright，測試對象為 `apps/tenant`（埠 5174）。
+
+### 前置條件
+
+- 後端 API（埠 9100）與 Redis 必須啟動
+- 前端 dev server（埠 5174）必須啟動
+- Redis 連線設定於 `e2e/global-setup.js`（預設 `redis://:change_me_redis@127.0.0.1:6379/0`）
+
+### 執行測試
+
+```bash
+yarn test:e2e
+```
+
+### 產生 HTML 報告
+
+每次執行 `yarn test:e2e` 後，HTML 報告會自動產生於 `playwright-report/index.html`。
+
+開啟報告：
+
+```bash
+yarn playwright show-report
+```
+
+報告包含每個測試的執行結果、截圖（失敗時）與 trace。
+
+### 測試範圍
+
+| 檔案 | 測試項目 |
+|------|---------|
+| `e2e/login.spec.js` | 登入成功、密碼錯誤、驗證碼錯誤、未登入跳轉 |
+| `e2e/profile.spec.js` | 顯示個人資料、更新個人資料、修改密碼錯誤 |
+| `e2e/roles.spec.js` | 顯示列表、新增、搜尋、編輯、刪除角色 |
+| `e2e/users.spec.js` | 顯示列表、新增、搜尋、編輯、刪除用戶 |
+
 ## Mock 資料
 
 目前所有資料來自記憶體中的 mock，重新整理頁面即還原。開發用帳號密碼與驗證碼定義於 `packages/core/src/mock/seed.js`。

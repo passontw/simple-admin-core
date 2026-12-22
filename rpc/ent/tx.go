@@ -18,22 +18,8 @@ type Tx struct {
 	API *APIClient
 	// Configuration is the client for interacting with the Configuration builders.
 	Configuration *ConfigurationClient
-	// Department is the client for interacting with the Department builders.
-	Department *DepartmentClient
-	// Dictionary is the client for interacting with the Dictionary builders.
-	Dictionary *DictionaryClient
-	// DictionaryDetail is the client for interacting with the DictionaryDetail builders.
-	DictionaryDetail *DictionaryDetailClient
-	// Menu is the client for interacting with the Menu builders.
-	Menu *MenuClient
-	// Plan is the client for interacting with the Plan builders.
-	Plan *PlanClient
-	// Position is the client for interacting with the Position builders.
-	Position *PositionClient
 	// Role is the client for interacting with the Role builders.
 	Role *RoleClient
-	// Tenant is the client for interacting with the Tenant builders.
-	Tenant *TenantClient
 	// Token is the client for interacting with the Token builders.
 	Token *TokenClient
 	// User is the client for interacting with the User builders.
@@ -171,14 +157,7 @@ func (tx *Tx) Client() *Client {
 func (tx *Tx) init() {
 	tx.API = NewAPIClient(tx.config)
 	tx.Configuration = NewConfigurationClient(tx.config)
-	tx.Department = NewDepartmentClient(tx.config)
-	tx.Dictionary = NewDictionaryClient(tx.config)
-	tx.DictionaryDetail = NewDictionaryDetailClient(tx.config)
-	tx.Menu = NewMenuClient(tx.config)
-	tx.Plan = NewPlanClient(tx.config)
-	tx.Position = NewPositionClient(tx.config)
 	tx.Role = NewRoleClient(tx.config)
-	tx.Tenant = NewTenantClient(tx.config)
 	tx.Token = NewTokenClient(tx.config)
 	tx.User = NewUserClient(tx.config)
 }

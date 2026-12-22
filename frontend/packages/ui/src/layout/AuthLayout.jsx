@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Box } from '@mui/material';
 
 import { browserDefaultsSx } from './designSx';
@@ -46,9 +45,7 @@ const rootSx = (theme) => ({
 
 /** 未登入頁面：左側品牌說明、右側表單卡片，寬度不足時上下排列。documentTitle 為瀏覽器分頁標題 */
 const AuthLayout = ({ title, documentTitle = title, subtitle, children }) => {
-    useEffect(() => {
-        document.title = documentTitle;
-    }, [documentTitle]);
+    document.title = documentTitle;
 
     return (
         <Box sx={rootSx}>

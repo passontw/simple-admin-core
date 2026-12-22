@@ -12,29 +12,8 @@ type API func(*sql.Selector)
 // Configuration is the predicate function for configuration builders.
 type Configuration func(*sql.Selector)
 
-// Department is the predicate function for department builders.
-type Department func(*sql.Selector)
-
-// Dictionary is the predicate function for dictionary builders.
-type Dictionary func(*sql.Selector)
-
-// DictionaryDetail is the predicate function for dictionarydetail builders.
-type DictionaryDetail func(*sql.Selector)
-
-// Menu is the predicate function for menu builders.
-type Menu func(*sql.Selector)
-
-// Plan is the predicate function for plan builders.
-type Plan func(*sql.Selector)
-
-// Position is the predicate function for position builders.
-type Position func(*sql.Selector)
-
 // Role is the predicate function for role builders.
 type Role func(*sql.Selector)
-
-// Tenant is the predicate function for tenant builders.
-type Tenant func(*sql.Selector)
 
 // Token is the predicate function for token builders.
 type Token func(*sql.Selector)

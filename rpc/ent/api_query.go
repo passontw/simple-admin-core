@@ -4,7 +4,6 @@ package ent
 
 import (
 	"context"
-	"database/sql/driver"
 	"fmt"
 	"math"
 
@@ -13,7 +12,6 @@ import (
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/api"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/plan"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/predicate"
 )
 
@@ -24,7 +22,6 @@ type APIQuery struct {
 	order      []api.OrderOption
 	inters     []Interceptor
 	predicates []predicate.API
-	withPlans  *PlanQuery
 	modifiers  []func(*sql.Selector)
 	// intermediate query (i.e. traversal path).
 	sql  *sql.Selector
@@ -60,28 +57,6 @@ func (_q *APIQuery) Unique(unique bool) *APIQuery {
 func (_q *APIQuery) Order(o ...api.OrderOption) *APIQuery {
 	_q.order = append(_q.order, o...)
 	return _q
-}
-
-// QueryPlans chains the current query on the "plans" edge.
-func (_q *APIQuery) QueryPlans() *PlanQuery {
-	query := (&PlanClient{config: _q.config}).Query()
-	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
-		if err := _q.prepareQuery(ctx); err != nil {
-			return nil, err
-		}
-		selector := _q.sqlQuery(ctx)
-		if err := selector.Err(); err != nil {
-			return nil, err
-		}
-		step := sqlgraph.NewStep(
-			sqlgraph.From(api.Table, api.FieldID, selector),
-			sqlgraph.To(plan.Table, plan.FieldID),
-			sqlgraph.Edge(sqlgraph.M2M, true, api.PlansTable, api.PlansPrimaryKey...),
-		)
-		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
-		return fromU, nil
-	}
-	return query
 }
 
 // First returns the first API entity from the query.
@@ -276,23 +251,11 @@ func (_q *APIQuery) Clone() *APIQuery {
 		order:      append([]api.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.API{}, _q.predicates...),
-		withPlans:  _q.withPlans.Clone(),
 		// clone intermediate query.
 		sql:       _q.sql.Clone(),
 		path:      _q.path,
 		modifiers: append([]func(*sql.Selector){}, _q.modifiers...),
 	}
-}
-
-// WithPlans tells the query-builder to eager-load the nodes that are connected to
-// the "plans" edge. The optional arguments are used to configure the query builder of the edge.
-func (_q *APIQuery) WithPlans(opts ...func(*PlanQuery)) *APIQuery {
-	query := (&PlanClient{config: _q.config}).Query()
-	for _, opt := range opts {
-		opt(query)
-	}
-	_q.withPlans = query
-	return _q
 }
 
 // GroupBy is used to group vertices by one or more fields/columns.
@@ -371,11 +334,8 @@ func (_q *APIQuery) prepareQuery(ctx context.Context) error {
 
 func (_q *APIQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*API, error) {
 	var (
-		nodes       = []*API{}
-		_spec       = _q.querySpec()
-		loadedTypes = [1]bool{
-			_q.withPlans != nil,
-		}
+		nodes = []*API{}
+		_spec = _q.querySpec()
 	)
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*API).scanValues(nil, columns)
@@ -383,7 +343,6 @@ func (_q *APIQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*API, err
 	_spec.Assign = func(columns []string, values []any) error {
 		node := &API{config: _q.config}
 		nodes = append(nodes, node)
-		node.Edges.loadedTypes = loadedTypes
 		return node.assignValues(columns, values)
 	}
 	if len(_q.modifiers) > 0 {
@@ -398,76 +357,7 @@ func (_q *APIQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*API, err
 	if len(nodes) == 0 {
 		return nodes, nil
 	}
-	if query := _q.withPlans; query != nil {
-		if err := _q.loadPlans(ctx, query, nodes,
-			func(n *API) { n.Edges.Plans = []*Plan{} },
-			func(n *API, e *Plan) { n.Edges.Plans = append(n.Edges.Plans, e) }); err != nil {
-			return nil, err
-		}
-	}
 	return nodes, nil
-}
-
-func (_q *APIQuery) loadPlans(ctx context.Context, query *PlanQuery, nodes []*API, init func(*API), assign func(*API, *Plan)) error {
-	edgeIDs := make([]driver.Value, len(nodes))
-	byID := make(map[uint64]*API)
-	nids := make(map[uint64]map[*API]struct{})
-	for i, node := range nodes {
-		edgeIDs[i] = node.ID
-		byID[node.ID] = node
-		if init != nil {
-			init(node)
-		}
-	}
-	query.Where(func(s *sql.Selector) {
-		joinT := sql.Table(api.PlansTable)
-		s.Join(joinT).On(s.C(plan.FieldID), joinT.C(api.PlansPrimaryKey[0]))
-		s.Where(sql.InValues(joinT.C(api.PlansPrimaryKey[1]), edgeIDs...))
-		columns := s.SelectedColumns()
-		s.Select(joinT.C(api.PlansPrimaryKey[1]))
-		s.AppendSelect(columns...)
-		s.SetDistinct(false)
-	})
-	if err := query.prepareQuery(ctx); err != nil {
-		return err
-	}
-	qr := QuerierFunc(func(ctx context.Context, q Query) (Value, error) {
-		return query.sqlAll(ctx, func(_ context.Context, spec *sqlgraph.QuerySpec) {
-			assign := spec.Assign
-			values := spec.ScanValues
-			spec.ScanValues = func(columns []string) ([]any, error) {
-				values, err := values(columns[1:])
-				if err != nil {
-					return nil, err
-				}
-				return append([]any{new(sql.NullInt64)}, values...), nil
-			}
-			spec.Assign = func(columns []string, values []any) error {
-				outValue := uint64(values[0].(*sql.NullInt64).Int64)
-				inValue := uint64(values[1].(*sql.NullInt64).Int64)
-				if nids[inValue] == nil {
-					nids[inValue] = map[*API]struct{}{byID[outValue]: {}}
-					return assign(columns[1:], values[1:])
-				}
-				nids[inValue][byID[outValue]] = struct{}{}
-				return nil
-			}
-		})
-	})
-	neighbors, err := withInterceptors[[]*Plan](ctx, query, qr, query.inters)
-	if err != nil {
-		return err
-	}
-	for _, n := range neighbors {
-		nodes, ok := nids[n.ID]
-		if !ok {
-			return fmt.Errorf(`unexpected "plans" node returned %v`, n.ID)
-		}
-		for kn := range nodes {
-			assign(kn, n)
-		}
-	}
-	return nil
 }
 
 func (_q *APIQuery) sqlCount(ctx context.Context) (int, error) {
