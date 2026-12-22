@@ -1,106 +1,52 @@
-# simple-admin-passontw
+# simple-admin-passontw 後端骨架
 
-以 [simple-admin-core](https://github.com/suyuan32/simple-admin-core) 為基礎精簡的後台骨架，保留 `api`、`rpc` 兩個服務，資料庫使用 PostgreSQL。已移除部門、第三方登入、租戶、套餐等管理模組，只保留核心的使用者與角色功能，適合作為新專案的起點。
+以 [simple-admin-core](https://github.com/suyuan32/simple-admin-core) 為基礎精簡的後端骨架，保留 `api`（REST）與 `rpc`（gRPC）兩個服務，資料庫使用 PostgreSQL。
 
-## 架構
+## 初始化新專案
 
-| 部分 | 目錄 | 技術 | 說明 |
-|------|------|------|------|
-| API | `api/` | go-zero REST | 埠 9100，JWT 與 Casbin 授權，透過 gRPC 呼叫 RPC |
-| RPC | `rpc/` | go-zero zRPC、Ent、Casbin | 埠 9101，唯一存取資料庫的業務層 |
-| 平台後台 | `frontend/apps/platform` | React 19、Vite、MUI 9、Redux Saga | 埠 5173 |
-| 租戶後台 | `frontend/apps/tenant` | React 19、Vite、MUI 9、Redux Saga | 埠 5174 |
-| 部署 | `deploy/docker-compose/` | Docker Compose | PostgreSQL 與 Redis |
+將以下 prompt 貼給 Claude Code，在專案根目錄執行：
 
-請求流程：`handler → api logic → RPC client → rpc logic → Ent → PostgreSQL`。
-
-前端目前使用 mock data，尚未串接後端。
-
-## 目錄結構
-
-```text
-api/
-  desc/            .api 定義，入口為 all.api
-  internal/        handler、logic、middleware、svc、types
-  etc/core.yaml    API 設定
-
-rpc/
-  core.proto       proto 入口
-  desc/            分檔 proto 定義
-  internal/        logic、server、svc、utils
-  ent/schema/      資料模型（其餘為產生碼）
-  etc/core.yaml    RPC 設定
-
-frontend/
-  apps/platform    平台後台：選單、路由、專屬畫面（儀表板、使用者、角色）
-  apps/tenant      租戶後台：選單、路由、專屬畫面（使用者、角色）
-  packages/ui      主題、版面、純呈現元件
-  packages/core    actions、reducers、sagas、apis、store、mock
-  packages/features 兩個後台共用的畫面（登入、使用者、角色等）
 ```
+請依照下列步驟將此後端骨架初始化成可實際運行的專案。
 
-前端依賴方向：`apps → features → core、ui`。
+請逐一提問，每個問題等我回答後再繼續：
 
-## 啟動後端
+1. Go module 路徑（go.mod 的 module 名稱，例如「github.com/yourorg/admin-core」）
+2. PostgreSQL 主機（預設 127.0.0.1）
+3. PostgreSQL 埠（預設 5432）
+4. PostgreSQL 資料庫名稱（預設 simple_admin）
+5. PostgreSQL 帳號
+6. PostgreSQL 密碼
+7. Redis 主機與埠（預設 127.0.0.1:6379）
+8. 是否要自動產生 JWT_ACCESS_SECRET 和 RPC_AUTH_TOKEN？（輸入「是」自動產生，輸入「否」則請提供兩個值）
 
-1. 啟動 PostgreSQL 與 Redis
+收集完所有答案後，請執行以下修改：
 
-```bash
-docker compose -f deploy/docker-compose/postgresql_redis/docker-compose.yaml up -d
+**Go module 路徑**
+- go.mod：將 module 名稱從「github.com/suyuan32/simple-admin-core」改為輸入的路徑
+- 用 find 找出所有 .go 檔，將 import 路徑「github.com/suyuan32/simple-admin-core」全部替換為新路徑
+- Makefile：將 LDFLAGS 裡的 module 路徑也一併替換
+
+**後端設定（api/etc/core.yaml）**
+- DatabaseConf.Host：填入 PostgreSQL 主機
+- DatabaseConf.Port：填入 PostgreSQL 埠
+- DatabaseConf.DBName：填入資料庫名稱
+- DatabaseConf.Username：填入帳號
+- DatabaseConf.Password：填入密碼
+- I18nConf.Dir：改為 ""（空字串）
+- CacheConf[0].Host：填入 Redis 主機與埠
+
+**後端設定（rpc/etc/core.yaml）**
+- DatabaseConf.Host、Port、DBName、Username、Password：同上
+- CacheConf[0].Host：同上
+
+**環境變數提示**
+若選擇自動產生：用 openssl rand -hex 32 產生兩個值，分別輸出給我看，說明它們應設定為 JWT_ACCESS_SECRET 和 RPC_AUTH_TOKEN。
+若選擇自行提供：確認兩個值都已取得。
+
+**完成後請執行以下驗證：**
+- go build ./... 確認後端可建置
+- 列出修改過的檔案
+
+修改完成後告訴我：啟動 docker compose、設定環境變數、執行 go run、呼叫 init/database 的完整步驟。
 ```
-
-2. 設定 `api/etc/core.yaml` 與 `rpc/etc/core.yaml`：填入資料庫帳密，並將 `I18nConf.Dir` 改為 `""`。
-
-3. 設定環境變數：
-
-| 變數 | 說明 |
-|------|------|
-| `JWT_ACCESS_SECRET` | 簽發 JWT 的密鑰，至少 32 字元 |
-| `RPC_AUTH_TOKEN` | API 呼叫 RPC 的共用權杖，兩個服務必須相同 |
-
-以 `openssl rand -hex 32` 產生。
-
-4. 啟動服務：
-
-```bash
-go run rpc/core.go -f rpc/etc/core.yaml
-go run api/core.go -f api/etc/core.yaml
-```
-
-5. 首次啟動初始化資料庫：
-
-```bash
-curl http://localhost:9100/core/init/database
-```
-
-預設帳號：`admin`，預設密碼：`simple-admin`。
-
-## 啟動前端
-
-```bash
-cd frontend
-yarn install
-yarn dev:platform   # 平台後台 http://localhost:5173
-yarn dev:tenant     # 租戶後台 http://localhost:5174
-```
-
-## 常用指令
-
-| 用途 | 指令 |
-|------|------|
-| 建置 | `go build ./...` |
-| 靜態檢查 | `go vet ./...` |
-| 產生 API 程式碼 | `make gen-api` |
-| 產生 RPC 程式碼 | `make gen-rpc` |
-| 產生 Ent 程式碼 | `make gen-ent` |
-| 前端 lint | 在 `frontend/` 執行 `yarn lint` |
-
-## API 回應格式
-
-- 成功：HTTP 200，`{ "code": 0, "msg": "...", "data": ... }`
-- 錯誤：`{ "code": N, "msg": "..." }`，HTTP 狀態由 code 決定（16=401、7=403、5=404 等）
-- JWT 過期（code 16）或無權限（code 7）時，前端自動登出
-
-## 初始化成新專案
-
-將此 repo 客製化成你的專案，見 [BOOTSTRAP.md](BOOTSTRAP.md)。
