@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState, useRef } from 'react';
 import { Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import { Alert, Box } from '@mui/material';
@@ -64,11 +64,14 @@ const LoginView = ({
         }
     };
 
-    useEffect(() => { loadCaptcha(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    const initRef = useRef(false);
+    if (!initRef.current) { initRef.current = true; loadCaptcha(); }
 
-    useEffect(() => {
+    const prevError = useRef(error);
+    if (prevError.current !== error) {
+        prevError.current = error;
         if (error) loadCaptcha();
-    }, [error]); // eslint-disable-line react-hooks/exhaustive-deps
+    }
 
     const submit = ({ remember, ...values }) => {
         onRemember(remember ? Object.fromEntries(REMEMBERED.map((key) => [key, values[key]])) : null);

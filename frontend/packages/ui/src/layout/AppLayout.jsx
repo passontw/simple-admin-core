@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useWindowEvent } from '../utils/hooks';
 import { Box } from '@mui/material';
 import { ThemeProvider, useTheme } from '@mui/material/styles';
 import { useLocation } from 'react-router';
@@ -59,15 +60,11 @@ const AppLayout = ({
         closeOverlay();
     }
 
-    useEffect(() => {
-        const openSearch = (event) => {
-            if (locked || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
-            event.preventDefault();
-            setOverlay('search');
-        };
-        window.addEventListener('keydown', openSearch);
-        return () => window.removeEventListener('keydown', openSearch);
-    }, [locked]);
+    useWindowEvent('keydown', (event) => {
+        if (locked || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
+        event.preventDefault();
+        setOverlay('search');
+    });
 
     const lockScreen = () => {
         closeOverlay();

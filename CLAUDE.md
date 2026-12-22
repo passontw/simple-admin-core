@@ -63,6 +63,12 @@ frontend/packages/features 後台共用的 screens
 - view 與元件不得直接呼叫 apis。
 - 清單類功能使用 `createCrudActions`、`createCrudReducer`、`createCrudSagas`、`createCrudApi`。
 - API 一律透過 `createRealApi`，無 mock 模式。
+- **禁止在業務元件中直接使用 `useEffect`**，改用以下方式：
+  - 掛載時執行一次：`useMount(fn)`（來自 `@sa/ui`）
+  - 全域鍵盤 / 視窗事件：`useWindowEvent(type, handler)`（來自 `@sa/ui`）
+  - DOM 同步更新（`document.title`、`window.scrollTo`）：直接在 render body 執行
+  - 依賴變化時呼叫：用 `useRef` 比對前後值，在 render body 中呼叫
+  - `useWindowEvent` 內部使用 `useEffect` 是允許的，但不得在元件檔案直接 import `useEffect`
 
 ## 前端畫面分布
 

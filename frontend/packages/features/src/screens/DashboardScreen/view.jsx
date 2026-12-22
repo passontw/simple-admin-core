@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useMount } from '@sa/ui';
 import { Link } from 'react-router';
 import { Box } from '@mui/material';
 import { designSx } from '@sa/ui';
@@ -26,9 +26,7 @@ const navLinkSx = {
 };
 
 const DashboardView = ({ onLoad, links, note }) => {
-    useEffect(() => {
-        onLoad();
-    }, [onLoad]);
+    useMount(onLoad);
 
     return (
         <Box sx={[designSx, { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '16px', alignItems: 'start' }]}>

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useMount } from '@sa/ui';
 import { API_GROUP_LABELS } from '@sa/core';
 import { buildTree, TreeDialog } from '@sa/ui';
 
@@ -64,10 +64,7 @@ const PermissionDialogView = ({ owner, kind, id, rows, value, onLoad, onSave, on
     const { title, toNodes, toKeys, toValues } = KINDS[kind];
     const nodes = value === null ? [] : toNodes(rows);
 
-    useEffect(() => {
-        onLoad({ owner, kind, id, onError: onClose });
-        return () => onReset();
-    }, [owner, kind, id, onLoad, onReset, onClose]);
+    useMount(() => { onReset(); onLoad({ owner, kind, id, onError: onClose }); });
 
     return (
         <TreeDialog

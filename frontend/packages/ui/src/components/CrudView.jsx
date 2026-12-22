@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState, useRef } from 'react';
 import { Box, LinearProgress } from '@mui/material';
 
 import SearchCard from './SearchCard';
@@ -133,12 +133,13 @@ const CrudView = ({
         setSelected([]);
     }
 
-    useEffect(() => () => onReset(), [onReset]);
-
-    useEffect(() => {
+    const queryKey = JSON.stringify({ search, params, paging, tree });
+    const prevQueryKey = useRef(null);
+    if (prevQueryKey.current !== queryKey) {
+        prevQueryKey.current = queryKey;
         const pageParams = tree ? {} : { page: paging.page + 1, pageSize: paging.pageSize };
         onQuery({ ...search, ...params, ...pageParams });
-    }, [onQuery, search, params, paging, tree]);
+    }
 
     const roots = tree ? buildTree([...records].sort((a, b) => a.sort - b.sort), 'parentId', idKey) : [];
     const pageStart = paging.page * paging.pageSize;

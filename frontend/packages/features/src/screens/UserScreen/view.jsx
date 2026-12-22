@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useMount } from '@sa/ui';
 import { CrudView, dateInputToTimestamp, LogoutIcon } from '@sa/ui';
 
 import { statusField, toOptions } from '../../utils/options';
@@ -20,9 +20,7 @@ const UserView = ({
     formHint,
     ...crud
 }) => {
-    useEffect(() => {
-        loadRoles();
-    }, [loadRoles]);
+    useMount(loadRoles);
 
     const roleOptions = toOptions(roles);
     const searchFields = [

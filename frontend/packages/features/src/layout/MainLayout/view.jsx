@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useRef } from 'react';
 import { Outlet, useMatches } from 'react-router';
 import { AppLayout } from '@sa/ui';
 
@@ -24,13 +24,13 @@ const MainLayoutView = ({
     const title = titleOverride ?? routeTitle;
     const { user, company } = session;
 
-    useEffect(() => {
+    const pageKey = `${title}:${company}`;
+    const prevPageKey = useRef(pageKey);
+    if (prevPageKey.current !== pageKey) {
+        prevPageKey.current = pageKey;
         window.scrollTo?.(0, 0);
-    }, [title, company]);
-
-    useEffect(() => {
-        document.title = company ? `${title}（${company}）` : title;
-    }, [title, company]);
+    }
+    document.title = company ? `${title}（${company}）` : title;
 
     return (
         <AppLayout
