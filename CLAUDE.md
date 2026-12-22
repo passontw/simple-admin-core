@@ -63,6 +63,10 @@ frontend/packages/features 後台共用的 screens
 - view 與元件不得直接呼叫 apis。
 - 清單類功能使用 `createCrudActions`、`createCrudReducer`、`createCrudSagas`、`createCrudApi`。
 - API 一律透過 `createRealApi`，無 mock 模式。
+- **新增或修改 hook、完成或修改功能後，必須執行 `yarn test:e2e` 驗證所有 e2e 測試通過**：
+  - 測試失敗時，確認失敗原因是否屬於本次改動範圍
+  - 屬於本次範圍：修正後重跑測試直到全部通過
+  - 超出本次範圍：停止並詢問使用者如何處理，不擅自修改
 - **禁止在業務元件中直接使用 `useEffect`**，改用以下方式：
   - 掛載時執行一次：`useMount(fn)`（來自 `@sa/ui`）
   - 全域鍵盤 / 視窗事件：`useWindowEvent(type, handler)`（來自 `@sa/ui`）
