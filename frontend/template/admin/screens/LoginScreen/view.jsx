@@ -1,8 +1,8 @@
-import { Link, Navigate } from "react-router";
+import { Navigate } from "react-router";
 
 // material-ui
 import { useTheme } from "@mui/material/styles";
-import { Divider, Grid, Stack, Typography, useMediaQuery } from "@mui/material";
+import { Grid, Stack, Typography, useMediaQuery } from "@mui/material";
 
 // project imports
 import AuthWrapper1 from "components/AuthWrapper1";
@@ -66,26 +66,6 @@ const LoginScreen = (props) => {
                   </Grid>
                   <Grid size={12}>
                     <AuthLogin handleSignIn={props.handleSignIn} />
-                  </Grid>
-                  <Grid size={12}>
-                    <Divider />
-                  </Grid>
-                  <Grid size={12}>
-                    <Grid
-                      container
-                      direction="column"
-                      size={12}
-                      sx={{ alignItems: "center" }}
-                    >
-                      <Typography
-                        component={Link}
-                        to="/register"
-                        variant="subtitle1"
-                        sx={{ textDecoration: "none" }}
-                      >
-                        Don&apos;t have an account?
-                      </Typography>
-                    </Grid>
                   </Grid>
                 </Grid>
               </AuthCardWrapper>

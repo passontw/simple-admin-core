@@ -5,7 +5,6 @@ import Loadable from 'ui-component/Loadable';
 import MinimalLayout from 'layout/MinimalLayout';
 
 const LoginScreen = Loadable(lazy(() => import('screens/LoginScreen')));
-const RegisterScreen = Loadable(lazy(() => import('screens/RegisterScreen')));
 
 // ==============================|| AUTHENTICATION ROUTING ||============================== //
 
@@ -16,10 +15,6 @@ const AuthenticationRoutes = {
         {
             path: '/login',
             element: <LoginScreen />
-        },
-        {
-            path: '/register',
-            element: <RegisterScreen />
         }
     ]
 };
