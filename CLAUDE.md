@@ -6,22 +6,23 @@
 
 | 部分 | 目錄 | 技術 | 說明 |
 |------|------|------|------|
-| API | `api/` | go-zero REST | 埠 9100，JWT 與 Casbin 授權，透過 gRPC 呼叫 RPC |
-| RPC | `rpc/` | go-zero zRPC、Ent、Casbin | 埠 9101，唯一存取資料庫的業務層 |
-| 部署 | `deploy/docker-compose/` | Docker Compose | 只提供 PostgreSQL 與 Redis |
+| API | `backend/api/` | go-zero REST | 埠 9100，JWT 與 Casbin 授權，透過 gRPC 呼叫 RPC |
+| RPC | `backend/rpc/` | go-zero zRPC、Ent、Casbin | 埠 9101，唯一存取資料庫的業務層 |
+| 部署 | `backend/deploy/docker-compose/` | Docker Compose | 只提供 PostgreSQL 與 Redis |
+| 前端 | `frontend/` | React + Redux Saga + MUI | Vite 開發伺服器，儀表板 + 內部管理 |
 
 JobRpc 與 McmsRpc 預設停用。
 
 ## 後端目錄
 
 ```text
-api/desc/            .api 定義，入口為 all.api
-api/internal/        handler、logic、middleware、svc、types
-api/etc/core.yaml    API 設定
-rpc/core.proto       proto 入口，分檔定義在 rpc/desc/
-rpc/internal/        logic、server、svc、utils
-rpc/ent/schema/      資料模型；rpc/ent 其餘檔案為產生碼
-rpc/etc/core.yaml    RPC 設定
+backend/api/desc/            .api 定義，入口為 all.api
+backend/api/internal/        handler、logic、middleware、svc、types
+backend/api/etc/core.yaml    API 設定
+backend/rpc/core.proto       proto 入口，分檔定義在 rpc/desc/
+backend/rpc/internal/        logic、server、svc、utils
+backend/rpc/ent/schema/      資料模型；rpc/ent 其餘檔案為產生碼
+backend/rpc/etc/core.yaml    RPC 設定
 ```
 
 請求流程：`handler -> api logic -> RPC client -> rpc logic -> Ent`。
@@ -53,17 +54,19 @@ rpc/etc/core.yaml    RPC 設定
 - 成功：HTTP 200 `{ code: 0, msg, data }`。錯誤：`{ code, msg }`，HTTP 狀態依 code：3=400、16=401、7=403、5=404、6/9/10=409、8=429、14=503，其餘 500。
 - 500 與 503 的 `msg` 為通用訊息，原始錯誤只寫日誌。
 - 路由不存在、逾時、panic 等框架層錯誤由 `errorresponse.NewRouter` 轉為相同格式。
-- 中文訊息一律使用繁體。欄位驗證訊息由 `api/internal/utils/validation` 以 `go:linkname` 取代框架內建的簡體翻譯，升級 go-zero 時需確認其測試通過。
-- 實作於 `api/internal/utils/errorresponse`。logic 以回傳 `error` 表示失敗，不得以 `Code` 非 0 的成功回應表示。
+- 中文訊息一律使用繁體。欄位驗證訊息由 `backend/api/internal/utils/validation` 以 `go:linkname` 取代框架內建的簡體翻譯，升級 go-zero 時需確認其測試通過。
+- 實作於 `backend/api/internal/utils/errorresponse`。logic 以回傳 `error` 表示失敗，不得以 `Code` 非 0 的成功回應表示。
 
 ## 授權規則
 
 - Casbin 以角色代碼為主體。超級管理員代碼為 `001`，名稱為 `role.admin`。
 - 公開註冊預設關閉（`RegisterVerify: disable`），預設角色為 id 2。
-- 三個註冊 logic 在建立使用者前必須呼叫 `ensureRegisterDefaultRoleIsSafe`（`api/internal/logic/publicuser/register_guard.go`）。
+- 三個註冊 logic 在建立使用者前必須呼叫 `ensureRegisterDefaultRoleIsSafe`（`backend/api/internal/logic/publicuser/register_guard.go`）。
 - 新增可授權或可建立帳號的端點時，必須同步加入該檔的 `privilegeEscalationEndpoints`。
 
 ## 指令
+
+所有後端指令須先 `cd backend/`：
 
 | 用途 | 指令 |
 |------|------|
@@ -73,6 +76,14 @@ rpc/etc/core.yaml    RPC 設定
 | 產生 API 程式碼 | `make gen-api` |
 | 產生 RPC 程式碼 | `make gen-rpc` |
 | 產生 Ent 程式碼 | `make gen-ent` |
+
+前端指令須先 `cd frontend/`：
+
+| 用途 | 指令 |
+|------|------|
+| 開發伺服器 | `yarn dev` |
+| 建置 | `yarn build` |
+| 安裝套件 | `yarn install` |
 
 - Ent 程式碼只能用 `make gen-ent` 產生。`go generate` 缺少 `intercept` 等 feature 與樣板。
 - 初始化資料庫端點為 `GET /core/init/database`。
@@ -85,9 +96,9 @@ rpc/etc/core.yaml    RPC 設定
 
 ## 已知問題
 
-- `go vet` 在 `api/internal/types/types.go` 有 2 個既有問題（`ApiAuthorityInfo` 的 validate tag 語法）。
+- `go vet` 在 `backend/api/internal/types/types.go` 有 2 個既有問題（`ApiAuthorityInfo` 的 validate tag 語法）。
 - `make test` 的路徑寫成 `/..`，不會遞迴執行測試。
 
 ## 尚未實作
 
-多租戶（租戶、套餐、資料隔離）的後端仍在規劃階段，目前後端沒有任何租戶隔離。`api/desc/core/` 保留 tenant/plan/department 路由定義。
+多租戶（租戶、套餐、資料隔離）的後端仍在規劃階段，目前後端沒有任何租戶隔離。`backend/api/desc/core/` 保留 tenant/plan/department 路由定義。
