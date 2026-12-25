@@ -42,6 +42,8 @@ make stop       # 停止後端服務
 
 初始帳號：網頁 `admin`、App `demo`，密碼在 `backend/.env` 的 `ADMIN_PASSWORD`、`MEMBER_DEMO_PASSWORD`。
 
+App 在 iOS 模擬器的建置、Metro 啟動與 Maestro 安裝步驟，見 [documents/development.md](documents/development.md)（已在 Xcode 26.2、iOS 26.1 模擬器驗證）。App 畫面：登入（帳號密碼）、儀表板（使用者資訊）、會員（使用者資訊、登出）。
+
 ## 目錄
 
 ```text
