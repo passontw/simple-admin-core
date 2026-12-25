@@ -6,18 +6,22 @@ import "strings"
 // MemberCode 是會員角色代碼（名稱 role.member），由 seed 建立。
 const MemberCode = "003"
 
-// HasMember 回傳角色代碼清單是否包含會員角色。
-func HasMember(roleCodes []string) bool {
+// IsMemberOnly 回傳角色代碼清單是否只有會員角色。
+// 同時擁有管理角色的帳號不可登入 app-api，否則 app-api 簽發的 token 可用於 web-api。
+func IsMemberOnly(roleCodes []string) bool {
+	if len(roleCodes) == 0 {
+		return false
+	}
 	for _, code := range roleCodes {
-		if code == MemberCode {
-			return true
+		if code != MemberCode {
+			return false
 		}
 	}
 
-	return false
+	return true
 }
 
-// ClaimHasMember 判斷 JWT 的 roleId 宣告（以逗號分隔的角色代碼）是否包含會員角色。
-func ClaimHasMember(roleIDClaim string) bool {
-	return HasMember(strings.Split(roleIDClaim, ","))
+// ClaimIsMemberOnly 判斷 JWT 的 roleId 宣告（以逗號分隔的角色代碼）是否只有會員角色。
+func ClaimIsMemberOnly(roleIDClaim string) bool {
+	return IsMemberOnly(strings.Split(roleIDClaim, ","))
 }

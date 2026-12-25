@@ -11,6 +11,8 @@ import (
 
 	"github.com/redis/go-redis/v9"
 	"github.com/suyuan32/simple-admin-common/config"
+
+	"github.com/suyuan32/simple-admin-core/internal/tokenid"
 )
 
 const revokedValue = "1"
@@ -35,7 +37,7 @@ func NewRedisStore(client redis.UniversalClient) *RedisStore {
 
 // IsRevoked 讀取 config.RedisTokenPrefix + token，值為 "1" 即視為已失效。
 func (s *RedisStore) IsRevoked(ctx context.Context, token string) (bool, error) {
-	value, err := s.client.Get(ctx, config.RedisTokenPrefix+token).Result()
+	value, err := s.client.Get(ctx, config.RedisTokenPrefix+tokenid.Canonical(token)).Result()
 	if errors.Is(err, redis.Nil) {
 		return false, nil
 	}
@@ -52,7 +54,7 @@ func (s *RedisStore) Revoke(ctx context.Context, token string, ttl time.Duration
 		return nil
 	}
 
-	return s.client.Set(ctx, config.RedisTokenPrefix+token, revokedValue, ttl).Err()
+	return s.client.Set(ctx, config.RedisTokenPrefix+tokenid.Canonical(token), revokedValue, ttl).Err()
 }
 
 // RemainingTTL 由 JWT 的 exp 宣告（Unix 秒，float64 或 json.Number）計算剩餘有效期；無法解析時回傳 0。

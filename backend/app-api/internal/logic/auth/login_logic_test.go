@@ -41,7 +41,7 @@ func TestVerifyMember(t *testing.T) {
 		wantKey  string
 	}{
 		{"會員且密碼正確", newUser("secret", normal, "003"), "secret", ""},
-		{"多角色含會員", newUser("secret", normal, "002", "003"), "secret", ""},
+		{"多角色含管理角色不可登入", newUser("secret", normal, "002", "003"), "secret", wrongUsernameOrPasswordKey},
 		{"管理員被拒且訊息同帳密錯誤", newUser("secret", normal, "001"), "secret", wrongUsernameOrPasswordKey},
 		{"員工被拒", newUser("secret", normal, "002"), "secret", wrongUsernameOrPasswordKey},
 		{"無角色被拒", newUser("secret", normal), "secret", wrongUsernameOrPasswordKey},

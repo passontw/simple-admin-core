@@ -46,7 +46,7 @@ func NewLoginLogic(ctx context.Context, svcCtx *svc.ServiceContext) *LoginLogic 
 // 非會員角色、查無密碼與密碼錯誤一律回傳相同的「帳密錯誤」，避免洩漏帳號是否存在；
 // 帳號狀態在密碼驗證通過後才檢查，未通過驗證者看不到停用訊息。
 func verifyMember(user *core.UserInfo, password string) error {
-	if !role.HasMember(user.RoleCodes) || user.Password == nil || !encrypt.BcryptCheck(password, *user.Password) {
+	if !role.IsMemberOnly(user.RoleCodes) || user.Password == nil || !encrypt.BcryptCheck(password, *user.Password) {
 		return errorx.NewCodeInvalidArgumentError(wrongUsernameOrPasswordKey)
 	}
 

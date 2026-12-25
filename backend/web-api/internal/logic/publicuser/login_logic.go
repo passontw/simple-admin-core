@@ -40,15 +40,13 @@ func NewLoginLogic(ctx context.Context, svcCtx *svc.ServiceContext) *LoginLogic 
 const loginVerifyDisable = "disable"
 
 // captchaRequired 回傳登入是否必須驗證圖形驗證碼；LoginVerify 為 disable 時略過。
-func captchaRequired(loginVerify string, lockScreen *bool) bool {
-	if lockScreen != nil && *lockScreen {
-		return false
-	}
+// 不接受用戶端欄位（如 lockScreen）略過驗證碼，否則匿名者可關閉驗證碼暴力破解。
+func captchaRequired(loginVerify string) bool {
 	return loginVerify != loginVerifyDisable
 }
 
 func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err error) {
-	verifyCaptcha := captchaRequired(l.svcCtx.Config.ProjectConf.LoginVerify, req.LockScreen)
+	verifyCaptcha := captchaRequired(l.svcCtx.Config.ProjectConf.LoginVerify)
 	if verifyCaptcha {
 		if ok := l.svcCtx.Captcha.Verify(config.RedisCaptchaPrefix+req.CaptchaId, req.Captcha, true); !ok {
 			return nil, errorx.NewCodeInvalidArgumentError("login.wrongCaptcha")

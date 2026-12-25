@@ -14,6 +14,8 @@ import (
 	"github.com/zeromicro/go-zero/rest/httpx"
 
 	"github.com/suyuan32/simple-admin-common/utils/jwt"
+
+	"github.com/suyuan32/simple-admin-core/internal/tokenid"
 )
 
 type AuthorityMiddleware struct {
@@ -42,7 +44,7 @@ func (m *AuthorityMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 		}
 
 		// check jwt blacklist
-		jwtResult, err := m.Rds.Get(context.Background(), config.RedisTokenPrefix+jwt.StripBearerPrefixFromToken(r.Header.Get("Authorization"))).Result()
+		jwtResult, err := m.Rds.Get(context.Background(), config.RedisTokenPrefix+tokenid.Canonical(jwt.StripBearerPrefixFromToken(r.Header.Get("Authorization")))).Result()
 		if err != nil && !errors.Is(err, redis.Nil) {
 			logx.Errorw("redis error in jwt", logx.Field("detail", err.Error()))
 			httpx.ErrorCtx(r.Context(), w, errorx.NewApiError(http.StatusInternalServerError, err.Error()))

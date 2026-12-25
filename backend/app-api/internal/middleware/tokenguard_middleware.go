@@ -27,7 +27,7 @@ func TokenFromCtx(ctx context.Context) (string, bool) {
 	return token, ok && token != ""
 }
 
-// TokenGuardMiddleware 在 JWT 驗證之後檢查 token 是否已登出，並確認 token 屬於會員角色。
+// TokenGuardMiddleware 在 JWT 驗證之後檢查 token 是否已登出，並確認 token 只屬於會員角色。
 type TokenGuardMiddleware struct {
 	store blacklist.Store
 }
@@ -41,9 +41,9 @@ func (m *TokenGuardMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		token := jwt.StripBearerPrefixFromToken(r.Header.Get("Authorization"))
 
-		// 與 web-api 共用簽章密鑰，因此要拒絕非會員角色（例如管理員）簽發的 token
+		// 與 web-api 共用簽章密鑰，因此要拒絕含管理角色的 token
 		roleClaim, _ := r.Context().Value("roleId").(string)
-		if token == "" || !role.ClaimHasMember(roleClaim) {
+		if token == "" || !role.ClaimIsMemberOnly(roleClaim) {
 			httpx.ErrorCtx(r.Context(), w, errorx.NewApiErrorWithoutMsg(http.StatusUnauthorized))
 			return
 		}
