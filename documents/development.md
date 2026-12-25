@@ -77,6 +77,20 @@ Prometheus 預設埠：web-api 4000、rpc 4001、app-api 4002、api 4003。埠�
 - web-api 與 app-api 共用 JWT 簽章密鑰，app-api 的 `TokenGuard` 另外要求 token 的 `roleId` 含 `003`，因此管理員的 token 不能呼叫 app-api。
 - App 登出只讓目前這一個 token 失效（Redis 黑名單，TTL 為 token 剩餘有效期）。
 
+## 已知的安全限制
+
+範本是骨架，以下項目已知但未實作，正式環境前需要評估：
+
+- app-api 與 web-api 登入沒有節流或帳號鎖定，建議在閘道或服務層加上限流。
+- 登入對「帳號不存在」不執行 bcrypt，回應時間可推測帳號是否存在。
+- `refresh_token`、`access_token` 沿用舊 token 的角色宣告，而非重新查詢資料庫角色；角色被降級後，舊 token 仍可換發到過期為止。
+- app-api 的 token 在帳號停用或移除會員角色後，到過期前仍可使用。
+- ws 沒有身分驗證與連線數、訊息速率上限，不可用於承載敏感資料。
+- 與 rpc 的連線預設不使用 TLS，`RPC_AUTH_TOKEN` 以明文在內網傳送。
+- `/metrics` 監聽 0.0.0.0，沒有驗證。
+- seed 只檢查密碼非空，且帳號名固定為 `admin`、`demo`；非本機環境請使用強密碼，或不要執行 `--surface app`。
+- web-api 與 app-api 共用 JWT 簽章密鑰，任一服務被攻破即可偽造另一端的 token。
+
 ## 常見問題
 
 | 現象 | 處理 |
