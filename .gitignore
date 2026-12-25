@@ -20,3 +20,6 @@ core_app_api
 core_ws
 *_dev.yaml
 __debug*
+
+# 本機 Claude Code 設定
+.claude/
