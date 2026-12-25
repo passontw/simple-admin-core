@@ -227,12 +227,16 @@ fi
 
 # ---------- 套用名稱與識別碼 ----------
 replace_in_tree "$OUT" "$TEMPLATE_MODULE" "$MODULE"
-shared_internal_used() {
+shared_package_used() { # shared_package_used <套件目錄名>
   find "$OUT/backend" -path "$OUT/backend/internal" -prune -o -name '*.go' -print0 \
-    | xargs -0 grep -lF "$MODULE/internal/" 2>/dev/null | grep -q .
+    | xargs -0 grep -lF "$MODULE/internal/$1" 2>/dev/null | grep -q .
 }
-if [ -d "$OUT/backend/internal" ] && ! shared_internal_used; then
-  remove_paths backend/internal
+if [ -d "$OUT/backend/internal" ]; then
+  for pkg_dir in "$OUT"/backend/internal/*/; do
+    pkg="$(basename "$pkg_dir")"
+    if ! shared_package_used "$pkg"; then remove_paths "backend/internal/$pkg"; fi
+  done
+  if [ -z "$(ls -A "$OUT/backend/internal" 2>/dev/null)" ]; then remove_paths backend/internal; fi
 fi
 if [ -d "$OUT/app" ] || [ -d "$OUT/e2e/app" ]; then
   replace_in_tree "$OUT" "$TEMPLATE_BUNDLE_ID" "$BUNDLE_ID"
