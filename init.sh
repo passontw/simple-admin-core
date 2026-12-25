@@ -97,7 +97,7 @@ choose() { # choose <變數名> <提示> <選項...>，第一個選項為預設
 }
 
 random_hex() { openssl rand -hex "$1"; }
-random_alnum() { LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c "$1"; }
+random_alnum() { LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c "$1" || true; }
 
 sedi() {
   if sed --version >/dev/null 2>&1; then sed -i "$@"; else sed -i '' "$@"; fi
@@ -218,13 +218,20 @@ case "$MODE" in
 esac
 
 remove_paths init.sh documents/init.md
-if [ ! -d "$OUT/backend/rpc" ] && [ ! -d "$OUT/backend/web-api" ] && [ ! -d "$OUT/backend/app-api" ] && [ ! -d "$OUT/backend/api" ]; then
-  remove_paths scripts/dev.sh
+if [ "$NEEDS_DB" -eq 0 ]; then
+  remove_paths backend/atlas.hcl
+fi
+if [ ! -d "$OUT/backend/web-api" ]; then
+  remove_paths backend/core.json
 fi
 
 # ---------- 套用名稱與識別碼 ----------
 replace_in_tree "$OUT" "$TEMPLATE_MODULE" "$MODULE"
-if [ -d "$OUT/backend/internal" ] && ! grep -rqF --include='*.go' "$MODULE/internal/" "$OUT/backend" --exclude-dir=internal; then
+shared_internal_used() {
+  find "$OUT/backend" -path "$OUT/backend/internal" -prune -o -name '*.go' -print0 \
+    | xargs -0 grep -lF "$MODULE/internal/" 2>/dev/null | grep -q .
+}
+if [ -d "$OUT/backend/internal" ] && ! shared_internal_used; then
   remove_paths backend/internal
 fi
 if [ -d "$OUT/app" ] || [ -d "$OUT/e2e/app" ]; then
@@ -235,6 +242,28 @@ if [ -d "$OUT/app" ] || [ -d "$OUT/e2e/app" ]; then
 fi
 
 # ---------- 產生 .env ----------
+# 只保留 <key>... 列出的變數（連同其上方的說明註解），其餘移除
+filter_env_keys() { # filter_env_keys <檔案> <key>...
+  local file="$1"; shift
+  local keys=" $* "
+  awk -v keys="$keys" '
+    /^#/ { buf = buf $0 "\n"; next }
+    /^$/ { buf = ""; next }
+    {
+      split($0, kv, "=")
+      if (index(keys, " " kv[1] " ") > 0) { printf "%s%s\n", buf, $0 }
+      buf = ""
+    }
+  ' "$file" >"$file.tmp" && mv "$file.tmp" "$file"
+}
+
+if [ "$NEEDS_DB" -eq 0 ] && [ -f "$OUT/backend/.env.example" ]; then
+  case "$BACKEND" in
+    api) filter_env_keys "$OUT/backend/.env.example" API_PORT ;;
+    websocket) filter_env_keys "$OUT/backend/.env.example" WS_PORT WS_ALLOWED_ORIGINS ;;
+  esac
+fi
+
 make_env() { # make_env <目錄>
   local dir="$OUT/$1"
   if [ -f "$dir/.env.example" ]; then cp "$dir/.env.example" "$dir/.env"; fi
@@ -246,10 +275,10 @@ MEMBER_DEMO_PASSWORD="$(random_alnum 20)"
 if [ -d "$OUT/backend" ]; then
   make_env backend
   envfile="$OUT/backend/.env"
-  set_env "$envfile" JWT_ACCESS_SECRET "$(random_hex 32)"
-  set_env "$envfile" RPC_AUTH_TOKEN "$(random_hex 32)"
-  set_env "$envfile" LOGIN_VERIFY "disable"
   if [ "$NEEDS_DB" -eq 1 ]; then
+    set_env "$envfile" JWT_ACCESS_SECRET "$(random_hex 32)"
+    set_env "$envfile" RPC_AUTH_TOKEN "$(random_hex 32)"
+    set_env "$envfile" LOGIN_VERIFY "disable"
     set_env "$envfile" DB_HOST "$DB_HOST"
     set_env "$envfile" DB_PORT "$DB_PORT"
     set_env "$envfile" DB_NAME "$DB_NAME"

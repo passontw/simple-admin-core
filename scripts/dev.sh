@@ -55,7 +55,7 @@ start_service() {
   # exec 讓背景子 shell 直接變成服務本身，pid 檔記錄的才是服務的 pid
   (cd "$ROOT/backend/$svc" && exec "$RUN_DIR/bin/$svc" -f etc/core.yaml) >"$RUN_DIR/log/$svc.log" 2>&1 &
   echo $! >"$RUN_DIR/$svc.pid"
-  if wait_port "$port"; then
+  if wait_port "$port" && kill -0 "$(cat "$RUN_DIR/$svc.pid")" 2>/dev/null; then
     echo "$svc 已啟動（埠 $port，pid $(cat "$RUN_DIR/$svc.pid")）"
   else
     echo "$svc 啟動逾時，log：$RUN_DIR/log/$svc.log" >&2
