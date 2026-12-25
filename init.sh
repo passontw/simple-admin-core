@@ -1,0 +1,344 @@
+#!/usr/bin/env bash
+# 專案初始化指令：依選擇的組合，從本範本產生一個新的 monorepo 專案。
+# 用法：./init.sh [選項]，不帶選項時進入互動模式。完整說明見 documents/init.md。
+set -euo pipefail
+
+TEMPLATE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TEMPLATE_MODULE="github.com/suyuan32/simple-admin-core"
+TEMPLATE_BUNDLE_ID="com.example.simpleadmin"
+TEMPLATE_APP_SLUG="simple-admin-app"
+TEMPLATE_APP_SCHEME="simpleadmin"
+
+NAME="" OUT="" MODULE="" MODE="" BACKEND=""
+DB_HOST="" DB_PORT="" DB_NAME="" DB_USER="" DB_PASSWORD=""
+REDIS_ADDR="" REDIS_PASSWORD=""
+BUNDLE_ID=""
+INSTALL=1
+ASSUME_YES=0
+GIT_INIT=1
+
+usage() {
+  cat <<'USAGE'
+用法：./init.sh [選項]
+
+  --name <名稱>            專案名稱（小寫英數與連字號）
+  --out <目錄>             輸出目錄（預設：與本範本同層的 <名稱>）
+  --module <路徑>          Go module 路徑（預設：github.com/example/<名稱>）
+  --mode <組合>            none | web | app | web+app
+  --backend <服務>         mode=none 時的後端：api | grpc | websocket
+  --db-host <主機>         PostgreSQL 主機（預設 127.0.0.1）
+  --db-port <埠>           PostgreSQL 埠（預設 5432）
+  --db-name <名稱>         資料庫名稱（預設 <名稱>，連字號轉底線）
+  --db-user <帳號>         資料庫帳號（預設 postgres）
+  --db-password <密碼>     資料庫密碼（預設隨機產生）
+  --redis-addr <位址>      Redis 位址（預設 127.0.0.1:6379）
+  --redis-password <密碼>  Redis 密碼（預設隨機產生）
+  --bundle-id <識別碼>     App 的 bundle identifier / package（預設 com.example.<名稱>）
+  --no-install             不安裝相依套件
+  --no-git                 不建立 git repo
+  -y, --yes                非互動：未提供的選項一律用預設值
+  -h, --help               顯示說明
+USAGE
+}
+
+die() { echo "錯誤：$*" >&2; exit 1; }
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --name) NAME="${2:-}"; shift 2 ;;
+    --out) OUT="${2:-}"; shift 2 ;;
+    --module) MODULE="${2:-}"; shift 2 ;;
+    --mode) MODE="${2:-}"; shift 2 ;;
+    --backend) BACKEND="${2:-}"; shift 2 ;;
+    --db-host) DB_HOST="${2:-}"; shift 2 ;;
+    --db-port) DB_PORT="${2:-}"; shift 2 ;;
+    --db-name) DB_NAME="${2:-}"; shift 2 ;;
+    --db-user) DB_USER="${2:-}"; shift 2 ;;
+    --db-password) DB_PASSWORD="${2:-}"; shift 2 ;;
+    --redis-addr) REDIS_ADDR="${2:-}"; shift 2 ;;
+    --redis-password) REDIS_PASSWORD="${2:-}"; shift 2 ;;
+    --bundle-id) BUNDLE_ID="${2:-}"; shift 2 ;;
+    --no-install) INSTALL=0; shift ;;
+    --no-git) GIT_INIT=0; shift ;;
+    -y|--yes) ASSUME_YES=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage >&2; die "未知的選項：$1" ;;
+  esac
+done
+
+INTERACTIVE=0
+if [ "$ASSUME_YES" -eq 0 ] && [ -t 0 ]; then INTERACTIVE=1; fi
+
+ask() { # ask <變數名> <提示> <預設值>
+  local var="$1" prompt="$2" default="$3" reply
+  if [ -n "${!var}" ]; then return 0; fi
+  if [ "$INTERACTIVE" -eq 1 ]; then
+    read -r -p "$prompt [$default]: " reply
+    printf -v "$var" '%s' "${reply:-$default}"
+  else
+    printf -v "$var" '%s' "$default"
+  fi
+}
+
+choose() { # choose <變數名> <提示> <選項...>，第一個選項為預設
+  local var="$1" prompt="$2" reply i=1 opt
+  shift 2
+  if [ -n "${!var}" ]; then return 0; fi
+  if [ "$INTERACTIVE" -eq 1 ]; then
+    echo "$prompt"
+    for opt in "$@"; do echo "  $i) $opt"; i=$((i + 1)); done
+    read -r -p "請輸入編號 [1]: " reply
+    reply="${reply:-1}"
+    [[ "$reply" =~ ^[0-9]+$ ]] && [ "$reply" -ge 1 ] && [ "$reply" -le "$#" ] || die "無效的選擇：$reply"
+    printf -v "$var" '%s' "${!reply}"
+  else
+    printf -v "$var" '%s' "$1"
+  fi
+}
+
+random_hex() { openssl rand -hex "$1"; }
+random_alnum() { LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c "$1"; }
+
+sedi() {
+  if sed --version >/dev/null 2>&1; then sed -i "$@"; else sed -i '' "$@"; fi
+}
+
+escape_sed() { printf '%s' "$1" | sed -e 's/[\/&|]/\\&/g'; }
+
+replace_in_tree() { # replace_in_tree <目錄> <舊字串> <新字串>
+  local dir="$1" old new
+  old="$(escape_sed "$2")"
+  new="$(escape_sed "$3")"
+  [ -d "$dir" ] || return 0
+  grep -rIl --exclude-dir=node_modules --exclude-dir=.git -F -- "$2" "$dir" 2>/dev/null | while IFS= read -r file; do
+    sedi "s|$old|$new|g" "$file"
+  done
+}
+
+set_env() { # set_env <檔案> <KEY> <值>
+  local file="$1" key="$2" value="$3"
+  [ -f "$file" ] || return 0
+  if grep -q "^$key=" "$file"; then
+    sedi "s|^$key=.*|$key=$(escape_sed "$value")|" "$file"
+  else
+    printf '%s=%s\n' "$key" "$value" >>"$file"
+  fi
+}
+
+# ---------- 收集選項 ----------
+ask NAME "專案名稱" "my-project"
+[[ "$NAME" =~ ^[a-z][a-z0-9-]*$ ]] || die "專案名稱只能是小寫英數與連字號，且以字母開頭：$NAME"
+
+choose MODE "前端組合：" none web app web+app
+case "$MODE" in none|web|app|web+app) ;; *) die "無效的 mode：$MODE" ;; esac
+
+if [ "$MODE" = "none" ]; then
+  choose BACKEND "後端服務類型：" api grpc websocket
+  case "$BACKEND" in api|grpc|websocket) ;; *) die "無效的 backend：$BACKEND" ;; esac
+else
+  if [ -n "$BACKEND" ] && [ "$BACKEND" != "api" ]; then
+    die "選擇前端時後端一律是 API 服務，不可指定 --backend $BACKEND"
+  fi
+  BACKEND="api"
+fi
+
+ask MODULE "Go module 路徑" "github.com/example/$NAME"
+ask OUT "輸出目錄" "$(dirname "$TEMPLATE_DIR")/$NAME"
+
+NEEDS_DB=0
+case "$MODE:$BACKEND" in
+  none:grpc|web:*|app:*|web+app:*) NEEDS_DB=1 ;;
+esac
+
+SNAKE_NAME="${NAME//-/_}"
+if [ "$NEEDS_DB" -eq 1 ]; then
+  ask DB_HOST "PostgreSQL 主機" "127.0.0.1"
+  ask DB_PORT "PostgreSQL 埠" "5432"
+  ask DB_NAME "資料庫名稱" "$SNAKE_NAME"
+  ask DB_USER "資料庫帳號" "postgres"
+  ask DB_PASSWORD "資料庫密碼" "$(random_alnum 24)"
+  ask REDIS_ADDR "Redis 位址" "127.0.0.1:6379"
+  ask REDIS_PASSWORD "Redis 密碼" "$(random_alnum 24)"
+fi
+if [ "$MODE" = "app" ] || [ "$MODE" = "web+app" ]; then
+  ask BUNDLE_ID "App bundle identifier / package" "com.example.${NAME//-/}"
+fi
+
+[ ! -e "$OUT" ] || [ -z "$(ls -A "$OUT" 2>/dev/null)" ] || die "輸出目錄已存在且不是空的：$OUT"
+
+echo "專案：$NAME　組合：$MODE　後端：$BACKEND"
+echo "輸出：$OUT"
+
+# ---------- 複製範本（只複製受版控與未被忽略的檔案） ----------
+mkdir -p "$OUT"
+(
+  cd "$TEMPLATE_DIR"
+  git ls-files -z -co --exclude-standard | while IFS= read -r -d '' file; do
+    if [ -e "$file" ]; then printf '%s\0' "$file"; fi
+  done | tar --null -T - -cf - | tar -xf - -C "$OUT"
+)
+
+# ---------- 依組合移除不需要的內容 ----------
+remove_paths() {
+  local path
+  for path in "$@"; do
+    if [ -e "$OUT/$path" ]; then rm -rf "${OUT:?}/$path"; fi
+  done
+}
+
+ALL_BACKEND_SERVICES="rpc web-api app-api api ws"
+keep_services=""
+case "$MODE:$BACKEND" in
+  none:api) keep_services="api" ;;
+  none:grpc) keep_services="rpc" ;;
+  none:websocket) keep_services="ws" ;;
+  web:*) keep_services="rpc web-api" ;;
+  app:*) keep_services="rpc app-api" ;;
+  web+app:*) keep_services="rpc web-api app-api" ;;
+esac
+
+for svc in $ALL_BACKEND_SERVICES; do
+  case " $keep_services " in
+    *" $svc "*) ;;
+    *) remove_paths "backend/$svc" "backend/Dockerfile-$svc" ;;
+  esac
+done
+
+if [ "$NEEDS_DB" -eq 0 ]; then
+  remove_paths backend/migrations deploy
+fi
+if [ "$NEEDS_DB" -eq 0 ] || [ "$MODE" = "none" ]; then
+  remove_paths backend/cmd
+fi
+
+case "$MODE" in
+  none) remove_paths web app e2e ;;
+  web) remove_paths app e2e/app ;;
+  app) remove_paths web e2e/web ;;
+esac
+
+remove_paths init.sh documents/init.md
+if [ ! -d "$OUT/backend/rpc" ] && [ ! -d "$OUT/backend/web-api" ] && [ ! -d "$OUT/backend/app-api" ] && [ ! -d "$OUT/backend/api" ]; then
+  remove_paths scripts/dev.sh
+fi
+
+# ---------- 套用名稱與識別碼 ----------
+replace_in_tree "$OUT" "$TEMPLATE_MODULE" "$MODULE"
+if [ -d "$OUT/backend/internal" ] && ! grep -rqF --include='*.go' "$MODULE/internal/" "$OUT/backend" --exclude-dir=internal; then
+  remove_paths backend/internal
+fi
+if [ -d "$OUT/app" ] || [ -d "$OUT/e2e/app" ]; then
+  replace_in_tree "$OUT" "$TEMPLATE_BUNDLE_ID" "$BUNDLE_ID"
+  replace_in_tree "$OUT/app" "$TEMPLATE_APP_SLUG" "$NAME"
+  replace_in_tree "$OUT/app" "$TEMPLATE_APP_SCHEME://" "${NAME//-/}://"
+  replace_in_tree "$OUT/app" "\"scheme\": \"$TEMPLATE_APP_SCHEME\"" "\"scheme\": \"${NAME//-/}\""
+fi
+
+# ---------- 產生 .env ----------
+make_env() { # make_env <目錄>
+  local dir="$OUT/$1"
+  if [ -f "$dir/.env.example" ]; then cp "$dir/.env.example" "$dir/.env"; fi
+}
+
+ADMIN_PASSWORD="$(random_alnum 20)"
+MEMBER_DEMO_PASSWORD="$(random_alnum 20)"
+
+if [ -d "$OUT/backend" ]; then
+  make_env backend
+  envfile="$OUT/backend/.env"
+  set_env "$envfile" JWT_ACCESS_SECRET "$(random_hex 32)"
+  set_env "$envfile" RPC_AUTH_TOKEN "$(random_hex 32)"
+  set_env "$envfile" LOGIN_VERIFY "disable"
+  if [ "$NEEDS_DB" -eq 1 ]; then
+    set_env "$envfile" DB_HOST "$DB_HOST"
+    set_env "$envfile" DB_PORT "$DB_PORT"
+    set_env "$envfile" DB_NAME "$DB_NAME"
+    set_env "$envfile" DB_USER "$DB_USER"
+    set_env "$envfile" DB_PASSWORD "$DB_PASSWORD"
+    set_env "$envfile" REDIS_ADDR "$REDIS_ADDR"
+    set_env "$envfile" REDIS_PORT "${REDIS_ADDR##*:}"
+    set_env "$envfile" REDIS_PASSWORD "$REDIS_PASSWORD"
+    set_env "$envfile" ADMIN_PASSWORD "$ADMIN_PASSWORD"
+    set_env "$envfile" MEMBER_DEMO_PASSWORD "$MEMBER_DEMO_PASSWORD"
+    set_env "$envfile" COMPOSE_PROJECT_NAME "$NAME"
+  fi
+fi
+
+if [ -d "$OUT/web" ]; then
+  make_env web
+  set_env "$OUT/web/.env" VITE_API_URL "http://localhost:9100"
+fi
+if [ -d "$OUT/app" ]; then
+  make_env app
+  set_env "$OUT/app/.env" EXPO_PUBLIC_API_URL "http://localhost:9110"
+fi
+if [ -d "$OUT/e2e/web" ]; then
+  make_env e2e/web
+  set_env "$OUT/e2e/web/.env" BASE_URL "http://localhost:5173"
+  set_env "$OUT/e2e/web/.env" TEST_USERNAME "admin"
+  set_env "$OUT/e2e/web/.env" TEST_PASSWORD "$ADMIN_PASSWORD"
+fi
+if [ -d "$OUT/e2e/app" ]; then
+  make_env e2e/app
+  set_env "$OUT/e2e/app/.env" APP_ID "$BUNDLE_ID"
+  set_env "$OUT/e2e/app/.env" TEST_USERNAME "demo"
+  set_env "$OUT/e2e/app/.env" TEST_PASSWORD "$MEMBER_DEMO_PASSWORD"
+fi
+
+# ---------- 專案 README ----------
+write_readme() {
+  {
+    echo "# $NAME"
+    echo
+    if [ "$MODE" = "none" ]; then
+      echo "組合：\`none\`（後端：\`$BACKEND\`）"
+    else
+      echo "組合：\`$MODE\`"
+    fi
+    echo
+    echo "由 simple-admin-passontw 範本初始化。架構與開發說明見 [documents/architecture.md](documents/architecture.md)。"
+    echo
+    echo "## 開始開發"
+    echo
+    echo "\`make help\` 列出所有指令。"
+    echo
+    local step=1
+    if [ "$NEEDS_DB" -eq 1 ]; then
+      echo "$step. \`make infra-up\`：以 docker compose 啟動 PostgreSQL 與 Redis（已有可用的服務時略過，並確認 \`backend/.env\` 的連線資訊）。"; step=$((step + 1))
+      echo "$step. \`make migrate\`：套用資料庫 migration（需要 [Atlas](https://atlasgo.io/getting-started)）。"; step=$((step + 1))
+      if [ "$MODE" != "none" ]; then
+        echo "$step. \`make seed\`：寫入初始資料。"; step=$((step + 1))
+      fi
+    fi
+    echo "$step. \`make dev\`：啟動後端服務。"; step=$((step + 1))
+    if [ -d "$OUT/web" ]; then echo "$step. \`make dev-web\`：啟動網頁前端（http://localhost:5173）。"; step=$((step + 1)); fi
+    if [ -d "$OUT/app" ]; then echo "$step. \`make dev-app\`：啟動 App（Expo）。"; step=$((step + 1)); fi
+    echo
+    echo "各元件的環境設定在 \`backend/.env\`、\`web/.env\`、\`app/.env\`、\`e2e/*/.env\`（皆不進版控）。"
+  } >"$OUT/README.md"
+}
+write_readme
+
+# ---------- 整理相依 ----------
+if [ "$INSTALL" -eq 1 ]; then
+  if [ -d "$OUT/backend" ] && command -v go >/dev/null 2>&1; then
+    (cd "$OUT/backend" && go mod tidy)
+  fi
+  if [ -d "$OUT/web" ]; then (cd "$OUT/web" && yarn install --frozen-lockfile); fi
+  if [ -d "$OUT/app" ]; then (cd "$OUT/app" && yarn install --frozen-lockfile); fi
+  if [ -d "$OUT/e2e/web" ]; then (cd "$OUT/e2e/web" && npm install); fi
+fi
+
+# ---------- git ----------
+if [ "$GIT_INIT" -eq 1 ]; then
+  (
+    cd "$OUT"
+    git init -q -b main
+    git add -A
+    git commit -q -m "chore: 初始化專案（$MODE）"
+  )
+fi
+
+echo
+echo "完成：$OUT"
+echo "下一步：cd $OUT && make help"
