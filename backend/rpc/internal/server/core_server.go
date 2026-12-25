@@ -7,7 +7,6 @@ import (
 	"context"
 
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/api"
-	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/base"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/configuration"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/role"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/token"
@@ -35,11 +34,6 @@ func (s *CoreServer) CreateApi(ctx context.Context, in *core.ApiInfo) (*core.Bas
 func (s *CoreServer) GetApiList(ctx context.Context, in *core.ApiListReq) (*core.ApiListResp, error) {
 	l := api.NewGetApiListLogic(ctx, s.svcCtx)
 	return l.GetApiList(in)
-}
-
-func (s *CoreServer) InitDatabase(ctx context.Context, in *core.Empty) (*core.BaseResp, error) {
-	l := base.NewInitDatabaseLogic(ctx, s.svcCtx)
-	return l.InitDatabase(in)
 }
 
 // Configuration management

@@ -13,60 +13,59 @@ import (
 )
 
 type (
-	ApiInfo               = core.ApiInfo
-	ApiListReq            = core.ApiListReq
-	ApiListResp           = core.ApiListResp
-	BaseIDResp            = core.BaseIDResp
-	BaseMsg               = core.BaseMsg
-	BaseResp              = core.BaseResp
-	BaseUUIDResp          = core.BaseUUIDResp
-	CallbackReq           = core.CallbackReq
-	ConfigurationInfo     = core.ConfigurationInfo
-	ConfigurationListReq  = core.ConfigurationListReq
-	ConfigurationListResp = core.ConfigurationListResp
-	DepartmentInfo        = core.DepartmentInfo
-	DepartmentListReq     = core.DepartmentListReq
-	DepartmentListResp    = core.DepartmentListResp
-	Empty                 = core.Empty
-	IDReq                 = core.IDReq
-	IDsReq                = core.IDsReq
-	Meta                  = core.Meta
-	OauthLoginReq         = core.OauthLoginReq
-	OauthProviderInfo     = core.OauthProviderInfo
-	OauthProviderListReq  = core.OauthProviderListReq
-	OauthProviderListResp = core.OauthProviderListResp
-	OauthRedirectResp     = core.OauthRedirectResp
-	RoleInfo              = core.RoleInfo
-	RoleListReq           = core.RoleListReq
-	RoleListResp          = core.RoleListResp
-	RoleMenuAuthorityReq  = core.RoleMenuAuthorityReq
-	RoleMenuAuthorityResp = core.RoleMenuAuthorityResp
-	TenantInfo     = core.TenantInfo
-	TokenInfo      = core.TokenInfo
-	TenantListReq         = core.TenantListReq
-	TenantListResp        = core.TenantListResp
-	TenantNameReq         = core.TenantNameReq
+	ApiInfo                 = core.ApiInfo
+	ApiListReq              = core.ApiListReq
+	ApiListResp             = core.ApiListResp
+	BaseIDResp              = core.BaseIDResp
+	BaseMsg                 = core.BaseMsg
+	BaseResp                = core.BaseResp
+	BaseUUIDResp            = core.BaseUUIDResp
+	CallbackReq             = core.CallbackReq
+	ConfigurationInfo       = core.ConfigurationInfo
+	ConfigurationListReq    = core.ConfigurationListReq
+	ConfigurationListResp   = core.ConfigurationListResp
+	DepartmentInfo          = core.DepartmentInfo
+	DepartmentListReq       = core.DepartmentListReq
+	DepartmentListResp      = core.DepartmentListResp
+	Empty                   = core.Empty
+	IDReq                   = core.IDReq
+	IDsReq                  = core.IDsReq
+	Meta                    = core.Meta
+	OauthLoginReq           = core.OauthLoginReq
+	OauthProviderInfo       = core.OauthProviderInfo
+	OauthProviderListReq    = core.OauthProviderListReq
+	OauthProviderListResp   = core.OauthProviderListResp
+	OauthRedirectResp       = core.OauthRedirectResp
+	RoleInfo                = core.RoleInfo
+	RoleListReq             = core.RoleListReq
+	RoleListResp            = core.RoleListResp
+	RoleMenuAuthorityReq    = core.RoleMenuAuthorityReq
+	RoleMenuAuthorityResp   = core.RoleMenuAuthorityResp
+	TenantInfo              = core.TenantInfo
+	TokenInfo               = core.TokenInfo
+	TenantListReq           = core.TenantListReq
+	TenantListResp          = core.TenantListResp
+	TenantNameReq           = core.TenantNameReq
 	TenantAdminPoliciesResp = core.TenantAdminPoliciesResp
-	PlanInfo              = core.PlanInfo
-	PlanListReq           = core.PlanListReq
-	PlanListResp          = core.PlanListResp
-	PlanMenuAuthorityReq  = core.PlanMenuAuthorityReq
-	PlanMenuAuthorityResp = core.PlanMenuAuthorityResp
-	PlanApiAuthorityReq   = core.PlanApiAuthorityReq
-	PlanApiAuthorityResp  = core.PlanApiAuthorityResp
-	UUIDReq               = core.UUIDReq
-	UUIDsReq              = core.UUIDsReq
-	UserInfo              = core.UserInfo
-	UserListReq           = core.UserListReq
-	UserListResp          = core.UserListResp
-	UsernameReq           = core.UsernameReq
+	PlanInfo                = core.PlanInfo
+	PlanListReq             = core.PlanListReq
+	PlanListResp            = core.PlanListResp
+	PlanMenuAuthorityReq    = core.PlanMenuAuthorityReq
+	PlanMenuAuthorityResp   = core.PlanMenuAuthorityResp
+	PlanApiAuthorityReq     = core.PlanApiAuthorityReq
+	PlanApiAuthorityResp    = core.PlanApiAuthorityResp
+	UUIDReq                 = core.UUIDReq
+	UUIDsReq                = core.UUIDsReq
+	UserInfo                = core.UserInfo
+	UserListReq             = core.UserListReq
+	UserListResp            = core.UserListResp
+	UsernameReq             = core.UsernameReq
 
 	Core interface {
 		CreateApi(ctx context.Context, in *ApiInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
 		GetApiList(ctx context.Context, in *ApiListReq, opts ...grpc.CallOption) (*ApiListResp, error)
 		GetMenuAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*RoleMenuAuthorityResp, error)
 		CreateOrUpdateMenuAuthority(ctx context.Context, in *RoleMenuAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error)
-		InitDatabase(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*BaseResp, error)
 		// Configuration management
 		CreateConfiguration(ctx context.Context, in *ConfigurationInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
 		UpdateConfiguration(ctx context.Context, in *ConfigurationInfo, opts ...grpc.CallOption) (*BaseResp, error)
@@ -109,7 +108,7 @@ type (
 		GetTenantById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantInfo, error)
 		DeleteTenant(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
 		GetTenantByName(ctx context.Context, in *TenantNameReq, opts ...grpc.CallOption) (*TenantInfo, error)
-	ReauthorizeTenantAdmin(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantAdminPoliciesResp, error)
+		ReauthorizeTenantAdmin(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantAdminPoliciesResp, error)
 		// Plan management
 		CreatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
 		UpdatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseResp, error)
@@ -152,11 +151,6 @@ func (m *defaultCore) GetMenuAuthority(ctx context.Context, in *IDReq, opts ...g
 func (m *defaultCore) CreateOrUpdateMenuAuthority(ctx context.Context, in *RoleMenuAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error) {
 	client := core.NewCoreClient(m.cli.Conn())
 	return client.CreateOrUpdateMenuAuthority(ctx, in, opts...)
-}
-
-func (m *defaultCore) InitDatabase(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.InitDatabase(ctx, in, opts...)
 }
 
 // Configuration management

@@ -488,8 +488,6 @@ service Core {
   rpc getMenuAuthority(IDReq) returns (RoleMenuAuthorityResp);
   //  group: authority
   rpc createOrUpdateMenuAuthority(RoleMenuAuthorityReq) returns (BaseResp);
-  //  group: base
-  rpc initDatabase(Empty) returns (BaseResp);
   //  Configuration management
   //  group: configuration
   rpc createConfiguration(ConfigurationInfo) returns (BaseIDResp);

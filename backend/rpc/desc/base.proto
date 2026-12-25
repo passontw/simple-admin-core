@@ -45,8 +45,3 @@ message BaseUUIDResp {
   string id = 1;
   string msg = 2;
 }
-
-service Core {
-  // group: base
-  rpc initDatabase (Empty) returns (BaseResp);
-}

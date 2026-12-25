@@ -116,3 +116,65 @@ dev-web-api: # Run web API service with .env | 以 .env 啟動網頁 API 服務
 .PHONY: help
 help: # Show help | 显示帮助
 	@grep -E '^[a-zA-Z0-9 -]+:.*#'  Makefile | sort | while read -r l; do printf "\033[1;32m$$(echo $$l | cut -f 1 -d':')\033[00m:$$(echo $$l | cut -f 2- -d'#')\n"; done
+
+.PHONY: migrate-diff
+migrate-diff: # Generate a migration from the Ent schema, need name param, ATLAS_DEV_URL must point to a scratch database | 由 Ent schema 產生 migration，需要設定 name，ATLAS_DEV_URL 須指向暫存資料庫
+	atlas migrate diff $(name) --env local
+
+.PHONY: migrate-apply
+migrate-apply: # Apply migrations to the database in .env | 套用 migration 到 .env 設定的資料庫
+	set -a; . ./.env; set +a; atlas migrate apply --env local --url "postgres://$$DB_USER:$$DB_PASSWORD@$$DB_HOST:$$DB_PORT/$$DB_NAME?sslmode=$$DB_SSLMODE"
+
+.PHONY: migrate-status
+migrate-status: # Show the migration status of the database in .env | 查看 .env 設定的資料庫 migration 狀態
+	set -a; . ./.env; set +a; atlas migrate status --env local --url "postgres://$$DB_USER:$$DB_PASSWORD@$$DB_HOST:$$DB_PORT/$$DB_NAME?sslmode=$$DB_SSLMODE"
+
+APP_API_DIR=app-api
+BASE_API_DIR=api
+WS_DIR=ws
+
+.PHONY: dev-app-api
+dev-app-api: # Run app API service with .env | 以 .env 啟動 App API 服務
+	set -a; . ./.env; set +a; go run ./$(APP_API_DIR)/$(SERVICE_STYLE).go -f $(APP_API_DIR)/etc/$(SERVICE_STYLE).yaml
+
+.PHONY: dev-api
+dev-api: # Run base API service with .env | 以 .env 啟動基礎 API 服務
+	set -a; . ./.env; set +a; go run ./$(BASE_API_DIR)/$(SERVICE_STYLE).go -f $(BASE_API_DIR)/etc/$(SERVICE_STYLE).yaml
+
+.PHONY: dev-ws
+dev-ws: # Run WebSocket service with .env | 以 .env 啟動 WebSocket 服務
+	set -a; . ./.env; set +a; go run ./$(WS_DIR)/$(SERVICE_STYLE).go -f $(WS_DIR)/etc/$(SERVICE_STYLE).yaml
+
+.PHONY: gen-app-api
+gen-app-api: # Generate app API files | 生成 App API 的代碼
+	goctls api go --api ./$(APP_API_DIR)/desc/all.api --dir ./$(APP_API_DIR) --trans_err=true --style=$(PROJECT_STYLE)
+	@echo "Generate app API files successfully"
+
+.PHONY: gen-api
+gen-api: # Generate base API files | 生成基礎 API 的代碼
+	goctls api go --api ./$(BASE_API_DIR)/desc/all.api --dir ./$(BASE_API_DIR) --style=$(PROJECT_STYLE)
+	@echo "Generate base API files successfully"
+
+.PHONY: build-linux-app-api
+build-linux-app-api: # Build app API for Linux | 構建 Linux 下的 App API 可執行文件
+	env CGO_ENABLED=0 GOOS=linux GOARCH=$(GOARCH) go build -ldflags "-s -w -X github.com/suyuan32/simple-admin-core/app-api/internal/config.AppVersion=$(VERSION)" -trimpath -o $(SERVICE_STYLE)_app_api ./$(APP_API_DIR)/$(SERVICE_STYLE).go
+
+.PHONY: build-linux-api
+build-linux-api: # Build base API for Linux | 構建 Linux 下的基礎 API 可執行文件
+	env CGO_ENABLED=0 GOOS=linux GOARCH=$(GOARCH) go build -ldflags "-s -w -X github.com/suyuan32/simple-admin-core/api/internal/config.AppVersion=$(VERSION)" -trimpath -o $(SERVICE_STYLE)_api ./$(BASE_API_DIR)/$(SERVICE_STYLE).go
+
+.PHONY: build-linux-ws
+build-linux-ws: # Build WebSocket service for Linux | 構建 Linux 下的 WebSocket 服務可執行文件
+	env CGO_ENABLED=0 GOOS=linux GOARCH=$(GOARCH) go build -ldflags "-s -w" -trimpath -o $(SERVICE_STYLE)_ws ./$(WS_DIR)/$(SERVICE_STYLE).go
+
+.PHONY: docker-app-api
+docker-app-api: build-linux-app-api # Build the app API docker image | 構建 App API 的 docker 鏡像
+	docker build -f Dockerfile-app-api -t ${DOCKER_USERNAME}/$(SERVICE_DASH)-app-api:${VERSION} .
+
+.PHONY: docker-api
+docker-api: build-linux-api # Build the base API docker image | 構建基礎 API 的 docker 鏡像
+	docker build -f Dockerfile-api -t ${DOCKER_USERNAME}/$(SERVICE_DASH)-api:${VERSION} .
+
+.PHONY: docker-ws
+docker-ws: build-linux-ws # Build the WebSocket docker image | 構建 WebSocket 服務的 docker 鏡像
+	docker build -f Dockerfile-ws -t ${DOCKER_USERNAME}/$(SERVICE_DASH)-ws:${VERSION} .

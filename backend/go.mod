@@ -4,8 +4,8 @@ go 1.27.0
 
 require (
 	entgo.io/ent v0.14.6
-	github.com/bsm/redislock v0.10.0
 	github.com/casbin/casbin/v3 v3.11.0
+	github.com/coder/websocket v1.8.17
 	github.com/go-playground/locales v0.14.2
 	github.com/go-playground/universal-translator v0.18.2
 	github.com/go-playground/validator/v10 v10.30.6
