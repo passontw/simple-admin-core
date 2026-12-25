@@ -1,0 +1,79 @@
+{
+	"common": {
+		"systemError": "系統發生錯誤",
+		"unauthorized": "未登入或登入已失效",
+		"success": "成功",
+		"failed": "失敗",
+		"updateSuccess": "更新成功",
+		"updateFailed": "更新失敗",
+		"createSuccess": "新增成功",
+		"createFailed": "新增失敗",
+		"deleteSuccess": "刪除成功",
+		"deleteFailed": "刪除失敗",
+		"changeStatusSuccess": "狀態修改成功",
+		"changeStatusFailed": "狀態修改失敗",
+		"targetNotExist": "目標不存在",
+		"databaseError": "資料庫錯誤",
+		"redisError": "Redis 錯誤",
+		"permissionDeny": "使用者無權限存取此介面",
+		"constraintError": "操作失敗: 資料衝突",
+		"validationError": "操作失敗: 驗證失敗",
+		"notSingularError": "操作失敗: 資料不唯一",
+		"serviceUnavailable": "服務不可用，請檢查服務是否已啟用",
+		"cacheError": "快取出錯",
+		"badRequest": "請求格式錯誤",
+		"routeNotFound": "找不到此介面",
+		"methodNotAllowed": "不支援的請求方法",
+		"requestTooLarge": "請求內容過大",
+		"serviceBusy": "系統忙碌中，請稍後再試"
+	},
+	"apiDesc": {
+		"userLogin": "使用者登入（必須）",
+		"userChangePassword": "使用者修改密碼",
+		"userInfo": "取得使用者資訊（必須）",
+		"userList": "取得使用者列表",
+		"userPermissions": "取得使用者授權碼（必須）",
+		"userProfile": "取得使用者個人資訊（必須）",
+		"updateProfile": "修改使用者個人資訊（必須）",
+		"createUser": "新增使用者",
+		"updateUser": "修改使用者",
+		"deleteUser": "刪除使用者",
+		"logout": "退出登入（必須）",
+		"refreshToken": "取得 refresh token",
+		"accessToken": "取得 access token",
+		"createRole": "新增角色資訊",
+		"updateRole": "更新角色資訊",
+		"deleteRole": "刪除角色資訊",
+		"roleList": "取得角色列表",
+		"APIList": "取得API列表",
+		"createOrUpdateApiAuthority": "建立或修改API授權",
+		"APIAuthorityOfRole": "取得角色的API授權資訊",
+		"captcha": "取得驗證碼（必須）",
+		"getUserById": "透過ID取得使用者資訊",
+		"getRoleById": "透過ID取得角色資訊"
+	},
+	"login": {
+		"loginSuccessTitle": "登入成功",
+		"signupUserExist": "使用者名稱或者信箱已被註冊",
+		"wrongCaptcha": "驗證碼錯誤",
+		"wrongUsernameOrPassword": "使用者名稱或密碼錯誤",
+		"wrongPassword": "密碼錯誤",
+		"requireLogin": "請重新登入",
+		"userBanned": "您的帳戶已停用或在審核中，請聯系管理員",
+		"mobileExist": "手機號碼已被註冊"
+	},
+	"role": {
+		"admin": "管理員",
+		"stuff": "員工",
+		"member": "會員",
+		"userExists": "請先刪除該角色下的使用者",
+		"codeInvalid": "角色代碼格式不正確"
+	},
+	"user": {
+		"passwordRequired": "密碼為必填"
+	},
+	"casbin": {
+		"removeFailed": "無法刪除舊規則",
+		"addFailed": "無法添加新規則"
+	}
+}

@@ -1,0 +1,53 @@
+Name: core.rpc
+ListenOn: 0.0.0.0:${RPC_PORT}
+
+DatabaseConf:
+  Type: postgres
+  Host: ${DB_HOST}
+  Port: ${DB_PORT}
+  DBName: ${DB_NAME}
+  Username: ${DB_USER}
+  Password: "${DB_PASSWORD}"
+  MaxOpenConn: 100
+  SSLMode: ${DB_SSLMODE} # disable or require
+  CacheTime: 5
+
+Log:
+  ServiceName: coreRpcLogger
+  Mode: console
+  Path: /tmp/logs/core/rpc
+  Encoding: json
+  Level: info
+  Compress: false
+  KeepDays: 7
+  StackCoolDownMillis: 100
+
+RedisConf:
+  Host: ${REDIS_ADDR}
+  Pass: "${REDIS_PASSWORD}"
+
+Prometheus:
+  Host: 0.0.0.0
+  Port: 4001
+  Path: /metrics
+
+CasbinConf:
+  ModelText: |
+    [request_definition]
+    r = sub, obj, act
+    [policy_definition]
+    p = sub, obj, act
+    [role_definition]
+    g = _, _
+    [policy_effect]
+    e = some(where (p.eft == allow))
+    [matchers]
+    m = r.sub == p.sub && keyMatch2(r.obj,p.obj) && r.act == p.act
+
+# Tracing Analysis
+
+#Telemetry:
+#  Name: core-rpc
+#  Endpoint: localhost:4317
+#  Sampler: 1.0
+#  Batcher: otlpgrpc # grpc

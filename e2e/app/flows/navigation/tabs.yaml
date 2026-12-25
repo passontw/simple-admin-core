@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+---
+- runFlow: ../auth/login.yaml
+
+- tapOn:
+    id: "tab-member"
+- assertVisible:
+    id: "member-title"
+- assertVisible:
+    id: "member-user-info"
+
+- tapOn:
+    id: "tab-dashboard"
+- assertVisible:
+    id: "dashboard-title"

@@ -1,0 +1,44 @@
+syntax = "v1"
+
+info(
+	title: "version api"
+	desc: "system version api"
+	author: "TomasLin"
+	version: "v1.0"
+)
+
+import "../base.api"
+
+// The system version information | 系統版本資訊
+type VersionInfo {
+    // Version | 版本號
+    Version string `json:"version"`
+}
+
+// The response data of version | 版本返回數據
+type VersionResp {
+    BaseDataInfo
+
+    // The version data | 版本資料
+    Data VersionInfo `json:"data"`
+}
+
+@server(
+    group: publicuser
+)
+
+service Core {
+    // Get system version | 取得系統版本
+    @handler getVersion
+    get /version returns (VersionResp)
+}
+
+@server(
+    group: health
+)
+
+service Core {
+    // Health check | 健康檢查
+    @handler getHealth
+    get /healthz returns (BaseMsgResp)
+}

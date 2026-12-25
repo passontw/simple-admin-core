@@ -1,0 +1,26 @@
+syntax = "v1"
+
+info(
+    title: "base api"
+    desc: "base api"
+    author: "TomasLin"
+    version: "v1.0"
+)
+
+// The basic response without data | 基礎不帶資料資訊
+type BaseMsgResp {
+    // Error code | 錯誤代碼
+    Code int    `json:"code"`
+
+    // Message | 提示訊息
+    Msg  string `json:"msg"`
+}
+
+// The basic response with data | 基礎帶資料資訊
+type BaseDataInfo {
+    // Error code | 錯誤代碼
+    Code int    `json:"code"`
+
+    // Message | 提示訊息
+    Msg  string `json:"msg"`
+}

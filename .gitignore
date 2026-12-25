@@ -1,32 +1,25 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# 環境設定（機密不進版控，.env.example 才進版控）
+.env
+.env.*.local
+
+# 本機執行產物
+.run/
 node_modules/
+*.log
 
-
-# Other files and folders
-.settings/
+# 編輯器與系統
 .idea/
 .vscode/
+.DS_Store
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
-
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
-cusCMD
-
-# config file avoid exposing private data
-*_dev.yaml
-
+# Go 建置產物與本機設定覆寫
 core_api
 core_rpc
-
-# VsCode debug files
+core_web_api
+core_app_api
+core_ws
+*_dev.yaml
 __debug*
+
+# 本機 Claude Code 設定
+.claude/

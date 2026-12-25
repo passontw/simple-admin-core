@@ -1,0 +1,13 @@
+syntax = "v1"
+
+info (
+	title:   "app api"
+	desc:    "App 前端的 REST API"
+	author:  "TomasLin"
+	version: "v1.0"
+)
+
+import "base.api"
+import "./app/auth.api"
+import "./app/member.api"
+import "./app/system.api"

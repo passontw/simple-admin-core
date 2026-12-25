@@ -1,0 +1,80 @@
+Name: core.api
+Host: 0.0.0.0
+Port: ${WEB_API_PORT}
+Timeout: 6000
+
+Auth:
+  AccessSecret: "${JWT_ACCESS_SECRET}" # 由環境變數提供，至少 32 字元
+  AccessExpire: 259200
+
+Log:
+  ServiceName: coreApiLogger
+  Mode: console
+  Path: /tmp/logs/core/api
+  Level: info
+  Compress: false
+  KeepDays: 7
+  StackCoolDownMillis: 100
+
+Captcha:
+  KeyLong: 5
+  ImgWidth: 240
+  ImgHeight: 80
+  Driver: digit
+
+DatabaseConf:
+  Type: postgres
+  Host: ${DB_HOST}
+  Port: ${DB_PORT}
+  DBName: ${DB_NAME}
+  Username: ${DB_USER}
+  Password: "${DB_PASSWORD}"
+  MaxOpenConn: 100
+  SSLMode: ${DB_SSLMODE}
+  CacheTime: 5
+
+ProjectConf:
+  LoginVerify: ${LOGIN_VERIFY} # login captcha type, support disable, captcha, all
+  RefreshTokenPeriod: 24 # refresh token valid period, unit: hour | 刷新 token 的有效期，单位：小时
+  AccessTokenPeriod: 1 # access token valid period, unit: hour | 短期 token 的有效期，单位：小时
+
+Prometheus:
+  Host: 0.0.0.0
+  Port: 4000
+  Path: /metrics
+
+CasbinConf:
+  ModelText: |
+    [request_definition]
+    r = sub, obj, act
+    [policy_definition]
+    p = sub, obj, act
+    [role_definition]
+    g = _, _
+    [policy_effect]
+    e = some(where (p.eft == allow))
+    [matchers]
+    m = r.sub == p.sub && keyMatch2(r.obj,p.obj) && r.act == p.act
+
+I18nConf:
+  Dir: ""
+
+CROSConf:
+  Address: '${CORS_ORIGIN}'    # if it is *, allow all ip and address. e.g. http://example.com
+
+RedisConf:
+  Host: ${REDIS_ADDR}
+  Pass: "${REDIS_PASSWORD}"
+  Db: 0
+
+CoreRpc:
+  Target: ${RPC_ADDR}
+  Enabled: true
+
+# Tracing Analysis
+
+#Telemetry:
+#  Name: core-api
+#  Endpoint: localhost:4317
+#  Sampler: 1.0
+#  Batcher: otlpgrpc # grpc

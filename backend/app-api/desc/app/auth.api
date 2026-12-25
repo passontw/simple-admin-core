@@ -1,0 +1,65 @@
+syntax = "v1"
+
+info(
+    title: "app auth api"
+    desc: "App 登入與登出"
+    author: "TomasLin"
+    version: "v1.0"
+)
+
+import "../base.api"
+
+type (
+    // Login request | 登入參數
+    AppLoginReq {
+        // Username | 使用者名稱
+        Username string `json:"username" validate:"required,max=50"`
+
+        // Password | 密碼
+        Password string `json:"password" validate:"required,max=100"`
+    }
+
+    // Login data | 登入回傳資料
+    AppLoginInfo {
+        // User ID | 使用者 ID
+        UserId string `json:"userId"`
+
+        // JWT token | JWT 令牌
+        Token string `json:"token"`
+
+        // Expire time in milliseconds | 過期時間（毫秒時間戳）
+        Expire uint64 `json:"expire"`
+    }
+
+    // Login response | 登入回應
+    AppLoginResp {
+        BaseDataInfo
+
+        // Login data | 登入資料
+        Data AppLoginInfo `json:"data"`
+    }
+)
+
+@server(
+    group: auth
+    prefix: /app/auth
+)
+
+service Core {
+    // Member login | 會員登入
+    @handler login
+    post /login (AppLoginReq) returns (AppLoginResp)
+}
+
+@server(
+    jwt: Auth
+    group: auth
+    prefix: /app/auth
+    middleware: TokenGuard
+)
+
+service Core {
+    // Member logout | 會員登出
+    @handler logout
+    post /logout returns (BaseMsgResp)
+}

@@ -1,0 +1,6 @@
+import "base.api"
+import "./core/role.api"
+import "./core/user.api"
+import "./core/captcha.api"
+import "./core/authority.api"
+import "./core/version.api"

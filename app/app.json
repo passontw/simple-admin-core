@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "simple-admin-app",
+    "slug": "simple-admin-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "src/assets/images/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "simpleadmin",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.simpleadmin"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "src/assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.example.simpleadmin"
+    },
+    "web": {
+      "favicon": "src/assets/images/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff",
+          "image": "src/assets/images/splash-icon.png"
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}

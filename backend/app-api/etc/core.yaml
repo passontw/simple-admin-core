@@ -1,0 +1,37 @@
+Name: app-api
+Host: 0.0.0.0
+Port: ${APP_API_PORT}
+Timeout: 6000
+
+Auth:
+  AccessSecret: "${JWT_ACCESS_SECRET}" # 由環境變數提供，至少 32 字元
+  AccessExpire: 259200
+
+Log:
+  ServiceName: appApiLogger
+  Mode: console
+  Path: /tmp/logs/core/app-api
+  Level: info
+  Compress: false
+  KeepDays: 7
+  StackCoolDownMillis: 100
+
+Prometheus:
+  Host: 0.0.0.0
+  Port: 4002
+  Path: /metrics
+
+I18nConf:
+  Dir: ""
+
+CROSConf:
+  Address: '${CORS_ORIGIN}'    # if it is *, allow all ip and address. e.g. http://example.com
+
+RedisConf:
+  Host: ${REDIS_ADDR}
+  Pass: "${REDIS_PASSWORD}"
+  Db: 0
+
+CoreRpc:
+  Target: ${RPC_ADDR}
+  Enabled: true

@@ -1,106 +1,113 @@
 # simple-admin-passontw
 
-以 [simple-admin-core](https://github.com/suyuan32/simple-admin-core) 為基礎精簡的後台骨架，保留 `api`、`rpc` 兩個服務，資料庫使用 PostgreSQL。已移除部門、第三方登入、租戶、套餐等管理模組，只保留核心的使用者與角色功能，適合作為新專案的起點。
+Monorepo 專案範本：一個 repo 就是一個完整專案。以 `./init.sh` 選擇組合，產生只含所選服務、前端、E2E 測試與資料庫 migration 的新專案；三端（後端、網頁、App）的本機 `.env` 會一併產生，啟動後即可在本機測試。
 
-## 架構
+基礎為 [simple-admin-core](https://github.com/suyuan32/simple-admin-core)，後端使用 go-zero，資料庫為 PostgreSQL，快取為 Redis。
 
-| 部分 | 目錄 | 技術 | 說明 |
-|------|------|------|------|
-| API | `api/` | go-zero REST | 埠 9100，JWT 與 Casbin 授權，透過 gRPC 呼叫 RPC |
-| RPC | `rpc/` | go-zero zRPC、Ent、Casbin | 埠 9101，唯一存取資料庫的業務層 |
-| 平台後台 | `frontend/apps/platform` | React 19、Vite、MUI 9、Redux Saga | 埠 5173 |
-| 租戶後台 | `frontend/apps/tenant` | React 19、Vite、MUI 9、Redux Saga | 埠 5174 |
-| 部署 | `deploy/docker-compose/` | Docker Compose | PostgreSQL 與 Redis |
+## 初始化組合
 
-請求流程：`handler → api logic → RPC client → rpc logic → Ent → PostgreSQL`。
+| 選項 | 後端 | 前端 | E2E | 資料庫 |
+|------|------|------|-----|--------|
+| 無前端 + API | `api`（只有 `/healthz`、`/version`） | 無 | 無 | 無 |
+| 無前端 + gRPC | `rpc` | 無 | 無 | migration |
+| 無前端 + WebSocket | `ws` | 無 | 無 | 無 |
+| 網頁 | `rpc` + `web-api` | `web/` | `e2e/web`（Playwright） | migration + 網頁 seed |
+| App | `rpc` + `app-api` | `app/` | `e2e/app`（Maestro） | migration + App seed |
+| 網頁 + App | `rpc` + `web-api` + `app-api` | `web/` + `app/` | 兩者 | migration + 兩者 seed |
 
-前端目前使用 mock data，尚未串接後端。
+- 有選前端，後端一定是 API 服務；網頁只含網頁的 API，App 只含 App 的 API。
+- 無前端時，即使選 API 也沒有網頁或 App 的 route。
 
-## 目錄結構
+## 快速開始
+
+```bash
+./init.sh                    # 互動式選擇；或 ./init.sh --yes --name my-project --mode web+app
+cd my-project
+make help
+```
+
+網頁與 App 組合的本機流程：
+
+```bash
+make setup      # 啟動 PostgreSQL、Redis（docker compose），套用 migration，寫入初始資料
+make dev        # 啟動後端服務（背景，log 在 .run/log）
+make dev-web    # 網頁前端 http://localhost:5173
+make dev-app    # App（Expo）
+make e2e-web    # 網頁 E2E
+make e2e-app    # App E2E（需先在模擬器安裝 App）
+make stop       # 停止後端服務
+```
+
+已有 PostgreSQL 與 Redis 時，初始化時填入連線資訊，略過 `make infra-up`，直接 `make migrate`、`make seed`。
+
+初始帳號：網頁 `admin`、App `demo`，密碼在 `backend/.env` 的 `ADMIN_PASSWORD`、`MEMBER_DEMO_PASSWORD`。
+
+App 在 iOS 模擬器的建置、Metro 啟動與 Maestro 安裝步驟，見 [documents/development.md](documents/development.md)（已在 Xcode 26.2、iOS 26.1 模擬器驗證）。App 畫面：登入（帳號密碼）、儀表板（使用者資訊）、會員（使用者資訊、登出）。
+
+## 目錄
 
 ```text
-api/
-  desc/            .api 定義，入口為 all.api
-  internal/        handler、logic、middleware、svc、types
-  etc/core.yaml    API 設定
-
-rpc/
-  core.proto       proto 入口
-  desc/            分檔 proto 定義
-  internal/        logic、server、svc、utils
-  ent/schema/      資料模型（其餘為產生碼）
-  etc/core.yaml    RPC 設定
-
-frontend/
-  apps/platform    平台後台：選單、路由、專屬畫面（儀表板、使用者、角色）
-  apps/tenant      租戶後台：選單、路由、專屬畫面（使用者、角色）
-  packages/ui      主題、版面、純呈現元件
-  packages/core    actions、reducers、sagas、apis、store、mock
-  packages/features 兩個後台共用的畫面（登入、使用者、角色等）
+backend/    Go module：rpc、web-api、app-api、api、ws、cmd/seed、migrations
+web/        React 19 + Vite + MUI + Redux-Saga
+app/        Expo / React Native + TypeScript + Redux-Saga + React Native Paper
+e2e/        web（Playwright）、app（Maestro）
+deploy/     docker compose（PostgreSQL、Redis）
+scripts/    dev.sh（啟動、停止、狀態）
+documents/  專案文件
 ```
 
-前端依賴方向：`apps → features → core、ui`。
+## 文件
 
-## 啟動後端
-
-1. 啟動 PostgreSQL 與 Redis
-
-```bash
-docker compose -f deploy/docker-compose/postgresql_redis/docker-compose.yaml up -d
-```
-
-2. 設定 `api/etc/core.yaml` 與 `rpc/etc/core.yaml`：填入資料庫帳密，並將 `I18nConf.Dir` 改為 `""`。
-
-3. 設定環境變數：
-
-| 變數 | 說明 |
+| 文件 | 內容 |
 |------|------|
-| `JWT_ACCESS_SECRET` | 簽發 JWT 的密鑰，至少 32 字元 |
-| `RPC_AUTH_TOKEN` | API 呼叫 RPC 的共用權杖，兩個服務必須相同 |
+| [documents/architecture.md](documents/architecture.md) | 組合、目錄、服務與埠、API 契約、資料庫策略、設計取捨 |
+| [documents/development.md](documents/development.md) | 本機開發、環境設定、測試、常見問題 |
+| [documents/init.md](documents/init.md) | `init.sh` 的選項與行為 |
 
-以 `openssl rand -hex 32` 產生。
+## 參考的官方文件與文章
 
-4. 啟動服務：
+設計與實作所依據的文件，依主題分類。
 
-```bash
-go run rpc/core.go -f rpc/etc/core.yaml
-go run api/core.go -f api/etc/core.yaml
-```
+### 後端（go-zero）
 
-5. 首次啟動初始化資料庫：
+- [API DSL 語法](https://go-zero.dev/reference/api-dsl/)
+- [goctl 常見問題](https://go-zero.dev/community/faq/goctl/)
+- [專案建立](https://go-zero.dev/getting-started/project-creation/)
+- [gRPC 伺服端設定](https://go-zero.dev/guides/grpc/server/configuration/)
 
-```bash
-curl http://localhost:9100/core/init/database
-```
+### 資料庫
 
-預設帳號：`admin`，預設密碼：`simple-admin`。
+- [Ent：Versioned Migrations（Atlas）](https://entgo.io/docs/versioned-migrations)
+- [golang-migrate：PostgreSQL 教學](https://github.com/golang-migrate/migrate/blob/master/database/postgres/TUTORIAL.md)（比較後未採用）
+- [PostgreSQL Docker 官方映像](https://hub.docker.com/_/postgres)
+- [Redis Docker 官方映像](https://hub.docker.com/_/redis)
+- [Docker Compose：啟動順序與 healthcheck](https://docs.docker.com/compose/how-tos/startup-order/)
 
-## 啟動前端
+### WebSocket
 
-```bash
-cd frontend
-yarn install
-yarn dev:platform   # 平台後台 http://localhost:5173
-yarn dev:tenant     # 租戶後台 http://localhost:5174
-```
+- [coder/websocket](https://pkg.go.dev/github.com/coder/websocket)（採用）
+- [gorilla/websocket](https://github.com/gorilla/websocket)（比較後未採用）
 
-## 常用指令
+### Monorepo 與專案結構
 
-| 用途 | 指令 |
-|------|------|
-| 建置 | `go build ./...` |
-| 靜態檢查 | `go vet ./...` |
-| 產生 API 程式碼 | `make gen-api` |
-| 產生 RPC 程式碼 | `make gen-rpc` |
-| 產生 Ent 程式碼 | `make gen-ent` |
-| 前端 lint | 在 `frontend/` 執行 `yarn lint` |
+- [Go：Organizing a Go module](https://go.dev/doc/modules/layout)
+- [Expo：Work with monorepos](https://docs.expo.dev/guides/monorepos/)
 
-## API 回應格式
+### App（Expo / React Native）
 
-- 成功：HTTP 200，`{ "code": 0, "msg": "...", "data": ... }`
-- 錯誤：`{ "code": N, "msg": "..." }`，HTTP 狀態由 code 決定（16=401、7=403、5=404 等）
-- JWT 過期（code 16）或無權限（code 7）時，前端自動登出
+- [環境變數（EXPO_PUBLIC_ 前綴）](https://docs.expo.dev/guides/environment-variables/)
+- [Android Studio 模擬器（10.0.2.2）](https://docs.expo.dev/workflow/android-studio-emulator/)
+- [expo-secure-store](https://docs.expo.dev/versions/latest/sdk/securestore/)
+- [React Native Paper](https://callstack.github.io/react-native-paper/)（UI 元件庫，design tokens 對齊 web 的 MUI 預設值）
+- [Development builds](https://docs.expo.dev/develop/development-builds/introduction/)
+- [E2E 測試（EAS Build）](https://docs.expo.dev/build-reference/e2e-tests/)
+- [Maestro：安裝 CLI](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli)
+- [Maestro：Quickstart](https://docs.maestro.dev/get-started/quickstart)
 
-## 初始化成新專案
+### 網頁（Vite / Playwright）
 
-將此 repo 客製化成你的專案，見 [BOOTSTRAP.md](BOOTSTRAP.md)。
+- [Vite：環境變數與模式](https://vite.dev/guide/env-and-mode)
+- [Vite：Server 選項](https://vite.dev/config/server-options)
+- [Playwright：webServer](https://playwright.dev/docs/test-webserver)
+- [Playwright：Authentication](https://playwright.dev/docs/auth)
+- [Playwright：Reporters](https://playwright.dev/docs/test-reporters)

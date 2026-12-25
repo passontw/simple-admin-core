@@ -1,0 +1,79 @@
+{
+	"common": {
+		"systemError": "Something went wrong",
+		"unauthorized": "Not logged in or the session has expired",
+		"success": "Successfully",
+		"failed": "Failed",
+		"updateSuccess": "Update successfully",
+		"updateFailed": "Update failed",
+		"createSuccess": "Create successfully",
+		"createFailed": "Create failed",
+		"deleteSuccess": "Delete successfully",
+		"deleteFailed": "Delete failed",
+		"changeStatusSuccess": "Change status successfully",
+		"changeStatusFailed": "Change status failed",
+		"targetNotExist": "Target does not exist",
+		"databaseError": "Database error",
+		"redisError": "Redis error",
+		"permissionDeny": "User does not have permission to access this interface",
+		"constraintError": "Operation failed: Data conflict",
+		"validationError": "Operation failed: Validation failed",
+		"notSingularError": "Operation failed: Data not unique",
+		"serviceUnavailable": "Service is unavailable, please check if the service is enabled",
+		"cacheError": "Cache error",
+		"badRequest": "Invalid request",
+		"routeNotFound": "API not found",
+		"methodNotAllowed": "Method not allowed",
+		"requestTooLarge": "Request body is too large",
+		"serviceBusy": "The system is busy, please try again later"
+	},
+	"apiDesc": {
+		"userLogin": "Log in (Required)",
+		"userChangePassword": "Change user's password",
+		"userInfo": "Get user's information (Required)",
+		"userList": "Get user list",
+		"userPermissions": "Get user permission code (Required)",
+		"userProfile": "Get user profile (Required)",
+		"updateProfile": "Modify user's profile (Required)",
+		"createUser": "Create a user",
+		"updateUser": "Update the user",
+		"deleteUser": "Delete users",
+		"logout": "Log out (Required)",
+		"refreshToken": "Get a refresh token",
+		"accessToken": "Get an access token",
+		"createRole": "Create role information",
+		"updateRole": "Update role information",
+		"deleteRole": "Delete role information",
+		"roleList": "Get role list",
+		"APIList": "Get API list",
+		"createOrUpdateApiAuthority": "Create or update API authorization information",
+		"APIAuthorityOfRole": "Get API authorization information of role",
+		"captcha": "Get captcha information (Required)",
+		"getUserById": "Get user information by ID",
+		"getRoleById": "Get role information by ID"
+	},
+	"login": {
+		"loginSuccessTitle": "Login successful",
+		"signupUserExist": "Username or email address had been registered",
+		"wrongCaptcha": "Wrong captcha",
+		"wrongPassword": "Wrong Password",
+		"wrongUsernameOrPassword": "Wrong username or password",
+		"requireLogin": "Please log in again",
+		"userBanned": "Your account has been deactivated or is under review, please contact the administrator",
+		"mobileExist": "This phone number had been registered"
+	},
+	"role": {
+		"admin": "Administrator",
+		"stuff": "Stuff",
+		"member": "Member",
+		"userExists": "Please delete users who belong to this role",
+		"codeInvalid": "Invalid role code format"
+	},
+	"user": {
+		"passwordRequired": "Password is required"
+	},
+	"casbin": {
+		"removeFailed": "Failed to remove old policies",
+		"addFailed": "Failed to add new policies"
+	}
+}
