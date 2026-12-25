@@ -1,114 +1,61 @@
-import { StyleSheet, View, Pressable } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Button, Card, Text, useTheme, type MD2Theme } from 'react-native-paper';
 
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import { Screen } from '@/components/Screen';
+import { spacing, typography } from '@/constants/tokens';
 import { useAppDispatch, useAppSelector } from '@/navigation/store/hooks';
 import { signOutAction } from '@/navigation/store/actions/authActions';
 
 export default function MemberScreen() {
   const dispatch = useAppDispatch();
   const { user } = useAppSelector((state) => state.auth);
+  const { colors } = useTheme<MD2Theme>();
 
   const handleLogout = () => {
     dispatch(signOutAction());
   };
 
   return (
-    <View style={styles.container}>
-      <ThemedView style={styles.header}>
-        <ThemedText testID="member-title" type="title">會員</ThemedText>
-      </ThemedView>
+    <Screen title="會員" titleTestID="member-title">
+      <Card>
+        <Card.Content style={styles.cardContent}>
+          <Text style={typography.h6}>個人資訊</Text>
+          {user?.id !== undefined && (
+            <View testID="member-user-info" style={styles.userInfo}>
+              <View style={styles.infoRow}>
+                <Text style={[typography.body2, { color: colors.placeholder }]}>ID</Text>
+                <Text>{user.id}</Text>
+              </View>
+              <View style={styles.infoRow}>
+                <Text style={[typography.body2, { color: colors.placeholder }]}>帳號</Text>
+                <Text>{user.username}</Text>
+              </View>
+              <View style={styles.infoRow}>
+                <Text style={[typography.body2, { color: colors.placeholder }]}>暱稱</Text>
+                <Text>{user.nickname}</Text>
+              </View>
+            </View>
+          )}
 
-      <ThemedView style={styles.profileCard}>
-        <ThemedText type="subtitle">個人資訊</ThemedText>
-        {user?.id !== undefined && (
-          <ThemedView testID="member-user-info" style={styles.infoList}>
-            <ThemedView style={styles.infoRow}>
-              <ThemedText style={styles.infoLabel}>ID</ThemedText>
-              <ThemedText style={styles.infoValue}>{user.id}</ThemedText>
-            </ThemedView>
-            <ThemedView style={styles.infoRow}>
-              <ThemedText style={styles.infoLabel}>帳號</ThemedText>
-              <ThemedText style={styles.infoValue}>{user.username}</ThemedText>
-            </ThemedView>
-            <ThemedView style={styles.infoRow}>
-              <ThemedText style={styles.infoLabel}>暱稱</ThemedText>
-              <ThemedText style={styles.infoValue}>{user.nickname}</ThemedText>
-            </ThemedView>
-          </ThemedView>
-        )}
-      </ThemedView>
-
-      <Pressable
-        testID="logout-button"
-        style={({ pressed }) => [
-          styles.logoutButton,
-          pressed && styles.logoutButtonPressed,
-        ]}
-        onPress={handleLogout}
-      >
-        <ThemedText style={styles.logoutButtonText}>登出</ThemedText>
-      </Pressable>
-    </View>
+          <Button testID="logout-button" mode="contained" buttonColor={colors.error} onPress={handleLogout}>
+            登出
+          </Button>
+        </Card.Content>
+      </Card>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    paddingTop: 60,
-    backgroundColor: '#f5f5f5',
+  cardContent: {
+    gap: spacing(1.5),
   },
-  header: {
-    marginBottom: 24,
-    backgroundColor: 'transparent',
-  },
-  profileCard: {
-    padding: 20,
-    borderRadius: 12,
-    gap: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  infoList: {
-    gap: 12,
-    backgroundColor: 'transparent',
+  userInfo: {
+    gap: spacing(1),
   },
   infoRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: 'transparent',
-    paddingVertical: 4,
-  },
-  infoLabel: {
-    fontSize: 14,
-    color: '#666',
-    fontWeight: '500',
-  },
-  infoValue: {
-    fontSize: 14,
-    fontWeight: '400',
-  },
-  logoutButton: {
-    marginTop: 24,
-    backgroundColor: '#FF3B30',
-    paddingHorizontal: 24,
-    paddingVertical: 14,
-    borderRadius: 10,
-    alignItems: 'center',
-  },
-  logoutButtonPressed: {
-    opacity: 0.7,
-    transform: [{ scale: 0.98 }],
-  },
-  logoutButtonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
   },
 });

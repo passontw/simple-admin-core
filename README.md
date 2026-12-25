@@ -49,7 +49,7 @@ App 在 iOS 模擬器的建置、Metro 啟動與 Maestro 安裝步驟，見 [doc
 ```text
 backend/    Go module：rpc、web-api、app-api、api、ws、cmd/seed、migrations
 web/        React 19 + Vite + MUI + Redux-Saga
-app/        Expo / React Native + TypeScript + Redux-Saga
+app/        Expo / React Native + TypeScript + Redux-Saga + React Native Paper
 e2e/        web（Playwright）、app（Maestro）
 deploy/     docker compose（PostgreSQL、Redis）
 scripts/    dev.sh（啟動、停止、狀態）
@@ -98,6 +98,7 @@ documents/  專案文件
 - [環境變數（EXPO_PUBLIC_ 前綴）](https://docs.expo.dev/guides/environment-variables/)
 - [Android Studio 模擬器（10.0.2.2）](https://docs.expo.dev/workflow/android-studio-emulator/)
 - [expo-secure-store](https://docs.expo.dev/versions/latest/sdk/securestore/)
+- [React Native Paper](https://callstack.github.io/react-native-paper/)（UI 元件庫，design tokens 對齊 web 的 MUI 預設值）
 - [Development builds](https://docs.expo.dev/develop/development-builds/introduction/)
 - [E2E 測試（EAS Build）](https://docs.expo.dev/build-reference/e2e-tests/)
 - [Maestro：安裝 CLI](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli)

@@ -1,10 +1,10 @@
 import 'react-native-reanimated';
-import { DarkTheme, DefaultTheme } from '@react-navigation/native';
 import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
+import { PaperProvider } from 'react-native-paper';
 import { PersistGate } from 'redux-persist/integration/react';
 
-import { Colors } from './constants/Colors';
+import { navigationThemes, paperThemes } from './constants/theme';
 import { Navigation } from './navigation';
 import { Provider } from 'react-redux';
 import { store, persistor } from './navigation/store/configureStore';
@@ -12,34 +12,25 @@ import { store, persistor } from './navigation/store/configureStore';
 SplashScreen.preventAutoHideAsync();
 
 export function App() {
-  const colorScheme = useColorScheme();
-
-  const theme =
-    colorScheme === 'dark'
-      ? {
-          ...DarkTheme,
-          colors: { ...DarkTheme.colors, primary: Colors.dark.tint },
-        }
-      : {
-          ...DefaultTheme,
-          colors: { ...DefaultTheme.colors, primary: Colors.light.tint },
-        };
+  const colorMode = useColorScheme() === 'dark' ? 'dark' : 'light';
 
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <Navigation
-          theme={theme}
-          linking={{
-            enabled: 'auto',
-            prefixes: [
-              'simpleadmin://',
-            ],
-          }}
-          onReady={() => {
+        <PaperProvider theme={paperThemes[colorMode]}>
+          <Navigation
+            theme={navigationThemes[colorMode]}
+            linking={{
+              enabled: 'auto',
+              prefixes: [
+                'simpleadmin://',
+              ],
+            }}
+            onReady={() => {
               SplashScreen.hideAsync();
             }}
           />
+        </PaperProvider>
       </PersistGate>
     </Provider>
   );

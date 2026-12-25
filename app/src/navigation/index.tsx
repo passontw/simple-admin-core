@@ -1,7 +1,9 @@
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Platform, ActivityIndicator, View, StyleSheet } from 'react-native';
+import * as Haptics from 'expo-haptics';
+import { StyleSheet, View } from 'react-native';
+import { ActivityIndicator, useTheme, type MD2Theme } from 'react-native-paper';
+import { createMaterialBottomTabNavigator } from 'react-native-paper/react-navigation';
 import { useAppSelector } from './store/hooks';
 import types from './store/constants/actionTypes';
 
@@ -9,44 +11,33 @@ import DashboardScreen from './screens/DashboardScreen';
 import MemberScreen from './screens/MemberScreen';
 import LoginScreen from './screens/LoginScreen';
 
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
+const Tab = createMaterialBottomTabNavigator();
 
-const Tab = createBottomTabNavigator();
+function handleTabPress() {
+  if (process.env.EXPO_OS === 'ios') {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+  }
+}
 
 function HomeTabs() {
+  const { colors } = useTheme<MD2Theme>();
+
   return (
     <Tab.Navigator
-      screenOptions={{
-        headerShown: false,
-        tabBarButton: HapticTab,
-        tabBarBackground: TabBarBackground,
-        tabBarStyle: Platform.select({
-          ios: {
-            position: 'absolute' as const,
-          },
-          default: {},
-        }),
-      }}
+      activeColor={colors.primary}
+      inactiveColor={colors.placeholder}
+      barStyle={{ backgroundColor: colors.surface }}
+      screenListeners={{ tabPress: handleTabPress }}
     >
       <Tab.Screen
         name="Dashboard"
         component={DashboardScreen}
-        options={{
-          title: '儀表板',
-          tabBarButton: (props) => <HapticTab {...props} testID="tab-dashboard" />,
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
+        options={{ title: '儀表板', tabBarIcon: 'home', tabBarButtonTestID: 'tab-dashboard' }}
       />
       <Tab.Screen
         name="Member"
         component={MemberScreen}
-        options={{
-          title: '會員',
-          tabBarButton: (props) => <HapticTab {...props} testID="tab-member" />,
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="person.fill" color={color} />,
-        }}
+        options={{ title: '會員', tabBarIcon: 'account', tabBarButtonTestID: 'tab-member' }}
       />
     </Tab.Navigator>
   );
@@ -54,9 +45,12 @@ function HomeTabs() {
 
 const Stack = createNativeStackNavigator();
 
-function LoadingScreen() {
+// 覆蓋在目前堆疊上方而非取代它，登入失敗後才能停留在原本的畫面
+function LoadingOverlay() {
+  const { colors } = useTheme<MD2Theme>();
+
   return (
-    <View style={styles.loadingContainer}>
+    <View style={[styles.loadingOverlay, { backgroundColor: colors.background }]}>
       <ActivityIndicator size="large" />
     </View>
   );
@@ -72,12 +66,8 @@ function AuthenticatedStack() {
 
 function PublicStack() {
   return (
-    <Stack.Navigator>
-      <Stack.Screen
-        name="Login"
-        component={LoginScreen}
-        options={{ headerShown: false }}
-      />
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Login" component={LoginScreen} />
     </Stack.Navigator>
   );
 }
@@ -88,35 +78,23 @@ export function Navigation(props: any) {
     state.fetching.pendingActionTypes.includes(types.SIGN_IN),
   );
 
-  if (isLoading) {
-    return (
-      <NavigationContainer {...props}>
-        <LoadingScreen />
-      </NavigationContainer>
-    );
-  }
-
-  if (isAuth) {
-    return (
-      <NavigationContainer {...props}>
-        <AuthenticatedStack />
-      </NavigationContainer>
-    );
-  }
-
   return (
     <NavigationContainer {...props}>
-      <PublicStack />
+      {isAuth ? <AuthenticatedStack /> : <PublicStack />}
+      {isLoading && <LoadingOverlay />}
     </NavigationContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  loadingContainer: {
-    flex: 1,
+  loadingOverlay: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff',
   },
 });
 

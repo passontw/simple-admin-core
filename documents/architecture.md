@@ -33,7 +33,7 @@
 │   ├── cmd/seed/            依 surface（web / app）寫入初始資料
 │   └── migrations/          Atlas versioned migration（SQL）
 ├── web/                     React 19 + Vite + MUI + Redux-Saga
-├── app/                     Expo / React Native + TypeScript + Redux-Saga
+├── app/                     Expo / React Native + TypeScript + Redux-Saga + React Native Paper
 ├── e2e/
 │   ├── web/                 Playwright
 │   └── app/                 Maestro

@@ -12,7 +12,7 @@ Monorepo 範本：一個 repo 就是一個完整專案，由 `init.sh` 依選擇
 | 基礎 API | `backend/api/` | go-zero REST | 無前端時使用，只有 `/healthz`、`/version` |
 | WebSocket | `backend/ws/` | coder/websocket | 埠 9120，`/ws` |
 | 網頁 | `web/` | React + Vite + MUI + Redux-Saga | 員工與角色管理 |
-| App | `app/` | Expo / React Native + TypeScript | 登入、登出、儀表板、會員 |
+| App | `app/` | Expo / React Native + TypeScript + React Native Paper | 登入、登出、儀表板、會員 |
 | E2E | `e2e/web`、`e2e/app` | Playwright、Maestro | |
 | 部署 | `deploy/docker-compose.yml` | Docker Compose | 只提供 PostgreSQL 與 Redis |
 
