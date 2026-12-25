@@ -192,14 +192,13 @@ type UUIDsReq struct {
 }
 
 type UserBaseIDInfo struct {
-	UUID           *string  `json:"userId"`
-	Username       *string  `json:"username"`
-	Nickname       *string  `json:"nickname"`
-	Avatar         *string  `json:"avatar"`
-	HomePath       *string  `json:"homePath"`
-	Description    *string  `json:"desc"`
-	RoleName       []string `json:"roleName"`
-	DepartmentName string   `json:"departmentName,optional"`
+	UUID        *string  `json:"userId"`
+	Username    *string  `json:"username"`
+	Nickname    *string  `json:"nickname"`
+	Avatar      *string  `json:"avatar"`
+	HomePath    *string  `json:"homePath"`
+	Description *string  `json:"desc"`
+	RoleName    []string `json:"roleName"`
 }
 
 type UserBaseIDInfoResp struct {

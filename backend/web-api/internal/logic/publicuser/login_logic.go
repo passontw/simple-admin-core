@@ -15,6 +15,7 @@ import (
 	"github.com/suyuan32/simple-admin-common/utils/pointy"
 	"github.com/zeromicro/go-zero/core/errorx"
 
+	"github.com/suyuan32/simple-admin-core/internal/tokenid"
 	"github.com/suyuan32/simple-admin-core/rpc/types/core"
 	"github.com/suyuan32/simple-admin-core/web-api/internal/svc"
 	"github.com/suyuan32/simple-admin-core/web-api/internal/types"
@@ -75,7 +76,7 @@ func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err erro
 	jwtOpts := []jwt.Option{
 		jwt.WithOption("userId", user.Id),
 		jwt.WithOption("roleId", strings.Join(user.RoleCodes, ",")),
-		jwt.WithOption("deptId", user.DepartmentId),
+		jwt.WithOption("jti", tokenid.New()),
 	}
 	token, err := jwt.NewJwtToken(l.svcCtx.Config.Auth.AccessSecret, time.Now().Unix(),
 		l.svcCtx.Config.Auth.AccessExpire, jwtOpts...)

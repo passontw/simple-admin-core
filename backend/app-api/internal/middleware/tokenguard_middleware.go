@@ -14,6 +14,12 @@ import (
 )
 
 type tokenCtxKey struct{}
+type tokenExpCtxKey struct{}
+
+// TokenExpFromCtx 取得 TokenGuard 放入 context 的 token exp 宣告，供計算黑名單 TTL。
+func TokenExpFromCtx(ctx context.Context) any {
+	return ctx.Value(tokenExpCtxKey{})
+}
 
 // TokenFromCtx 取得 TokenGuard 放入 context 的原始 token（不含 Bearer 前綴）。
 func TokenFromCtx(ctx context.Context) (string, bool) {
@@ -56,6 +62,8 @@ func (m *TokenGuardMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {
 			return
 		}
 
-		next(w, r.WithContext(context.WithValue(r.Context(), tokenCtxKey{}, token)))
+		ctx := context.WithValue(r.Context(), tokenCtxKey{}, token)
+		ctx = context.WithValue(ctx, tokenExpCtxKey{}, blacklist.ExpFromToken(token))
+		next(w, r.WithContext(ctx))
 	}
 }

@@ -1,6 +1,7 @@
 package blacklist
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"testing"
 	"time"
@@ -28,5 +29,24 @@ func TestRemainingTTL(t *testing.T) {
 				t.Errorf("RemainingTTL(%v) = %v, want %v", c.exp, got, c.want)
 			}
 		})
+	}
+}
+
+func TestExpFromToken(t *testing.T) {
+	payload := base64.RawURLEncoding.EncodeToString([]byte(`{"exp":1893456000,"userId":"u"}`))
+	token := "h." + payload + ".s"
+
+	exp := ExpFromToken(token)
+	if exp == nil {
+		t.Fatal("應解析出 exp")
+	}
+	if got := RemainingTTL(exp, time.Unix(1893455000, 0)); got != 1000*time.Second {
+		t.Errorf("剩餘有效期 = %v，期望 1000s", got)
+	}
+
+	for _, bad := range []string{"", "abc", "a.b.c", "h." + base64.RawURLEncoding.EncodeToString([]byte(`{}`)) + ".s"} {
+		if ExpFromToken(bad) != nil {
+			t.Errorf("%q 不應解析出 exp", bad)
+		}
 	}
 }

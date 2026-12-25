@@ -17,6 +17,7 @@ import (
 	"github.com/suyuan32/simple-admin-core/app-api/internal/role"
 	"github.com/suyuan32/simple-admin-core/app-api/internal/svc"
 	"github.com/suyuan32/simple-admin-core/app-api/internal/types"
+	"github.com/suyuan32/simple-admin-core/internal/tokenid"
 	"github.com/suyuan32/simple-admin-core/rpc/types/core"
 )
 
@@ -78,7 +79,8 @@ func (l *LoginLogic) Login(req *types.AppLoginReq) (resp *types.AppLoginResp, er
 	now := time.Now()
 	token, err := jwt.NewJwtToken(l.svcCtx.Config.Auth.AccessSecret, now.Unix(), l.svcCtx.Config.Auth.AccessExpire,
 		jwt.WithOption("userId", user.Id),
-		jwt.WithOption("roleId", strings.Join(user.RoleCodes, ",")))
+		jwt.WithOption("roleId", strings.Join(user.RoleCodes, ",")),
+		jwt.WithOption("jti", tokenid.New()))
 	if err != nil {
 		l.Errorw("failed to sign jwt", logx.Field("detail", err.Error()))
 		return nil, errorx.NewInternalError(i18n.Failed)

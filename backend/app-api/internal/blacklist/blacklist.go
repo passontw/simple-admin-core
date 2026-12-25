@@ -3,8 +3,10 @@ package blacklist
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"strings"
 	"time"
 
 	"github.com/redis/go-redis/v9"
@@ -77,4 +79,29 @@ func RemainingTTL(exp any, now time.Time) time.Duration {
 	}
 
 	return remaining
+}
+
+// ExpFromToken 讀取 JWT payload 的 exp 宣告（Unix 秒）；不驗證簽章，呼叫前 token 必須已通過 JWT 驗證。
+// go-zero 的 JWT 處理會略過標準宣告，logout 無法從 context 取得 exp，因此由原始 token 解析。
+func ExpFromToken(token string) any {
+	parts := strings.Split(token, ".")
+	if len(parts) != 3 {
+		return nil
+	}
+
+	payload, err := base64.RawURLEncoding.DecodeString(parts[1])
+	if err != nil {
+		return nil
+	}
+
+	var claims struct {
+		Exp json.Number `json:"exp"`
+	}
+	decoder := json.NewDecoder(strings.NewReader(string(payload)))
+	decoder.UseNumber()
+	if err := decoder.Decode(&claims); err != nil || claims.Exp == "" {
+		return nil
+	}
+
+	return claims.Exp
 }

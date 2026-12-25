@@ -37,7 +37,7 @@ func (l *LogoutLogic) Logout() (resp *types.BaseMsgResp, err error) {
 		return nil, errorx.NewApiErrorWithoutMsg(401)
 	}
 
-	ttl := blacklist.RemainingTTL(l.ctx.Value("exp"), time.Now())
+	ttl := blacklist.RemainingTTL(middleware.TokenExpFromCtx(l.ctx), time.Now())
 	if err := l.svcCtx.Blacklist.Revoke(l.ctx, token, ttl); err != nil {
 		l.Errorw("failed to revoke token", logx.Field("detail", err.Error()))
 		return nil, errorx.NewInternalError(i18n.RedisError)

@@ -24,8 +24,10 @@ load_env() {
   set +a
 }
 
+# 預設啟動 backend/ 下存在的所有服務；可用 DEV_SERVICES="rpc web-api" 指定子集合
 installed_services() {
   for svc in "${BACKEND_SERVICES[@]}"; do
+    if [ -n "${DEV_SERVICES:-}" ] && ! echo " $DEV_SERVICES " | grep -q " $svc "; then continue; fi
     if [ -d "$ROOT/backend/$svc" ]; then echo "$svc"; fi
   done
 }
@@ -50,7 +52,9 @@ start_service() {
   mkdir -p "$RUN_DIR/bin" "$RUN_DIR/log"
   echo "建置 $svc"
   (cd "$ROOT/backend" && go build -o "$RUN_DIR/bin/$svc" "./$svc")
-  (cd "$ROOT/backend/$svc" && nohup "$RUN_DIR/bin/$svc" -f etc/core.yaml >"$RUN_DIR/log/$svc.log" 2>&1 & echo $! >"$RUN_DIR/$svc.pid")
+  # exec 讓背景子 shell 直接變成服務本身，pid 檔記錄的才是服務的 pid
+  (cd "$ROOT/backend/$svc" && exec "$RUN_DIR/bin/$svc" -f etc/core.yaml) >"$RUN_DIR/log/$svc.log" 2>&1 &
+  echo $! >"$RUN_DIR/$svc.pid"
   if wait_port "$port"; then
     echo "$svc 已啟動（埠 $port，pid $(cat "$RUN_DIR/$svc.pid")）"
   else
