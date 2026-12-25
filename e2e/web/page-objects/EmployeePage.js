@@ -14,7 +14,6 @@ export class EmployeePage {
     this.passwordInput = page.getByLabel('密碼');
     this.nicknameInput = page.getByLabel('姓名');
     this.emailInput = page.getByLabel('電子郵件');
-    this.mobileInput = page.getByLabel('電話');
     this.submitButton = page.locator('form').getByRole('button', { name: /^(新增|更新)$/ });
   }
 

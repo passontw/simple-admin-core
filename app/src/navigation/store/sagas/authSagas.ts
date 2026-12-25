@@ -6,17 +6,17 @@ import types from '../constants/actionTypes';
 
 export const SECURE_TOKEN_KEY = 'authToken';
 
-export const okSignIn = (member: api.Member) => ({
+const okSignIn = (member: api.Member) => ({
   type: types.SIGN_IN_SUCCESS,
   payload: { isAuth: true, user: member },
 });
 
-export const errSignIn = (message: string) => ({
+const errSignIn = (message: string) => ({
   type: types.SIGN_IN_ERROR,
   payload: { message },
 });
 
-export const updateUser = (member: api.Member) => ({
+const updateUser = (member: api.Member) => ({
   type: types.UPDATE_USER,
   payload: { user: member },
 });

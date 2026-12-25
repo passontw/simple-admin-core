@@ -8,7 +8,6 @@ import { Grid, Stack, Typography, useMediaQuery } from "@mui/material";
 import AuthWrapper1 from "components/AuthWrapper1";
 import AuthCardWrapper from "components/AuthCardWrapper";
 import AuthLogin from "components/auth-forms/AuthLogin";
-import AuthFooter from "ui-component/cards/AuthFooter";
 
 // assets
 
@@ -71,9 +70,6 @@ const LoginScreen = (props) => {
               </AuthCardWrapper>
             </Grid>
           </Grid>
-        </Grid>
-        <Grid size={12} sx={{ m: 3, mt: 1 }}>
-          <AuthFooter />
         </Grid>
       </Grid>
     </AuthWrapper1>

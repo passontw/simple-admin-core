@@ -21,8 +21,6 @@ export default defineConfig({
     alias: srcAliases,
   },
   build: {
-    // ApexCharts 核心本身約 800 kB 且已延遲載入，故將警告門檻設為 900 kB
-    chunkSizeWarningLimit: 900,
     rolldownOptions: {
       output: {
         // 將不常變動的第三方套件拆成獨立 chunk：入口檔變小，且改動程式碼時可沿用瀏覽器快取
@@ -31,7 +29,6 @@ export default defineConfig({
             { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|scheduler|react-router)[\\/]/ },
             { name: 'vendor-mui', test: /node_modules[\\/](@mui|@emotion)[\\/]/ },
             { name: 'vendor-motion', test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/ },
-            { name: 'vendor-charts', test: /node_modules[\\/](apexcharts|react-apexcharts)[\\/]/ },
           ],
         },
       },

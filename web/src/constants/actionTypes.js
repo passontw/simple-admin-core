@@ -28,7 +28,7 @@ export const basicAsyncActionTypes = [
   'ROLE_DELETE',
 ];
 
-export const asyncActionTypes = basicAsyncActionTypes.reduce((result, actionType) => {
+const asyncActionTypes = basicAsyncActionTypes.reduce((result, actionType) => {
   return [
     ...result,
     actionType,

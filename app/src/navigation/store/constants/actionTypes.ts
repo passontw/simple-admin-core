@@ -10,7 +10,7 @@ export const basicAsyncActionTypes = [
   'SIGN_IN',
 ] as const;
 
-export const asyncActionTypes = basicAsyncActionTypes.reduce<string[]>((result, actionType) => {
+const asyncActionTypes = basicAsyncActionTypes.reduce<string[]>((result, actionType) => {
   return [
     ...result,
     actionType,
