@@ -68,6 +68,12 @@ Prometheus 預設埠：web-api 4000、rpc 4001、app-api 4002、api 4003。埠�
 
 - iOS 模擬器與 Expo Web 可用 `http://localhost:9110`；Android 模擬器改 `http://10.0.2.2:9110`；實體手機改開發機的區網 IP。
 - Maestro 需要已安裝在模擬器的 App（development build），`appId` 為 `app/app.json` 的 bundle identifier。
+- iOS 模擬器的建置與執行（已在 Xcode 26.2、iOS 26.1 模擬器驗證）：
+  1. `cd app && npx expo prebuild --platform ios`，再 `cd ios && pod install`（終端機需為 UTF-8，例如 `export LANG=en_US.UTF-8`）。
+  2. `xcodebuild -workspace ios/*.xcworkspace -scheme <scheme> -configuration Debug -destination 'id=<模擬器 UDID>' build`，用 `xcrun simctl install` 安裝產生的 `.app`。
+  3. `cd app && yarn start` 啟動 Metro（Debug 版從 Metro 載入 JS）。
+  4. 安裝 Maestro：`brew install mobile-dev-inc/tap/maestro`，然後 `make e2e-app`。`ios/` 為產生物，已被 `.gitignore` 排除。
+- 流程以鍵盤的 return 送出登入（`pressKey: Enter`）：軟體鍵盤開啟時會蓋住登入按鈕，點按鈕會點到鍵盤。
 - 登入只允許會員角色（代碼 `003`）；管理員帳號登入 App 會得到與密碼錯誤相同的訊息。
 
 ## 權限模型

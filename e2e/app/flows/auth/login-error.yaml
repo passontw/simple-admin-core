@@ -10,9 +10,7 @@ appId: ${APP_ID}
 - tapOn:
     id: "password-input"
 - inputText: "invalid-password"
-
-- tapOn:
-    id: "login-button"
+- pressKey: Enter
 
 - assertVisible:
     id: "login-error-message"
