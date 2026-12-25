@@ -11,6 +11,7 @@ message RoleInfo {
   optional string code = 6;
   optional string remark = 7;
   optional uint32 sort = 8;
+  optional uint32 data_scope = 9;
 }
 
 message RoleListResp {

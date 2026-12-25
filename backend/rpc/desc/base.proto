@@ -4,9 +4,6 @@ package core;
 
 option go_package = "./core";
 
-// base message
-message Empty {}
-
 message IDReq {
   uint64 id = 1;
 }
@@ -24,15 +21,6 @@ message UUIDReq {
 }
 
 message BaseResp {
-  string msg = 1;
-}
-
-message PageInfoReq {
-  uint64 page = 1;
-  uint64 page_size = 2;
-}
-
-message BaseMsg {
   string msg = 1;
 }
 

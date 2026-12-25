@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/suyuan32/simple-admin-core/rpc/ent/api"
-	"github.com/suyuan32/simple-admin-core/rpc/ent/configuration"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/role"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/token"
 	"github.com/suyuan32/simple-admin-core/rpc/ent/user"
@@ -128,87 +127,6 @@ func (_m *APIQuery) Page(
 		_m = _m.Order(pager.Order)
 	} else {
 		_m = _m.Order(DefaultAPIOrder)
-	}
-
-	_m = _m.Offset(int((pageNum - 1) * pageSize)).Limit(int(pageSize))
-	list, err := _m.All(ctx)
-	if err != nil {
-		return nil, err
-	}
-	ret.List = list
-
-	return ret, nil
-}
-
-type ConfigurationPager struct {
-	Order  configuration.OrderOption
-	Filter func(*ConfigurationQuery) (*ConfigurationQuery, error)
-}
-
-// ConfigurationPaginateOption enables pagination customization.
-type ConfigurationPaginateOption func(*ConfigurationPager)
-
-// DefaultConfigurationOrder is the default ordering of Configuration.
-var DefaultConfigurationOrder = Desc(configuration.FieldID)
-
-func newConfigurationPager(opts []ConfigurationPaginateOption) (*ConfigurationPager, error) {
-	pager := &ConfigurationPager{}
-	for _, opt := range opts {
-		opt(pager)
-	}
-	if pager.Order == nil {
-		pager.Order = DefaultConfigurationOrder
-	}
-	return pager, nil
-}
-
-func (p *ConfigurationPager) ApplyFilter(query *ConfigurationQuery) (*ConfigurationQuery, error) {
-	if p.Filter != nil {
-		return p.Filter(query)
-	}
-	return query, nil
-}
-
-// ConfigurationPageList is Configuration PageList result.
-type ConfigurationPageList struct {
-	List        []*Configuration `json:"list"`
-	PageDetails *PageDetails     `json:"pageDetails"`
-}
-
-func (_m *ConfigurationQuery) Page(
-	ctx context.Context, pageNum uint64, pageSize uint64, opts ...ConfigurationPaginateOption,
-) (*ConfigurationPageList, error) {
-
-	pager, err := newConfigurationPager(opts)
-	if err != nil {
-		return nil, err
-	}
-
-	if _m, err = pager.ApplyFilter(_m); err != nil {
-		return nil, err
-	}
-
-	ret := &ConfigurationPageList{}
-
-	ret.PageDetails = &PageDetails{
-		Page: pageNum,
-		Size: pageSize,
-	}
-
-	query := _m.Clone()
-	query.ctx.Fields = nil
-	count, err := query.Count(ctx)
-
-	if err != nil {
-		return nil, err
-	}
-
-	ret.PageDetails.Total = uint64(count)
-
-	if pager.Order != nil {
-		_m = _m.Order(pager.Order)
-	} else {
-		_m = _m.Order(DefaultConfigurationOrder)
 	}
 
 	_m = _m.Offset(int((pageNum - 1) * pageSize)).Limit(int(pageSize))

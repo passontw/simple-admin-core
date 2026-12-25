@@ -35,11 +35,7 @@ type (
         // Avatar | 头像地址
         Avatar *string `json:"avatar,optional" validate:"omitempty,max=300"`
 
-        // Department ID | 部门ID
-        DepartmentId *uint64 `json:"departmentId,optional,omitempty"`
 
-        // Position ID | 职位ID
-        PositionIds []uint64 `json:"positionId,optional,omitempty"`
 
         // Expired At | 到期时间
         ExpiredAt *int64 `json:"expiredAt,optional"`
@@ -80,11 +76,7 @@ type (
         // User's role ID | 用户的角色ID
         RoleIds []uint64 `json:"roleIds,optional"`
 
-        // The user's department ID | 用户所属部门ID
-        DepartmentId *uint64 `json:"departmentId,optional"`
 
-        // User's position id | 用户的职位ID
-        PositionId *uint64 `json:"positionId,optional"`
 
         // Description | 描述
         Description *string `json:"description,optional" validate:"omitempty,max=100"`
@@ -162,8 +154,6 @@ type (
 
         // User's Role Name | 用户的角色名称
         RoleName   []string   `json:"roleName"`
-
-        // Department Name | 部门名称
     }
 
     // The permission code for front end permission control | 权限码： 用于前端权限控制

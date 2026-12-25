@@ -734,9 +734,6 @@
                     "createdAt": {
                       "type": "integer"
                     },
-                    "departmentId": {
-                      "type": "integer"
-                    },
                     "description": {
                       "type": "string"
                     },
@@ -760,12 +757,6 @@
                     },
                     "password": {
                       "type": "string"
-                    },
-                    "positionId": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
                     },
                     "roleIds": {
                       "type": "array",
@@ -916,9 +907,6 @@
                 "createdAt": {
                   "type": "integer"
                 },
-                "departmentId": {
-                  "type": "integer"
-                },
                 "description": {
                   "type": "string"
                 },
@@ -942,12 +930,6 @@
                 },
                 "password": {
                   "type": "string"
-                },
-                "positionId": {
-                  "type": "array",
-                  "items": {
-                    "type": "integer"
-                  }
                 },
                 "roleIds": {
                   "type": "array",
@@ -1181,9 +1163,6 @@
                 "pageSize"
               ],
               "properties": {
-                "departmentId": {
-                  "type": "integer"
-                },
                 "description": {
                   "type": "string"
                 },
@@ -1203,9 +1182,6 @@
                   "type": "integer"
                 },
                 "pageSize": {
-                  "type": "integer"
-                },
-                "positionId": {
                   "type": "integer"
                 },
                 "roleIds": {
@@ -1249,9 +1225,6 @@
                           "createdAt": {
                             "type": "integer"
                           },
-                          "departmentId": {
-                            "type": "integer"
-                          },
                           "description": {
                             "type": "string"
                           },
@@ -1275,12 +1248,6 @@
                           },
                           "password": {
                             "type": "string"
-                          },
-                          "positionId": {
-                            "type": "array",
-                            "items": {
-                              "type": "integer"
-                            }
                           },
                           "roleIds": {
                             "type": "array",
@@ -1637,9 +1604,6 @@
                 "createdAt": {
                   "type": "integer"
                 },
-                "departmentId": {
-                  "type": "integer"
-                },
                 "description": {
                   "type": "string"
                 },
@@ -1663,12 +1627,6 @@
                 },
                 "password": {
                   "type": "string"
-                },
-                "positionId": {
-                  "type": "array",
-                  "items": {
-                    "type": "integer"
-                  }
                 },
                 "roleIds": {
                   "type": "array",

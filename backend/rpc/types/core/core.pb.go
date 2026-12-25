@@ -333,50 +333,6 @@ func (x *BaseIDResp) GetMsg() string {
 	return ""
 }
 
-type BaseMsg struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Msg           string                 `protobuf:"bytes,1,opt,name=msg,proto3" json:"msg,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BaseMsg) Reset() {
-	*x = BaseMsg{}
-	mi := &file_rpc_core_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BaseMsg) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BaseMsg) ProtoMessage() {}
-
-func (x *BaseMsg) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BaseMsg.ProtoReflect.Descriptor instead.
-func (*BaseMsg) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *BaseMsg) GetMsg() string {
-	if x != nil {
-		return x.Msg
-	}
-	return ""
-}
-
 type BaseResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Msg           string                 `protobuf:"bytes,1,opt,name=msg,proto3" json:"msg,omitempty"`
@@ -386,7 +342,7 @@ type BaseResp struct {
 
 func (x *BaseResp) Reset() {
 	*x = BaseResp{}
-	mi := &file_rpc_core_proto_msgTypes[5]
+	mi := &file_rpc_core_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -398,7 +354,7 @@ func (x *BaseResp) String() string {
 func (*BaseResp) ProtoMessage() {}
 
 func (x *BaseResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[5]
+	mi := &file_rpc_core_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -411,7 +367,7 @@ func (x *BaseResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BaseResp.ProtoReflect.Descriptor instead.
 func (*BaseResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{5}
+	return file_rpc_core_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *BaseResp) GetMsg() string {
@@ -431,7 +387,7 @@ type BaseUUIDResp struct {
 
 func (x *BaseUUIDResp) Reset() {
 	*x = BaseUUIDResp{}
-	mi := &file_rpc_core_proto_msgTypes[6]
+	mi := &file_rpc_core_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -443,7 +399,7 @@ func (x *BaseUUIDResp) String() string {
 func (*BaseUUIDResp) ProtoMessage() {}
 
 func (x *BaseUUIDResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[6]
+	mi := &file_rpc_core_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -456,7 +412,7 @@ func (x *BaseUUIDResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BaseUUIDResp.ProtoReflect.Descriptor instead.
 func (*BaseUUIDResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{6}
+	return file_rpc_core_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *BaseUUIDResp) GetId() string {
@@ -473,1062 +429,6 @@ func (x *BaseUUIDResp) GetMsg() string {
 	return ""
 }
 
-type CallbackReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	State         string                 `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
-	Code          string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CallbackReq) Reset() {
-	*x = CallbackReq{}
-	mi := &file_rpc_core_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CallbackReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CallbackReq) ProtoMessage() {}
-
-func (x *CallbackReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CallbackReq.ProtoReflect.Descriptor instead.
-func (*CallbackReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *CallbackReq) GetState() string {
-	if x != nil {
-		return x.State
-	}
-	return ""
-}
-
-func (x *CallbackReq) GetCode() string {
-	if x != nil {
-		return x.Code
-	}
-	return ""
-}
-
-type ConfigurationInfo struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	Id        *uint64                `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	CreatedAt *int64                 `protobuf:"varint,2,opt,name=created_at,json=createdAt,proto3,oneof" json:"created_at,omitempty"`
-	UpdatedAt *int64                 `protobuf:"varint,3,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`
-	// Sort Number | 排序编号
-	Sort *uint32 `protobuf:"varint,4,opt,name=sort,proto3,oneof" json:"sort,omitempty"`
-	// State true: normal false: ban | 状态 true 正常 false 禁用
-	State *bool `protobuf:"varint,5,opt,name=state,proto3,oneof" json:"state,omitempty"`
-	// Configurarion name | 配置名称
-	Name *string `protobuf:"bytes,6,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	// Configuration key | 配置的键名
-	Key *string `protobuf:"bytes,7,opt,name=key,proto3,oneof" json:"key,omitempty"`
-	// Configuraion value | 配置的值
-	Value *string `protobuf:"bytes,8,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	// Configuration category | 配置的分类
-	Category *string `protobuf:"bytes,9,opt,name=category,proto3,oneof" json:"category,omitempty"`
-	// Remark | 备注
-	Remark        *string `protobuf:"bytes,10,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ConfigurationInfo) Reset() {
-	*x = ConfigurationInfo{}
-	mi := &file_rpc_core_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ConfigurationInfo) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ConfigurationInfo) ProtoMessage() {}
-
-func (x *ConfigurationInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ConfigurationInfo.ProtoReflect.Descriptor instead.
-func (*ConfigurationInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *ConfigurationInfo) GetId() uint64 {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return 0
-}
-
-func (x *ConfigurationInfo) GetCreatedAt() int64 {
-	if x != nil && x.CreatedAt != nil {
-		return *x.CreatedAt
-	}
-	return 0
-}
-
-func (x *ConfigurationInfo) GetUpdatedAt() int64 {
-	if x != nil && x.UpdatedAt != nil {
-		return *x.UpdatedAt
-	}
-	return 0
-}
-
-func (x *ConfigurationInfo) GetSort() uint32 {
-	if x != nil && x.Sort != nil {
-		return *x.Sort
-	}
-	return 0
-}
-
-func (x *ConfigurationInfo) GetState() bool {
-	if x != nil && x.State != nil {
-		return *x.State
-	}
-	return false
-}
-
-func (x *ConfigurationInfo) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *ConfigurationInfo) GetKey() string {
-	if x != nil && x.Key != nil {
-		return *x.Key
-	}
-	return ""
-}
-
-func (x *ConfigurationInfo) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
-func (x *ConfigurationInfo) GetCategory() string {
-	if x != nil && x.Category != nil {
-		return *x.Category
-	}
-	return ""
-}
-
-func (x *ConfigurationInfo) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-type ConfigurationListReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Page          uint64                 `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      uint64                 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Name          *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	Key           *string                `protobuf:"bytes,4,opt,name=key,proto3,oneof" json:"key,omitempty"`
-	Category      *string                `protobuf:"bytes,5,opt,name=category,proto3,oneof" json:"category,omitempty"`
-	State         *bool                  `protobuf:"varint,6,opt,name=state,proto3,oneof" json:"state,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ConfigurationListReq) Reset() {
-	*x = ConfigurationListReq{}
-	mi := &file_rpc_core_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ConfigurationListReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ConfigurationListReq) ProtoMessage() {}
-
-func (x *ConfigurationListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ConfigurationListReq.ProtoReflect.Descriptor instead.
-func (*ConfigurationListReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *ConfigurationListReq) GetPage() uint64 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *ConfigurationListReq) GetPageSize() uint64 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *ConfigurationListReq) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *ConfigurationListReq) GetKey() string {
-	if x != nil && x.Key != nil {
-		return *x.Key
-	}
-	return ""
-}
-
-func (x *ConfigurationListReq) GetCategory() string {
-	if x != nil && x.Category != nil {
-		return *x.Category
-	}
-	return ""
-}
-
-func (x *ConfigurationListReq) GetState() bool {
-	if x != nil && x.State != nil {
-		return *x.State
-	}
-	return false
-}
-
-type ConfigurationListResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Total         uint64                 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Data          []*ConfigurationInfo   `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ConfigurationListResp) Reset() {
-	*x = ConfigurationListResp{}
-	mi := &file_rpc_core_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ConfigurationListResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ConfigurationListResp) ProtoMessage() {}
-
-func (x *ConfigurationListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ConfigurationListResp.ProtoReflect.Descriptor instead.
-func (*ConfigurationListResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *ConfigurationListResp) GetTotal() uint64 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *ConfigurationListResp) GetData() []*ConfigurationInfo {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type DepartmentInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *uint64                `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	CreatedAt     *int64                 `protobuf:"varint,2,opt,name=created_at,json=createdAt,proto3,oneof" json:"created_at,omitempty"`
-	UpdatedAt     *int64                 `protobuf:"varint,3,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`
-	Status        *uint32                `protobuf:"varint,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	Sort          *uint32                `protobuf:"varint,5,opt,name=sort,proto3,oneof" json:"sort,omitempty"`
-	Name          *string                `protobuf:"bytes,6,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	Ancestors     *string                `protobuf:"bytes,7,opt,name=ancestors,proto3,oneof" json:"ancestors,omitempty"`
-	Leader        *string                `protobuf:"bytes,8,opt,name=leader,proto3,oneof" json:"leader,omitempty"`
-	Phone         *string                `protobuf:"bytes,9,opt,name=phone,proto3,oneof" json:"phone,omitempty"`
-	Email         *string                `protobuf:"bytes,10,opt,name=email,proto3,oneof" json:"email,omitempty"`
-	Remark        *string                `protobuf:"bytes,11,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	ParentId      *uint64                `protobuf:"varint,12,opt,name=parent_id,json=parentId,proto3,oneof" json:"parent_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DepartmentInfo) Reset() {
-	*x = DepartmentInfo{}
-	mi := &file_rpc_core_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DepartmentInfo) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DepartmentInfo) ProtoMessage() {}
-
-func (x *DepartmentInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DepartmentInfo.ProtoReflect.Descriptor instead.
-func (*DepartmentInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *DepartmentInfo) GetId() uint64 {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return 0
-}
-
-func (x *DepartmentInfo) GetCreatedAt() int64 {
-	if x != nil && x.CreatedAt != nil {
-		return *x.CreatedAt
-	}
-	return 0
-}
-
-func (x *DepartmentInfo) GetUpdatedAt() int64 {
-	if x != nil && x.UpdatedAt != nil {
-		return *x.UpdatedAt
-	}
-	return 0
-}
-
-func (x *DepartmentInfo) GetStatus() uint32 {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return 0
-}
-
-func (x *DepartmentInfo) GetSort() uint32 {
-	if x != nil && x.Sort != nil {
-		return *x.Sort
-	}
-	return 0
-}
-
-func (x *DepartmentInfo) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *DepartmentInfo) GetAncestors() string {
-	if x != nil && x.Ancestors != nil {
-		return *x.Ancestors
-	}
-	return ""
-}
-
-func (x *DepartmentInfo) GetLeader() string {
-	if x != nil && x.Leader != nil {
-		return *x.Leader
-	}
-	return ""
-}
-
-func (x *DepartmentInfo) GetPhone() string {
-	if x != nil && x.Phone != nil {
-		return *x.Phone
-	}
-	return ""
-}
-
-func (x *DepartmentInfo) GetEmail() string {
-	if x != nil && x.Email != nil {
-		return *x.Email
-	}
-	return ""
-}
-
-func (x *DepartmentInfo) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-func (x *DepartmentInfo) GetParentId() uint64 {
-	if x != nil && x.ParentId != nil {
-		return *x.ParentId
-	}
-	return 0
-}
-
-type DepartmentListReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Page          uint64                 `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      uint64                 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Name          *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	Leader        *string                `protobuf:"bytes,4,opt,name=leader,proto3,oneof" json:"leader,omitempty"`
-	Status        *uint32                `protobuf:"varint,5,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DepartmentListReq) Reset() {
-	*x = DepartmentListReq{}
-	mi := &file_rpc_core_proto_msgTypes[12]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DepartmentListReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DepartmentListReq) ProtoMessage() {}
-
-func (x *DepartmentListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[12]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DepartmentListReq.ProtoReflect.Descriptor instead.
-func (*DepartmentListReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *DepartmentListReq) GetPage() uint64 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *DepartmentListReq) GetPageSize() uint64 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *DepartmentListReq) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *DepartmentListReq) GetLeader() string {
-	if x != nil && x.Leader != nil {
-		return *x.Leader
-	}
-	return ""
-}
-
-func (x *DepartmentListReq) GetStatus() uint32 {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return 0
-}
-
-type DepartmentListResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Total         uint64                 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Data          []*DepartmentInfo      `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DepartmentListResp) Reset() {
-	*x = DepartmentListResp{}
-	mi := &file_rpc_core_proto_msgTypes[13]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DepartmentListResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DepartmentListResp) ProtoMessage() {}
-
-func (x *DepartmentListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[13]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DepartmentListResp.ProtoReflect.Descriptor instead.
-func (*DepartmentListResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{13}
-}
-
-func (x *DepartmentListResp) GetTotal() uint64 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *DepartmentListResp) GetData() []*DepartmentInfo {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type DictionaryDetailInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *uint64                `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	CreatedAt     *int64                 `protobuf:"varint,2,opt,name=created_at,json=createdAt,proto3,oneof" json:"created_at,omitempty"`
-	UpdatedAt     *int64                 `protobuf:"varint,3,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`
-	Status        *uint32                `protobuf:"varint,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	Title         *string                `protobuf:"bytes,5,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	Key           *string                `protobuf:"bytes,6,opt,name=key,proto3,oneof" json:"key,omitempty"`
-	Value         *string                `protobuf:"bytes,7,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	DictionaryId  *uint64                `protobuf:"varint,8,opt,name=dictionary_id,json=dictionaryId,proto3,oneof" json:"dictionary_id,omitempty"`
-	Sort          *uint32                `protobuf:"varint,9,opt,name=sort,proto3,oneof" json:"sort,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DictionaryDetailInfo) Reset() {
-	*x = DictionaryDetailInfo{}
-	mi := &file_rpc_core_proto_msgTypes[14]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DictionaryDetailInfo) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DictionaryDetailInfo) ProtoMessage() {}
-
-func (x *DictionaryDetailInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[14]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DictionaryDetailInfo.ProtoReflect.Descriptor instead.
-func (*DictionaryDetailInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{14}
-}
-
-func (x *DictionaryDetailInfo) GetId() uint64 {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return 0
-}
-
-func (x *DictionaryDetailInfo) GetCreatedAt() int64 {
-	if x != nil && x.CreatedAt != nil {
-		return *x.CreatedAt
-	}
-	return 0
-}
-
-func (x *DictionaryDetailInfo) GetUpdatedAt() int64 {
-	if x != nil && x.UpdatedAt != nil {
-		return *x.UpdatedAt
-	}
-	return 0
-}
-
-func (x *DictionaryDetailInfo) GetStatus() uint32 {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return 0
-}
-
-func (x *DictionaryDetailInfo) GetTitle() string {
-	if x != nil && x.Title != nil {
-		return *x.Title
-	}
-	return ""
-}
-
-func (x *DictionaryDetailInfo) GetKey() string {
-	if x != nil && x.Key != nil {
-		return *x.Key
-	}
-	return ""
-}
-
-func (x *DictionaryDetailInfo) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
-func (x *DictionaryDetailInfo) GetDictionaryId() uint64 {
-	if x != nil && x.DictionaryId != nil {
-		return *x.DictionaryId
-	}
-	return 0
-}
-
-func (x *DictionaryDetailInfo) GetSort() uint32 {
-	if x != nil && x.Sort != nil {
-		return *x.Sort
-	}
-	return 0
-}
-
-type DictionaryDetailListReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Page          uint64                 `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      uint64                 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	DictionaryId  *uint64                `protobuf:"varint,3,opt,name=dictionary_id,json=dictionaryId,proto3,oneof" json:"dictionary_id,omitempty"`
-	Key           *string                `protobuf:"bytes,4,opt,name=key,proto3,oneof" json:"key,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DictionaryDetailListReq) Reset() {
-	*x = DictionaryDetailListReq{}
-	mi := &file_rpc_core_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DictionaryDetailListReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DictionaryDetailListReq) ProtoMessage() {}
-
-func (x *DictionaryDetailListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DictionaryDetailListReq.ProtoReflect.Descriptor instead.
-func (*DictionaryDetailListReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{15}
-}
-
-func (x *DictionaryDetailListReq) GetPage() uint64 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *DictionaryDetailListReq) GetPageSize() uint64 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *DictionaryDetailListReq) GetDictionaryId() uint64 {
-	if x != nil && x.DictionaryId != nil {
-		return *x.DictionaryId
-	}
-	return 0
-}
-
-func (x *DictionaryDetailListReq) GetKey() string {
-	if x != nil && x.Key != nil {
-		return *x.Key
-	}
-	return ""
-}
-
-type DictionaryDetailListResp struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Total         uint64                  `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Data          []*DictionaryDetailInfo `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DictionaryDetailListResp) Reset() {
-	*x = DictionaryDetailListResp{}
-	mi := &file_rpc_core_proto_msgTypes[16]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DictionaryDetailListResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DictionaryDetailListResp) ProtoMessage() {}
-
-func (x *DictionaryDetailListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[16]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DictionaryDetailListResp.ProtoReflect.Descriptor instead.
-func (*DictionaryDetailListResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{16}
-}
-
-func (x *DictionaryDetailListResp) GetTotal() uint64 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *DictionaryDetailListResp) GetData() []*DictionaryDetailInfo {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type DictionaryInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *uint64                `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	CreatedAt     *int64                 `protobuf:"varint,2,opt,name=created_at,json=createdAt,proto3,oneof" json:"created_at,omitempty"`
-	UpdatedAt     *int64                 `protobuf:"varint,3,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`
-	Status        *uint32                `protobuf:"varint,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	Title         *string                `protobuf:"bytes,5,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	Name          *string                `protobuf:"bytes,6,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	Desc          *string                `protobuf:"bytes,7,opt,name=desc,proto3,oneof" json:"desc,omitempty"`
-	IsPublic      *bool                  `protobuf:"varint,8,opt,name=is_public,json=isPublic,proto3,oneof" json:"is_public,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DictionaryInfo) Reset() {
-	*x = DictionaryInfo{}
-	mi := &file_rpc_core_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DictionaryInfo) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DictionaryInfo) ProtoMessage() {}
-
-func (x *DictionaryInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DictionaryInfo.ProtoReflect.Descriptor instead.
-func (*DictionaryInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *DictionaryInfo) GetId() uint64 {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return 0
-}
-
-func (x *DictionaryInfo) GetCreatedAt() int64 {
-	if x != nil && x.CreatedAt != nil {
-		return *x.CreatedAt
-	}
-	return 0
-}
-
-func (x *DictionaryInfo) GetUpdatedAt() int64 {
-	if x != nil && x.UpdatedAt != nil {
-		return *x.UpdatedAt
-	}
-	return 0
-}
-
-func (x *DictionaryInfo) GetStatus() uint32 {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return 0
-}
-
-func (x *DictionaryInfo) GetTitle() string {
-	if x != nil && x.Title != nil {
-		return *x.Title
-	}
-	return ""
-}
-
-func (x *DictionaryInfo) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *DictionaryInfo) GetDesc() string {
-	if x != nil && x.Desc != nil {
-		return *x.Desc
-	}
-	return ""
-}
-
-func (x *DictionaryInfo) GetIsPublic() bool {
-	if x != nil && x.IsPublic != nil {
-		return *x.IsPublic
-	}
-	return false
-}
-
-type DictionaryListReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Page          uint64                 `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      uint64                 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Name          *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	IsPublic      *bool                  `protobuf:"varint,4,opt,name=is_public,json=isPublic,proto3,oneof" json:"is_public,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DictionaryListReq) Reset() {
-	*x = DictionaryListReq{}
-	mi := &file_rpc_core_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DictionaryListReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DictionaryListReq) ProtoMessage() {}
-
-func (x *DictionaryListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DictionaryListReq.ProtoReflect.Descriptor instead.
-func (*DictionaryListReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *DictionaryListReq) GetPage() uint64 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *DictionaryListReq) GetPageSize() uint64 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *DictionaryListReq) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *DictionaryListReq) GetIsPublic() bool {
-	if x != nil && x.IsPublic != nil {
-		return *x.IsPublic
-	}
-	return false
-}
-
-type DictionaryListResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Total         uint64                 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Data          []*DictionaryInfo      `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DictionaryListResp) Reset() {
-	*x = DictionaryListResp{}
-	mi := &file_rpc_core_proto_msgTypes[19]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DictionaryListResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DictionaryListResp) ProtoMessage() {}
-
-func (x *DictionaryListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[19]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DictionaryListResp.ProtoReflect.Descriptor instead.
-func (*DictionaryListResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{19}
-}
-
-func (x *DictionaryListResp) GetTotal() uint64 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *DictionaryListResp) GetData() []*DictionaryInfo {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-// base message
-type Empty struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Empty) Reset() {
-	*x = Empty{}
-	mi := &file_rpc_core_proto_msgTypes[20]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Empty) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Empty) ProtoMessage() {}
-
-func (x *Empty) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[20]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Empty.ProtoReflect.Descriptor instead.
-func (*Empty) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{20}
-}
-
 type IDReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1538,7 +438,7 @@ type IDReq struct {
 
 func (x *IDReq) Reset() {
 	*x = IDReq{}
-	mi := &file_rpc_core_proto_msgTypes[21]
+	mi := &file_rpc_core_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1550,7 +450,7 @@ func (x *IDReq) String() string {
 func (*IDReq) ProtoMessage() {}
 
 func (x *IDReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[21]
+	mi := &file_rpc_core_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1563,7 +463,7 @@ func (x *IDReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IDReq.ProtoReflect.Descriptor instead.
 func (*IDReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{21}
+	return file_rpc_core_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *IDReq) GetId() uint64 {
@@ -1582,7 +482,7 @@ type IDsReq struct {
 
 func (x *IDsReq) Reset() {
 	*x = IDsReq{}
-	mi := &file_rpc_core_proto_msgTypes[22]
+	mi := &file_rpc_core_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1594,7 +494,7 @@ func (x *IDsReq) String() string {
 func (*IDsReq) ProtoMessage() {}
 
 func (x *IDsReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[22]
+	mi := &file_rpc_core_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1607,1084 +507,12 @@ func (x *IDsReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IDsReq.ProtoReflect.Descriptor instead.
 func (*IDsReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{22}
+	return file_rpc_core_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *IDsReq) GetIds() []uint64 {
 	if x != nil {
 		return x.Ids
-	}
-	return nil
-}
-
-type MenuInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *uint64                `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	CreatedAt     *int64                 `protobuf:"varint,2,opt,name=created_at,json=createdAt,proto3,oneof" json:"created_at,omitempty"`
-	UpdatedAt     *int64                 `protobuf:"varint,3,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`
-	Level         *uint32                `protobuf:"varint,4,opt,name=level,proto3,oneof" json:"level,omitempty"`
-	ParentId      *uint64                `protobuf:"varint,5,opt,name=parent_id,json=parentId,proto3,oneof" json:"parent_id,omitempty"`
-	Path          *string                `protobuf:"bytes,6,opt,name=path,proto3,oneof" json:"path,omitempty"`
-	Name          *string                `protobuf:"bytes,7,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	Redirect      *string                `protobuf:"bytes,8,opt,name=redirect,proto3,oneof" json:"redirect,omitempty"`
-	Component     *string                `protobuf:"bytes,9,opt,name=component,proto3,oneof" json:"component,omitempty"`
-	Sort          *uint32                `protobuf:"varint,10,opt,name=sort,proto3,oneof" json:"sort,omitempty"`
-	Disabled      *bool                  `protobuf:"varint,11,opt,name=disabled,proto3,oneof" json:"disabled,omitempty"`
-	Meta          *Meta                  `protobuf:"bytes,12,opt,name=meta,proto3,oneof" json:"meta,omitempty"`
-	MenuType      *uint32                `protobuf:"varint,13,opt,name=menu_type,json=menuType,proto3,oneof" json:"menu_type,omitempty"`
-	ServiceName   *string                `protobuf:"bytes,14,opt,name=service_name,json=serviceName,proto3,oneof" json:"service_name,omitempty"`
-	Permission    *string                `protobuf:"bytes,15,opt,name=permission,proto3,oneof" json:"permission,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MenuInfo) Reset() {
-	*x = MenuInfo{}
-	mi := &file_rpc_core_proto_msgTypes[23]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MenuInfo) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MenuInfo) ProtoMessage() {}
-
-func (x *MenuInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[23]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MenuInfo.ProtoReflect.Descriptor instead.
-func (*MenuInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{23}
-}
-
-func (x *MenuInfo) GetId() uint64 {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return 0
-}
-
-func (x *MenuInfo) GetCreatedAt() int64 {
-	if x != nil && x.CreatedAt != nil {
-		return *x.CreatedAt
-	}
-	return 0
-}
-
-func (x *MenuInfo) GetUpdatedAt() int64 {
-	if x != nil && x.UpdatedAt != nil {
-		return *x.UpdatedAt
-	}
-	return 0
-}
-
-func (x *MenuInfo) GetLevel() uint32 {
-	if x != nil && x.Level != nil {
-		return *x.Level
-	}
-	return 0
-}
-
-func (x *MenuInfo) GetParentId() uint64 {
-	if x != nil && x.ParentId != nil {
-		return *x.ParentId
-	}
-	return 0
-}
-
-func (x *MenuInfo) GetPath() string {
-	if x != nil && x.Path != nil {
-		return *x.Path
-	}
-	return ""
-}
-
-func (x *MenuInfo) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *MenuInfo) GetRedirect() string {
-	if x != nil && x.Redirect != nil {
-		return *x.Redirect
-	}
-	return ""
-}
-
-func (x *MenuInfo) GetComponent() string {
-	if x != nil && x.Component != nil {
-		return *x.Component
-	}
-	return ""
-}
-
-func (x *MenuInfo) GetSort() uint32 {
-	if x != nil && x.Sort != nil {
-		return *x.Sort
-	}
-	return 0
-}
-
-func (x *MenuInfo) GetDisabled() bool {
-	if x != nil && x.Disabled != nil {
-		return *x.Disabled
-	}
-	return false
-}
-
-func (x *MenuInfo) GetMeta() *Meta {
-	if x != nil {
-		return x.Meta
-	}
-	return nil
-}
-
-func (x *MenuInfo) GetMenuType() uint32 {
-	if x != nil && x.MenuType != nil {
-		return *x.MenuType
-	}
-	return 0
-}
-
-func (x *MenuInfo) GetServiceName() string {
-	if x != nil && x.ServiceName != nil {
-		return *x.ServiceName
-	}
-	return ""
-}
-
-func (x *MenuInfo) GetPermission() string {
-	if x != nil && x.Permission != nil {
-		return *x.Permission
-	}
-	return ""
-}
-
-type MenuInfoList struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Total         uint64                 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Data          []*MenuInfo            `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MenuInfoList) Reset() {
-	*x = MenuInfoList{}
-	mi := &file_rpc_core_proto_msgTypes[24]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MenuInfoList) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MenuInfoList) ProtoMessage() {}
-
-func (x *MenuInfoList) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[24]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MenuInfoList.ProtoReflect.Descriptor instead.
-func (*MenuInfoList) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{24}
-}
-
-func (x *MenuInfoList) GetTotal() uint64 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *MenuInfoList) GetData() []*MenuInfo {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type MenuRoleInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	MenuId        uint64                 `protobuf:"varint,2,opt,name=menu_id,json=menuId,proto3" json:"menu_id,omitempty"`
-	RoleId        uint64                 `protobuf:"varint,3,opt,name=role_id,json=roleId,proto3" json:"role_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MenuRoleInfo) Reset() {
-	*x = MenuRoleInfo{}
-	mi := &file_rpc_core_proto_msgTypes[25]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MenuRoleInfo) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MenuRoleInfo) ProtoMessage() {}
-
-func (x *MenuRoleInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[25]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MenuRoleInfo.ProtoReflect.Descriptor instead.
-func (*MenuRoleInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{25}
-}
-
-func (x *MenuRoleInfo) GetId() uint64 {
-	if x != nil {
-		return x.Id
-	}
-	return 0
-}
-
-func (x *MenuRoleInfo) GetMenuId() uint64 {
-	if x != nil {
-		return x.MenuId
-	}
-	return 0
-}
-
-func (x *MenuRoleInfo) GetRoleId() uint64 {
-	if x != nil {
-		return x.RoleId
-	}
-	return 0
-}
-
-type MenuRoleListResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Total         uint64                 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Data          []*MenuRoleInfo        `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MenuRoleListResp) Reset() {
-	*x = MenuRoleListResp{}
-	mi := &file_rpc_core_proto_msgTypes[26]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MenuRoleListResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MenuRoleListResp) ProtoMessage() {}
-
-func (x *MenuRoleListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[26]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MenuRoleListResp.ProtoReflect.Descriptor instead.
-func (*MenuRoleListResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{26}
-}
-
-func (x *MenuRoleListResp) GetTotal() uint64 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *MenuRoleListResp) GetData() []*MenuRoleInfo {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type Meta struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Title              *string                `protobuf:"bytes,1,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	Icon               *string                `protobuf:"bytes,2,opt,name=icon,proto3,oneof" json:"icon,omitempty"`
-	HideMenu           *bool                  `protobuf:"varint,3,opt,name=hide_menu,json=hideMenu,proto3,oneof" json:"hide_menu,omitempty"`
-	HideBreadcrumb     *bool                  `protobuf:"varint,4,opt,name=hide_breadcrumb,json=hideBreadcrumb,proto3,oneof" json:"hide_breadcrumb,omitempty"`
-	IgnoreKeepAlive    *bool                  `protobuf:"varint,5,opt,name=ignore_keep_alive,json=ignoreKeepAlive,proto3,oneof" json:"ignore_keep_alive,omitempty"`
-	HideTab            *bool                  `protobuf:"varint,6,opt,name=hide_tab,json=hideTab,proto3,oneof" json:"hide_tab,omitempty"`
-	FrameSrc           *string                `protobuf:"bytes,7,opt,name=frame_src,json=frameSrc,proto3,oneof" json:"frame_src,omitempty"`
-	CarryParam         *bool                  `protobuf:"varint,8,opt,name=carry_param,json=carryParam,proto3,oneof" json:"carry_param,omitempty"`
-	HideChildrenInMenu *bool                  `protobuf:"varint,9,opt,name=hide_children_in_menu,json=hideChildrenInMenu,proto3,oneof" json:"hide_children_in_menu,omitempty"`
-	Affix              *bool                  `protobuf:"varint,10,opt,name=affix,proto3,oneof" json:"affix,omitempty"`
-	DynamicLevel       *uint32                `protobuf:"varint,11,opt,name=dynamic_level,json=dynamicLevel,proto3,oneof" json:"dynamic_level,omitempty"`
-	RealPath           *string                `protobuf:"bytes,12,opt,name=real_path,json=realPath,proto3,oneof" json:"real_path,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *Meta) Reset() {
-	*x = Meta{}
-	mi := &file_rpc_core_proto_msgTypes[27]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Meta) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Meta) ProtoMessage() {}
-
-func (x *Meta) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[27]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Meta.ProtoReflect.Descriptor instead.
-func (*Meta) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{27}
-}
-
-func (x *Meta) GetTitle() string {
-	if x != nil && x.Title != nil {
-		return *x.Title
-	}
-	return ""
-}
-
-func (x *Meta) GetIcon() string {
-	if x != nil && x.Icon != nil {
-		return *x.Icon
-	}
-	return ""
-}
-
-func (x *Meta) GetHideMenu() bool {
-	if x != nil && x.HideMenu != nil {
-		return *x.HideMenu
-	}
-	return false
-}
-
-func (x *Meta) GetHideBreadcrumb() bool {
-	if x != nil && x.HideBreadcrumb != nil {
-		return *x.HideBreadcrumb
-	}
-	return false
-}
-
-func (x *Meta) GetIgnoreKeepAlive() bool {
-	if x != nil && x.IgnoreKeepAlive != nil {
-		return *x.IgnoreKeepAlive
-	}
-	return false
-}
-
-func (x *Meta) GetHideTab() bool {
-	if x != nil && x.HideTab != nil {
-		return *x.HideTab
-	}
-	return false
-}
-
-func (x *Meta) GetFrameSrc() string {
-	if x != nil && x.FrameSrc != nil {
-		return *x.FrameSrc
-	}
-	return ""
-}
-
-func (x *Meta) GetCarryParam() bool {
-	if x != nil && x.CarryParam != nil {
-		return *x.CarryParam
-	}
-	return false
-}
-
-func (x *Meta) GetHideChildrenInMenu() bool {
-	if x != nil && x.HideChildrenInMenu != nil {
-		return *x.HideChildrenInMenu
-	}
-	return false
-}
-
-func (x *Meta) GetAffix() bool {
-	if x != nil && x.Affix != nil {
-		return *x.Affix
-	}
-	return false
-}
-
-func (x *Meta) GetDynamicLevel() uint32 {
-	if x != nil && x.DynamicLevel != nil {
-		return *x.DynamicLevel
-	}
-	return 0
-}
-
-func (x *Meta) GetRealPath() string {
-	if x != nil && x.RealPath != nil {
-		return *x.RealPath
-	}
-	return ""
-}
-
-type OauthLoginReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	State         string                 `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
-	Provider      string                 `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OauthLoginReq) Reset() {
-	*x = OauthLoginReq{}
-	mi := &file_rpc_core_proto_msgTypes[28]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OauthLoginReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OauthLoginReq) ProtoMessage() {}
-
-func (x *OauthLoginReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[28]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OauthLoginReq.ProtoReflect.Descriptor instead.
-func (*OauthLoginReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{28}
-}
-
-func (x *OauthLoginReq) GetState() string {
-	if x != nil {
-		return x.State
-	}
-	return ""
-}
-
-func (x *OauthLoginReq) GetProvider() string {
-	if x != nil {
-		return x.Provider
-	}
-	return ""
-}
-
-type OauthProviderInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *uint64                `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	CreatedAt     *int64                 `protobuf:"varint,2,opt,name=created_at,json=createdAt,proto3,oneof" json:"created_at,omitempty"`
-	UpdatedAt     *int64                 `protobuf:"varint,3,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`
-	Name          *string                `protobuf:"bytes,4,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	ClientId      *string                `protobuf:"bytes,5,opt,name=client_id,json=clientId,proto3,oneof" json:"client_id,omitempty"`
-	ClientSecret  *string                `protobuf:"bytes,6,opt,name=client_secret,json=clientSecret,proto3,oneof" json:"client_secret,omitempty"`
-	RedirectUrl   *string                `protobuf:"bytes,7,opt,name=redirect_url,json=redirectUrl,proto3,oneof" json:"redirect_url,omitempty"`
-	Scopes        *string                `protobuf:"bytes,8,opt,name=scopes,proto3,oneof" json:"scopes,omitempty"`
-	AuthUrl       *string                `protobuf:"bytes,9,opt,name=auth_url,json=authUrl,proto3,oneof" json:"auth_url,omitempty"`
-	TokenUrl      *string                `protobuf:"bytes,10,opt,name=token_url,json=tokenUrl,proto3,oneof" json:"token_url,omitempty"`
-	AuthStyle     *uint64                `protobuf:"varint,11,opt,name=auth_style,json=authStyle,proto3,oneof" json:"auth_style,omitempty"`
-	InfoUrl       *string                `protobuf:"bytes,12,opt,name=info_url,json=infoUrl,proto3,oneof" json:"info_url,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OauthProviderInfo) Reset() {
-	*x = OauthProviderInfo{}
-	mi := &file_rpc_core_proto_msgTypes[29]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OauthProviderInfo) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OauthProviderInfo) ProtoMessage() {}
-
-func (x *OauthProviderInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[29]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OauthProviderInfo.ProtoReflect.Descriptor instead.
-func (*OauthProviderInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{29}
-}
-
-func (x *OauthProviderInfo) GetId() uint64 {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return 0
-}
-
-func (x *OauthProviderInfo) GetCreatedAt() int64 {
-	if x != nil && x.CreatedAt != nil {
-		return *x.CreatedAt
-	}
-	return 0
-}
-
-func (x *OauthProviderInfo) GetUpdatedAt() int64 {
-	if x != nil && x.UpdatedAt != nil {
-		return *x.UpdatedAt
-	}
-	return 0
-}
-
-func (x *OauthProviderInfo) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *OauthProviderInfo) GetClientId() string {
-	if x != nil && x.ClientId != nil {
-		return *x.ClientId
-	}
-	return ""
-}
-
-func (x *OauthProviderInfo) GetClientSecret() string {
-	if x != nil && x.ClientSecret != nil {
-		return *x.ClientSecret
-	}
-	return ""
-}
-
-func (x *OauthProviderInfo) GetRedirectUrl() string {
-	if x != nil && x.RedirectUrl != nil {
-		return *x.RedirectUrl
-	}
-	return ""
-}
-
-func (x *OauthProviderInfo) GetScopes() string {
-	if x != nil && x.Scopes != nil {
-		return *x.Scopes
-	}
-	return ""
-}
-
-func (x *OauthProviderInfo) GetAuthUrl() string {
-	if x != nil && x.AuthUrl != nil {
-		return *x.AuthUrl
-	}
-	return ""
-}
-
-func (x *OauthProviderInfo) GetTokenUrl() string {
-	if x != nil && x.TokenUrl != nil {
-		return *x.TokenUrl
-	}
-	return ""
-}
-
-func (x *OauthProviderInfo) GetAuthStyle() uint64 {
-	if x != nil && x.AuthStyle != nil {
-		return *x.AuthStyle
-	}
-	return 0
-}
-
-func (x *OauthProviderInfo) GetInfoUrl() string {
-	if x != nil && x.InfoUrl != nil {
-		return *x.InfoUrl
-	}
-	return ""
-}
-
-type OauthProviderListReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Page          uint64                 `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      uint64                 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Name          *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OauthProviderListReq) Reset() {
-	*x = OauthProviderListReq{}
-	mi := &file_rpc_core_proto_msgTypes[30]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OauthProviderListReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OauthProviderListReq) ProtoMessage() {}
-
-func (x *OauthProviderListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[30]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OauthProviderListReq.ProtoReflect.Descriptor instead.
-func (*OauthProviderListReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{30}
-}
-
-func (x *OauthProviderListReq) GetPage() uint64 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *OauthProviderListReq) GetPageSize() uint64 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *OauthProviderListReq) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-type OauthProviderListResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Total         uint64                 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Data          []*OauthProviderInfo   `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OauthProviderListResp) Reset() {
-	*x = OauthProviderListResp{}
-	mi := &file_rpc_core_proto_msgTypes[31]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OauthProviderListResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OauthProviderListResp) ProtoMessage() {}
-
-func (x *OauthProviderListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[31]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OauthProviderListResp.ProtoReflect.Descriptor instead.
-func (*OauthProviderListResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{31}
-}
-
-func (x *OauthProviderListResp) GetTotal() uint64 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *OauthProviderListResp) GetData() []*OauthProviderInfo {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type OauthRedirectResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Url           string                 `protobuf:"bytes,1,opt,name=url,proto3" json:"url,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OauthRedirectResp) Reset() {
-	*x = OauthRedirectResp{}
-	mi := &file_rpc_core_proto_msgTypes[32]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OauthRedirectResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OauthRedirectResp) ProtoMessage() {}
-
-func (x *OauthRedirectResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[32]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OauthRedirectResp.ProtoReflect.Descriptor instead.
-func (*OauthRedirectResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{32}
-}
-
-func (x *OauthRedirectResp) GetUrl() string {
-	if x != nil {
-		return x.Url
-	}
-	return ""
-}
-
-type PageInfoReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Page          uint64                 `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      uint64                 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PageInfoReq) Reset() {
-	*x = PageInfoReq{}
-	mi := &file_rpc_core_proto_msgTypes[33]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PageInfoReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PageInfoReq) ProtoMessage() {}
-
-func (x *PageInfoReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[33]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PageInfoReq.ProtoReflect.Descriptor instead.
-func (*PageInfoReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{33}
-}
-
-func (x *PageInfoReq) GetPage() uint64 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *PageInfoReq) GetPageSize() uint64 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-type PositionInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *uint64                `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	CreatedAt     *int64                 `protobuf:"varint,2,opt,name=created_at,json=createdAt,proto3,oneof" json:"created_at,omitempty"`
-	UpdatedAt     *int64                 `protobuf:"varint,3,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`
-	Status        *uint32                `protobuf:"varint,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	Sort          *uint32                `protobuf:"varint,5,opt,name=sort,proto3,oneof" json:"sort,omitempty"`
-	Name          *string                `protobuf:"bytes,6,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	Code          *string                `protobuf:"bytes,7,opt,name=code,proto3,oneof" json:"code,omitempty"`
-	Remark        *string                `protobuf:"bytes,8,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PositionInfo) Reset() {
-	*x = PositionInfo{}
-	mi := &file_rpc_core_proto_msgTypes[34]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PositionInfo) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PositionInfo) ProtoMessage() {}
-
-func (x *PositionInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[34]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PositionInfo.ProtoReflect.Descriptor instead.
-func (*PositionInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{34}
-}
-
-func (x *PositionInfo) GetId() uint64 {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return 0
-}
-
-func (x *PositionInfo) GetCreatedAt() int64 {
-	if x != nil && x.CreatedAt != nil {
-		return *x.CreatedAt
-	}
-	return 0
-}
-
-func (x *PositionInfo) GetUpdatedAt() int64 {
-	if x != nil && x.UpdatedAt != nil {
-		return *x.UpdatedAt
-	}
-	return 0
-}
-
-func (x *PositionInfo) GetStatus() uint32 {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return 0
-}
-
-func (x *PositionInfo) GetSort() uint32 {
-	if x != nil && x.Sort != nil {
-		return *x.Sort
-	}
-	return 0
-}
-
-func (x *PositionInfo) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *PositionInfo) GetCode() string {
-	if x != nil && x.Code != nil {
-		return *x.Code
-	}
-	return ""
-}
-
-func (x *PositionInfo) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-type PositionListReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Page          uint64                 `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      uint64                 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Name          *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	Code          *string                `protobuf:"bytes,4,opt,name=code,proto3,oneof" json:"code,omitempty"`
-	Remark        *string                `protobuf:"bytes,5,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PositionListReq) Reset() {
-	*x = PositionListReq{}
-	mi := &file_rpc_core_proto_msgTypes[35]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PositionListReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PositionListReq) ProtoMessage() {}
-
-func (x *PositionListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[35]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PositionListReq.ProtoReflect.Descriptor instead.
-func (*PositionListReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{35}
-}
-
-func (x *PositionListReq) GetPage() uint64 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *PositionListReq) GetPageSize() uint64 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *PositionListReq) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *PositionListReq) GetCode() string {
-	if x != nil && x.Code != nil {
-		return *x.Code
-	}
-	return ""
-}
-
-func (x *PositionListReq) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-type PositionListResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Total         uint64                 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Data          []*PositionInfo        `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PositionListResp) Reset() {
-	*x = PositionListResp{}
-	mi := &file_rpc_core_proto_msgTypes[36]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PositionListResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PositionListResp) ProtoMessage() {}
-
-func (x *PositionListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[36]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PositionListResp.ProtoReflect.Descriptor instead.
-func (*PositionListResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{36}
-}
-
-func (x *PositionListResp) GetTotal() uint64 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *PositionListResp) GetData() []*PositionInfo {
-	if x != nil {
-		return x.Data
 	}
 	return nil
 }
@@ -2706,7 +534,7 @@ type RoleInfo struct {
 
 func (x *RoleInfo) Reset() {
 	*x = RoleInfo{}
-	mi := &file_rpc_core_proto_msgTypes[37]
+	mi := &file_rpc_core_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2718,7 +546,7 @@ func (x *RoleInfo) String() string {
 func (*RoleInfo) ProtoMessage() {}
 
 func (x *RoleInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[37]
+	mi := &file_rpc_core_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2731,7 +559,7 @@ func (x *RoleInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoleInfo.ProtoReflect.Descriptor instead.
 func (*RoleInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{37}
+	return file_rpc_core_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *RoleInfo) GetId() uint64 {
@@ -2809,7 +637,7 @@ type RoleListReq struct {
 
 func (x *RoleListReq) Reset() {
 	*x = RoleListReq{}
-	mi := &file_rpc_core_proto_msgTypes[38]
+	mi := &file_rpc_core_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2821,7 +649,7 @@ func (x *RoleListReq) String() string {
 func (*RoleListReq) ProtoMessage() {}
 
 func (x *RoleListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[38]
+	mi := &file_rpc_core_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2834,7 +662,7 @@ func (x *RoleListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoleListReq.ProtoReflect.Descriptor instead.
 func (*RoleListReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{38}
+	return file_rpc_core_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *RoleListReq) GetPage() uint64 {
@@ -2875,7 +703,7 @@ type RoleListResp struct {
 
 func (x *RoleListResp) Reset() {
 	*x = RoleListResp{}
-	mi := &file_rpc_core_proto_msgTypes[39]
+	mi := &file_rpc_core_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2887,7 +715,7 @@ func (x *RoleListResp) String() string {
 func (*RoleListResp) ProtoMessage() {}
 
 func (x *RoleListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[39]
+	mi := &file_rpc_core_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2900,7 +728,7 @@ func (x *RoleListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoleListResp.ProtoReflect.Descriptor instead.
 func (*RoleListResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{39}
+	return file_rpc_core_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *RoleListResp) GetTotal() uint64 {
@@ -2913,104 +741,6 @@ func (x *RoleListResp) GetTotal() uint64 {
 func (x *RoleListResp) GetData() []*RoleInfo {
 	if x != nil {
 		return x.Data
-	}
-	return nil
-}
-
-// authorization message
-type RoleMenuAuthorityReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	RoleId        uint64                 `protobuf:"varint,1,opt,name=role_id,json=roleId,proto3" json:"role_id,omitempty"`
-	MenuIds       []uint64               `protobuf:"varint,2,rep,packed,name=menu_ids,json=menuIds,proto3" json:"menu_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RoleMenuAuthorityReq) Reset() {
-	*x = RoleMenuAuthorityReq{}
-	mi := &file_rpc_core_proto_msgTypes[40]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RoleMenuAuthorityReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RoleMenuAuthorityReq) ProtoMessage() {}
-
-func (x *RoleMenuAuthorityReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[40]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RoleMenuAuthorityReq.ProtoReflect.Descriptor instead.
-func (*RoleMenuAuthorityReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{40}
-}
-
-func (x *RoleMenuAuthorityReq) GetRoleId() uint64 {
-	if x != nil {
-		return x.RoleId
-	}
-	return 0
-}
-
-func (x *RoleMenuAuthorityReq) GetMenuIds() []uint64 {
-	if x != nil {
-		return x.MenuIds
-	}
-	return nil
-}
-
-// return the role's authorization menu's ids
-type RoleMenuAuthorityResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	MenuIds       []uint64               `protobuf:"varint,1,rep,packed,name=menu_ids,json=menuIds,proto3" json:"menu_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RoleMenuAuthorityResp) Reset() {
-	*x = RoleMenuAuthorityResp{}
-	mi := &file_rpc_core_proto_msgTypes[41]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RoleMenuAuthorityResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RoleMenuAuthorityResp) ProtoMessage() {}
-
-func (x *RoleMenuAuthorityResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[41]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RoleMenuAuthorityResp.ProtoReflect.Descriptor instead.
-func (*RoleMenuAuthorityResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{41}
-}
-
-func (x *RoleMenuAuthorityResp) GetMenuIds() []uint64 {
-	if x != nil {
-		return x.MenuIds
 	}
 	return nil
 }
@@ -3032,7 +762,7 @@ type TokenInfo struct {
 
 func (x *TokenInfo) Reset() {
 	*x = TokenInfo{}
-	mi := &file_rpc_core_proto_msgTypes[42]
+	mi := &file_rpc_core_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3044,7 +774,7 @@ func (x *TokenInfo) String() string {
 func (*TokenInfo) ProtoMessage() {}
 
 func (x *TokenInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[42]
+	mi := &file_rpc_core_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3057,7 +787,7 @@ func (x *TokenInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenInfo.ProtoReflect.Descriptor instead.
 func (*TokenInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{42}
+	return file_rpc_core_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *TokenInfo) GetId() string {
@@ -3123,142 +853,6 @@ func (x *TokenInfo) GetUsername() string {
 	return ""
 }
 
-type TokenListReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Page          uint64                 `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      uint64                 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Username      *string                `protobuf:"bytes,3,opt,name=username,proto3,oneof" json:"username,omitempty"`
-	Nickname      *string                `protobuf:"bytes,4,opt,name=nickname,proto3,oneof" json:"nickname,omitempty"`
-	Email         *string                `protobuf:"bytes,5,opt,name=email,proto3,oneof" json:"email,omitempty"`
-	Uuid          *string                `protobuf:"bytes,6,opt,name=uuid,proto3,oneof" json:"uuid,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TokenListReq) Reset() {
-	*x = TokenListReq{}
-	mi := &file_rpc_core_proto_msgTypes[43]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TokenListReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TokenListReq) ProtoMessage() {}
-
-func (x *TokenListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[43]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TokenListReq.ProtoReflect.Descriptor instead.
-func (*TokenListReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{43}
-}
-
-func (x *TokenListReq) GetPage() uint64 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *TokenListReq) GetPageSize() uint64 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *TokenListReq) GetUsername() string {
-	if x != nil && x.Username != nil {
-		return *x.Username
-	}
-	return ""
-}
-
-func (x *TokenListReq) GetNickname() string {
-	if x != nil && x.Nickname != nil {
-		return *x.Nickname
-	}
-	return ""
-}
-
-func (x *TokenListReq) GetEmail() string {
-	if x != nil && x.Email != nil {
-		return *x.Email
-	}
-	return ""
-}
-
-func (x *TokenListReq) GetUuid() string {
-	if x != nil && x.Uuid != nil {
-		return *x.Uuid
-	}
-	return ""
-}
-
-type TokenListResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Total         uint64                 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Data          []*TokenInfo           `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TokenListResp) Reset() {
-	*x = TokenListResp{}
-	mi := &file_rpc_core_proto_msgTypes[44]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TokenListResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TokenListResp) ProtoMessage() {}
-
-func (x *TokenListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[44]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TokenListResp.ProtoReflect.Descriptor instead.
-func (*TokenListResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{44}
-}
-
-func (x *TokenListResp) GetTotal() uint64 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *TokenListResp) GetData() []*TokenInfo {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
 type UUIDReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -3268,7 +862,7 @@ type UUIDReq struct {
 
 func (x *UUIDReq) Reset() {
 	*x = UUIDReq{}
-	mi := &file_rpc_core_proto_msgTypes[45]
+	mi := &file_rpc_core_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3280,7 +874,7 @@ func (x *UUIDReq) String() string {
 func (*UUIDReq) ProtoMessage() {}
 
 func (x *UUIDReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[45]
+	mi := &file_rpc_core_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3293,7 +887,7 @@ func (x *UUIDReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UUIDReq.ProtoReflect.Descriptor instead.
 func (*UUIDReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{45}
+	return file_rpc_core_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *UUIDReq) GetId() string {
@@ -3312,7 +906,7 @@ type UUIDsReq struct {
 
 func (x *UUIDsReq) Reset() {
 	*x = UUIDsReq{}
-	mi := &file_rpc_core_proto_msgTypes[46]
+	mi := &file_rpc_core_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3324,7 +918,7 @@ func (x *UUIDsReq) String() string {
 func (*UUIDsReq) ProtoMessage() {}
 
 func (x *UUIDsReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[46]
+	mi := &file_rpc_core_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3337,7 +931,7 @@ func (x *UUIDsReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UUIDsReq.ProtoReflect.Descriptor instead.
 func (*UUIDsReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{46}
+	return file_rpc_core_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *UUIDsReq) GetIds() []string {
@@ -3348,33 +942,30 @@ func (x *UUIDsReq) GetIds() []string {
 }
 
 type UserInfo struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Id             *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	CreatedAt      *int64                 `protobuf:"varint,2,opt,name=created_at,json=createdAt,proto3,oneof" json:"created_at,omitempty"`
-	UpdatedAt      *int64                 `protobuf:"varint,3,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`
-	Status         *uint32                `protobuf:"varint,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	Username       *string                `protobuf:"bytes,5,opt,name=username,proto3,oneof" json:"username,omitempty"`
-	Password       *string                `protobuf:"bytes,6,opt,name=password,proto3,oneof" json:"password,omitempty"`
-	Nickname       *string                `protobuf:"bytes,7,opt,name=nickname,proto3,oneof" json:"nickname,omitempty"`
-	Description    *string                `protobuf:"bytes,8,opt,name=description,proto3,oneof" json:"description,omitempty"`
-	HomePath       *string                `protobuf:"bytes,9,opt,name=home_path,json=homePath,proto3,oneof" json:"home_path,omitempty"`
-	RoleIds        []uint64               `protobuf:"varint,10,rep,packed,name=role_ids,json=roleIds,proto3" json:"role_ids,omitempty"`
-	Mobile         *string                `protobuf:"bytes,11,opt,name=mobile,proto3,oneof" json:"mobile,omitempty"`
-	Email          *string                `protobuf:"bytes,12,opt,name=email,proto3,oneof" json:"email,omitempty"`
-	Avatar         *string                `protobuf:"bytes,13,opt,name=avatar,proto3,oneof" json:"avatar,omitempty"`
-	DepartmentId   *uint64                `protobuf:"varint,14,opt,name=department_id,json=departmentId,proto3,oneof" json:"department_id,omitempty"`
-	PositionIds    []uint64               `protobuf:"varint,15,rep,packed,name=position_ids,json=positionIds,proto3" json:"position_ids,omitempty"`
-	RoleCodes      []string               `protobuf:"bytes,16,rep,name=role_codes,json=roleCodes,proto3" json:"role_codes,omitempty"`
-	RoleName       []string               `protobuf:"bytes,17,rep,name=role_name,json=roleName,proto3" json:"role_name,omitempty"`
-	DepartmentName *string                `protobuf:"bytes,18,opt,name=department_name,json=departmentName,proto3,oneof" json:"department_name,omitempty"`
-	ExpiredAt      *int64                 `protobuf:"varint,19,opt,name=expired_at,json=expiredAt,proto3,oneof" json:"expired_at,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	CreatedAt     *int64                 `protobuf:"varint,2,opt,name=created_at,json=createdAt,proto3,oneof" json:"created_at,omitempty"`
+	UpdatedAt     *int64                 `protobuf:"varint,3,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`
+	Status        *uint32                `protobuf:"varint,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	Username      *string                `protobuf:"bytes,5,opt,name=username,proto3,oneof" json:"username,omitempty"`
+	Password      *string                `protobuf:"bytes,6,opt,name=password,proto3,oneof" json:"password,omitempty"`
+	Nickname      *string                `protobuf:"bytes,7,opt,name=nickname,proto3,oneof" json:"nickname,omitempty"`
+	Description   *string                `protobuf:"bytes,8,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	HomePath      *string                `protobuf:"bytes,9,opt,name=home_path,json=homePath,proto3,oneof" json:"home_path,omitempty"`
+	RoleIds       []uint64               `protobuf:"varint,10,rep,packed,name=role_ids,json=roleIds,proto3" json:"role_ids,omitempty"`
+	Mobile        *string                `protobuf:"bytes,11,opt,name=mobile,proto3,oneof" json:"mobile,omitempty"`
+	Email         *string                `protobuf:"bytes,12,opt,name=email,proto3,oneof" json:"email,omitempty"`
+	Avatar        *string                `protobuf:"bytes,13,opt,name=avatar,proto3,oneof" json:"avatar,omitempty"`
+	RoleCodes     []string               `protobuf:"bytes,14,rep,name=role_codes,json=roleCodes,proto3" json:"role_codes,omitempty"`
+	RoleName      []string               `protobuf:"bytes,15,rep,name=role_name,json=roleName,proto3" json:"role_name,omitempty"`
+	ExpiredAt     *int64                 `protobuf:"varint,16,opt,name=expired_at,json=expiredAt,proto3,oneof" json:"expired_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UserInfo) Reset() {
 	*x = UserInfo{}
-	mi := &file_rpc_core_proto_msgTypes[47]
+	mi := &file_rpc_core_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3386,7 +977,7 @@ func (x *UserInfo) String() string {
 func (*UserInfo) ProtoMessage() {}
 
 func (x *UserInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[47]
+	mi := &file_rpc_core_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3399,7 +990,7 @@ func (x *UserInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserInfo.ProtoReflect.Descriptor instead.
 func (*UserInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{47}
+	return file_rpc_core_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *UserInfo) GetId() string {
@@ -3493,20 +1084,6 @@ func (x *UserInfo) GetAvatar() string {
 	return ""
 }
 
-func (x *UserInfo) GetDepartmentId() uint64 {
-	if x != nil && x.DepartmentId != nil {
-		return *x.DepartmentId
-	}
-	return 0
-}
-
-func (x *UserInfo) GetPositionIds() []uint64 {
-	if x != nil {
-		return x.PositionIds
-	}
-	return nil
-}
-
 func (x *UserInfo) GetRoleCodes() []string {
 	if x != nil {
 		return x.RoleCodes
@@ -3519,13 +1096,6 @@ func (x *UserInfo) GetRoleName() []string {
 		return x.RoleName
 	}
 	return nil
-}
-
-func (x *UserInfo) GetDepartmentName() string {
-	if x != nil && x.DepartmentName != nil {
-		return *x.DepartmentName
-	}
-	return ""
 }
 
 func (x *UserInfo) GetExpiredAt() int64 {
@@ -3544,17 +1114,15 @@ type UserListReq struct {
 	Email         *string                `protobuf:"bytes,5,opt,name=email,proto3,oneof" json:"email,omitempty"`
 	Mobile        *string                `protobuf:"bytes,6,opt,name=mobile,proto3,oneof" json:"mobile,omitempty"`
 	RoleIds       []uint64               `protobuf:"varint,7,rep,packed,name=role_ids,json=roleIds,proto3" json:"role_ids,omitempty"`
-	DepartmentId  *uint64                `protobuf:"varint,8,opt,name=department_id,json=departmentId,proto3,oneof" json:"department_id,omitempty"`
-	PositionIds   []uint64               `protobuf:"varint,9,rep,packed,name=position_ids,json=positionIds,proto3" json:"position_ids,omitempty"`
-	Description   *string                `protobuf:"bytes,10,opt,name=description,proto3,oneof" json:"description,omitempty"`
-	ExpiredAt     *int64                 `protobuf:"varint,11,opt,name=expired_at,json=expiredAt,proto3,oneof" json:"expired_at,omitempty"`
+	Description   *string                `protobuf:"bytes,8,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	ExpiredAt     *int64                 `protobuf:"varint,9,opt,name=expired_at,json=expiredAt,proto3,oneof" json:"expired_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UserListReq) Reset() {
 	*x = UserListReq{}
-	mi := &file_rpc_core_proto_msgTypes[48]
+	mi := &file_rpc_core_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3566,7 +1134,7 @@ func (x *UserListReq) String() string {
 func (*UserListReq) ProtoMessage() {}
 
 func (x *UserListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[48]
+	mi := &file_rpc_core_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3579,7 +1147,7 @@ func (x *UserListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserListReq.ProtoReflect.Descriptor instead.
 func (*UserListReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{48}
+	return file_rpc_core_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *UserListReq) GetPage() uint64 {
@@ -3631,20 +1199,6 @@ func (x *UserListReq) GetRoleIds() []uint64 {
 	return nil
 }
 
-func (x *UserListReq) GetDepartmentId() uint64 {
-	if x != nil && x.DepartmentId != nil {
-		return *x.DepartmentId
-	}
-	return 0
-}
-
-func (x *UserListReq) GetPositionIds() []uint64 {
-	if x != nil {
-		return x.PositionIds
-	}
-	return nil
-}
-
 func (x *UserListReq) GetDescription() string {
 	if x != nil && x.Description != nil {
 		return *x.Description
@@ -3669,7 +1223,7 @@ type UserListResp struct {
 
 func (x *UserListResp) Reset() {
 	*x = UserListResp{}
-	mi := &file_rpc_core_proto_msgTypes[49]
+	mi := &file_rpc_core_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3681,7 +1235,7 @@ func (x *UserListResp) String() string {
 func (*UserListResp) ProtoMessage() {}
 
 func (x *UserListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[49]
+	mi := &file_rpc_core_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3694,7 +1248,7 @@ func (x *UserListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserListResp.ProtoReflect.Descriptor instead.
 func (*UserListResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{49}
+	return file_rpc_core_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *UserListResp) GetTotal() uint64 {
@@ -3721,7 +1275,7 @@ type UsernameReq struct {
 
 func (x *UsernameReq) Reset() {
 	*x = UsernameReq{}
-	mi := &file_rpc_core_proto_msgTypes[50]
+	mi := &file_rpc_core_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3733,7 +1287,7 @@ func (x *UsernameReq) String() string {
 func (*UsernameReq) ProtoMessage() {}
 
 func (x *UsernameReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[50]
+	mi := &file_rpc_core_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3746,7 +1300,7 @@ func (x *UsernameReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UsernameReq.ProtoReflect.Descriptor instead.
 func (*UsernameReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{50}
+	return file_rpc_core_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *UsernameReq) GetUsername() string {
@@ -3761,766 +1315,6 @@ func (x *UsernameReq) GetTenantId() uint64 {
 		return *x.TenantId
 	}
 	return 0
-}
-
-type TenantNameReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TenantNameReq) Reset() {
-	*x = TenantNameReq{}
-	mi := &file_rpc_core_proto_msgTypes[51]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TenantNameReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TenantNameReq) ProtoMessage() {}
-
-func (x *TenantNameReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[51]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TenantNameReq.ProtoReflect.Descriptor instead.
-func (*TenantNameReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{51}
-}
-
-func (x *TenantNameReq) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-type TenantInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *uint64                `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	CreatedAt     *int64                 `protobuf:"varint,2,opt,name=created_at,json=createdAt,proto3,oneof" json:"created_at,omitempty"`
-	UpdatedAt     *int64                 `protobuf:"varint,3,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`
-	Status        *uint32                `protobuf:"varint,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	Name          *string                `protobuf:"bytes,5,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	ContactName   *string                `protobuf:"bytes,6,opt,name=contact_name,json=contactName,proto3,oneof" json:"contact_name,omitempty"`
-	ContactMobile *string                `protobuf:"bytes,7,opt,name=contact_mobile,json=contactMobile,proto3,oneof" json:"contact_mobile,omitempty"`
-	Email         *string                `protobuf:"bytes,8,opt,name=email,proto3,oneof" json:"email,omitempty"`
-	Remark        *string                `protobuf:"bytes,9,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	ExpiredAt     *int64                 `protobuf:"varint,10,opt,name=expired_at,json=expiredAt,proto3,oneof" json:"expired_at,omitempty"`
-	PlanId        *uint64                `protobuf:"varint,11,opt,name=plan_id,json=planId,proto3,oneof" json:"plan_id,omitempty"`
-	AdminRoleCode *string                `protobuf:"bytes,12,opt,name=admin_role_code,json=adminRoleCode,proto3,oneof" json:"admin_role_code,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TenantInfo) Reset() {
-	*x = TenantInfo{}
-	mi := &file_rpc_core_proto_msgTypes[52]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TenantInfo) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TenantInfo) ProtoMessage() {}
-
-func (x *TenantInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[52]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TenantInfo.ProtoReflect.Descriptor instead.
-func (*TenantInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{52}
-}
-
-func (x *TenantInfo) GetId() uint64 {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return 0
-}
-
-func (x *TenantInfo) GetCreatedAt() int64 {
-	if x != nil && x.CreatedAt != nil {
-		return *x.CreatedAt
-	}
-	return 0
-}
-
-func (x *TenantInfo) GetUpdatedAt() int64 {
-	if x != nil && x.UpdatedAt != nil {
-		return *x.UpdatedAt
-	}
-	return 0
-}
-
-func (x *TenantInfo) GetStatus() uint32 {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return 0
-}
-
-func (x *TenantInfo) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *TenantInfo) GetContactName() string {
-	if x != nil && x.ContactName != nil {
-		return *x.ContactName
-	}
-	return ""
-}
-
-func (x *TenantInfo) GetContactMobile() string {
-	if x != nil && x.ContactMobile != nil {
-		return *x.ContactMobile
-	}
-	return ""
-}
-
-func (x *TenantInfo) GetEmail() string {
-	if x != nil && x.Email != nil {
-		return *x.Email
-	}
-	return ""
-}
-
-func (x *TenantInfo) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-func (x *TenantInfo) GetExpiredAt() int64 {
-	if x != nil && x.ExpiredAt != nil {
-		return *x.ExpiredAt
-	}
-	return 0
-}
-
-func (x *TenantInfo) GetPlanId() uint64 {
-	if x != nil && x.PlanId != nil {
-		return *x.PlanId
-	}
-	return 0
-}
-
-func (x *TenantInfo) GetAdminRoleCode() string {
-	if x != nil && x.AdminRoleCode != nil {
-		return *x.AdminRoleCode
-	}
-	return ""
-}
-
-type TenantListReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Page          uint64                 `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      uint64                 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Name          *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	Status        *uint32                `protobuf:"varint,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TenantListReq) Reset() {
-	*x = TenantListReq{}
-	mi := &file_rpc_core_proto_msgTypes[53]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TenantListReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TenantListReq) ProtoMessage() {}
-
-func (x *TenantListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[53]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TenantListReq.ProtoReflect.Descriptor instead.
-func (*TenantListReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{53}
-}
-
-func (x *TenantListReq) GetPage() uint64 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *TenantListReq) GetPageSize() uint64 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *TenantListReq) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *TenantListReq) GetStatus() uint32 {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return 0
-}
-
-type TenantListResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Total         uint64                 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Data          []*TenantInfo          `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TenantListResp) Reset() {
-	*x = TenantListResp{}
-	mi := &file_rpc_core_proto_msgTypes[54]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TenantListResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TenantListResp) ProtoMessage() {}
-
-func (x *TenantListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[54]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TenantListResp.ProtoReflect.Descriptor instead.
-func (*TenantListResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{54}
-}
-
-func (x *TenantListResp) GetTotal() uint64 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *TenantListResp) GetData() []*TenantInfo {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type PlanInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *uint64                `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	CreatedAt     *int64                 `protobuf:"varint,2,opt,name=created_at,json=createdAt,proto3,oneof" json:"created_at,omitempty"`
-	UpdatedAt     *int64                 `protobuf:"varint,3,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`
-	Status        *uint32                `protobuf:"varint,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	Name          *string                `protobuf:"bytes,5,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	Description   *string                `protobuf:"bytes,6,opt,name=description,proto3,oneof" json:"description,omitempty"`
-	Price         *uint32                `protobuf:"varint,7,opt,name=price,proto3,oneof" json:"price,omitempty"`
-	Remark        *string                `protobuf:"bytes,8,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PlanInfo) Reset() {
-	*x = PlanInfo{}
-	mi := &file_rpc_core_proto_msgTypes[55]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PlanInfo) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PlanInfo) ProtoMessage() {}
-
-func (x *PlanInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[55]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PlanInfo.ProtoReflect.Descriptor instead.
-func (*PlanInfo) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{55}
-}
-
-func (x *PlanInfo) GetId() uint64 {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return 0
-}
-
-func (x *PlanInfo) GetCreatedAt() int64 {
-	if x != nil && x.CreatedAt != nil {
-		return *x.CreatedAt
-	}
-	return 0
-}
-
-func (x *PlanInfo) GetUpdatedAt() int64 {
-	if x != nil && x.UpdatedAt != nil {
-		return *x.UpdatedAt
-	}
-	return 0
-}
-
-func (x *PlanInfo) GetStatus() uint32 {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return 0
-}
-
-func (x *PlanInfo) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *PlanInfo) GetDescription() string {
-	if x != nil && x.Description != nil {
-		return *x.Description
-	}
-	return ""
-}
-
-func (x *PlanInfo) GetPrice() uint32 {
-	if x != nil && x.Price != nil {
-		return *x.Price
-	}
-	return 0
-}
-
-func (x *PlanInfo) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-type PlanListReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Page          uint64                 `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      uint64                 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Name          *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	Status        *uint32                `protobuf:"varint,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PlanListReq) Reset() {
-	*x = PlanListReq{}
-	mi := &file_rpc_core_proto_msgTypes[56]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PlanListReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PlanListReq) ProtoMessage() {}
-
-func (x *PlanListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[56]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PlanListReq.ProtoReflect.Descriptor instead.
-func (*PlanListReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{56}
-}
-
-func (x *PlanListReq) GetPage() uint64 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *PlanListReq) GetPageSize() uint64 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *PlanListReq) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *PlanListReq) GetStatus() uint32 {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return 0
-}
-
-type PlanListResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Total         uint64                 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Data          []*PlanInfo            `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PlanListResp) Reset() {
-	*x = PlanListResp{}
-	mi := &file_rpc_core_proto_msgTypes[57]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PlanListResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PlanListResp) ProtoMessage() {}
-
-func (x *PlanListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[57]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PlanListResp.ProtoReflect.Descriptor instead.
-func (*PlanListResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{57}
-}
-
-func (x *PlanListResp) GetTotal() uint64 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *PlanListResp) GetData() []*PlanInfo {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type PlanMenuAuthorityReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PlanId        uint64                 `protobuf:"varint,1,opt,name=plan_id,json=planId,proto3" json:"plan_id,omitempty"`
-	MenuIds       []uint64               `protobuf:"varint,2,rep,packed,name=menu_ids,json=menuIds,proto3" json:"menu_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PlanMenuAuthorityReq) Reset() {
-	*x = PlanMenuAuthorityReq{}
-	mi := &file_rpc_core_proto_msgTypes[58]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PlanMenuAuthorityReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PlanMenuAuthorityReq) ProtoMessage() {}
-
-func (x *PlanMenuAuthorityReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[58]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PlanMenuAuthorityReq.ProtoReflect.Descriptor instead.
-func (*PlanMenuAuthorityReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{58}
-}
-
-func (x *PlanMenuAuthorityReq) GetPlanId() uint64 {
-	if x != nil {
-		return x.PlanId
-	}
-	return 0
-}
-
-func (x *PlanMenuAuthorityReq) GetMenuIds() []uint64 {
-	if x != nil {
-		return x.MenuIds
-	}
-	return nil
-}
-
-type PlanMenuAuthorityResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	MenuIds       []uint64               `protobuf:"varint,1,rep,packed,name=menu_ids,json=menuIds,proto3" json:"menu_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PlanMenuAuthorityResp) Reset() {
-	*x = PlanMenuAuthorityResp{}
-	mi := &file_rpc_core_proto_msgTypes[59]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PlanMenuAuthorityResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PlanMenuAuthorityResp) ProtoMessage() {}
-
-func (x *PlanMenuAuthorityResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[59]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PlanMenuAuthorityResp.ProtoReflect.Descriptor instead.
-func (*PlanMenuAuthorityResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{59}
-}
-
-func (x *PlanMenuAuthorityResp) GetMenuIds() []uint64 {
-	if x != nil {
-		return x.MenuIds
-	}
-	return nil
-}
-
-type PlanApiAuthorityReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PlanId        uint64                 `protobuf:"varint,1,opt,name=plan_id,json=planId,proto3" json:"plan_id,omitempty"`
-	ApiIds        []uint64               `protobuf:"varint,2,rep,packed,name=api_ids,json=apiIds,proto3" json:"api_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PlanApiAuthorityReq) Reset() {
-	*x = PlanApiAuthorityReq{}
-	mi := &file_rpc_core_proto_msgTypes[60]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PlanApiAuthorityReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PlanApiAuthorityReq) ProtoMessage() {}
-
-func (x *PlanApiAuthorityReq) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[60]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PlanApiAuthorityReq.ProtoReflect.Descriptor instead.
-func (*PlanApiAuthorityReq) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{60}
-}
-
-func (x *PlanApiAuthorityReq) GetPlanId() uint64 {
-	if x != nil {
-		return x.PlanId
-	}
-	return 0
-}
-
-func (x *PlanApiAuthorityReq) GetApiIds() []uint64 {
-	if x != nil {
-		return x.ApiIds
-	}
-	return nil
-}
-
-type PlanApiAuthorityResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ApiIds        []uint64               `protobuf:"varint,1,rep,packed,name=api_ids,json=apiIds,proto3" json:"api_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PlanApiAuthorityResp) Reset() {
-	*x = PlanApiAuthorityResp{}
-	mi := &file_rpc_core_proto_msgTypes[61]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PlanApiAuthorityResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PlanApiAuthorityResp) ProtoMessage() {}
-
-func (x *PlanApiAuthorityResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[61]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PlanApiAuthorityResp.ProtoReflect.Descriptor instead.
-func (*PlanApiAuthorityResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{61}
-}
-
-func (x *PlanApiAuthorityResp) GetApiIds() []uint64 {
-	if x != nil {
-		return x.ApiIds
-	}
-	return nil
-}
-
-type TenantAdminPoliciesResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	RoleCode      string                 `protobuf:"bytes,1,opt,name=role_code,json=roleCode,proto3" json:"role_code,omitempty"`
-	ApiPolicies   []*ApiInfo             `protobuf:"bytes,2,rep,name=api_policies,json=apiPolicies,proto3" json:"api_policies,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TenantAdminPoliciesResp) Reset() {
-	*x = TenantAdminPoliciesResp{}
-	mi := &file_rpc_core_proto_msgTypes[62]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TenantAdminPoliciesResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TenantAdminPoliciesResp) ProtoMessage() {}
-
-func (x *TenantAdminPoliciesResp) ProtoReflect() protoreflect.Message {
-	mi := &file_rpc_core_proto_msgTypes[62]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TenantAdminPoliciesResp.ProtoReflect.Descriptor instead.
-func (*TenantAdminPoliciesResp) Descriptor() ([]byte, []int) {
-	return file_rpc_core_proto_rawDescGZIP(), []int{62}
-}
-
-func (x *TenantAdminPoliciesResp) GetRoleCode() string {
-	if x != nil {
-		return x.RoleCode
-	}
-	return ""
-}
-
-func (x *TenantAdminPoliciesResp) GetApiPolicies() []*ApiInfo {
-	if x != nil {
-		return x.ApiPolicies
-	}
-	return nil
 }
 
 var File_rpc_core_proto protoreflect.FileDescriptor
@@ -4575,326 +1369,16 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\n" +
 	"BaseIDResp\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x10\n" +
-	"\x03msg\x18\x02 \x01(\tR\x03msg\"\x1b\n" +
-	"\aBaseMsg\x12\x10\n" +
-	"\x03msg\x18\x01 \x01(\tR\x03msg\"\x1c\n" +
+	"\x03msg\x18\x02 \x01(\tR\x03msg\"\x1c\n" +
 	"\bBaseResp\x12\x10\n" +
 	"\x03msg\x18\x01 \x01(\tR\x03msg\"0\n" +
 	"\fBaseUUIDResp\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x10\n" +
-	"\x03msg\x18\x02 \x01(\tR\x03msg\"7\n" +
-	"\vCallbackReq\x12\x14\n" +
-	"\x05state\x18\x01 \x01(\tR\x05state\x12\x12\n" +
-	"\x04code\x18\x02 \x01(\tR\x04code\"\x98\x03\n" +
-	"\x11ConfigurationInfo\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x04H\x00R\x02id\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"created_at\x18\x02 \x01(\x03H\x01R\tcreatedAt\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"updated_at\x18\x03 \x01(\x03H\x02R\tupdatedAt\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\rH\x03R\x04sort\x88\x01\x01\x12\x19\n" +
-	"\x05state\x18\x05 \x01(\bH\x04R\x05state\x88\x01\x01\x12\x17\n" +
-	"\x04name\x18\x06 \x01(\tH\x05R\x04name\x88\x01\x01\x12\x15\n" +
-	"\x03key\x18\a \x01(\tH\x06R\x03key\x88\x01\x01\x12\x19\n" +
-	"\x05value\x18\b \x01(\tH\aR\x05value\x88\x01\x01\x12\x1f\n" +
-	"\bcategory\x18\t \x01(\tH\bR\bcategory\x88\x01\x01\x12\x1b\n" +
-	"\x06remark\x18\n" +
-	" \x01(\tH\tR\x06remark\x88\x01\x01B\x05\n" +
-	"\x03_idB\r\n" +
-	"\v_created_atB\r\n" +
-	"\v_updated_atB\a\n" +
-	"\x05_sortB\b\n" +
-	"\x06_stateB\a\n" +
-	"\x05_nameB\x06\n" +
-	"\x04_keyB\b\n" +
-	"\x06_valueB\v\n" +
-	"\t_categoryB\t\n" +
-	"\a_remark\"\xdb\x01\n" +
-	"\x14ConfigurationListReq\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x04R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x02 \x01(\x04R\bpageSize\x12\x17\n" +
-	"\x04name\x18\x03 \x01(\tH\x00R\x04name\x88\x01\x01\x12\x15\n" +
-	"\x03key\x18\x04 \x01(\tH\x01R\x03key\x88\x01\x01\x12\x1f\n" +
-	"\bcategory\x18\x05 \x01(\tH\x02R\bcategory\x88\x01\x01\x12\x19\n" +
-	"\x05state\x18\x06 \x01(\bH\x03R\x05state\x88\x01\x01B\a\n" +
-	"\x05_nameB\x06\n" +
-	"\x04_keyB\v\n" +
-	"\t_categoryB\b\n" +
-	"\x06_state\"Z\n" +
-	"\x15ConfigurationListResp\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x04R\x05total\x12+\n" +
-	"\x04data\x18\x02 \x03(\v2\x17.core.ConfigurationInfoR\x04data\"\xf9\x03\n" +
-	"\x0eDepartmentInfo\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x04H\x00R\x02id\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"created_at\x18\x02 \x01(\x03H\x01R\tcreatedAt\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"updated_at\x18\x03 \x01(\x03H\x02R\tupdatedAt\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\x04 \x01(\rH\x03R\x06status\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x05 \x01(\rH\x04R\x04sort\x88\x01\x01\x12\x17\n" +
-	"\x04name\x18\x06 \x01(\tH\x05R\x04name\x88\x01\x01\x12!\n" +
-	"\tancestors\x18\a \x01(\tH\x06R\tancestors\x88\x01\x01\x12\x1b\n" +
-	"\x06leader\x18\b \x01(\tH\aR\x06leader\x88\x01\x01\x12\x19\n" +
-	"\x05phone\x18\t \x01(\tH\bR\x05phone\x88\x01\x01\x12\x19\n" +
-	"\x05email\x18\n" +
-	" \x01(\tH\tR\x05email\x88\x01\x01\x12\x1b\n" +
-	"\x06remark\x18\v \x01(\tH\n" +
-	"R\x06remark\x88\x01\x01\x12 \n" +
-	"\tparent_id\x18\f \x01(\x04H\vR\bparentId\x88\x01\x01B\x05\n" +
-	"\x03_idB\r\n" +
-	"\v_created_atB\r\n" +
-	"\v_updated_atB\t\n" +
-	"\a_statusB\a\n" +
-	"\x05_sortB\a\n" +
-	"\x05_nameB\f\n" +
-	"\n" +
-	"_ancestorsB\t\n" +
-	"\a_leaderB\b\n" +
-	"\x06_phoneB\b\n" +
-	"\x06_emailB\t\n" +
-	"\a_remarkB\f\n" +
-	"\n" +
-	"_parent_id\"\xb6\x01\n" +
-	"\x11DepartmentListReq\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x04R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x02 \x01(\x04R\bpageSize\x12\x17\n" +
-	"\x04name\x18\x03 \x01(\tH\x00R\x04name\x88\x01\x01\x12\x1b\n" +
-	"\x06leader\x18\x04 \x01(\tH\x01R\x06leader\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\x05 \x01(\rH\x02R\x06status\x88\x01\x01B\a\n" +
-	"\x05_nameB\t\n" +
-	"\a_leaderB\t\n" +
-	"\a_status\"T\n" +
-	"\x12DepartmentListResp\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x04R\x05total\x12(\n" +
-	"\x04data\x18\x02 \x03(\v2\x14.core.DepartmentInfoR\x04data\"\x87\x03\n" +
-	"\x14DictionaryDetailInfo\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x04H\x00R\x02id\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"created_at\x18\x02 \x01(\x03H\x01R\tcreatedAt\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"updated_at\x18\x03 \x01(\x03H\x02R\tupdatedAt\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\x04 \x01(\rH\x03R\x06status\x88\x01\x01\x12\x19\n" +
-	"\x05title\x18\x05 \x01(\tH\x04R\x05title\x88\x01\x01\x12\x15\n" +
-	"\x03key\x18\x06 \x01(\tH\x05R\x03key\x88\x01\x01\x12\x19\n" +
-	"\x05value\x18\a \x01(\tH\x06R\x05value\x88\x01\x01\x12(\n" +
-	"\rdictionary_id\x18\b \x01(\x04H\aR\fdictionaryId\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\t \x01(\rH\bR\x04sort\x88\x01\x01B\x05\n" +
-	"\x03_idB\r\n" +
-	"\v_created_atB\r\n" +
-	"\v_updated_atB\t\n" +
-	"\a_statusB\b\n" +
-	"\x06_titleB\x06\n" +
-	"\x04_keyB\b\n" +
-	"\x06_valueB\x10\n" +
-	"\x0e_dictionary_idB\a\n" +
-	"\x05_sort\"\xa5\x01\n" +
-	"\x17DictionaryDetailListReq\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x04R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x02 \x01(\x04R\bpageSize\x12(\n" +
-	"\rdictionary_id\x18\x03 \x01(\x04H\x00R\fdictionaryId\x88\x01\x01\x12\x15\n" +
-	"\x03key\x18\x04 \x01(\tH\x01R\x03key\x88\x01\x01B\x10\n" +
-	"\x0e_dictionary_idB\x06\n" +
-	"\x04_key\"`\n" +
-	"\x18DictionaryDetailListResp\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x04R\x05total\x12.\n" +
-	"\x04data\x18\x02 \x03(\v2\x1a.core.DictionaryDetailInfoR\x04data\"\xd3\x02\n" +
-	"\x0eDictionaryInfo\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x04H\x00R\x02id\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"created_at\x18\x02 \x01(\x03H\x01R\tcreatedAt\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"updated_at\x18\x03 \x01(\x03H\x02R\tupdatedAt\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\x04 \x01(\rH\x03R\x06status\x88\x01\x01\x12\x19\n" +
-	"\x05title\x18\x05 \x01(\tH\x04R\x05title\x88\x01\x01\x12\x17\n" +
-	"\x04name\x18\x06 \x01(\tH\x05R\x04name\x88\x01\x01\x12\x17\n" +
-	"\x04desc\x18\a \x01(\tH\x06R\x04desc\x88\x01\x01\x12 \n" +
-	"\tis_public\x18\b \x01(\bH\aR\bisPublic\x88\x01\x01B\x05\n" +
-	"\x03_idB\r\n" +
-	"\v_created_atB\r\n" +
-	"\v_updated_atB\t\n" +
-	"\a_statusB\b\n" +
-	"\x06_titleB\a\n" +
-	"\x05_nameB\a\n" +
-	"\x05_descB\f\n" +
-	"\n" +
-	"_is_public\"\x96\x01\n" +
-	"\x11DictionaryListReq\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x04R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x02 \x01(\x04R\bpageSize\x12\x17\n" +
-	"\x04name\x18\x03 \x01(\tH\x00R\x04name\x88\x01\x01\x12 \n" +
-	"\tis_public\x18\x04 \x01(\bH\x01R\bisPublic\x88\x01\x01B\a\n" +
-	"\x05_nameB\f\n" +
-	"\n" +
-	"_is_public\"T\n" +
-	"\x12DictionaryListResp\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x04R\x05total\x12(\n" +
-	"\x04data\x18\x02 \x03(\v2\x14.core.DictionaryInfoR\x04data\"\a\n" +
-	"\x05Empty\"\x17\n" +
+	"\x03msg\x18\x02 \x01(\tR\x03msg\"\x17\n" +
 	"\x05IDReq\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\"\x1a\n" +
 	"\x06IDsReq\x12\x10\n" +
-	"\x03ids\x18\x01 \x03(\x04R\x03ids\"\x9f\x05\n" +
-	"\bMenuInfo\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x04H\x00R\x02id\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"created_at\x18\x02 \x01(\x03H\x01R\tcreatedAt\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"updated_at\x18\x03 \x01(\x03H\x02R\tupdatedAt\x88\x01\x01\x12\x19\n" +
-	"\x05level\x18\x04 \x01(\rH\x03R\x05level\x88\x01\x01\x12 \n" +
-	"\tparent_id\x18\x05 \x01(\x04H\x04R\bparentId\x88\x01\x01\x12\x17\n" +
-	"\x04path\x18\x06 \x01(\tH\x05R\x04path\x88\x01\x01\x12\x17\n" +
-	"\x04name\x18\a \x01(\tH\x06R\x04name\x88\x01\x01\x12\x1f\n" +
-	"\bredirect\x18\b \x01(\tH\aR\bredirect\x88\x01\x01\x12!\n" +
-	"\tcomponent\x18\t \x01(\tH\bR\tcomponent\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\n" +
-	" \x01(\rH\tR\x04sort\x88\x01\x01\x12\x1f\n" +
-	"\bdisabled\x18\v \x01(\bH\n" +
-	"R\bdisabled\x88\x01\x01\x12#\n" +
-	"\x04meta\x18\f \x01(\v2\n" +
-	".core.MetaH\vR\x04meta\x88\x01\x01\x12 \n" +
-	"\tmenu_type\x18\r \x01(\rH\fR\bmenuType\x88\x01\x01\x12&\n" +
-	"\fservice_name\x18\x0e \x01(\tH\rR\vserviceName\x88\x01\x01\x12#\n" +
-	"\n" +
-	"permission\x18\x0f \x01(\tH\x0eR\n" +
-	"permission\x88\x01\x01B\x05\n" +
-	"\x03_idB\r\n" +
-	"\v_created_atB\r\n" +
-	"\v_updated_atB\b\n" +
-	"\x06_levelB\f\n" +
-	"\n" +
-	"_parent_idB\a\n" +
-	"\x05_pathB\a\n" +
-	"\x05_nameB\v\n" +
-	"\t_redirectB\f\n" +
-	"\n" +
-	"_componentB\a\n" +
-	"\x05_sortB\v\n" +
-	"\t_disabledB\a\n" +
-	"\x05_metaB\f\n" +
-	"\n" +
-	"_menu_typeB\x0f\n" +
-	"\r_service_nameB\r\n" +
-	"\v_permission\"H\n" +
-	"\fMenuInfoList\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x04R\x05total\x12\"\n" +
-	"\x04data\x18\x02 \x03(\v2\x0e.core.MenuInfoR\x04data\"P\n" +
-	"\fMenuRoleInfo\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x17\n" +
-	"\amenu_id\x18\x02 \x01(\x04R\x06menuId\x12\x17\n" +
-	"\arole_id\x18\x03 \x01(\x04R\x06roleId\"P\n" +
-	"\x10MenuRoleListResp\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x04R\x05total\x12&\n" +
-	"\x04data\x18\x02 \x03(\v2\x12.core.MenuRoleInfoR\x04data\"\xfc\x04\n" +
-	"\x04Meta\x12\x19\n" +
-	"\x05title\x18\x01 \x01(\tH\x00R\x05title\x88\x01\x01\x12\x17\n" +
-	"\x04icon\x18\x02 \x01(\tH\x01R\x04icon\x88\x01\x01\x12 \n" +
-	"\thide_menu\x18\x03 \x01(\bH\x02R\bhideMenu\x88\x01\x01\x12,\n" +
-	"\x0fhide_breadcrumb\x18\x04 \x01(\bH\x03R\x0ehideBreadcrumb\x88\x01\x01\x12/\n" +
-	"\x11ignore_keep_alive\x18\x05 \x01(\bH\x04R\x0fignoreKeepAlive\x88\x01\x01\x12\x1e\n" +
-	"\bhide_tab\x18\x06 \x01(\bH\x05R\ahideTab\x88\x01\x01\x12 \n" +
-	"\tframe_src\x18\a \x01(\tH\x06R\bframeSrc\x88\x01\x01\x12$\n" +
-	"\vcarry_param\x18\b \x01(\bH\aR\n" +
-	"carryParam\x88\x01\x01\x126\n" +
-	"\x15hide_children_in_menu\x18\t \x01(\bH\bR\x12hideChildrenInMenu\x88\x01\x01\x12\x19\n" +
-	"\x05affix\x18\n" +
-	" \x01(\bH\tR\x05affix\x88\x01\x01\x12(\n" +
-	"\rdynamic_level\x18\v \x01(\rH\n" +
-	"R\fdynamicLevel\x88\x01\x01\x12 \n" +
-	"\treal_path\x18\f \x01(\tH\vR\brealPath\x88\x01\x01B\b\n" +
-	"\x06_titleB\a\n" +
-	"\x05_iconB\f\n" +
-	"\n" +
-	"_hide_menuB\x12\n" +
-	"\x10_hide_breadcrumbB\x14\n" +
-	"\x12_ignore_keep_aliveB\v\n" +
-	"\t_hide_tabB\f\n" +
-	"\n" +
-	"_frame_srcB\x0e\n" +
-	"\f_carry_paramB\x18\n" +
-	"\x16_hide_children_in_menuB\b\n" +
-	"\x06_affixB\x10\n" +
-	"\x0e_dynamic_levelB\f\n" +
-	"\n" +
-	"_real_path\"A\n" +
-	"\rOauthLoginReq\x12\x14\n" +
-	"\x05state\x18\x01 \x01(\tR\x05state\x12\x1a\n" +
-	"\bprovider\x18\x02 \x01(\tR\bprovider\"\xc1\x04\n" +
-	"\x11OauthProviderInfo\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x04H\x00R\x02id\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"created_at\x18\x02 \x01(\x03H\x01R\tcreatedAt\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"updated_at\x18\x03 \x01(\x03H\x02R\tupdatedAt\x88\x01\x01\x12\x17\n" +
-	"\x04name\x18\x04 \x01(\tH\x03R\x04name\x88\x01\x01\x12 \n" +
-	"\tclient_id\x18\x05 \x01(\tH\x04R\bclientId\x88\x01\x01\x12(\n" +
-	"\rclient_secret\x18\x06 \x01(\tH\x05R\fclientSecret\x88\x01\x01\x12&\n" +
-	"\fredirect_url\x18\a \x01(\tH\x06R\vredirectUrl\x88\x01\x01\x12\x1b\n" +
-	"\x06scopes\x18\b \x01(\tH\aR\x06scopes\x88\x01\x01\x12\x1e\n" +
-	"\bauth_url\x18\t \x01(\tH\bR\aauthUrl\x88\x01\x01\x12 \n" +
-	"\ttoken_url\x18\n" +
-	" \x01(\tH\tR\btokenUrl\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"auth_style\x18\v \x01(\x04H\n" +
-	"R\tauthStyle\x88\x01\x01\x12\x1e\n" +
-	"\binfo_url\x18\f \x01(\tH\vR\ainfoUrl\x88\x01\x01B\x05\n" +
-	"\x03_idB\r\n" +
-	"\v_created_atB\r\n" +
-	"\v_updated_atB\a\n" +
-	"\x05_nameB\f\n" +
-	"\n" +
-	"_client_idB\x10\n" +
-	"\x0e_client_secretB\x0f\n" +
-	"\r_redirect_urlB\t\n" +
-	"\a_scopesB\v\n" +
-	"\t_auth_urlB\f\n" +
-	"\n" +
-	"_token_urlB\r\n" +
-	"\v_auth_styleB\v\n" +
-	"\t_info_url\"i\n" +
-	"\x14OauthProviderListReq\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x04R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x02 \x01(\x04R\bpageSize\x12\x17\n" +
-	"\x04name\x18\x03 \x01(\tH\x00R\x04name\x88\x01\x01B\a\n" +
-	"\x05_name\"Z\n" +
-	"\x15OauthProviderListResp\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x04R\x05total\x12+\n" +
-	"\x04data\x18\x02 \x03(\v2\x17.core.OauthProviderInfoR\x04data\"%\n" +
-	"\x11OauthRedirectResp\x12\x10\n" +
-	"\x03url\x18\x01 \x01(\tR\x03url\">\n" +
-	"\vPageInfoReq\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x04R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x02 \x01(\x04R\bpageSize\"\xc6\x02\n" +
-	"\fPositionInfo\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x04H\x00R\x02id\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"created_at\x18\x02 \x01(\x03H\x01R\tcreatedAt\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"updated_at\x18\x03 \x01(\x03H\x02R\tupdatedAt\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\x04 \x01(\rH\x03R\x06status\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x05 \x01(\rH\x04R\x04sort\x88\x01\x01\x12\x17\n" +
-	"\x04name\x18\x06 \x01(\tH\x05R\x04name\x88\x01\x01\x12\x17\n" +
-	"\x04code\x18\a \x01(\tH\x06R\x04code\x88\x01\x01\x12\x1b\n" +
-	"\x06remark\x18\b \x01(\tH\aR\x06remark\x88\x01\x01B\x05\n" +
-	"\x03_idB\r\n" +
-	"\v_created_atB\r\n" +
-	"\v_updated_atB\t\n" +
-	"\a_statusB\a\n" +
-	"\x05_sortB\a\n" +
-	"\x05_nameB\a\n" +
-	"\x05_codeB\t\n" +
-	"\a_remark\"\xae\x01\n" +
-	"\x0fPositionListReq\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x04R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x02 \x01(\x04R\bpageSize\x12\x17\n" +
-	"\x04name\x18\x03 \x01(\tH\x00R\x04name\x88\x01\x01\x12\x17\n" +
-	"\x04code\x18\x04 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x1b\n" +
-	"\x06remark\x18\x05 \x01(\tH\x02R\x06remark\x88\x01\x01B\a\n" +
-	"\x05_nameB\a\n" +
-	"\x05_codeB\t\n" +
-	"\a_remark\"P\n" +
-	"\x10PositionListResp\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x04R\x05total\x12&\n" +
-	"\x04data\x18\x02 \x03(\v2\x12.core.PositionInfoR\x04data\"\xf5\x02\n" +
+	"\x03ids\x18\x01 \x03(\x04R\x03ids\"\xf5\x02\n" +
 	"\bRoleInfo\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\x04H\x00R\x02id\x88\x01\x01\x12\"\n" +
 	"\n" +
@@ -4926,12 +1410,7 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\x05_code\"H\n" +
 	"\fRoleListResp\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\x04R\x05total\x12\"\n" +
-	"\x04data\x18\x02 \x03(\v2\x0e.core.RoleInfoR\x04data\"J\n" +
-	"\x14RoleMenuAuthorityReq\x12\x17\n" +
-	"\arole_id\x18\x01 \x01(\x04R\x06roleId\x12\x19\n" +
-	"\bmenu_ids\x18\x02 \x03(\x04R\amenuIds\"2\n" +
-	"\x15RoleMenuAuthorityResp\x12\x19\n" +
-	"\bmenu_ids\x18\x01 \x03(\x04R\amenuIds\"\x85\x03\n" +
+	"\x04data\x18\x02 \x03(\v2\x0e.core.RoleInfoR\x04data\"\x85\x03\n" +
 	"\tTokenInfo\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\"\n" +
 	"\n" +
@@ -4953,25 +1432,11 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\x06_tokenB\t\n" +
 	"\a_sourceB\r\n" +
 	"\v_expired_atB\v\n" +
-	"\t_username\"\xe2\x01\n" +
-	"\fTokenListReq\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x04R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x02 \x01(\x04R\bpageSize\x12\x1f\n" +
-	"\busername\x18\x03 \x01(\tH\x00R\busername\x88\x01\x01\x12\x1f\n" +
-	"\bnickname\x18\x04 \x01(\tH\x01R\bnickname\x88\x01\x01\x12\x19\n" +
-	"\x05email\x18\x05 \x01(\tH\x02R\x05email\x88\x01\x01\x12\x17\n" +
-	"\x04uuid\x18\x06 \x01(\tH\x03R\x04uuid\x88\x01\x01B\v\n" +
-	"\t_usernameB\v\n" +
-	"\t_nicknameB\b\n" +
-	"\x06_emailB\a\n" +
-	"\x05_uuid\"J\n" +
-	"\rTokenListResp\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x04R\x05total\x12#\n" +
-	"\x04data\x18\x02 \x03(\v2\x0f.core.TokenInfoR\x04data\"\x19\n" +
+	"\t_username\"\x19\n" +
 	"\aUUIDReq\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"\x1c\n" +
 	"\bUUIDsReq\x12\x10\n" +
-	"\x03ids\x18\x01 \x03(\tR\x03ids\"\xc5\x06\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03ids\"\xa4\x05\n" +
 	"\bUserInfo\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\"\n" +
 	"\n" +
@@ -4989,15 +1454,12 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\x06mobile\x18\v \x01(\tH\tR\x06mobile\x88\x01\x01\x12\x19\n" +
 	"\x05email\x18\f \x01(\tH\n" +
 	"R\x05email\x88\x01\x01\x12\x1b\n" +
-	"\x06avatar\x18\r \x01(\tH\vR\x06avatar\x88\x01\x01\x12(\n" +
-	"\rdepartment_id\x18\x0e \x01(\x04H\fR\fdepartmentId\x88\x01\x01\x12!\n" +
-	"\fposition_ids\x18\x0f \x03(\x04R\vpositionIds\x12\x1d\n" +
+	"\x06avatar\x18\r \x01(\tH\vR\x06avatar\x88\x01\x01\x12\x1d\n" +
 	"\n" +
-	"role_codes\x18\x10 \x03(\tR\troleCodes\x12\x1b\n" +
-	"\trole_name\x18\x11 \x03(\tR\broleName\x12,\n" +
-	"\x0fdepartment_name\x18\x12 \x01(\tH\rR\x0edepartmentName\x88\x01\x01\x12\"\n" +
+	"role_codes\x18\x0e \x03(\tR\troleCodes\x12\x1b\n" +
+	"\trole_name\x18\x0f \x03(\tR\broleName\x12\"\n" +
 	"\n" +
-	"expired_at\x18\x13 \x01(\x03H\x0eR\texpiredAt\x88\x01\x01B\x05\n" +
+	"expired_at\x18\x10 \x01(\x03H\fR\texpiredAt\x88\x01\x01B\x05\n" +
 	"\x03_idB\r\n" +
 	"\v_created_atB\r\n" +
 	"\v_updated_atB\t\n" +
@@ -5010,10 +1472,8 @@ const file_rpc_core_proto_rawDesc = "" +
 	"_home_pathB\t\n" +
 	"\a_mobileB\b\n" +
 	"\x06_emailB\t\n" +
-	"\a_avatarB\x10\n" +
-	"\x0e_department_idB\x12\n" +
-	"\x10_department_nameB\r\n" +
-	"\v_expired_at\"\xcb\x03\n" +
+	"\a_avatarB\r\n" +
+	"\v_expired_at\"\xec\x02\n" +
 	"\vUserListReq\x12\x12\n" +
 	"\x04page\x18\x01 \x01(\x04R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x04R\bpageSize\x12\x1f\n" +
@@ -5021,18 +1481,14 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\bnickname\x18\x04 \x01(\tH\x01R\bnickname\x88\x01\x01\x12\x19\n" +
 	"\x05email\x18\x05 \x01(\tH\x02R\x05email\x88\x01\x01\x12\x1b\n" +
 	"\x06mobile\x18\x06 \x01(\tH\x03R\x06mobile\x88\x01\x01\x12\x19\n" +
-	"\brole_ids\x18\a \x03(\x04R\aroleIds\x12(\n" +
-	"\rdepartment_id\x18\b \x01(\x04H\x04R\fdepartmentId\x88\x01\x01\x12!\n" +
-	"\fposition_ids\x18\t \x03(\x04R\vpositionIds\x12%\n" +
-	"\vdescription\x18\n" +
-	" \x01(\tH\x05R\vdescription\x88\x01\x01\x12\"\n" +
+	"\brole_ids\x18\a \x03(\x04R\aroleIds\x12%\n" +
+	"\vdescription\x18\b \x01(\tH\x04R\vdescription\x88\x01\x01\x12\"\n" +
 	"\n" +
-	"expired_at\x18\v \x01(\x03H\x06R\texpiredAt\x88\x01\x01B\v\n" +
+	"expired_at\x18\t \x01(\x03H\x05R\texpiredAt\x88\x01\x01B\v\n" +
 	"\t_usernameB\v\n" +
 	"\t_nicknameB\b\n" +
 	"\x06_emailB\t\n" +
-	"\a_mobileB\x10\n" +
-	"\x0e_department_idB\x0e\n" +
+	"\a_mobileB\x0e\n" +
 	"\f_descriptionB\r\n" +
 	"\v_expired_at\"H\n" +
 	"\fUserListResp\x12\x14\n" +
@@ -5042,117 +1498,10 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\busername\x18\x01 \x01(\tR\busername\x12 \n" +
 	"\ttenant_id\x18\x02 \x01(\x04H\x00R\btenantId\x88\x01\x01B\f\n" +
 	"\n" +
-	"_tenant_id\"#\n" +
-	"\rTenantNameReq\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\"\xbb\x04\n" +
+	"_tenant_id2\xb7\x05\n" +
+	"\x04Core\x121\n" +
 	"\n" +
-	"TenantInfo\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x04H\x00R\x02id\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"created_at\x18\x02 \x01(\x03H\x01R\tcreatedAt\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"updated_at\x18\x03 \x01(\x03H\x02R\tupdatedAt\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\x04 \x01(\rH\x03R\x06status\x88\x01\x01\x12\x17\n" +
-	"\x04name\x18\x05 \x01(\tH\x04R\x04name\x88\x01\x01\x12&\n" +
-	"\fcontact_name\x18\x06 \x01(\tH\x05R\vcontactName\x88\x01\x01\x12*\n" +
-	"\x0econtact_mobile\x18\a \x01(\tH\x06R\rcontactMobile\x88\x01\x01\x12\x19\n" +
-	"\x05email\x18\b \x01(\tH\aR\x05email\x88\x01\x01\x12\x1b\n" +
-	"\x06remark\x18\t \x01(\tH\bR\x06remark\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"expired_at\x18\n" +
-	" \x01(\x03H\tR\texpiredAt\x88\x01\x01\x12\x1c\n" +
-	"\aplan_id\x18\v \x01(\x04H\n" +
-	"R\x06planId\x88\x01\x01\x12+\n" +
-	"\x0fadmin_role_code\x18\f \x01(\tH\vR\radminRoleCode\x88\x01\x01B\x05\n" +
-	"\x03_idB\r\n" +
-	"\v_created_atB\r\n" +
-	"\v_updated_atB\t\n" +
-	"\a_statusB\a\n" +
-	"\x05_nameB\x0f\n" +
-	"\r_contact_nameB\x11\n" +
-	"\x0f_contact_mobileB\b\n" +
-	"\x06_emailB\t\n" +
-	"\a_remarkB\r\n" +
-	"\v_expired_atB\n" +
-	"\n" +
-	"\b_plan_idB\x12\n" +
-	"\x10_admin_role_code\"\x8a\x01\n" +
-	"\rTenantListReq\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x04R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x02 \x01(\x04R\bpageSize\x12\x17\n" +
-	"\x04name\x18\x03 \x01(\tH\x00R\x04name\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\x04 \x01(\rH\x01R\x06status\x88\x01\x01B\a\n" +
-	"\x05_nameB\t\n" +
-	"\a_status\"L\n" +
-	"\x0eTenantListResp\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x04R\x05total\x12$\n" +
-	"\x04data\x18\x02 \x03(\v2\x10.core.TenantInfoR\x04data\"\xda\x02\n" +
-	"\bPlanInfo\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x04H\x00R\x02id\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"created_at\x18\x02 \x01(\x03H\x01R\tcreatedAt\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"updated_at\x18\x03 \x01(\x03H\x02R\tupdatedAt\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\x04 \x01(\rH\x03R\x06status\x88\x01\x01\x12\x17\n" +
-	"\x04name\x18\x05 \x01(\tH\x04R\x04name\x88\x01\x01\x12%\n" +
-	"\vdescription\x18\x06 \x01(\tH\x05R\vdescription\x88\x01\x01\x12\x19\n" +
-	"\x05price\x18\a \x01(\rH\x06R\x05price\x88\x01\x01\x12\x1b\n" +
-	"\x06remark\x18\b \x01(\tH\aR\x06remark\x88\x01\x01B\x05\n" +
-	"\x03_idB\r\n" +
-	"\v_created_atB\r\n" +
-	"\v_updated_atB\t\n" +
-	"\a_statusB\a\n" +
-	"\x05_nameB\x0e\n" +
-	"\f_descriptionB\b\n" +
-	"\x06_priceB\t\n" +
-	"\a_remark\"\x88\x01\n" +
-	"\vPlanListReq\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x04R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x02 \x01(\x04R\bpageSize\x12\x17\n" +
-	"\x04name\x18\x03 \x01(\tH\x00R\x04name\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\x04 \x01(\rH\x01R\x06status\x88\x01\x01B\a\n" +
-	"\x05_nameB\t\n" +
-	"\a_status\"H\n" +
-	"\fPlanListResp\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x04R\x05total\x12\"\n" +
-	"\x04data\x18\x02 \x03(\v2\x0e.core.PlanInfoR\x04data\"J\n" +
-	"\x14PlanMenuAuthorityReq\x12\x17\n" +
-	"\aplan_id\x18\x01 \x01(\x04R\x06planId\x12\x19\n" +
-	"\bmenu_ids\x18\x02 \x03(\x04R\amenuIds\"2\n" +
-	"\x15PlanMenuAuthorityResp\x12\x19\n" +
-	"\bmenu_ids\x18\x01 \x03(\x04R\amenuIds\"G\n" +
-	"\x13PlanApiAuthorityReq\x12\x17\n" +
-	"\aplan_id\x18\x01 \x01(\x04R\x06planId\x12\x17\n" +
-	"\aapi_ids\x18\x02 \x03(\x04R\x06apiIds\"/\n" +
-	"\x14PlanApiAuthorityResp\x12\x17\n" +
-	"\aapi_ids\x18\x01 \x03(\x04R\x06apiIds\"h\n" +
-	"\x17TenantAdminPoliciesResp\x12\x1b\n" +
-	"\trole_code\x18\x01 \x01(\tR\broleCode\x120\n" +
-	"\fapi_policies\x18\x02 \x03(\v2\r.core.ApiInfoR\vapiPolicies2\x9c\x16\n" +
-	"\x04Core\x12,\n" +
-	"\tcreateApi\x12\r.core.ApiInfo\x1a\x10.core.BaseIDResp\x121\n" +
-	"\n" +
-	"getApiList\x12\x10.core.ApiListReq\x1a\x11.core.ApiListResp\x12<\n" +
-	"\x10getMenuAuthority\x12\v.core.IDReq\x1a\x1b.core.RoleMenuAuthorityResp\x12I\n" +
-	"\x1bcreateOrUpdateMenuAuthority\x12\x1a.core.RoleMenuAuthorityReq\x1a\x0e.core.BaseResp\x12@\n" +
-	"\x13createConfiguration\x12\x17.core.ConfigurationInfo\x1a\x10.core.BaseIDResp\x12>\n" +
-	"\x13updateConfiguration\x12\x17.core.ConfigurationInfo\x1a\x0e.core.BaseResp\x12O\n" +
-	"\x14getConfigurationList\x12\x1a.core.ConfigurationListReq\x1a\x1b.core.ConfigurationListResp\x12<\n" +
-	"\x14getConfigurationById\x12\v.core.IDReq\x1a\x17.core.ConfigurationInfo\x123\n" +
-	"\x13deleteConfiguration\x12\f.core.IDsReq\x1a\x0e.core.BaseResp\x12:\n" +
-	"\x10createDepartment\x12\x14.core.DepartmentInfo\x1a\x10.core.BaseIDResp\x128\n" +
-	"\x10updateDepartment\x12\x14.core.DepartmentInfo\x1a\x0e.core.BaseResp\x12F\n" +
-	"\x11getDepartmentList\x12\x17.core.DepartmentListReq\x1a\x18.core.DepartmentListResp\x126\n" +
-	"\x11getDepartmentById\x12\v.core.IDReq\x1a\x14.core.DepartmentInfo\x120\n" +
-	"\x10deleteDepartment\x12\f.core.IDsReq\x1a\x0e.core.BaseResp\x12@\n" +
-	"\x13createOauthProvider\x12\x17.core.OauthProviderInfo\x1a\x10.core.BaseIDResp\x12>\n" +
-	"\x13updateOauthProvider\x12\x17.core.OauthProviderInfo\x1a\x0e.core.BaseResp\x12O\n" +
-	"\x14getOauthProviderList\x12\x1a.core.OauthProviderListReq\x1a\x1b.core.OauthProviderListResp\x12<\n" +
-	"\x14getOauthProviderById\x12\v.core.IDReq\x1a\x17.core.OauthProviderInfo\x123\n" +
-	"\x13deleteOauthProvider\x12\f.core.IDsReq\x1a\x0e.core.BaseResp\x12:\n" +
-	"\n" +
-	"oauthLogin\x12\x13.core.OauthLoginReq\x1a\x17.core.OauthRedirectResp\x122\n" +
-	"\roauthCallback\x12\x11.core.CallbackReq\x1a\x0e.core.UserInfo\x12.\n" +
+	"getApiList\x12\x10.core.ApiListReq\x1a\x11.core.ApiListResp\x12.\n" +
 	"\n" +
 	"createRole\x12\x0e.core.RoleInfo\x1a\x10.core.BaseIDResp\x12,\n" +
 	"\n" +
@@ -5171,26 +1520,7 @@ const file_rpc_core_proto_rawDesc = "" +
 	"\vgetUserById\x12\r.core.UUIDReq\x1a\x0e.core.UserInfo\x126\n" +
 	"\x11getUserByUsername\x12\x11.core.UsernameReq\x1a\x0e.core.UserInfo\x12,\n" +
 	"\n" +
-	"deleteUser\x12\x0e.core.UUIDsReq\x1a\x0e.core.BaseResp\x122\n" +
-	"\fcreateTenant\x12\x10.core.TenantInfo\x1a\x10.core.BaseIDResp\x120\n" +
-	"\fupdateTenant\x12\x10.core.TenantInfo\x1a\x0e.core.BaseResp\x12:\n" +
-	"\rgetTenantList\x12\x13.core.TenantListReq\x1a\x14.core.TenantListResp\x12.\n" +
-	"\rgetTenantById\x12\v.core.IDReq\x1a\x10.core.TenantInfo\x12,\n" +
-	"\fdeleteTenant\x12\f.core.IDsReq\x1a\x0e.core.BaseResp\x128\n" +
-	"\x0fgetTenantByName\x12\x13.core.TenantNameReq\x1a\x10.core.TenantInfo\x12D\n" +
-	"\x16reauthorizeTenantAdmin\x12\v.core.IDReq\x1a\x1d.core.TenantAdminPoliciesResp\x12.\n" +
-	"\n" +
-	"createPlan\x12\x0e.core.PlanInfo\x1a\x10.core.BaseIDResp\x12,\n" +
-	"\n" +
-	"updatePlan\x12\x0e.core.PlanInfo\x1a\x0e.core.BaseResp\x124\n" +
-	"\vgetPlanList\x12\x11.core.PlanListReq\x1a\x12.core.PlanListResp\x12*\n" +
-	"\vgetPlanById\x12\v.core.IDReq\x1a\x0e.core.PlanInfo\x12*\n" +
-	"\n" +
-	"deletePlan\x12\f.core.IDsReq\x1a\x0e.core.BaseResp\x12M\n" +
-	"\x1fcreateOrUpdatePlanMenuAuthority\x12\x1a.core.PlanMenuAuthorityReq\x1a\x0e.core.BaseResp\x12@\n" +
-	"\x14getPlanMenuAuthority\x12\v.core.IDReq\x1a\x1b.core.PlanMenuAuthorityResp\x12K\n" +
-	"\x1ecreateOrUpdatePlanApiAuthority\x12\x19.core.PlanApiAuthorityReq\x1a\x0e.core.BaseResp\x12>\n" +
-	"\x13getPlanApiAuthority\x12\v.core.IDReq\x1a\x1a.core.PlanApiAuthorityRespB\bZ\x06./coreb\x06proto3"
+	"deleteUser\x12\x0e.core.UUIDsReq\x1a\x0e.core.BaseRespB\bZ\x06./coreb\x06proto3"
 
 var (
 	file_rpc_core_proto_rawDescOnce sync.Once
@@ -5204,194 +1534,64 @@ func file_rpc_core_proto_rawDescGZIP() []byte {
 	return file_rpc_core_proto_rawDescData
 }
 
-var file_rpc_core_proto_msgTypes = make([]protoimpl.MessageInfo, 63)
+var file_rpc_core_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_rpc_core_proto_goTypes = []any{
-	(*ApiInfo)(nil),                  // 0: core.ApiInfo
-	(*ApiListReq)(nil),               // 1: core.ApiListReq
-	(*ApiListResp)(nil),              // 2: core.ApiListResp
-	(*BaseIDResp)(nil),               // 3: core.BaseIDResp
-	(*BaseMsg)(nil),                  // 4: core.BaseMsg
-	(*BaseResp)(nil),                 // 5: core.BaseResp
-	(*BaseUUIDResp)(nil),             // 6: core.BaseUUIDResp
-	(*CallbackReq)(nil),              // 7: core.CallbackReq
-	(*ConfigurationInfo)(nil),        // 8: core.ConfigurationInfo
-	(*ConfigurationListReq)(nil),     // 9: core.ConfigurationListReq
-	(*ConfigurationListResp)(nil),    // 10: core.ConfigurationListResp
-	(*DepartmentInfo)(nil),           // 11: core.DepartmentInfo
-	(*DepartmentListReq)(nil),        // 12: core.DepartmentListReq
-	(*DepartmentListResp)(nil),       // 13: core.DepartmentListResp
-	(*DictionaryDetailInfo)(nil),     // 14: core.DictionaryDetailInfo
-	(*DictionaryDetailListReq)(nil),  // 15: core.DictionaryDetailListReq
-	(*DictionaryDetailListResp)(nil), // 16: core.DictionaryDetailListResp
-	(*DictionaryInfo)(nil),           // 17: core.DictionaryInfo
-	(*DictionaryListReq)(nil),        // 18: core.DictionaryListReq
-	(*DictionaryListResp)(nil),       // 19: core.DictionaryListResp
-	(*Empty)(nil),                    // 20: core.Empty
-	(*IDReq)(nil),                    // 21: core.IDReq
-	(*IDsReq)(nil),                   // 22: core.IDsReq
-	(*MenuInfo)(nil),                 // 23: core.MenuInfo
-	(*MenuInfoList)(nil),             // 24: core.MenuInfoList
-	(*MenuRoleInfo)(nil),             // 25: core.MenuRoleInfo
-	(*MenuRoleListResp)(nil),         // 26: core.MenuRoleListResp
-	(*Meta)(nil),                     // 27: core.Meta
-	(*OauthLoginReq)(nil),            // 28: core.OauthLoginReq
-	(*OauthProviderInfo)(nil),        // 29: core.OauthProviderInfo
-	(*OauthProviderListReq)(nil),     // 30: core.OauthProviderListReq
-	(*OauthProviderListResp)(nil),    // 31: core.OauthProviderListResp
-	(*OauthRedirectResp)(nil),        // 32: core.OauthRedirectResp
-	(*PageInfoReq)(nil),              // 33: core.PageInfoReq
-	(*PositionInfo)(nil),             // 34: core.PositionInfo
-	(*PositionListReq)(nil),          // 35: core.PositionListReq
-	(*PositionListResp)(nil),         // 36: core.PositionListResp
-	(*RoleInfo)(nil),                 // 37: core.RoleInfo
-	(*RoleListReq)(nil),              // 38: core.RoleListReq
-	(*RoleListResp)(nil),             // 39: core.RoleListResp
-	(*RoleMenuAuthorityReq)(nil),     // 40: core.RoleMenuAuthorityReq
-	(*RoleMenuAuthorityResp)(nil),    // 41: core.RoleMenuAuthorityResp
-	(*TokenInfo)(nil),                // 42: core.TokenInfo
-	(*TokenListReq)(nil),             // 43: core.TokenListReq
-	(*TokenListResp)(nil),            // 44: core.TokenListResp
-	(*UUIDReq)(nil),                  // 45: core.UUIDReq
-	(*UUIDsReq)(nil),                 // 46: core.UUIDsReq
-	(*UserInfo)(nil),                 // 47: core.UserInfo
-	(*UserListReq)(nil),              // 48: core.UserListReq
-	(*UserListResp)(nil),             // 49: core.UserListResp
-	(*UsernameReq)(nil),              // 50: core.UsernameReq
-	(*TenantNameReq)(nil),            // 51: core.TenantNameReq
-	(*TenantInfo)(nil),               // 52: core.TenantInfo
-	(*TenantListReq)(nil),            // 53: core.TenantListReq
-	(*TenantListResp)(nil),           // 54: core.TenantListResp
-	(*PlanInfo)(nil),                 // 55: core.PlanInfo
-	(*PlanListReq)(nil),              // 56: core.PlanListReq
-	(*PlanListResp)(nil),             // 57: core.PlanListResp
-	(*PlanMenuAuthorityReq)(nil),     // 58: core.PlanMenuAuthorityReq
-	(*PlanMenuAuthorityResp)(nil),    // 59: core.PlanMenuAuthorityResp
-	(*PlanApiAuthorityReq)(nil),      // 60: core.PlanApiAuthorityReq
-	(*PlanApiAuthorityResp)(nil),     // 61: core.PlanApiAuthorityResp
-	(*TenantAdminPoliciesResp)(nil),  // 62: core.TenantAdminPoliciesResp
+	(*ApiInfo)(nil),      // 0: core.ApiInfo
+	(*ApiListReq)(nil),   // 1: core.ApiListReq
+	(*ApiListResp)(nil),  // 2: core.ApiListResp
+	(*BaseIDResp)(nil),   // 3: core.BaseIDResp
+	(*BaseResp)(nil),     // 4: core.BaseResp
+	(*BaseUUIDResp)(nil), // 5: core.BaseUUIDResp
+	(*IDReq)(nil),        // 6: core.IDReq
+	(*IDsReq)(nil),       // 7: core.IDsReq
+	(*RoleInfo)(nil),     // 8: core.RoleInfo
+	(*RoleListReq)(nil),  // 9: core.RoleListReq
+	(*RoleListResp)(nil), // 10: core.RoleListResp
+	(*TokenInfo)(nil),    // 11: core.TokenInfo
+	(*UUIDReq)(nil),      // 12: core.UUIDReq
+	(*UUIDsReq)(nil),     // 13: core.UUIDsReq
+	(*UserInfo)(nil),     // 14: core.UserInfo
+	(*UserListReq)(nil),  // 15: core.UserListReq
+	(*UserListResp)(nil), // 16: core.UserListResp
+	(*UsernameReq)(nil),  // 17: core.UsernameReq
 }
 var file_rpc_core_proto_depIdxs = []int32{
 	0,  // 0: core.ApiListResp.data:type_name -> core.ApiInfo
-	8,  // 1: core.ConfigurationListResp.data:type_name -> core.ConfigurationInfo
-	11, // 2: core.DepartmentListResp.data:type_name -> core.DepartmentInfo
-	14, // 3: core.DictionaryDetailListResp.data:type_name -> core.DictionaryDetailInfo
-	17, // 4: core.DictionaryListResp.data:type_name -> core.DictionaryInfo
-	27, // 5: core.MenuInfo.meta:type_name -> core.Meta
-	23, // 6: core.MenuInfoList.data:type_name -> core.MenuInfo
-	25, // 7: core.MenuRoleListResp.data:type_name -> core.MenuRoleInfo
-	29, // 8: core.OauthProviderListResp.data:type_name -> core.OauthProviderInfo
-	34, // 9: core.PositionListResp.data:type_name -> core.PositionInfo
-	37, // 10: core.RoleListResp.data:type_name -> core.RoleInfo
-	42, // 11: core.TokenListResp.data:type_name -> core.TokenInfo
-	47, // 12: core.UserListResp.data:type_name -> core.UserInfo
-	52, // 13: core.TenantListResp.data:type_name -> core.TenantInfo
-	55, // 14: core.PlanListResp.data:type_name -> core.PlanInfo
-	0,  // 15: core.TenantAdminPoliciesResp.api_policies:type_name -> core.ApiInfo
-	0,  // 16: core.Core.createApi:input_type -> core.ApiInfo
-	1,  // 17: core.Core.getApiList:input_type -> core.ApiListReq
-	21, // 18: core.Core.getMenuAuthority:input_type -> core.IDReq
-	40, // 19: core.Core.createOrUpdateMenuAuthority:input_type -> core.RoleMenuAuthorityReq
-	8,  // 20: core.Core.createConfiguration:input_type -> core.ConfigurationInfo
-	8,  // 21: core.Core.updateConfiguration:input_type -> core.ConfigurationInfo
-	9,  // 22: core.Core.getConfigurationList:input_type -> core.ConfigurationListReq
-	21, // 23: core.Core.getConfigurationById:input_type -> core.IDReq
-	22, // 24: core.Core.deleteConfiguration:input_type -> core.IDsReq
-	11, // 25: core.Core.createDepartment:input_type -> core.DepartmentInfo
-	11, // 26: core.Core.updateDepartment:input_type -> core.DepartmentInfo
-	12, // 27: core.Core.getDepartmentList:input_type -> core.DepartmentListReq
-	21, // 28: core.Core.getDepartmentById:input_type -> core.IDReq
-	22, // 29: core.Core.deleteDepartment:input_type -> core.IDsReq
-	29, // 30: core.Core.createOauthProvider:input_type -> core.OauthProviderInfo
-	29, // 31: core.Core.updateOauthProvider:input_type -> core.OauthProviderInfo
-	30, // 32: core.Core.getOauthProviderList:input_type -> core.OauthProviderListReq
-	21, // 33: core.Core.getOauthProviderById:input_type -> core.IDReq
-	22, // 34: core.Core.deleteOauthProvider:input_type -> core.IDsReq
-	28, // 35: core.Core.oauthLogin:input_type -> core.OauthLoginReq
-	7,  // 36: core.Core.oauthCallback:input_type -> core.CallbackReq
-	37, // 37: core.Core.createRole:input_type -> core.RoleInfo
-	37, // 38: core.Core.updateRole:input_type -> core.RoleInfo
-	38, // 39: core.Core.getRoleList:input_type -> core.RoleListReq
-	21, // 40: core.Core.getRoleById:input_type -> core.IDReq
-	22, // 41: core.Core.deleteRole:input_type -> core.IDsReq
-	42, // 42: core.Core.createToken:input_type -> core.TokenInfo
-	45, // 43: core.Core.blockUserAllToken:input_type -> core.UUIDReq
-	47, // 44: core.Core.createUser:input_type -> core.UserInfo
-	47, // 45: core.Core.updateUser:input_type -> core.UserInfo
-	48, // 46: core.Core.getUserList:input_type -> core.UserListReq
-	45, // 47: core.Core.getUserById:input_type -> core.UUIDReq
-	50, // 48: core.Core.getUserByUsername:input_type -> core.UsernameReq
-	46, // 49: core.Core.deleteUser:input_type -> core.UUIDsReq
-	52, // 50: core.Core.createTenant:input_type -> core.TenantInfo
-	52, // 51: core.Core.updateTenant:input_type -> core.TenantInfo
-	53, // 52: core.Core.getTenantList:input_type -> core.TenantListReq
-	21, // 53: core.Core.getTenantById:input_type -> core.IDReq
-	22, // 54: core.Core.deleteTenant:input_type -> core.IDsReq
-	51, // 55: core.Core.getTenantByName:input_type -> core.TenantNameReq
-	21, // 56: core.Core.reauthorizeTenantAdmin:input_type -> core.IDReq
-	55, // 57: core.Core.createPlan:input_type -> core.PlanInfo
-	55, // 58: core.Core.updatePlan:input_type -> core.PlanInfo
-	56, // 59: core.Core.getPlanList:input_type -> core.PlanListReq
-	21, // 60: core.Core.getPlanById:input_type -> core.IDReq
-	22, // 61: core.Core.deletePlan:input_type -> core.IDsReq
-	58, // 62: core.Core.createOrUpdatePlanMenuAuthority:input_type -> core.PlanMenuAuthorityReq
-	21, // 63: core.Core.getPlanMenuAuthority:input_type -> core.IDReq
-	60, // 64: core.Core.createOrUpdatePlanApiAuthority:input_type -> core.PlanApiAuthorityReq
-	21, // 65: core.Core.getPlanApiAuthority:input_type -> core.IDReq
-	3,  // 66: core.Core.createApi:output_type -> core.BaseIDResp
-	2,  // 67: core.Core.getApiList:output_type -> core.ApiListResp
-	41, // 68: core.Core.getMenuAuthority:output_type -> core.RoleMenuAuthorityResp
-	5,  // 69: core.Core.createOrUpdateMenuAuthority:output_type -> core.BaseResp
-	3,  // 70: core.Core.createConfiguration:output_type -> core.BaseIDResp
-	5,  // 71: core.Core.updateConfiguration:output_type -> core.BaseResp
-	10, // 72: core.Core.getConfigurationList:output_type -> core.ConfigurationListResp
-	8,  // 73: core.Core.getConfigurationById:output_type -> core.ConfigurationInfo
-	5,  // 74: core.Core.deleteConfiguration:output_type -> core.BaseResp
-	3,  // 75: core.Core.createDepartment:output_type -> core.BaseIDResp
-	5,  // 76: core.Core.updateDepartment:output_type -> core.BaseResp
-	13, // 77: core.Core.getDepartmentList:output_type -> core.DepartmentListResp
-	11, // 78: core.Core.getDepartmentById:output_type -> core.DepartmentInfo
-	5,  // 79: core.Core.deleteDepartment:output_type -> core.BaseResp
-	3,  // 80: core.Core.createOauthProvider:output_type -> core.BaseIDResp
-	5,  // 81: core.Core.updateOauthProvider:output_type -> core.BaseResp
-	31, // 82: core.Core.getOauthProviderList:output_type -> core.OauthProviderListResp
-	29, // 83: core.Core.getOauthProviderById:output_type -> core.OauthProviderInfo
-	5,  // 84: core.Core.deleteOauthProvider:output_type -> core.BaseResp
-	32, // 85: core.Core.oauthLogin:output_type -> core.OauthRedirectResp
-	47, // 86: core.Core.oauthCallback:output_type -> core.UserInfo
-	3,  // 87: core.Core.createRole:output_type -> core.BaseIDResp
-	5,  // 88: core.Core.updateRole:output_type -> core.BaseResp
-	39, // 89: core.Core.getRoleList:output_type -> core.RoleListResp
-	37, // 90: core.Core.getRoleById:output_type -> core.RoleInfo
-	5,  // 91: core.Core.deleteRole:output_type -> core.BaseResp
-	6,  // 92: core.Core.createToken:output_type -> core.BaseUUIDResp
-	5,  // 93: core.Core.blockUserAllToken:output_type -> core.BaseResp
-	6,  // 94: core.Core.createUser:output_type -> core.BaseUUIDResp
-	5,  // 95: core.Core.updateUser:output_type -> core.BaseResp
-	49, // 96: core.Core.getUserList:output_type -> core.UserListResp
-	47, // 97: core.Core.getUserById:output_type -> core.UserInfo
-	47, // 98: core.Core.getUserByUsername:output_type -> core.UserInfo
-	5,  // 99: core.Core.deleteUser:output_type -> core.BaseResp
-	3,  // 100: core.Core.createTenant:output_type -> core.BaseIDResp
-	5,  // 101: core.Core.updateTenant:output_type -> core.BaseResp
-	54, // 102: core.Core.getTenantList:output_type -> core.TenantListResp
-	52, // 103: core.Core.getTenantById:output_type -> core.TenantInfo
-	5,  // 104: core.Core.deleteTenant:output_type -> core.BaseResp
-	52, // 105: core.Core.getTenantByName:output_type -> core.TenantInfo
-	62, // 106: core.Core.reauthorizeTenantAdmin:output_type -> core.TenantAdminPoliciesResp
-	3,  // 107: core.Core.createPlan:output_type -> core.BaseIDResp
-	5,  // 108: core.Core.updatePlan:output_type -> core.BaseResp
-	57, // 109: core.Core.getPlanList:output_type -> core.PlanListResp
-	55, // 110: core.Core.getPlanById:output_type -> core.PlanInfo
-	5,  // 111: core.Core.deletePlan:output_type -> core.BaseResp
-	5,  // 112: core.Core.createOrUpdatePlanMenuAuthority:output_type -> core.BaseResp
-	59, // 113: core.Core.getPlanMenuAuthority:output_type -> core.PlanMenuAuthorityResp
-	5,  // 114: core.Core.createOrUpdatePlanApiAuthority:output_type -> core.BaseResp
-	61, // 115: core.Core.getPlanApiAuthority:output_type -> core.PlanApiAuthorityResp
-	66, // [66:116] is the sub-list for method output_type
-	16, // [16:66] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	8,  // 1: core.RoleListResp.data:type_name -> core.RoleInfo
+	14, // 2: core.UserListResp.data:type_name -> core.UserInfo
+	1,  // 3: core.Core.getApiList:input_type -> core.ApiListReq
+	8,  // 4: core.Core.createRole:input_type -> core.RoleInfo
+	8,  // 5: core.Core.updateRole:input_type -> core.RoleInfo
+	9,  // 6: core.Core.getRoleList:input_type -> core.RoleListReq
+	6,  // 7: core.Core.getRoleById:input_type -> core.IDReq
+	7,  // 8: core.Core.deleteRole:input_type -> core.IDsReq
+	11, // 9: core.Core.createToken:input_type -> core.TokenInfo
+	12, // 10: core.Core.blockUserAllToken:input_type -> core.UUIDReq
+	14, // 11: core.Core.createUser:input_type -> core.UserInfo
+	14, // 12: core.Core.updateUser:input_type -> core.UserInfo
+	15, // 13: core.Core.getUserList:input_type -> core.UserListReq
+	12, // 14: core.Core.getUserById:input_type -> core.UUIDReq
+	17, // 15: core.Core.getUserByUsername:input_type -> core.UsernameReq
+	13, // 16: core.Core.deleteUser:input_type -> core.UUIDsReq
+	2,  // 17: core.Core.getApiList:output_type -> core.ApiListResp
+	3,  // 18: core.Core.createRole:output_type -> core.BaseIDResp
+	4,  // 19: core.Core.updateRole:output_type -> core.BaseResp
+	10, // 20: core.Core.getRoleList:output_type -> core.RoleListResp
+	8,  // 21: core.Core.getRoleById:output_type -> core.RoleInfo
+	4,  // 22: core.Core.deleteRole:output_type -> core.BaseResp
+	5,  // 23: core.Core.createToken:output_type -> core.BaseUUIDResp
+	4,  // 24: core.Core.blockUserAllToken:output_type -> core.BaseResp
+	5,  // 25: core.Core.createUser:output_type -> core.BaseUUIDResp
+	4,  // 26: core.Core.updateUser:output_type -> core.BaseResp
+	16, // 27: core.Core.getUserList:output_type -> core.UserListResp
+	14, // 28: core.Core.getUserById:output_type -> core.UserInfo
+	14, // 29: core.Core.getUserByUsername:output_type -> core.UserInfo
+	4,  // 30: core.Core.deleteUser:output_type -> core.BaseResp
+	17, // [17:31] is the sub-list for method output_type
+	3,  // [3:17] is the sub-list for method input_type
+	3,  // [3:3] is the sub-list for extension type_name
+	3,  // [3:3] is the sub-list for extension extendee
+	0,  // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_rpc_core_proto_init() }
@@ -5404,35 +1604,16 @@ func file_rpc_core_proto_init() {
 	file_rpc_core_proto_msgTypes[8].OneofWrappers = []any{}
 	file_rpc_core_proto_msgTypes[9].OneofWrappers = []any{}
 	file_rpc_core_proto_msgTypes[11].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[12].OneofWrappers = []any{}
 	file_rpc_core_proto_msgTypes[14].OneofWrappers = []any{}
 	file_rpc_core_proto_msgTypes[15].OneofWrappers = []any{}
 	file_rpc_core_proto_msgTypes[17].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[18].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[23].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[27].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[29].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[30].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[34].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[35].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[37].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[38].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[42].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[43].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[47].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[48].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[50].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[52].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[53].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[55].OneofWrappers = []any{}
-	file_rpc_core_proto_msgTypes[56].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_rpc_core_proto_rawDesc), len(file_rpc_core_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   63,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

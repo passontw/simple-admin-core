@@ -16,8 +16,6 @@ type Tx struct {
 	config
 	// API is the client for interacting with the API builders.
 	API *APIClient
-	// Configuration is the client for interacting with the Configuration builders.
-	Configuration *ConfigurationClient
 	// Role is the client for interacting with the Role builders.
 	Role *RoleClient
 	// Token is the client for interacting with the Token builders.
@@ -156,7 +154,6 @@ func (tx *Tx) Client() *Client {
 
 func (tx *Tx) init() {
 	tx.API = NewAPIClient(tx.config)
-	tx.Configuration = NewConfigurationClient(tx.config)
 	tx.Role = NewRoleClient(tx.config)
 	tx.Token = NewTokenClient(tx.config)
 	tx.User = NewUserClient(tx.config)

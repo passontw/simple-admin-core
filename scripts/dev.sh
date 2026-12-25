@@ -28,6 +28,8 @@ load_env() {
 installed_services() {
   for svc in "${BACKEND_SERVICES[@]}"; do
     if [ -n "${DEV_SERVICES:-}" ] && ! echo " $DEV_SERVICES " | grep -q " $svc "; then continue; fi
+    # 有 rpc 時是網頁／App 組合，基礎 api（與 web-api 同埠）與 ws 不在預設啟動範圍
+    if [ -z "${DEV_SERVICES:-}" ] && [ -d "$ROOT/backend/rpc" ] && { [ "$svc" = api ] || [ "$svc" = ws ]; }; then continue; fi
     if [ -d "$ROOT/backend/$svc" ]; then echo "$svc"; fi
   done
 }

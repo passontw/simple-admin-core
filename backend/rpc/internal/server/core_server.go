@@ -7,7 +7,6 @@ import (
 	"context"
 
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/api"
-	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/configuration"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/role"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/token"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/logic/user"
@@ -26,40 +25,9 @@ func NewCoreServer(svcCtx *svc.ServiceContext) *CoreServer {
 	}
 }
 
-func (s *CoreServer) CreateApi(ctx context.Context, in *core.ApiInfo) (*core.BaseIDResp, error) {
-	l := api.NewCreateApiLogic(ctx, s.svcCtx)
-	return l.CreateApi(in)
-}
-
 func (s *CoreServer) GetApiList(ctx context.Context, in *core.ApiListReq) (*core.ApiListResp, error) {
 	l := api.NewGetApiListLogic(ctx, s.svcCtx)
 	return l.GetApiList(in)
-}
-
-// Configuration management
-func (s *CoreServer) CreateConfiguration(ctx context.Context, in *core.ConfigurationInfo) (*core.BaseIDResp, error) {
-	l := configuration.NewCreateConfigurationLogic(ctx, s.svcCtx)
-	return l.CreateConfiguration(in)
-}
-
-func (s *CoreServer) UpdateConfiguration(ctx context.Context, in *core.ConfigurationInfo) (*core.BaseResp, error) {
-	l := configuration.NewUpdateConfigurationLogic(ctx, s.svcCtx)
-	return l.UpdateConfiguration(in)
-}
-
-func (s *CoreServer) GetConfigurationList(ctx context.Context, in *core.ConfigurationListReq) (*core.ConfigurationListResp, error) {
-	l := configuration.NewGetConfigurationListLogic(ctx, s.svcCtx)
-	return l.GetConfigurationList(in)
-}
-
-func (s *CoreServer) GetConfigurationById(ctx context.Context, in *core.IDReq) (*core.ConfigurationInfo, error) {
-	l := configuration.NewGetConfigurationByIdLogic(ctx, s.svcCtx)
-	return l.GetConfigurationById(in)
-}
-
-func (s *CoreServer) DeleteConfiguration(ctx context.Context, in *core.IDsReq) (*core.BaseResp, error) {
-	l := configuration.NewDeleteConfigurationLogic(ctx, s.svcCtx)
-	return l.DeleteConfiguration(in)
 }
 
 // Role management

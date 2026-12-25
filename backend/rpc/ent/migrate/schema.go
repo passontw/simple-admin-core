@@ -35,33 +35,6 @@ var (
 			},
 		},
 	}
-	// SysConfigurationColumns holds the columns for the "sys_configuration" table.
-	SysConfigurationColumns = []*schema.Column{
-		{Name: "id", Type: field.TypeUint64, Increment: true},
-		{Name: "created_at", Type: field.TypeTime, Comment: "Create Time | 创建日期"},
-		{Name: "updated_at", Type: field.TypeTime, Comment: "Update Time | 修改日期"},
-		{Name: "sort", Type: field.TypeUint32, Comment: "Sort Number | 排序编号", Default: 1},
-		{Name: "state", Type: field.TypeBool, Nullable: true, Comment: "State true: normal false: ban | 状态 true 正常 false 禁用", Default: true},
-		{Name: "name", Type: field.TypeString, Comment: "Configurarion name | 配置名称"},
-		{Name: "key", Type: field.TypeString, Comment: "Configuration key | 配置的键名"},
-		{Name: "value", Type: field.TypeString, Comment: "Configuraion value | 配置的值"},
-		{Name: "category", Type: field.TypeString, Comment: "Configuration category | 配置的分类"},
-		{Name: "remark", Type: field.TypeString, Nullable: true, Comment: "Remark | 备注"},
-	}
-	// SysConfigurationTable holds the schema information for the "sys_configuration" table.
-	SysConfigurationTable = &schema.Table{
-		Name:       "sys_configuration",
-		Comment:    "Dynamic Configuration Table | 动态配置表",
-		Columns:    SysConfigurationColumns,
-		PrimaryKey: []*schema.Column{SysConfigurationColumns[0]},
-		Indexes: []*schema.Index{
-			{
-				Name:    "configuration_key",
-				Unique:  false,
-				Columns: []*schema.Column{SysConfigurationColumns[6]},
-			},
-		},
-	}
 	// SysRolesColumns holds the columns for the "sys_roles" table.
 	SysRolesColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeUint64, Increment: true},
@@ -186,7 +159,6 @@ var (
 	// Tables holds all the tables in the schema.
 	Tables = []*schema.Table{
 		SysApisTable,
-		SysConfigurationTable,
 		SysRolesTable,
 		SysTokensTable,
 		SysUsersTable,
@@ -197,9 +169,6 @@ var (
 func init() {
 	SysApisTable.Annotation = &entsql.Annotation{
 		Table: "sys_apis",
-	}
-	SysConfigurationTable.Annotation = &entsql.Annotation{
-		Table: "sys_configuration",
 	}
 	SysRolesTable.Annotation = &entsql.Annotation{
 		Table: "sys_roles",

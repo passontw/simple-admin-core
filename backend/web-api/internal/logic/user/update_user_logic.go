@@ -27,20 +27,18 @@ func NewUpdateUserLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Update
 func (l *UpdateUserLogic) UpdateUser(req *types.UserInfo) (resp *types.BaseMsgResp, err error) {
 	data, err := l.svcCtx.CoreRpc.UpdateUser(l.ctx,
 		&core.UserInfo{
-			Id:           req.Id,
-			Status:       req.Status,
-			Username:     req.Username,
-			Password:     req.Password,
-			Nickname:     req.Nickname,
-			Description:  req.Description,
-			HomePath:     req.HomePath,
-			RoleIds:      req.RoleIds,
-			Mobile:       req.Mobile,
-			Email:        req.Email,
-			Avatar:       req.Avatar,
-			DepartmentId: req.DepartmentId,
-			PositionIds:  req.PositionIds,
-			ExpiredAt:    req.ExpiredAt,
+			Id:          req.Id,
+			Status:      req.Status,
+			Username:    req.Username,
+			Password:    req.Password,
+			Nickname:    req.Nickname,
+			Description: req.Description,
+			HomePath:    req.HomePath,
+			RoleIds:     req.RoleIds,
+			Mobile:      req.Mobile,
+			Email:       req.Email,
+			Avatar:      req.Avatar,
+			ExpiredAt:   req.ExpiredAt,
 		})
 	if err != nil {
 		return nil, err

@@ -13,79 +13,27 @@ import (
 )
 
 type (
-	ApiInfo                 = core.ApiInfo
-	ApiListReq              = core.ApiListReq
-	ApiListResp             = core.ApiListResp
-	BaseIDResp              = core.BaseIDResp
-	BaseMsg                 = core.BaseMsg
-	BaseResp                = core.BaseResp
-	BaseUUIDResp            = core.BaseUUIDResp
-	CallbackReq             = core.CallbackReq
-	ConfigurationInfo       = core.ConfigurationInfo
-	ConfigurationListReq    = core.ConfigurationListReq
-	ConfigurationListResp   = core.ConfigurationListResp
-	DepartmentInfo          = core.DepartmentInfo
-	DepartmentListReq       = core.DepartmentListReq
-	DepartmentListResp      = core.DepartmentListResp
-	Empty                   = core.Empty
-	IDReq                   = core.IDReq
-	IDsReq                  = core.IDsReq
-	Meta                    = core.Meta
-	OauthLoginReq           = core.OauthLoginReq
-	OauthProviderInfo       = core.OauthProviderInfo
-	OauthProviderListReq    = core.OauthProviderListReq
-	OauthProviderListResp   = core.OauthProviderListResp
-	OauthRedirectResp       = core.OauthRedirectResp
-	RoleInfo                = core.RoleInfo
-	RoleListReq             = core.RoleListReq
-	RoleListResp            = core.RoleListResp
-	RoleMenuAuthorityReq    = core.RoleMenuAuthorityReq
-	RoleMenuAuthorityResp   = core.RoleMenuAuthorityResp
-	TenantInfo              = core.TenantInfo
-	TokenInfo               = core.TokenInfo
-	TenantListReq           = core.TenantListReq
-	TenantListResp          = core.TenantListResp
-	TenantNameReq           = core.TenantNameReq
-	TenantAdminPoliciesResp = core.TenantAdminPoliciesResp
-	PlanInfo                = core.PlanInfo
-	PlanListReq             = core.PlanListReq
-	PlanListResp            = core.PlanListResp
-	PlanMenuAuthorityReq    = core.PlanMenuAuthorityReq
-	PlanMenuAuthorityResp   = core.PlanMenuAuthorityResp
-	PlanApiAuthorityReq     = core.PlanApiAuthorityReq
-	PlanApiAuthorityResp    = core.PlanApiAuthorityResp
-	UUIDReq                 = core.UUIDReq
-	UUIDsReq                = core.UUIDsReq
-	UserInfo                = core.UserInfo
-	UserListReq             = core.UserListReq
-	UserListResp            = core.UserListResp
-	UsernameReq             = core.UsernameReq
+	ApiInfo      = core.ApiInfo
+	ApiListReq   = core.ApiListReq
+	ApiListResp  = core.ApiListResp
+	BaseIDResp   = core.BaseIDResp
+	BaseResp     = core.BaseResp
+	BaseUUIDResp = core.BaseUUIDResp
+	IDReq        = core.IDReq
+	IDsReq       = core.IDsReq
+	RoleInfo     = core.RoleInfo
+	RoleListReq  = core.RoleListReq
+	RoleListResp = core.RoleListResp
+	TokenInfo    = core.TokenInfo
+	UUIDReq      = core.UUIDReq
+	UUIDsReq     = core.UUIDsReq
+	UserInfo     = core.UserInfo
+	UserListReq  = core.UserListReq
+	UserListResp = core.UserListResp
+	UsernameReq  = core.UsernameReq
 
 	Core interface {
-		CreateApi(ctx context.Context, in *ApiInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
 		GetApiList(ctx context.Context, in *ApiListReq, opts ...grpc.CallOption) (*ApiListResp, error)
-		GetMenuAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*RoleMenuAuthorityResp, error)
-		CreateOrUpdateMenuAuthority(ctx context.Context, in *RoleMenuAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error)
-		// Configuration management
-		CreateConfiguration(ctx context.Context, in *ConfigurationInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
-		UpdateConfiguration(ctx context.Context, in *ConfigurationInfo, opts ...grpc.CallOption) (*BaseResp, error)
-		GetConfigurationList(ctx context.Context, in *ConfigurationListReq, opts ...grpc.CallOption) (*ConfigurationListResp, error)
-		GetConfigurationById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*ConfigurationInfo, error)
-		DeleteConfiguration(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
-		// Department management
-		CreateDepartment(ctx context.Context, in *DepartmentInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
-		UpdateDepartment(ctx context.Context, in *DepartmentInfo, opts ...grpc.CallOption) (*BaseResp, error)
-		GetDepartmentList(ctx context.Context, in *DepartmentListReq, opts ...grpc.CallOption) (*DepartmentListResp, error)
-		GetDepartmentById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*DepartmentInfo, error)
-		DeleteDepartment(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
-		// OauthProvider management
-		CreateOauthProvider(ctx context.Context, in *OauthProviderInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
-		UpdateOauthProvider(ctx context.Context, in *OauthProviderInfo, opts ...grpc.CallOption) (*BaseResp, error)
-		GetOauthProviderList(ctx context.Context, in *OauthProviderListReq, opts ...grpc.CallOption) (*OauthProviderListResp, error)
-		GetOauthProviderById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*OauthProviderInfo, error)
-		DeleteOauthProvider(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
-		OauthLogin(ctx context.Context, in *OauthLoginReq, opts ...grpc.CallOption) (*OauthRedirectResp, error)
-		OauthCallback(ctx context.Context, in *CallbackReq, opts ...grpc.CallOption) (*UserInfo, error)
 		// Role management
 		CreateRole(ctx context.Context, in *RoleInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
 		UpdateRole(ctx context.Context, in *RoleInfo, opts ...grpc.CallOption) (*BaseResp, error)
@@ -101,25 +49,6 @@ type (
 		GetUserById(ctx context.Context, in *UUIDReq, opts ...grpc.CallOption) (*UserInfo, error)
 		GetUserByUsername(ctx context.Context, in *UsernameReq, opts ...grpc.CallOption) (*UserInfo, error)
 		DeleteUser(ctx context.Context, in *UUIDsReq, opts ...grpc.CallOption) (*BaseResp, error)
-		// Tenant management
-		CreateTenant(ctx context.Context, in *TenantInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
-		UpdateTenant(ctx context.Context, in *TenantInfo, opts ...grpc.CallOption) (*BaseResp, error)
-		GetTenantList(ctx context.Context, in *TenantListReq, opts ...grpc.CallOption) (*TenantListResp, error)
-		GetTenantById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantInfo, error)
-		DeleteTenant(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
-		GetTenantByName(ctx context.Context, in *TenantNameReq, opts ...grpc.CallOption) (*TenantInfo, error)
-		ReauthorizeTenantAdmin(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantAdminPoliciesResp, error)
-		// Plan management
-		CreatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseIDResp, error)
-		UpdatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseResp, error)
-		GetPlanList(ctx context.Context, in *PlanListReq, opts ...grpc.CallOption) (*PlanListResp, error)
-		GetPlanById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanInfo, error)
-		DeletePlan(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error)
-		// Plan authority management
-		CreateOrUpdatePlanMenuAuthority(ctx context.Context, in *PlanMenuAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error)
-		GetPlanMenuAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanMenuAuthorityResp, error)
-		CreateOrUpdatePlanApiAuthority(ctx context.Context, in *PlanApiAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error)
-		GetPlanApiAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanApiAuthorityResp, error)
 	}
 
 	defaultCore struct {
@@ -133,112 +62,9 @@ func NewCore(cli zrpc.Client) Core {
 	}
 }
 
-func (m *defaultCore) CreateApi(ctx context.Context, in *ApiInfo, opts ...grpc.CallOption) (*BaseIDResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.CreateApi(ctx, in, opts...)
-}
-
 func (m *defaultCore) GetApiList(ctx context.Context, in *ApiListReq, opts ...grpc.CallOption) (*ApiListResp, error) {
 	client := core.NewCoreClient(m.cli.Conn())
 	return client.GetApiList(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetMenuAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*RoleMenuAuthorityResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetMenuAuthority(ctx, in, opts...)
-}
-
-func (m *defaultCore) CreateOrUpdateMenuAuthority(ctx context.Context, in *RoleMenuAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.CreateOrUpdateMenuAuthority(ctx, in, opts...)
-}
-
-// Configuration management
-func (m *defaultCore) CreateConfiguration(ctx context.Context, in *ConfigurationInfo, opts ...grpc.CallOption) (*BaseIDResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.CreateConfiguration(ctx, in, opts...)
-}
-
-func (m *defaultCore) UpdateConfiguration(ctx context.Context, in *ConfigurationInfo, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.UpdateConfiguration(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetConfigurationList(ctx context.Context, in *ConfigurationListReq, opts ...grpc.CallOption) (*ConfigurationListResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetConfigurationList(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetConfigurationById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*ConfigurationInfo, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetConfigurationById(ctx, in, opts...)
-}
-
-func (m *defaultCore) DeleteConfiguration(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.DeleteConfiguration(ctx, in, opts...)
-}
-
-// Department management
-func (m *defaultCore) CreateDepartment(ctx context.Context, in *DepartmentInfo, opts ...grpc.CallOption) (*BaseIDResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.CreateDepartment(ctx, in, opts...)
-}
-
-func (m *defaultCore) UpdateDepartment(ctx context.Context, in *DepartmentInfo, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.UpdateDepartment(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetDepartmentList(ctx context.Context, in *DepartmentListReq, opts ...grpc.CallOption) (*DepartmentListResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetDepartmentList(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetDepartmentById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*DepartmentInfo, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetDepartmentById(ctx, in, opts...)
-}
-
-func (m *defaultCore) DeleteDepartment(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.DeleteDepartment(ctx, in, opts...)
-}
-
-// OauthProvider management
-func (m *defaultCore) CreateOauthProvider(ctx context.Context, in *OauthProviderInfo, opts ...grpc.CallOption) (*BaseIDResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.CreateOauthProvider(ctx, in, opts...)
-}
-
-func (m *defaultCore) UpdateOauthProvider(ctx context.Context, in *OauthProviderInfo, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.UpdateOauthProvider(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetOauthProviderList(ctx context.Context, in *OauthProviderListReq, opts ...grpc.CallOption) (*OauthProviderListResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetOauthProviderList(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetOauthProviderById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*OauthProviderInfo, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetOauthProviderById(ctx, in, opts...)
-}
-
-func (m *defaultCore) DeleteOauthProvider(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.DeleteOauthProvider(ctx, in, opts...)
-}
-
-func (m *defaultCore) OauthLogin(ctx context.Context, in *OauthLoginReq, opts ...grpc.CallOption) (*OauthRedirectResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.OauthLogin(ctx, in, opts...)
-}
-
-func (m *defaultCore) OauthCallback(ctx context.Context, in *CallbackReq, opts ...grpc.CallOption) (*UserInfo, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.OauthCallback(ctx, in, opts...)
 }
 
 // Role management
@@ -306,84 +132,4 @@ func (m *defaultCore) GetUserByUsername(ctx context.Context, in *UsernameReq, op
 func (m *defaultCore) DeleteUser(ctx context.Context, in *UUIDsReq, opts ...grpc.CallOption) (*BaseResp, error) {
 	client := core.NewCoreClient(m.cli.Conn())
 	return client.DeleteUser(ctx, in, opts...)
-}
-
-func (m *defaultCore) CreateTenant(ctx context.Context, in *TenantInfo, opts ...grpc.CallOption) (*BaseIDResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.CreateTenant(ctx, in, opts...)
-}
-
-func (m *defaultCore) UpdateTenant(ctx context.Context, in *TenantInfo, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.UpdateTenant(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetTenantList(ctx context.Context, in *TenantListReq, opts ...grpc.CallOption) (*TenantListResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetTenantList(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetTenantById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantInfo, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetTenantById(ctx, in, opts...)
-}
-
-func (m *defaultCore) DeleteTenant(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.DeleteTenant(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetTenantByName(ctx context.Context, in *TenantNameReq, opts ...grpc.CallOption) (*TenantInfo, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetTenantByName(ctx, in, opts...)
-}
-
-func (m *defaultCore) CreatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseIDResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.CreatePlan(ctx, in, opts...)
-}
-
-func (m *defaultCore) UpdatePlan(ctx context.Context, in *PlanInfo, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.UpdatePlan(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetPlanList(ctx context.Context, in *PlanListReq, opts ...grpc.CallOption) (*PlanListResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetPlanList(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetPlanById(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanInfo, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetPlanById(ctx, in, opts...)
-}
-
-func (m *defaultCore) DeletePlan(ctx context.Context, in *IDsReq, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.DeletePlan(ctx, in, opts...)
-}
-
-func (m *defaultCore) CreateOrUpdatePlanMenuAuthority(ctx context.Context, in *PlanMenuAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.CreateOrUpdatePlanMenuAuthority(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetPlanMenuAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanMenuAuthorityResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetPlanMenuAuthority(ctx, in, opts...)
-}
-
-func (m *defaultCore) CreateOrUpdatePlanApiAuthority(ctx context.Context, in *PlanApiAuthorityReq, opts ...grpc.CallOption) (*BaseResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.CreateOrUpdatePlanApiAuthority(ctx, in, opts...)
-}
-
-func (m *defaultCore) GetPlanApiAuthority(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*PlanApiAuthorityResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.GetPlanApiAuthority(ctx, in, opts...)
-}
-
-func (m *defaultCore) ReauthorizeTenantAdmin(ctx context.Context, in *IDReq, opts ...grpc.CallOption) (*TenantAdminPoliciesResp, error) {
-	client := core.NewCoreClient(m.cli.Conn())
-	return client.ReauthorizeTenantAdmin(ctx, in, opts...)
 }

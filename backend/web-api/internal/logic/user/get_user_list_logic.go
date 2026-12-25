@@ -28,15 +28,14 @@ func NewGetUserListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetUs
 
 func (l *GetUserListLogic) GetUserList(req *types.UserListReq) (resp *types.UserListResp, err error) {
 	data, err := l.svcCtx.CoreRpc.GetUserList(l.ctx, &core.UserListReq{
-		Page:         req.Page,
-		PageSize:     req.PageSize,
-		Username:     req.Username,
-		Nickname:     req.Nickname,
-		Email:        req.Email,
-		Mobile:       req.Mobile,
-		RoleIds:      req.RoleIds,
-		DepartmentId: req.DepartmentId,
-		Description:  req.Description,
+		Page:        req.Page,
+		PageSize:    req.PageSize,
+		Username:    req.Username,
+		Nickname:    req.Nickname,
+		Email:       req.Email,
+		Mobile:      req.Mobile,
+		RoleIds:     req.RoleIds,
+		Description: req.Description,
 	})
 	if err != nil {
 		return nil, err
@@ -49,18 +48,16 @@ func (l *GetUserListLogic) GetUserList(req *types.UserListReq) (resp *types.User
 				CreatedAt: v.CreatedAt,
 				UpdatedAt: v.UpdatedAt,
 			},
-			Username:     v.Username,
-			Nickname:     v.Nickname,
-			Mobile:       v.Mobile,
-			RoleIds:      v.RoleIds,
-			Email:        v.Email,
-			Avatar:       v.Avatar,
-			Status:       v.Status,
-			Description:  v.Description,
-			HomePath:     v.HomePath,
-			DepartmentId: v.DepartmentId,
-			PositionIds:  v.PositionIds,
-			ExpiredAt:    v.ExpiredAt,
+			Username:    v.Username,
+			Nickname:    v.Nickname,
+			Mobile:      v.Mobile,
+			RoleIds:     v.RoleIds,
+			Email:       v.Email,
+			Avatar:      v.Avatar,
+			Status:      v.Status,
+			Description: v.Description,
+			HomePath:    v.HomePath,
+			ExpiredAt:   v.ExpiredAt,
 		})
 	}
 	resp.Data.Total = data.Total

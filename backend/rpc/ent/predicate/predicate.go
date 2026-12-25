@@ -9,9 +9,6 @@ import (
 // API is the predicate function for api builders.
 type API func(*sql.Selector)
 
-// Configuration is the predicate function for configuration builders.
-type Configuration func(*sql.Selector)
-
 // Role is the predicate function for role builders.
 type Role func(*sql.Selector)
 

@@ -208,19 +208,17 @@ type UserBaseIDInfoResp struct {
 
 type UserInfo struct {
 	BaseUUIDInfo
-	Status       *uint32  `json:"status,optional" validate:"omitempty,lt=20"`
-	Username     *string  `json:"username,optional" validate:"omitempty,max=50"`
-	Nickname     *string  `json:"nickname,optional" validate:"omitempty,max=40"`
-	Password     *string  `json:"password,optional" validate:"omitempty,min=6"`
-	Description  *string  `json:"description,optional" validate:"omitempty,max=100"`
-	HomePath     *string  `json:"homePath,optional" validate:"omitempty,max=70"`
-	RoleIds      []uint64 `json:"roleIds,optional"`
-	Mobile       *string  `json:"mobile,optional" validate:"omitempty,max=18"`
-	Email        *string  `json:"email,optional" validate:"omitempty,max=80"`
-	Avatar       *string  `json:"avatar,optional" validate:"omitempty,max=300"`
-	DepartmentId *uint64  `json:"departmentId,optional,omitempty"`
-	PositionIds  []uint64 `json:"positionId,optional,omitempty"`
-	ExpiredAt    *int64   `json:"expiredAt,optional"`
+	Status      *uint32  `json:"status,optional" validate:"omitempty,lt=20"`
+	Username    *string  `json:"username,optional" validate:"omitempty,max=50"`
+	Nickname    *string  `json:"nickname,optional" validate:"omitempty,max=40"`
+	Password    *string  `json:"password,optional" validate:"omitempty,min=6"`
+	Description *string  `json:"description,optional" validate:"omitempty,max=100"`
+	HomePath    *string  `json:"homePath,optional" validate:"omitempty,max=70"`
+	RoleIds     []uint64 `json:"roleIds,optional"`
+	Mobile      *string  `json:"mobile,optional" validate:"omitempty,max=18"`
+	Email       *string  `json:"email,optional" validate:"omitempty,max=80"`
+	Avatar      *string  `json:"avatar,optional" validate:"omitempty,max=300"`
+	ExpiredAt   *int64   `json:"expiredAt,optional"`
 }
 
 type UserInfoResp struct {
@@ -235,15 +233,13 @@ type UserListInfo struct {
 
 type UserListReq struct {
 	PageInfo
-	Username     *string  `json:"username,optional" validate:"omitempty,alphanum,max=20"`
-	Nickname     *string  `json:"nickname,optional" validate:"omitempty,alphanumunicode,max=10"`
-	Mobile       *string  `json:"mobile,optional" validate:"omitempty,eq=|numeric,max=18"`
-	Email        *string  `json:"email,optional" validate:"omitempty,email,max=100"`
-	RoleIds      []uint64 `json:"roleIds,optional"`
-	DepartmentId *uint64  `json:"departmentId,optional"`
-	PositionId   *uint64  `json:"positionId,optional"`
-	Description  *string  `json:"description,optional" validate:"omitempty,max=100"`
-	ExpiredAt    *int64   `json:"expiredAt,optional"`
+	Username    *string  `json:"username,optional" validate:"omitempty,alphanum,max=20"`
+	Nickname    *string  `json:"nickname,optional" validate:"omitempty,alphanumunicode,max=10"`
+	Mobile      *string  `json:"mobile,optional" validate:"omitempty,eq=|numeric,max=18"`
+	Email       *string  `json:"email,optional" validate:"omitempty,email,max=100"`
+	RoleIds     []uint64 `json:"roleIds,optional"`
+	Description *string  `json:"description,optional" validate:"omitempty,max=100"`
+	ExpiredAt   *int64   `json:"expiredAt,optional"`
 }
 
 type UserListResp struct {

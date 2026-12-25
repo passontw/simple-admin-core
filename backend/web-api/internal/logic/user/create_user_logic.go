@@ -33,19 +33,17 @@ func (l *CreateUserLogic) CreateUser(req *types.UserInfo) (resp *types.BaseMsgRe
 
 	data, err := l.svcCtx.CoreRpc.CreateUser(l.ctx,
 		&core.UserInfo{
-			Status:       req.Status,
-			Username:     req.Username,
-			Password:     req.Password,
-			Nickname:     req.Nickname,
-			Description:  req.Description,
-			HomePath:     req.HomePath,
-			RoleIds:      req.RoleIds,
-			Mobile:       req.Mobile,
-			Email:        req.Email,
-			Avatar:       req.Avatar,
-			DepartmentId: req.DepartmentId,
-			PositionIds:  req.PositionIds,
-			ExpiredAt:    req.ExpiredAt,
+			Status:      req.Status,
+			Username:    req.Username,
+			Password:    req.Password,
+			Nickname:    req.Nickname,
+			Description: req.Description,
+			HomePath:    req.HomePath,
+			RoleIds:     req.RoleIds,
+			Mobile:      req.Mobile,
+			Email:       req.Email,
+			Avatar:      req.Avatar,
+			ExpiredAt:   req.ExpiredAt,
 		})
 	if err != nil {
 		return nil, err
