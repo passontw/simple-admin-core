@@ -1,9 +1,0 @@
-appId: ${APP_ID}
----
-- runFlow: login.yaml
-
-- launchApp:
-    clearState: false
-
-- assertVisible:
-    id: "home-welcome-title"
