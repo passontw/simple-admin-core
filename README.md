@@ -1,52 +1,110 @@
-# simple-admin-passontw 後端骨架
+# simple-admin-passontw
 
-以 [simple-admin-core](https://github.com/suyuan32/simple-admin-core) 為基礎精簡的後端骨架，保留 `api`（REST）與 `rpc`（gRPC）兩個服務，資料庫使用 PostgreSQL。
+Monorepo 專案範本：一個 repo 就是一個完整專案。以 `./init.sh` 選擇組合，產生只含所選服務、前端、E2E 測試與資料庫 migration 的新專案；三端（後端、網頁、App）的本機 `.env` 會一併產生，啟動後即可在本機測試。
 
-## 初始化新專案
+基礎為 [simple-admin-core](https://github.com/suyuan32/simple-admin-core)，後端使用 go-zero，資料庫為 PostgreSQL，快取為 Redis。
 
-將以下 prompt 貼給 Claude Code，在專案根目錄執行：
+## 初始化組合
 
+| 選項 | 後端 | 前端 | E2E | 資料庫 |
+|------|------|------|-----|--------|
+| 無前端 + API | `api`（只有 `/healthz`、`/version`） | 無 | 無 | 無 |
+| 無前端 + gRPC | `rpc` | 無 | 無 | migration |
+| 無前端 + WebSocket | `ws` | 無 | 無 | 無 |
+| 網頁 | `rpc` + `web-api` | `web/` | `e2e/web`（Playwright） | migration + 網頁 seed |
+| App | `rpc` + `app-api` | `app/` | `e2e/app`（Maestro） | migration + App seed |
+| 網頁 + App | `rpc` + `web-api` + `app-api` | `web/` + `app/` | 兩者 | migration + 兩者 seed |
+
+- 有選前端，後端一定是 API 服務；網頁只含網頁的 API，App 只含 App 的 API。
+- 無前端時，即使選 API 也沒有網頁或 App 的 route。
+
+## 快速開始
+
+```bash
+./init.sh                    # 互動式選擇；或 ./init.sh --yes --name my-project --mode web+app
+cd my-project
+make help
 ```
-請依照下列步驟將此後端骨架初始化成可實際運行的專案。
 
-請逐一提問，每個問題等我回答後再繼續：
+網頁與 App 組合的本機流程：
 
-1. Go module 路徑（go.mod 的 module 名稱，例如「github.com/yourorg/admin-core」）
-2. PostgreSQL 主機（預設 127.0.0.1）
-3. PostgreSQL 埠（預設 5432）
-4. PostgreSQL 資料庫名稱（預設 simple_admin）
-5. PostgreSQL 帳號
-6. PostgreSQL 密碼
-7. Redis 主機與埠（預設 127.0.0.1:6379）
-8. 是否要自動產生 JWT_ACCESS_SECRET 和 RPC_AUTH_TOKEN？（輸入「是」自動產生，輸入「否」則請提供兩個值）
-
-收集完所有答案後，請執行以下修改：
-
-**Go module 路徑**
-- go.mod：將 module 名稱從「github.com/suyuan32/simple-admin-core」改為輸入的路徑
-- 用 find 找出所有 .go 檔，將 import 路徑「github.com/suyuan32/simple-admin-core」全部替換為新路徑
-- Makefile：將 LDFLAGS 裡的 module 路徑也一併替換
-
-**後端設定（api/etc/core.yaml）**
-- DatabaseConf.Host：填入 PostgreSQL 主機
-- DatabaseConf.Port：填入 PostgreSQL 埠
-- DatabaseConf.DBName：填入資料庫名稱
-- DatabaseConf.Username：填入帳號
-- DatabaseConf.Password：填入密碼
-- I18nConf.Dir：改為 ""（空字串）
-- CacheConf[0].Host：填入 Redis 主機與埠
-
-**後端設定（rpc/etc/core.yaml）**
-- DatabaseConf.Host、Port、DBName、Username、Password：同上
-- CacheConf[0].Host：同上
-
-**環境變數提示**
-若選擇自動產生：用 openssl rand -hex 32 產生兩個值，分別輸出給我看，說明它們應設定為 JWT_ACCESS_SECRET 和 RPC_AUTH_TOKEN。
-若選擇自行提供：確認兩個值都已取得。
-
-**完成後請執行以下驗證：**
-- go build ./... 確認後端可建置
-- 列出修改過的檔案
-
-修改完成後告訴我：啟動 docker compose、設定環境變數、執行 go run、呼叫 init/database 的完整步驟。
+```bash
+make setup      # 啟動 PostgreSQL、Redis（docker compose），套用 migration，寫入初始資料
+make dev        # 啟動後端服務（背景，log 在 .run/log）
+make dev-web    # 網頁前端 http://localhost:5173
+make dev-app    # App（Expo）
+make e2e-web    # 網頁 E2E
+make e2e-app    # App E2E（需先在模擬器安裝 App）
+make stop       # 停止後端服務
 ```
+
+已有 PostgreSQL 與 Redis 時，初始化時填入連線資訊，略過 `make infra-up`，直接 `make migrate`、`make seed`。
+
+初始帳號：網頁 `admin`、App `demo`，密碼在 `backend/.env` 的 `ADMIN_PASSWORD`、`MEMBER_DEMO_PASSWORD`。
+
+## 目錄
+
+```text
+backend/    Go module：rpc、web-api、app-api、api、ws、cmd/seed、migrations
+web/        React 19 + Vite + MUI + Redux-Saga
+app/        Expo / React Native + TypeScript + Redux-Saga
+e2e/        web（Playwright）、app（Maestro）
+deploy/     docker compose（PostgreSQL、Redis）
+scripts/    dev.sh（啟動、停止、狀態）
+documents/  專案文件
+```
+
+## 文件
+
+| 文件 | 內容 |
+|------|------|
+| [documents/architecture.md](documents/architecture.md) | 組合、目錄、服務與埠、API 契約、資料庫策略、設計取捨 |
+| [documents/development.md](documents/development.md) | 本機開發、環境設定、測試、常見問題 |
+| [documents/init.md](documents/init.md) | `init.sh` 的選項與行為 |
+
+## 參考的官方文件與文章
+
+設計與實作所依據的文件，依主題分類。
+
+### 後端（go-zero）
+
+- [API DSL 語法](https://go-zero.dev/reference/api-dsl/)
+- [goctl 常見問題](https://go-zero.dev/community/faq/goctl/)
+- [專案建立](https://go-zero.dev/getting-started/project-creation/)
+- [gRPC 伺服端設定](https://go-zero.dev/guides/grpc/server/configuration/)
+
+### 資料庫
+
+- [Ent：Versioned Migrations（Atlas）](https://entgo.io/docs/versioned-migrations)
+- [golang-migrate：PostgreSQL 教學](https://github.com/golang-migrate/migrate/blob/master/database/postgres/TUTORIAL.md)（比較後未採用）
+- [PostgreSQL Docker 官方映像](https://hub.docker.com/_/postgres)
+- [Redis Docker 官方映像](https://hub.docker.com/_/redis)
+- [Docker Compose：啟動順序與 healthcheck](https://docs.docker.com/compose/how-tos/startup-order/)
+
+### WebSocket
+
+- [coder/websocket](https://pkg.go.dev/github.com/coder/websocket)（採用）
+- [gorilla/websocket](https://github.com/gorilla/websocket)（比較後未採用）
+
+### Monorepo 與專案結構
+
+- [Go：Organizing a Go module](https://go.dev/doc/modules/layout)
+- [Expo：Work with monorepos](https://docs.expo.dev/guides/monorepos/)
+
+### App（Expo / React Native）
+
+- [環境變數（EXPO_PUBLIC_ 前綴）](https://docs.expo.dev/guides/environment-variables/)
+- [Android Studio 模擬器（10.0.2.2）](https://docs.expo.dev/workflow/android-studio-emulator/)
+- [expo-secure-store](https://docs.expo.dev/versions/latest/sdk/securestore/)
+- [Development builds](https://docs.expo.dev/develop/development-builds/introduction/)
+- [E2E 測試（EAS Build）](https://docs.expo.dev/build-reference/e2e-tests/)
+- [Maestro：安裝 CLI](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli)
+- [Maestro：Quickstart](https://docs.maestro.dev/get-started/quickstart)
+
+### 網頁（Vite / Playwright）
+
+- [Vite：環境變數與模式](https://vite.dev/guide/env-and-mode)
+- [Vite：Server 選項](https://vite.dev/config/server-options)
+- [Playwright：webServer](https://playwright.dev/docs/test-webserver)
+- [Playwright：Authentication](https://playwright.dev/docs/auth)
+- [Playwright：Reporters](https://playwright.dev/docs/test-reporters)

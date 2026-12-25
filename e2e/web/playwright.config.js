@@ -21,6 +21,12 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'on-first-retry',
   },
+  webServer: {
+    command: 'yarn dev',
+    cwd: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../web'),
+    url: process.env.BASE_URL || 'http://localhost:5173',
+    reuseExistingServer: !process.env.CI,
+  },
   projects: [
     {
       name: 'web',

@@ -67,4 +67,7 @@ e2e-web: dev ## 執行網頁 E2E（Playwright）
 
 .PHONY: e2e-app
 e2e-app: dev ## 執行 App E2E（Maestro，需先在模擬器安裝 App）
-	@set -a; . ./e2e/app/.env; set +a; maestro test e2e/app/flows
+	@set -a; . ./e2e/app/.env; set +a; \
+	for flow in smoke regression; do \
+		maestro test -e APP_ID="$$APP_ID" -e TEST_USERNAME="$$TEST_USERNAME" -e TEST_PASSWORD="$$TEST_PASSWORD" e2e/app/flows/$$flow.yaml || exit 1; \
+	done
