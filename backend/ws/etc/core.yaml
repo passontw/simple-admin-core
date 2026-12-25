@@ -1,0 +1,13 @@
+Name: ws
+Host: 0.0.0.0
+Port: ${WS_PORT}
+AllowedOrigins: "${WS_ALLOWED_ORIGINS}" # 逗號分隔的來源 pattern，空值只允許同源，禁止 *
+
+Log:
+  ServiceName: wsLogger
+  Mode: console
+  Path: /tmp/logs/core/ws
+  Level: info
+  Compress: false
+  KeepDays: 7
+  StackCoolDownMillis: 100

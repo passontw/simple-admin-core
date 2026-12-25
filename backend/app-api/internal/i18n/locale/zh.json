@@ -1,0 +1,21 @@
+{
+	"common": {
+		"systemError": "系統發生錯誤",
+		"unauthorized": "未登入或登入已失效",
+		"success": "成功",
+		"permissionDeny": "使用者無權限存取此介面",
+		"serviceUnavailable": "服務不可用，請檢查服務是否已啟用",
+		"badRequest": "請求格式錯誤",
+		"routeNotFound": "找不到此介面",
+		"methodNotAllowed": "不支援的請求方法",
+		"requestTooLarge": "請求內容過大",
+		"serviceBusy": "系統忙碌中，請稍後再試",
+		"redisError": "Redis 錯誤"
+	},
+	"login": {
+		"loginSuccessTitle": "登入成功",
+		"logoutSuccessTitle": "登出成功",
+		"wrongUsernameOrPassword": "使用者名稱或密碼錯誤",
+		"userBanned": "您的帳戶已停用或在審核中，請聯系管理員"
+	}
+}

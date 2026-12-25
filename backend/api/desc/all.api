@@ -1,0 +1,46 @@
+syntax = "v1"
+
+info (
+	title:   "base api"
+	desc:    "無前端時的基礎 REST API"
+	author:  "TomasLin"
+	version: "v1.0"
+)
+
+type (
+	// The basic response without data | 基礎不帶資料資訊
+	BaseMsgResp {
+		// Error code | 錯誤代碼
+		Code int `json:"code"`
+		// Message | 提示訊息
+		Msg string `json:"msg"`
+	}
+	// The system version information | 系統版本資訊
+	VersionInfo {
+		// Version | 版本號
+		Version string `json:"version"`
+	}
+	// The response data of version | 版本回應
+	VersionResp {
+		// Error code | 錯誤代碼
+		Code int `json:"code"`
+		// Message | 提示訊息
+		Msg string `json:"msg"`
+		// The version data | 版本資料
+		Data VersionInfo `json:"data"`
+	}
+)
+
+@server (
+	group: system
+)
+service Core {
+	// Health check | 健康檢查
+	@handler getHealth
+	get /healthz returns (BaseMsgResp)
+
+	// Get system version | 取得系統版本
+	@handler getVersion
+	get /version returns (VersionResp)
+}
+

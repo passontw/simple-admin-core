@@ -1,0 +1,21 @@
+{
+	"common": {
+		"systemError": "Something went wrong",
+		"unauthorized": "Not logged in or the session has expired",
+		"success": "Successfully",
+		"permissionDeny": "User does not have permission to access this interface",
+		"serviceUnavailable": "Service is unavailable, please check if the service is enabled",
+		"badRequest": "Invalid request",
+		"routeNotFound": "API not found",
+		"methodNotAllowed": "Method not allowed",
+		"requestTooLarge": "Request body is too large",
+		"serviceBusy": "The system is busy, please try again later",
+		"redisError": "Redis error"
+	},
+	"login": {
+		"loginSuccessTitle": "Login successful",
+		"logoutSuccessTitle": "Logout successful",
+		"wrongUsernameOrPassword": "Wrong username or password",
+		"userBanned": "Your account has been deactivated or is under review, please contact the administrator"
+	}
+}

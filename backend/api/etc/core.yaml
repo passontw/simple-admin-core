@@ -1,0 +1,18 @@
+Name: api
+Host: 0.0.0.0
+Port: ${API_PORT}
+Timeout: 6000
+
+Log:
+  ServiceName: apiLogger
+  Mode: console
+  Path: /tmp/logs/core/api
+  Level: info
+  Compress: false
+  KeepDays: 7
+  StackCoolDownMillis: 100
+
+Prometheus:
+  Host: 0.0.0.0
+  Port: 4003
+  Path: /metrics
