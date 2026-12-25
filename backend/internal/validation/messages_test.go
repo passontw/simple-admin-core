@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -42,15 +43,23 @@ func TestSetupMessagesUsesTraditionalChinese(t *testing.T) {
 	}
 }
 
-// types.go 使用的每個規則在中、英文都必須有訊息，否則會回傳含內部結構名稱的英文字串。
+// 各服務 types.go 使用的每個規則在中、英文都必須有訊息，否則會回傳含內部結構名稱的英文字串。
 func TestEveryUsedRuleHasTranslatedMessage(t *testing.T) {
 	if err := SetupMessages(); err != nil {
 		t.Fatal(err)
 	}
 
-	source, err := os.ReadFile("../../types/types.go")
-	if err != nil {
-		t.Fatal(err)
+	typeFiles, err := filepath.Glob("../../*/internal/types/types.go")
+	if err != nil || len(typeFiles) == 0 {
+		t.Fatalf("找不到各服務的 types.go: %v", err)
+	}
+	var source []byte
+	for _, file := range typeFiles {
+		content, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		source = append(source, content...)
 	}
 
 	rules := map[string]string{}

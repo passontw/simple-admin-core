@@ -5,9 +5,9 @@ import (
 
 	"github.com/suyuan32/simple-admin-common/i18n"
 
-	"github.com/suyuan32/simple-admin-core/api/internal/svc"
-	"github.com/suyuan32/simple-admin-core/api/internal/types"
 	"github.com/suyuan32/simple-admin-core/rpc/types/core"
+	"github.com/suyuan32/simple-admin-core/web-api/internal/svc"
+	"github.com/suyuan32/simple-admin-core/web-api/internal/types"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -42,15 +42,6 @@ func (l *GetUserInfoLogic) GetUserInfo() (resp *types.UserBaseIDInfoResp, err er
 		Description:    user.Description,
 		DepartmentName: l.svcCtx.Trans.Trans(l.ctx, *user.DepartmentName),
 		RoleName:       TransRoleName(l.svcCtx, l.ctx, user.RoleName),
-	}
-
-	if tenantIdRaw := l.ctx.Value("tenantId"); tenantIdRaw != nil {
-		if tenantId, ok := tenantIdRaw.(*uint64); ok && tenantId != nil {
-			tenantInfo, err := l.svcCtx.CoreRpc.GetTenantById(l.ctx, &core.IDReq{Id: *tenantId})
-			if err == nil && tenantInfo.Name != nil {
-				info.CompanyName = *tenantInfo.Name
-			}
-		}
 	}
 
 	return &types.UserBaseIDInfoResp{

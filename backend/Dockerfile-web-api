@@ -16,10 +16,10 @@ ENV CONFIG_FILE=${CONFIG_FILE}
 ENV TZ=Asia/Shanghai
 RUN apk update --no-cache && apk add --no-cache tzdata
 
-COPY ./${PROJECT}_api ./
-COPY ./api/etc/${CONFIG_FILE} ./etc/
-COPY ./api/internal/i18n/locale/ ./etc/locale/
+COPY ./${PROJECT}_web_api ./
+COPY ./web-api/etc/${CONFIG_FILE} ./etc/
+COPY ./web-api/internal/i18n/locale/ ./etc/locale/
 
 EXPOSE 9100
 
-ENTRYPOINT ["./core_api", "-f", "etc/core.yaml"]
+ENTRYPOINT ["./core_web_api", "-f", "etc/core.yaml"]

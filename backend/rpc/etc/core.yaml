@@ -1,15 +1,15 @@
 Name: core.rpc
-ListenOn: 127.0.0.1:9101
+ListenOn: 0.0.0.0:${RPC_PORT}
 
 DatabaseConf:
   Type: postgres
-  Host: 127.0.0.1
-  Port: 5432
-  DBName: simple_admin
-  Username: postgres
-  Password: change_me_postgres
+  Host: ${DB_HOST}
+  Port: ${DB_PORT}
+  DBName: ${DB_NAME}
+  Username: ${DB_USER}
+  Password: "${DB_PASSWORD}"
   MaxOpenConn: 100
-  SSLMode: disable # disable or require
+  SSLMode: ${DB_SSLMODE} # disable or require
   CacheTime: 5
 
 Log:
@@ -23,8 +23,8 @@ Log:
   StackCoolDownMillis: 100
 
 RedisConf:
-  Host: 127.0.0.1:6379
-  Pass: change_me_redis
+  Host: ${REDIS_ADDR}
+  Pass: "${REDIS_PASSWORD}"
 
 Prometheus:
   Host: 0.0.0.0

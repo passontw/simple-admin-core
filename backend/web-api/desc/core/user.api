@@ -101,57 +101,6 @@ type (
         Data UserInfo `json:"data"`
     }
 
-    // register request | 注册参数
-    RegisterReq {
-        // User Name | 用户名
-        Username  string `json:"username" validate:"required,alphanum,max=20"`
-
-        // Password | 密码
-        Password  string `json:"password" validate:"required,max=30,min=6"`
-
-        // Captcha ID which store in redis | 验证码编号, 存在redis中
-        CaptchaId string `json:"captchaId" validate:"required,len=20"`
-
-        // The Captcha which users input | 用户输入的验证码
-        Captcha   string `json:"captcha" validate:"required,len=5"`
-
-        // The user's email address | 用户的邮箱
-        Email     string `json:"email" validate:"required,email,max=100"`
-
-        // Company Name for tenant registration | 租戶企業名稱
-        CompanyName *string `json:"companyName,optional" validate:"omitempty,max=50"`
-    }
-
-    // Register by email request | 邮箱注册参数
-    RegisterByEmailReq {
-        // User Name | 用户名
-        Username  string `json:"username" validate:"required,alphanum,max=20"`
-
-        // Password | 密码
-        Password  string `json:"password" validate:"required,max=30,min=6"`
-
-        // The Captcha which users input | 用户输入的验证码
-        Captcha   string `json:"captcha" validate:"required,len=5"`
-
-        // The user's email address | 用户的邮箱
-        Email     string `json:"email" validate:"required,email,max=100"`
-    }
-
-    // Register by SMS request | 短信注册参数
-    RegisterBySmsReq {
-        // User Name | 用户名
-        Username  string `json:"username" validate:"required,alphanum,max=20"`
-
-        // Password | 密码
-        Password  string `json:"password" validate:"required,max=30,min=6"`
-
-        // The Captcha which users input | 用户输入的验证码
-        Captcha   string `json:"captcha" validate:"required,len=5"`
-
-        // The user's mobile phone number | 用户的手机号码
-        PhoneNumber   string  `json:"phoneNumber"  validate:"required,numeric,max=20"`
-    }
-
     // change user's password request | 修改密码请求参数
     ChangePasswordReq {
         // User's old password | 用户旧密码
@@ -199,12 +148,6 @@ type (
         // User's name | 用户名
         Username *string `json:"username"`
 
-        // Company name of the tenant | 所屬租戶企業名稱
-        CompanyName string `json:"companyName,optional"`
-
-        // Features of the tenant plan | 租戶套餐功能列表
-        Features []string `json:"features,optional"`
-
         // User's nickname | 用户的昵称
         Nickname *string `json:"nickname"`
 
@@ -232,7 +175,6 @@ type (
         Data []string `json:"data"`
     }
 
-
     // Login request | 登录参数
     LoginReq {
         // User Name | 用户名
@@ -242,34 +184,13 @@ type (
         Password   string `json:"password" validate:"required,max=30,min=6"`
 
         // Captcha ID which store in redis | 验证码编号, 存在redis中
-        CaptchaId  string `json:"captchaId"  validate:"required_without=LockScreen,len=20,omitempty"`
+        CaptchaId  string `json:"captchaId,optional" validate:"omitempty,len=20"`
 
         // The Captcha which users input | 用户输入的验证码
-        Captcha    string `json:"captcha" validate:"required_without=LockScreen,len=5,omitempty"`
-
-        // Company Name for tenant login | 租戶企業名稱
-        CompanyName *string `json:"companyName,optional" validate:"omitempty,max=50"`
+        Captcha    string `json:"captcha,optional" validate:"omitempty,len=5"`
 
         // Lock screen unlock flag | 鎖定畫面解鎖標記，為 true 時跳過驗證碼
         LockScreen *bool `json:"lockScreen,optional"`
-    }
-
-    // Log in by email request | 邮箱登录参数
-    LoginByEmailReq {
-        // The user's email address | 用户的邮箱
-        Email     string `json:"email" validate:"required,email,max=100"`
-
-        // The Captcha which users input | 用户输入的验证码
-        Captcha    string `json:"captcha,optional" validate:"omitempty,len=5"`
-    }
-
-    // Log in by SMS request | 短信登录参数
-    LoginBySmsReq {
-        // The user's mobile phone number | 用户的手机号码
-        PhoneNumber   string  `json:"phoneNumber"  validate:"required,numeric,max=20"`
-
-        // The Captcha which users input | 用户输入的验证码
-        Captcha    string `json:"captcha,optional" validate:"omitempty,len=5"`
     }
 
     // The log in response data | 登录返回数据
@@ -303,20 +224,6 @@ type (
         Data ProfileInfo `json:"data"`
     }
 
-    // Reset password by email request | 通过邮箱重置密码请求
-    ResetPasswordByEmailReq {
-        Email     string  `json:"email" validate:"email"`
-        Captcha   string  `json:"captcha"`
-        Password  string  `json:"password"`
-    }
-
-    // Reset password by SMS request | 通过短信重置密码请求
-    ResetPasswordBySmsReq {
-        PhoneNumber     string  `json:"phoneNumber"`
-        Captcha         string  `json:"captcha"`
-        Password        string  `json:"password"`
-    }
-
     // Refresh token response data | 刷新令牌响应数据
     RefreshTokenResp {
         BaseDataInfo
@@ -341,33 +248,6 @@ service Core {
     @handler login
     post /user/login (LoginReq) returns (LoginResp)
 
-    // Log in by email | 邮箱登录
-    @handler loginByEmail
-    post /user/login_by_email (LoginByEmailReq) returns (LoginResp)
-
-    // Log in by SMS | 短信登录
-    @handler loginBySms
-    post /user/login_by_sms (LoginBySmsReq) returns (LoginResp)
-
-    // Register | 注册
-    @handler register
-    post /user/register (RegisterReq) returns (BaseMsgResp)
-
-    // Register by Email | 邮箱注册
-    @handler registerByEmail
-    post /user/register_by_email (RegisterByEmailReq) returns (BaseMsgResp)
-
-    // Register by SMS | 短信注册
-    @handler registerBySms
-    post /user/register_by_sms (RegisterBySmsReq) returns (BaseMsgResp)
-
-    // Reset password by Email | 通过邮箱重置密码
-    @handler resetPasswordByEmail
-    post /user/reset_password_by_email (ResetPasswordByEmailReq) returns (BaseMsgResp)
-
-    // Reset password by Sms | 通过短信重置密码
-    @handler resetPasswordBySms
-    post /user/reset_password_by_sms (ResetPasswordBySmsReq) returns (BaseMsgResp)
 }
 
 @server(

@@ -1,6 +1,6 @@
 Name: core.api
 Host: 0.0.0.0
-Port: 9100
+Port: ${WEB_API_PORT}
 Timeout: 6000
 
 Auth:
@@ -24,29 +24,17 @@ Captcha:
 
 DatabaseConf:
   Type: postgres
-  Host: 127.0.0.1
-  Port: 5432
-  DBName: simple_admin
-  Username: postgres
-  Password: change_me_postgres
+  Host: ${DB_HOST}
+  Port: ${DB_PORT}
+  DBName: ${DB_NAME}
+  Username: ${DB_USER}
+  Password: "${DB_PASSWORD}"
   MaxOpenConn: 100
-  SSLMode: disable
+  SSLMode: ${DB_SSLMODE}
   CacheTime: 5
 
 ProjectConf:
-  DefaultRoleId: 2  # default role id when register
-  DefaultRegisterHomePath: '/dashboard'
-  DefaultDepartmentId: 1  # default department id when register
-  DefaultPositionId: 1 # default position id when register
-  EmailCaptchaExpiredTime: 600 # the expired time for email captcha
-  SmsTemplateId: xxx  # The template id for sms
-  SmsAppId: xxx  # the app id for sms
-  SmsSignName: xxx  # the signature name of sms
-  SmsParamsType: json # the type of sms param, support json and array
-  RegisterVerify: disable # register captcha type, support disable, captcha, email, sms, sms_or_email
-  LoginVerify: captcha # login captcha type, support captcha, email, sms, sms_or_email, all
-  ResetVerify: email # reset captcha type, support email, sms, sms_or_email
-  AllowInit: false # if false, ban initialization; set to true only during first deployment
+  LoginVerify: ${LOGIN_VERIFY} # login captcha type, support disable, captcha, all
   RefreshTokenPeriod: 24 # refresh token valid period, unit: hour | 刷新 token 的有效期，单位：小时
   AccessTokenPeriod: 1 # access token valid period, unit: hour | 短期 token 的有效期，单位：小时
 
@@ -72,25 +60,16 @@ I18nConf:
   Dir: ""
 
 CROSConf:
-  Address: '*'    # if it is *, allow all ip and address. e.g. http://example.com
+  Address: '${CORS_ORIGIN}'    # if it is *, allow all ip and address. e.g. http://example.com
 
 RedisConf:
-  Host: 127.0.0.1:6379
-  Pass: change_me_redis
+  Host: ${REDIS_ADDR}
+  Pass: "${REDIS_PASSWORD}"
   Db: 0
 
 CoreRpc:
-  Target: 127.0.0.1:9101
+  Target: ${RPC_ADDR}
   Enabled: true
-
-JobRpc:
-  Target: k8s://default/job-rpc-svc:9105
-  Enabled: false
-
-McmsRpc:
-  Target: k8s://default/mcms-rpc-svc:9106
-  Enabled: false
-  Timeout: 5000
 
 # Tracing Analysis
 

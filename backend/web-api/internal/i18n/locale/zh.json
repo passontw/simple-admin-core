@@ -253,16 +253,12 @@
 	},
 	"login": {
 		"loginSuccessTitle": "登入成功",
-		"signupSuccessTitle": "註冊成功",
 		"signupUserExist": "使用者名稱或者信箱已被註冊",
 		"userNotExist": "使用者不存在",
 		"wrongCaptcha": "驗證碼錯誤",
 		"wrongUsernameOrPassword": "使用者名稱或密碼錯誤",
 		"wrongPassword": "密碼錯誤",
 		"requireLogin": "請重新登入",
-		"loginTypeForbidden": "此登入方式被管理員關閉，請嘗試其他登入方式",
-		"registerTypeForbidden": "此註冊方式被管理員關閉，請嘗試其他註冊方式",
-		"resetTypeForbidden": "此重置密碼方式被管理員關閉，請嘗試其他重置密碼方式",
 		"userBanned": "您的帳戶已停用或在審核中，請聯系管理員",
 		"mobileExist": "手機號碼已被註冊"
 	},
@@ -287,10 +283,6 @@
 		"wrongPassword": "密碼錯誤",
 		"passwordRequired": "密碼為必填"
 	},
-	"init": {
-		"initializeIsRunning": "正在初始化...",
-		"alreadyInit": "資料庫已被初始化。"
-	},
 	"dictionary": {
 		"createDetailFailed": "建立字典鍵值失敗, key已被使用",
 		"notPublic": "此字典不開放公開查詢"
@@ -310,14 +302,5 @@
 	"position": {
 		"userExistError": "該職位下存在使用者，禁止刪除",
 		"ceo": "CEO"
-	},
-	"mcms": {
-		"email": {
-			"subject": "【Simple Admin】 的驗證碼",
-			"content": "您的驗證碼為： "
-		}
-	},
-	"captcha": {
-		"mcmsNotEnabled": "MCMS 服務未啟動，請確認 MCMS 服務已將 Enabled 設定為 true"
 	}
 }

@@ -5,8 +5,8 @@ import (
 
 	"github.com/zeromicro/go-zero/rest/httpx"
 
-	apilogic "github.com/suyuan32/simple-admin-core/api/internal/logic/api"
-	"github.com/suyuan32/simple-admin-core/api/internal/svc"
+	apilogic "github.com/suyuan32/simple-admin-core/web-api/internal/logic/api"
+	"github.com/suyuan32/simple-admin-core/web-api/internal/svc"
 )
 
 func GetApiListHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {

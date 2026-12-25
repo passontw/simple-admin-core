@@ -5,9 +5,9 @@ import (
 
 	"github.com/zeromicro/go-zero/rest/httpx"
 
-	"github.com/suyuan32/simple-admin-core/api/internal/logic/authority"
-	"github.com/suyuan32/simple-admin-core/api/internal/svc"
-	"github.com/suyuan32/simple-admin-core/api/internal/types"
+	"github.com/suyuan32/simple-admin-core/web-api/internal/logic/authority"
+	"github.com/suyuan32/simple-admin-core/web-api/internal/svc"
+	"github.com/suyuan32/simple-admin-core/web-api/internal/types"
 )
 
 func GetApiAuthorityHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {

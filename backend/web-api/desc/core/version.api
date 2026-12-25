@@ -32,3 +32,13 @@ service Core {
     @handler getVersion
     get /version returns (VersionResp)
 }
+
+@server(
+    group: health
+)
+
+service Core {
+    // Health check | 健康檢查
+    @handler getHealth
+    get /healthz returns (BaseMsgResp)
+}

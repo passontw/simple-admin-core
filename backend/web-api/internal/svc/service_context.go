@@ -10,14 +10,12 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/suyuan32/simple-admin-common/i18n"
 	"github.com/suyuan32/simple-admin-common/utils/captcha"
-	"github.com/suyuan32/simple-admin-job/jobclient"
-	"github.com/suyuan32/simple-admin-message-center/mcmsclient"
 
-	"github.com/suyuan32/simple-admin-core/api/internal/config"
-	i18n2 "github.com/suyuan32/simple-admin-core/api/internal/i18n"
-	"github.com/suyuan32/simple-admin-core/api/internal/middleware"
 	"github.com/suyuan32/simple-admin-core/rpc/coreclient"
 	"github.com/suyuan32/simple-admin-core/rpc/rpcauth"
+	"github.com/suyuan32/simple-admin-core/web-api/internal/config"
+	i18n2 "github.com/suyuan32/simple-admin-core/web-api/internal/i18n"
+	"github.com/suyuan32/simple-admin-core/web-api/internal/middleware"
 
 	"github.com/casbin/casbin/v3"
 	"github.com/zeromicro/go-zero/core/logx"
@@ -30,8 +28,6 @@ type ServiceContext struct {
 	Config    config.Config
 	Authority rest.Middleware
 	CoreRpc   coreclient.Core
-	JobRpc    jobclient.Job
-	McmsRpc   mcmsclient.Mcms
 	Redis     redis.UniversalClient
 	Casbin    *casbin.Enforcer
 	Trans     *i18n.Translator
@@ -60,8 +56,6 @@ func NewServiceContext(c config.Config, rpcAuthToken string) *ServiceContext {
 	return &ServiceContext{
 		Config:    c,
 		CoreRpc:   coreclient.NewCore(coreRpcClient),
-		JobRpc:    jobclient.NewJob(zrpc.NewClientIfEnable(c.JobRpc)),
-		McmsRpc:   mcmsclient.NewMcms(zrpc.NewClientIfEnable(c.McmsRpc)),
 		Captcha:   captcha.MustNewOriginalRedisCaptcha(c.Captcha, rds),
 		Redis:     rds,
 		Casbin:    cbn,

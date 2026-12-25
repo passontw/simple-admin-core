@@ -15,9 +15,9 @@ import (
 	"github.com/suyuan32/simple-admin-common/utils/pointy"
 	"github.com/zeromicro/go-zero/core/errorx"
 
-	"github.com/suyuan32/simple-admin-core/api/internal/svc"
-	"github.com/suyuan32/simple-admin-core/api/internal/types"
 	"github.com/suyuan32/simple-admin-core/rpc/types/core"
+	"github.com/suyuan32/simple-admin-core/web-api/internal/svc"
+	"github.com/suyuan32/simple-admin-core/web-api/internal/types"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -36,35 +36,25 @@ func NewLoginLogic(ctx context.Context, svcCtx *svc.ServiceContext) *LoginLogic 
 	}
 }
 
-func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err error) {
-	isLockScreen := req.LockScreen != nil && *req.LockScreen
+const loginVerifyDisable = "disable"
 
-	if !isLockScreen {
-		if l.svcCtx.Config.ProjectConf.LoginVerify != "captcha" && l.svcCtx.Config.ProjectConf.LoginVerify != "all" {
-			return nil, errorx.NewCodeAbortedError("login.loginTypeForbidden")
-		}
+// captchaRequired 回傳登入是否必須驗證圖形驗證碼；LoginVerify 為 disable 時略過。
+func captchaRequired(loginVerify string, lockScreen *bool) bool {
+	if lockScreen != nil && *lockScreen {
+		return false
+	}
+	return loginVerify != loginVerifyDisable
+}
+
+func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err error) {
+	verifyCaptcha := captchaRequired(l.svcCtx.Config.ProjectConf.LoginVerify, req.LockScreen)
+	if verifyCaptcha {
 		if ok := l.svcCtx.Captcha.Verify(config.RedisCaptchaPrefix+req.CaptchaId, req.Captcha, true); !ok {
 			return nil, errorx.NewCodeInvalidArgumentError("login.wrongCaptcha")
 		}
 	}
 
-	usernameReq := &core.UsernameReq{Username: req.Username}
-	var tenantId *uint64
-	if req.CompanyName != nil {
-		tenantInfo, err := l.svcCtx.CoreRpc.GetTenantByName(l.ctx, &core.TenantNameReq{Name: *req.CompanyName})
-		if err != nil {
-			if e, ok := status.FromError(err); ok {
-				if e.Message() == i18n.TargetNotFound {
-					return nil, errorx.NewCodeInvalidArgumentError("login.wrongUsernameOrPassword")
-				}
-			}
-			return nil, err
-		}
-		usernameReq.TenantId = tenantInfo.Id
-		tenantId = tenantInfo.Id
-	}
-
-	user, err := l.svcCtx.CoreRpc.GetUserByUsername(l.ctx, usernameReq)
+	user, err := l.svcCtx.CoreRpc.GetUserByUsername(l.ctx, &core.UsernameReq{Username: req.Username})
 	if err != nil {
 		if e, ok := status.FromError(err); ok {
 			if e.Message() == i18n.TargetNotFound {
@@ -87,9 +77,6 @@ func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err erro
 		jwt.WithOption("roleId", strings.Join(user.RoleCodes, ",")),
 		jwt.WithOption("deptId", user.DepartmentId),
 	}
-	if tenantId != nil {
-		jwtOpts = append(jwtOpts, jwt.WithOption("tenantId", tenantId))
-	}
 	token, err := jwt.NewJwtToken(l.svcCtx.Config.Auth.AccessSecret, time.Now().Unix(),
 		l.svcCtx.Config.Auth.AccessExpire, jwtOpts...)
 	if err != nil {
@@ -109,7 +96,7 @@ func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err erro
 		return nil, err
 	}
 
-	if !isLockScreen {
+	if verifyCaptcha {
 		if delErr := l.svcCtx.Redis.Del(l.ctx, config.RedisCaptchaPrefix+req.CaptchaId).Err(); delErr != nil {
 			logx.Errorw("failed to delete captcha in redis", logx.Field("detail", delErr))
 		}

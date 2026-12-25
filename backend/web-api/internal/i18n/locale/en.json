@@ -248,16 +248,12 @@
 	},
 	"login": {
 		"loginSuccessTitle": "Login successful",
-		"signupSuccessTitle": "Sign up successful",
 		"signupUserExist": "Username or email address had been registered",
 		"userNotExist": "User does not register",
 		"wrongCaptcha": "Wrong captcha",
 		"wrongPassword": "Wrong Password",
 		"wrongUsernameOrPassword": "Wrong username or password",
 		"requireLogin": "Please log in again",
-		"loginTypeForbidden": "This login method has been disabled by the administrator. Please try another login method",
-		"registerTypeForbidden": "This registration method has been disabled by the administrator. Please try another registration method",
-		"resetTypeForbidden": "This password reset method has been disabled by the administrator. Please try another password reset method",
 		"userBanned": "Your account has been deactivated or is under review, please contact the administrator",
 		"mobileExist": "This phone number had been registered"
 	},
@@ -282,10 +278,6 @@
 		"wrongPassword": "Wrong password",
 		"passwordRequired": "Password is required"
 	},
-	"init": {
-		"alreadyInit": "The database had been initialized.",
-		"initializeIsRunning": "The initialization is running..."
-	},
 	"dictionary": {
 		"createDetailFailed": "Create Key/Value failed, key had been used",
 		"notPublic": "This dictionary is not public"
@@ -305,14 +297,5 @@
 	"position": {
 		"userExistError": "There are users under this position, it is forbidden to delete",
 		"ceo": "CEO"
-	},
-	"mcms": {
-		"email": {
-			"subject": "Verification Code for 【Simple Admin】",
-			"content": "Your verification code is: "
-		}
-	},
-	"captcha": {
-		"mcmsNotEnabled": "MCMS service is not running，make sure that MCMS service's \"Enabled\" configuration is set to \"true\""
 	}
 }

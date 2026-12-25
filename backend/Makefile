@@ -9,6 +9,8 @@ SERVICE_LOWER=core
 SERVICE_SNAKE=core
 # Service name in snake format | 项目名称短杠格式
 SERVICE_DASH=core
+# Web API directory | 網頁前端 API 目錄
+WEB_API_DIR=web-api
 
 # The project version, if you don't use git, you should set it manually | 项目版本，如果不使用git请手动设置
 VERSION=$(shell git describe --tags --always)
@@ -30,12 +32,13 @@ GOARCH=amd64
 GO ?= go
 GOFMT ?= gofmt "-s"
 GOFILES := $(shell find . -name "*.go")
-LDFLAGS := -s -w -X github.com/suyuan32/simple-admin-core/api/internal/config.AppVersion=$(VERSION)
+LDFLAGS := -s -w -X github.com/suyuan32/simple-admin-core/web-api/internal/config.AppVersion=$(VERSION)
 
 .PHONY: test
 test: # Run test for the project | 运行项目测试
-	go test -v --cover ./api/internal/..
-	go test -v --cover ./rpc/internal/..
+	go test -v --cover ./internal/...
+	go test -v --cover ./$(WEB_API_DIR)/internal/...
+	go test -v --cover ./rpc/internal/...
 
 .PHONY: fmt
 fmt: # Format the codes | 格式化代码
@@ -52,7 +55,7 @@ tools: # Install the necessary tools | 安装必要的工具
 
 .PHONY: docker
 docker: # Build the docker image | 构建 docker 镜像
-	docker build -f Dockerfile-api -t ${DOCKER_USERNAME}/$(SERVICE_DASH)-api:${VERSION} .
+	docker build -f Dockerfile-web-api -t ${DOCKER_USERNAME}/$(SERVICE_DASH)-web-api:${VERSION} .
 	docker build -f Dockerfile-rpc -t ${DOCKER_USERNAME}/$(SERVICE_DASH)-rpc:${VERSION} .
 	@echo "Build docker successfully"
 
@@ -60,14 +63,14 @@ docker: # Build the docker image | 构建 docker 镜像
 publish-docker: # Publish docker image | 发布 docker 镜像
 	echo "${DOCKER_PASSWORD}" | docker login --username ${DOCKER_USERNAME} --password-stdin https://${REPO}
 	docker push ${DOCKER_USERNAME}/$(SERVICE_DASH)-rpc:${VERSION}
-	docker push ${DOCKER_USERNAME}/$(SERVICE_DASH)-api:${VERSION}
+	docker push ${DOCKER_USERNAME}/$(SERVICE_DASH)-web-api:${VERSION}
 	@echo "Publish docker successfully"
 
-.PHONY: gen-api
-gen-api: # Generate API files | 生成 API 的代码
-	goctls api go --api ./api/desc/all.api --dir ./api --trans_err=true --style=$(PROJECT_STYLE)
-	goctls api swagger --filename=$(SERVICE_STYLE) --dir=./ --api=./api/desc/all.api --makefile=./Makefile
-	@echo "Generate API files successfully"
+.PHONY: gen-web-api
+gen-web-api: # Generate web API files | 生成 API 的代码
+	goctls api go --api ./$(WEB_API_DIR)/desc/all.api --dir ./$(WEB_API_DIR) --trans_err=true --style=$(PROJECT_STYLE)
+	goctls api swagger --filename=$(SERVICE_STYLE) --dir=./ --api=./$(WEB_API_DIR)/desc/all.api --makefile=./Makefile
+	@echo "Generate web API files successfully"
 
 .PHONY: gen-rpc
 gen-rpc: # Generate RPC files from proto | 生成 RPC 的代码
@@ -87,20 +90,28 @@ gen-rpc-ent-logic: # Generate logic code from Ent, need model and group params |
 .PHONY: build-win
 build-win: # Build project for Windows | 构建Windows下的可执行文件
 	env CGO_ENABLED=0 GOOS=windows GOARCH=$(GOARCH) go build -ldflags "$(LDFLAGS)" -trimpath -o $(SERVICE_STYLE)_rpc.exe ./rpc/$(SERVICE_STYLE).go
-	env CGO_ENABLED=0 GOOS=windows GOARCH=$(GOARCH) go build -ldflags "$(LDFLAGS)" -trimpath -o $(SERVICE_STYLE)_api.exe ./api/$(SERVICE_STYLE).go
+	env CGO_ENABLED=0 GOOS=windows GOARCH=$(GOARCH) go build -ldflags "$(LDFLAGS)" -trimpath -o $(SERVICE_STYLE)_web_api.exe ./$(WEB_API_DIR)/$(SERVICE_STYLE).go
 	@echo "Build project for Windows successfully"
 
 .PHONY: build-mac
 build-mac: # Build project for MacOS | 构建MacOS下的可执行文件
 	env CGO_ENABLED=0 GOOS=darwin GOARCH=$(GOARCH) go build -ldflags "$(LDFLAGS)" -trimpath -o $(SERVICE_STYLE)_rpc ./rpc/$(SERVICE_STYLE).go
-	env CGO_ENABLED=0 GOOS=darwin GOARCH=$(GOARCH) go build -ldflags "$(LDFLAGS)" -trimpath -o $(SERVICE_STYLE)_api ./api/$(SERVICE_STYLE).go
+	env CGO_ENABLED=0 GOOS=darwin GOARCH=$(GOARCH) go build -ldflags "$(LDFLAGS)" -trimpath -o $(SERVICE_STYLE)_web_api ./$(WEB_API_DIR)/$(SERVICE_STYLE).go
 	@echo "Build project for MacOS successfully"
 
 .PHONY: build-linux
 build-linux: # Build project for Linux | 构建Linux下的可执行文件
 	env CGO_ENABLED=0 GOOS=linux GOARCH=$(GOARCH) go build -ldflags "$(LDFLAGS)" -trimpath -o $(SERVICE_STYLE)_rpc ./rpc/$(SERVICE_STYLE).go
-	env CGO_ENABLED=0 GOOS=linux GOARCH=$(GOARCH) go build -ldflags "$(LDFLAGS)" -trimpath -o $(SERVICE_STYLE)_api ./api/$(SERVICE_STYLE).go
+	env CGO_ENABLED=0 GOOS=linux GOARCH=$(GOARCH) go build -ldflags "$(LDFLAGS)" -trimpath -o $(SERVICE_STYLE)_web_api ./$(WEB_API_DIR)/$(SERVICE_STYLE).go
 	@echo "Build project for Linux successfully"
+
+.PHONY: dev-rpc
+dev-rpc: # Run RPC service with .env | 以 .env 啟動 RPC 服務
+	set -a; . ./.env; set +a; go run ./rpc/$(SERVICE_STYLE).go -f rpc/etc/$(SERVICE_STYLE).yaml
+
+.PHONY: dev-web-api
+dev-web-api: # Run web API service with .env | 以 .env 啟動網頁 API 服務
+	set -a; . ./.env; set +a; go run ./$(WEB_API_DIR)/$(SERVICE_STYLE).go -f $(WEB_API_DIR)/etc/$(SERVICE_STYLE).yaml
 
 .PHONY: help
 help: # Show help | 显示帮助
