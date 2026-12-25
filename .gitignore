@@ -15,5 +15,8 @@ node_modules/
 # Go 建置產物與本機設定覆寫
 core_api
 core_rpc
+core_web_api
+core_app_api
+core_ws
 *_dev.yaml
 __debug*

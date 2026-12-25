@@ -25,7 +25,7 @@ export interface LoginResult {
 }
 
 export interface Member {
-  id: number;
+  id: string;
   username: string;
   nickname: string;
 }

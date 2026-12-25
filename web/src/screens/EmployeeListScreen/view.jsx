@@ -25,8 +25,8 @@ const EmployeeListScreen = ({ employees, total, roleOptions, query, errorMessage
   const navigate = useNavigate();
   const [deleteTarget, setDeleteTarget] = useState(null);
 
-  const roleNames = (roleIds = []) =>
-    roleIds
+  const roleNames = (roleIds) =>
+    (roleIds ?? [])
       .map((roleId) => roleOptions.find((role) => role.id === roleId)?.name)
       .filter(Boolean)
       .join('、');
