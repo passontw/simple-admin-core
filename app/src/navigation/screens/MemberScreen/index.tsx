@@ -1,11 +1,17 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, Pressable } from 'react-native';
 
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
-import { useAppSelector } from '@/navigation/store/hooks';
+import { useAppDispatch, useAppSelector } from '@/navigation/store/hooks';
+import { signOutAction } from '@/navigation/store/actions/authActions';
 
 export default function MemberScreen() {
+  const dispatch = useAppDispatch();
   const { user } = useAppSelector((state) => state.auth);
+
+  const handleLogout = () => {
+    dispatch(signOutAction());
+  };
 
   return (
     <View style={styles.container}>
@@ -32,6 +38,17 @@ export default function MemberScreen() {
           </ThemedView>
         )}
       </ThemedView>
+
+      <Pressable
+        testID="logout-button"
+        style={({ pressed }) => [
+          styles.logoutButton,
+          pressed && styles.logoutButtonPressed,
+        ]}
+        onPress={handleLogout}
+      >
+        <ThemedText style={styles.logoutButtonText}>登出</ThemedText>
+      </Pressable>
     </View>
   );
 }
@@ -76,5 +93,22 @@ const styles = StyleSheet.create({
   infoValue: {
     fontSize: 14,
     fontWeight: '400',
+  },
+  logoutButton: {
+    marginTop: 24,
+    backgroundColor: '#FF3B30',
+    paddingHorizontal: 24,
+    paddingVertical: 14,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  logoutButtonPressed: {
+    opacity: 0.7,
+    transform: [{ scale: 0.98 }],
+  },
+  logoutButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });

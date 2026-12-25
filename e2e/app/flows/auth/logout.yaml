@@ -3,6 +3,9 @@ appId: ${APP_ID}
 - runFlow: login.yaml
 
 - tapOn:
+    id: "tab-member"
+
+- tapOn:
     id: "logout-button"
 
 - assertVisible:

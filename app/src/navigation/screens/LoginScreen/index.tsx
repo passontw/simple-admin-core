@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { View, TextInput, StyleSheet, Pressable, ActivityIndicator, Alert } from 'react-native';
+import {
+  View,
+  TextInput,
+  StyleSheet,
+  Pressable,
+  ActivityIndicator,
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { Text } from '@react-navigation/elements';
 import { useAppDispatch, useAppSelector } from '@/navigation/store/hooks';
 import { signInAction } from '@/navigation/store/actions/authActions';
@@ -24,7 +33,10 @@ export default function LoginScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    >
       <View style={styles.formContainer}>
         <Text style={styles.title}>歡迎登入</Text>
         <Text style={styles.subtitle}>請輸入您的帳號密碼</Text>
@@ -74,7 +86,7 @@ export default function LoginScreen() {
           )}
         </Pressable>
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 
