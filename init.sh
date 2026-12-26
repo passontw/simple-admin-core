@@ -13,6 +13,8 @@ NAME="" OUT="" MODULE="" MODE="" BACKEND=""
 DB_HOST="" DB_PORT="" DB_NAME="" DB_USER="" DB_PASSWORD=""
 REDIS_ADDR="" REDIS_PASSWORD=""
 BUNDLE_ID=""
+EXTRA_BACKEND_SERVICES="" EXTRA_WEB_SERVICES="" EXTRA_APP_SERVICES=""
+EXTRA_BACKEND="" EXTRA_WEB="" EXTRA_APP=""
 INSTALL=1
 ASSUME_YES=0
 GIT_INIT=1
@@ -34,6 +36,9 @@ usage() {
   --redis-addr <位址>      Redis 位址（預設 127.0.0.1:6379）
   --redis-password <密碼>  Redis 密碼（預設隨機產生）
   --bundle-id <識別碼>     App 的 bundle identifier / package（預設 com.example.<名稱>）
+  --backend-service <名稱> 新增一個額外的 backend 服務（可重複指定），資料夾為 backend/<名稱>，不填名稱則用 basic-service
+  --web-service <名稱>     新增一個額外的 web 服務（可重複指定，須先選含 web 的 mode），資料夾為 web/<名稱>
+  --app-service <名稱>     新增一個額外的 app 服務（可重複指定，須先選含 app 的 mode），資料夾為 app/<名稱>
   --no-install             不安裝相依套件
   --no-git                 不建立 git repo
   -y, --yes                非互動：未提供的選項一律用預設值
@@ -58,6 +63,9 @@ while [ $# -gt 0 ]; do
     --redis-addr) REDIS_ADDR="${2:-}"; shift 2 ;;
     --redis-password) REDIS_PASSWORD="${2:-}"; shift 2 ;;
     --bundle-id) BUNDLE_ID="${2:-}"; shift 2 ;;
+    --backend-service) EXTRA_BACKEND_SERVICES="$EXTRA_BACKEND_SERVICES ${2:-}"; shift 2 ;;
+    --web-service) EXTRA_WEB_SERVICES="$EXTRA_WEB_SERVICES ${2:-}"; shift 2 ;;
+    --app-service) EXTRA_APP_SERVICES="$EXTRA_APP_SERVICES ${2:-}"; shift 2 ;;
     --no-install) INSTALL=0; shift ;;
     --no-git) GIT_INIT=0; shift ;;
     -y|--yes) ASSUME_YES=1; shift ;;
@@ -125,6 +133,34 @@ set_env() { # set_env <檔案> <KEY> <值>
   fi
 }
 
+name_in_list() { # name_in_list <名稱> <以空白分隔的清單>
+  case " $2 " in *" $1 "*) return 0 ;; *) return 1 ;; esac
+}
+
+validate_service_name() { # validate_service_name <名稱>
+  [[ "$1" =~ ^[a-z][a-z0-9-]*$ ]] || die "服務名稱只能是小寫英數與連字號，且以字母開頭：$1"
+}
+
+add_unique_service() { # add_unique_service <清單變數名> <名稱> <既有名稱清單>
+  local var="$1" name="${2:-basic-service}" existing="$3"
+  validate_service_name "$name"
+  if name_in_list "$name" "$existing" || name_in_list "$name" "${!var}"; then
+    die "服務名稱重複：$name"
+  fi
+  printf -v "$var" '%s %s' "${!var}" "$name"
+}
+
+collect_extra_interactive() { # collect_extra_interactive <清單變數名> <類別標籤> <既有名稱清單>
+  local var="$1" label="$2" existing="$3" reply name
+  [ "$INTERACTIVE" -eq 1 ] || return 0
+  while true; do
+    read -r -p "是否新增一個額外的 $label 服務？[y/N]: " reply
+    case "$reply" in y|Y|yes|YES) ;; *) break ;; esac
+    read -r -p "服務名稱（留空使用 basic-service）: " name
+    add_unique_service "$var" "$name" "$existing"
+  done
+}
+
 # ---------- 收集選項 ----------
 ask NAME "專案名稱" "my-project"
 [[ "$NAME" =~ ^[a-z][a-z0-9-]*$ ]] || die "專案名稱只能是小寫英數與連字號，且以字母開頭：$NAME"
@@ -140,6 +176,43 @@ else
     die "選擇前端時後端一律是 API 服務，不可指定 --backend $BACKEND"
   fi
   BACKEND="api"
+fi
+
+ALL_BACKEND_SERVICES="rpc web-api app-api api ws"
+keep_services=""
+case "$MODE:$BACKEND" in
+  none:api) keep_services="api" ;;
+  none:grpc) keep_services="rpc" ;;
+  none:websocket) keep_services="ws" ;;
+  web:*) keep_services="rpc web-api" ;;
+  app:*) keep_services="rpc app-api" ;;
+  web+app:*) keep_services="rpc web-api app-api" ;;
+esac
+
+# ---------- 額外服務（backend / web / app 都可以有多個服務） ----------
+for svc_name in $EXTRA_BACKEND_SERVICES; do
+  add_unique_service EXTRA_BACKEND "$svc_name" "$keep_services"
+done
+collect_extra_interactive EXTRA_BACKEND "backend" "$keep_services"
+
+if [ -n "$EXTRA_WEB_SERVICES" ] && [ "$MODE" != "web" ] && [ "$MODE" != "web+app" ]; then
+  die "未選擇含 web 的 mode，無法用 --web-service 新增 web 服務"
+fi
+for svc_name in $EXTRA_WEB_SERVICES; do
+  add_unique_service EXTRA_WEB "$svc_name" ""
+done
+if [ "$MODE" = "web" ] || [ "$MODE" = "web+app" ]; then
+  collect_extra_interactive EXTRA_WEB "web" ""
+fi
+
+if [ -n "$EXTRA_APP_SERVICES" ] && [ "$MODE" != "app" ] && [ "$MODE" != "web+app" ]; then
+  die "未選擇含 app 的 mode，無法用 --app-service 新增 app 服務"
+fi
+for svc_name in $EXTRA_APP_SERVICES; do
+  add_unique_service EXTRA_APP "$svc_name" ""
+done
+if [ "$MODE" = "app" ] || [ "$MODE" = "web+app" ]; then
+  collect_extra_interactive EXTRA_APP "app" ""
 fi
 
 ask MODULE "Go module 路徑" "github.com/example/$NAME"
@@ -167,6 +240,9 @@ fi
 [ ! -e "$OUT" ] || [ -z "$(ls -A "$OUT" 2>/dev/null)" ] || die "輸出目錄已存在且不是空的：$OUT"
 
 echo "專案：$NAME　組合：$MODE　後端：$BACKEND"
+[ -n "$EXTRA_BACKEND" ] && echo "額外 backend 服務：$EXTRA_BACKEND"
+[ -n "$EXTRA_WEB" ] && echo "額外 web 服務：$EXTRA_WEB"
+[ -n "$EXTRA_APP" ] && echo "額外 app 服務：$EXTRA_APP"
 echo "輸出：$OUT"
 
 # ---------- 複製範本（只複製受版控與未被忽略的檔案） ----------
@@ -185,17 +261,6 @@ remove_paths() {
     if [ -e "$OUT/$path" ]; then rm -rf "${OUT:?}/$path"; fi
   done
 }
-
-ALL_BACKEND_SERVICES="rpc web-api app-api api ws"
-keep_services=""
-case "$MODE:$BACKEND" in
-  none:api) keep_services="api" ;;
-  none:grpc) keep_services="rpc" ;;
-  none:websocket) keep_services="ws" ;;
-  web:*) keep_services="rpc web-api" ;;
-  app:*) keep_services="rpc app-api" ;;
-  web+app:*) keep_services="rpc web-api app-api" ;;
-esac
 
 for svc in $ALL_BACKEND_SERVICES; do
   case " $keep_services " in
@@ -318,6 +383,179 @@ if [ -d "$OUT/e2e/app" ]; then
   set_env "$OUT/e2e/app/.env" TEST_PASSWORD "$MEMBER_DEMO_PASSWORD"
 fi
 
+# ---------- 額外服務：建立骨架 ----------
+# backend 的額外服務直接複製 backend/api（無前端時的基礎 REST 骨架，只有 /healthz、/version），
+# 改掉自身的 import path、服務名稱與埠號；web、app 的額外服務是全新的最小可執行專案。
+make_backend_extra_service() { # make_backend_extra_service <名稱> <埠>
+  local name="$1" port="$2"
+  local dir="$OUT/backend/$name" env_key
+  env_key="$(printf '%s' "$name" | tr 'a-z-' 'A-Z_')_PORT"
+  cp -r "$TEMPLATE_DIR/backend/api" "$dir"
+  replace_in_tree "$dir" "$TEMPLATE_MODULE" "$MODULE"
+  replace_in_tree "$dir" "$MODULE/api" "$MODULE/$name"
+  sedi "s/^Name: api\$/Name: $name/" "$dir/etc/core.yaml"
+  sedi "s/ServiceName: apiLogger/ServiceName: ${name//-/_}Logger/" "$dir/etc/core.yaml"
+  sedi "s#Path: /tmp/logs/core/api#Path: /tmp/logs/core/$name#" "$dir/etc/core.yaml"
+  sedi "s/\${API_PORT}/\${$env_key}/" "$dir/etc/core.yaml"
+  set_env "$OUT/backend/.env" "$env_key" "$port"
+}
+
+make_web_basic_service() { # make_web_basic_service <名稱>
+  local name="$1"
+  local dir="$OUT/web/$name"
+  mkdir -p "$dir/src"
+  cat >"$dir/package.json" <<EOF
+{
+  "name": "$name",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "5.0.0",
+    "typescript": "5.9.3",
+    "vite": "7.1.12"
+  }
+}
+EOF
+  cat >"$dir/index.html" <<EOF
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <title>$name</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+EOF
+  cat >"$dir/vite.config.ts" <<'EOF'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+});
+EOF
+  cat >"$dir/tsconfig.json" <<'EOF'
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
+EOF
+  cat >"$dir/src/main.tsx" <<'EOF'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+EOF
+  cat >"$dir/src/App.tsx" <<EOF
+export default function App() {
+  return <h1>$name</h1>;
+}
+EOF
+}
+
+make_app_basic_service() { # make_app_basic_service <名稱> <bundle id>
+  local name="$1" bundle="$2"
+  local dir="$OUT/app/$name"
+  mkdir -p "$dir"
+  cat >"$dir/package.json" <<EOF
+{
+  "name": "$name",
+  "version": "1.0.0",
+  "main": "index.tsx",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios"
+  },
+  "dependencies": {
+    "expo": "^57.0.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
+EOF
+  cat >"$dir/app.json" <<EOF
+{
+  "expo": {
+    "name": "$name",
+    "slug": "$name",
+    "scheme": "${name//-/}",
+    "ios": { "bundleIdentifier": "$bundle" },
+    "android": { "package": "$bundle" }
+  }
+}
+EOF
+  cat >"$dir/index.tsx" <<'EOF'
+import { registerRootComponent } from "expo";
+import App from "./App";
+
+registerRootComponent(App);
+EOF
+  cat >"$dir/App.tsx" <<EOF
+import { Text, View } from "react-native";
+
+export default function App() {
+  return (
+    <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+      <Text>$name</Text>
+    </View>
+  );
+}
+EOF
+  cat >"$dir/tsconfig.json" <<'EOF'
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true
+  }
+}
+EOF
+}
+
+if [ -n "$EXTRA_BACKEND" ] && [ -d "$OUT/backend" ]; then
+  extra_backend_port=9200
+  for svc_name in $EXTRA_BACKEND; do
+    make_backend_extra_service "$svc_name" "$extra_backend_port"
+    extra_backend_port=$((extra_backend_port + 1))
+  done
+fi
+for svc_name in $EXTRA_WEB; do
+  make_web_basic_service "$svc_name"
+done
+for svc_name in $EXTRA_APP; do
+  make_app_basic_service "$svc_name" "${BUNDLE_ID}.${svc_name//-/}"
+done
+
 # ---------- 專案 README ----------
 write_readme() {
   {
@@ -348,6 +586,22 @@ write_readme() {
     if [ -d "$OUT/app" ]; then echo "$step. \`make dev-app\`：啟動 App（Expo）。"; step=$((step + 1)); fi
     echo
     echo "各元件的環境設定在 \`backend/.env\`、\`web/.env\`、\`app/.env\`、\`e2e/*/.env\`（皆不進版控）。"
+    if [ -n "$EXTRA_BACKEND$EXTRA_WEB$EXTRA_APP" ]; then
+      echo
+      echo "## 額外服務"
+      echo
+      echo "以下服務是 basic-service 骨架，未串接 \`Makefile\`／Docker／docker compose，需自行手動啟動："
+      local svc_name
+      for svc_name in $EXTRA_BACKEND; do
+        echo "- \`backend/$svc_name\`：\`cd backend/$svc_name && go run .\`"
+      done
+      for svc_name in $EXTRA_WEB; do
+        echo "- \`web/$svc_name\`：\`cd web/$svc_name && yarn install && yarn dev\`"
+      done
+      for svc_name in $EXTRA_APP; do
+        echo "- \`app/$svc_name\`：\`cd app/$svc_name && yarn install && yarn start\`"
+      done
+    fi
   } >"$OUT/README.md"
 }
 write_readme
@@ -360,6 +614,8 @@ if [ "$INSTALL" -eq 1 ]; then
   if [ -d "$OUT/web" ]; then (cd "$OUT/web" && yarn install --frozen-lockfile); fi
   if [ -d "$OUT/app" ]; then (cd "$OUT/app" && yarn install --frozen-lockfile); fi
   if [ -d "$OUT/e2e/web" ]; then (cd "$OUT/e2e/web" && npm install); fi
+  for svc_name in $EXTRA_WEB; do (cd "$OUT/web/$svc_name" && yarn install); done
+  for svc_name in $EXTRA_APP; do (cd "$OUT/app/$svc_name" && yarn install); done
 fi
 
 # ---------- git ----------
