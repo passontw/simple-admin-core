@@ -18,6 +18,8 @@ Monorepo 專案範本：一個 repo 就是一個完整專案。以 `./init.sh` �
 - 有選前端，後端一定是 API 服務；網頁只含網頁的 API，App 只含 App 的 API。
 - 無前端時，即使選 API 也沒有網頁或 App 的 route。
 
+`backend`、`web`、`app` 都可以再新增額外的服務：初始化時用 `--backend-service`、`--web-service`、`--app-service`（互動模式則會詢問），輸入的名稱就是資料夾名稱（例如 `backend/<名稱>`），留空預設用 `basic-service`，名稱重複會初始化失敗。額外服務是最小可執行的骨架，未串接 `Makefile`／Docker，需自行手動啟動（詳見產生後的專案 `README.md`）。
+
 ## 快速開始
 
 ```bash
