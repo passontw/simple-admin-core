@@ -1,11 +1,15 @@
 package main
 
-import "net/http"
+import (
+	"net/http"
+
+	"github.com/suyuan32/simple-admin-core/internal/constants"
+)
 
 const (
-	roleAdminCode  = "001"
-	roleStaffCode  = "002"
-	roleMemberCode = "003"
+	roleAdminCode  = constants.RoleAdminCode
+	roleStaffCode  = constants.RoleStaffCode
+	roleMemberCode = constants.RoleMemberCode
 
 	adminUsername      = "admin"
 	memberDemoUsername = "demo"

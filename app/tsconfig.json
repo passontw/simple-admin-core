@@ -24,6 +24,9 @@
       ],
       "@constants/*": [
         "./src/constants/*"
+      ],
+      "@shared/*": [
+        "../shared/*"
       ]
     },
     "types": [
