@@ -32,15 +32,16 @@ type loadedConfig struct {
 
 // ws 不使用 go-zero rest：rest 的 Timeout 會中斷長連線，因此搭配標準庫 net/http，
 // 並以 fx.Lifecycle 取代手刻的 signal.NotifyContext，統一與其他服務的管理方式一致。
+// Module 是 ws 服務的 fx 模組：設定、依賴、伺服器啟停都在這裡宣告。
+var Module = fx.Module("ws",
+	fx.Provide(loadConfig, hub.New, newWSServer, newHTTPServer),
+	fx.Invoke(run),
+)
+
 func main() {
 	flag.Parse()
 
-	fx.New(
-		fx.NopLogger,
-		fx.StopTimeout(shutdownTimeout),
-		fx.Provide(loadConfig, hub.New, newWSServer, newHTTPServer),
-		fx.Invoke(run),
-	).Run()
+	fx.New(fx.NopLogger, fx.StopTimeout(shutdownTimeout), Module).Run()
 }
 
 func loadConfig() loadedConfig {

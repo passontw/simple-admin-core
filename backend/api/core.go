@@ -22,14 +22,16 @@ import (
 
 var configFile = flag.String("f", "etc/core.yaml", "the config file")
 
+// Module 是 api 服務的 fx 模組：設定、依賴、伺服器啟停都在這裡宣告。
+var Module = fx.Module("api",
+	fx.Provide(loadConfig, svc.NewServiceContext, newServer),
+	fx.Invoke(registerHandlersAndRun),
+)
+
 func main() {
 	flag.Parse()
 
-	fx.New(
-		fx.NopLogger,
-		fx.Provide(loadConfig, svc.NewServiceContext, newServer),
-		fx.Invoke(registerHandlersAndRun),
-	).Run()
+	fx.New(fx.NopLogger, Module).Run()
 }
 
 func loadConfig() config.Config {

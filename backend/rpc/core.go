@@ -29,17 +29,16 @@ import (
 
 var configFile = flag.String("f", "etc/core.yaml", "the config file")
 
-// rpcAuthToken 獨立型別，避免 fx 依賴注入時與其他字串參數混淆。
-type rpcAuthToken string
+// Module 是 rpc 服務的 fx 模組：設定、依賴、伺服器啟停都在這裡宣告。
+var Module = fx.Module("rpc",
+	fx.Provide(loadConfig, fxapp.LoadRPCAuthToken, svc.NewServiceContext, newServer),
+	fx.Invoke(run),
+)
 
 func main() {
 	flag.Parse()
 
-	fx.New(
-		fx.NopLogger,
-		fx.Provide(loadConfig, loadRPCAuthToken, svc.NewServiceContext, newServer),
-		fx.Invoke(run),
-	).Run()
+	fx.New(fx.NopLogger, Module).Run()
 }
 
 func loadConfig() config.Config {
@@ -53,13 +52,7 @@ func loadConfig() config.Config {
 	return c
 }
 
-func loadRPCAuthToken() rpcAuthToken {
-	token, err := rpcauth.TokenFromEnv()
-	logx.Must(err)
-	return rpcAuthToken(token)
-}
-
-func newServer(c config.Config, token rpcAuthToken, ctx *svc.ServiceContext) *zrpc.RpcServer {
+func newServer(c config.Config, token fxapp.RPCAuthToken, ctx *svc.ServiceContext) *zrpc.RpcServer {
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
 		core.RegisterCoreServer(grpcServer, server.NewCoreServer(ctx))
 
