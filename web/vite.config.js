@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
-const srcDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'src');
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
+const srcDir = path.resolve(rootDir, 'src');
 
 // 對應 jsconfig.json 的 baseUrl: src，讓 src 底下的目錄與檔案可用絕對路徑 import
 const srcAliases = fs.readdirSync(srcDir).map((name) => {
@@ -15,10 +16,16 @@ const srcAliases = fs.readdirSync(srcDir).map((name) => {
   };
 });
 
+// web 與 app 各自獨立安裝（無 JS workspaces），但共用 repo 根目錄 shared/ 底下的常數
+const sharedAlias = {
+  find: /^@shared(?=\/|$)/,
+  replacement: path.resolve(rootDir, '..', 'shared'),
+};
+
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: srcAliases,
+    alias: [...srcAliases, sharedAlias],
   },
   build: {
     rolldownOptions: {
@@ -38,5 +45,11 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/setupTests.js',
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html'],
+      include: ['src/**/*.{js,jsx}'],
+      exclude: ['src/**/__tests__/**', 'src/setupTests.js', 'src/main.jsx'],
+    },
   },
 });

@@ -1,4 +1,5 @@
 import { createTheme } from '@mui/material/styles';
+import { colorTokens } from '@shared/constants/design-tokens';
 
 /**
  * Material UI 預設主題（完整明列所有預設值）
@@ -57,24 +58,30 @@ export const defaultThemeOptions = {
 
         // 基礎色（六種語意色）
         // 主要色：品牌主色，Button、Link、Tabs、Switch 等元件的 color 預設為 primary
+        // main 等同 MUI 預設值，集中定義於 shared/constants/design-tokens（web 與 app 共用）；
+        // MUI 升級改變預設色時，需同步更新該檔案。
         primary: {
-            main: '#1976d2',
+            main: colorTokens.light.primary,
             light: '#42a5f5',
             dark: '#1565c0',
             contrastText: '#fff',
         },
 
         // 次要色：輔助主色，用於需要與 primary 區分的元件，各元件以 color="secondary" 套用
+        // main 等同 MUI 預設值，集中定義於 shared/constants/design-tokens（web 與 app 共用）；
+        // MUI 升級改變預設色時，需同步更新該檔案。
         secondary: {
-            main: '#9c27b0',
+            main: colorTokens.light.secondary,
             light: '#ba68c8',
             dark: '#7b1fa2',
             contrastText: '#fff',
         },
 
         // 錯誤色：表單驗證失敗、危險操作、需要使用者注意的錯誤訊息
+        // main 等同 MUI 預設值，集中定義於 shared/constants/design-tokens（web 與 app 共用）；
+        // MUI 升級改變預設色時，需同步更新該檔案。
         error: {
-            main: '#d32f2f',
+            main: colorTokens.light.error,
             light: '#ef5350',
             dark: '#c62828',
             contrastText: '#fff',

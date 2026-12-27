@@ -1,1 +1,1 @@
-{"compilerOptions": {"baseUrl": "src"},"include": ["src"]}
+{"compilerOptions": {"baseUrl": "src", "paths": {"@shared/*": ["../../shared/*"]}},"include": ["src"]}
