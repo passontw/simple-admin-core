@@ -32,7 +32,7 @@
 ```text
 .
 ├── backend/                 Go module（單一 go.mod）
-│   ├── internal/            各服務共用套件（errorresponse、validation、logsanitizer）
+│   ├── internal/            各服務共用套件（constants、errorresponse、validation、logsanitizer、tokenid）
 │   ├── rpc/                 gRPC 服務（go-zero zrpc + Ent），唯一存取資料庫的業務層
 │   ├── web-api/             網頁前端的 REST（BFF）
 │   ├── app-api/             App 前端的 REST（BFF）
@@ -40,6 +40,7 @@
 │   ├── ws/                  WebSocket 服務
 │   ├── cmd/seed/            依 surface（web / app）寫入初始資料
 │   └── migrations/          Atlas versioned migration（SQL）
+├── shared/                  web 與 app 共用的前端常數（design tokens），各自以路徑別名 @shared/* 引用
 ├── web/                     React 19 + Vite + MUI + Redux-Saga
 ├── app/                     Expo / React Native + TypeScript + Redux-Saga + React Native Paper
 ├── e2e/
@@ -106,6 +107,6 @@
 
 ## 設計取捨
 
-- JS 端不用 workspaces：Expo 與 Vite 各自綁定不同的 React 版本，Expo 官方文件指出重複的 React 版本會導致執行錯誤，因此 `web/` 與 `app/` 各自獨立安裝，沒有共用 JS package。
+- JS 端不用 workspaces：Expo 與 Vite 各自綁定不同的 React 版本，Expo 官方文件指出重複的 React 版本會導致執行錯誤，因此 `web/` 與 `app/` 各自獨立安裝，沒有共用 JS package。兩端重複的常數（例如 MUI 色票）改放在根目錄 `shared/`，純原始碼、不是獨立 package，web 以 Vite `resolve.alias`、app 以 Metro `watchFolders` + `tsconfig.json` 的 `paths` 解析 `@shared/*`。
 - 單一 Go module：官方 `go.dev/doc/modules/layout` 對 server 專案建議單一 go.mod、`cmd/` 放可執行檔、共用邏輯放 `internal/`。
 - 每個前端一個 BFF：網頁與 App 的授權模型、路由與變更節奏不同，拆成獨立服務，才能做到「選什麼前端就只有什麼 API」。

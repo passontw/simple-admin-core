@@ -67,6 +67,7 @@ App 在 iOS 模擬器的建置、Metro 啟動與 Maestro 安裝步驟，見 [doc
 
 ```text
 backend/    Go module：rpc、web-api、app-api、api、ws、cmd/seed、migrations
+shared/     web 與 app 共用的前端常數（design tokens），各自以 @shared/* 路徑別名引用
 web/        React 19 + Vite + MUI + Redux-Saga
 app/        Expo / React Native + TypeScript + Redux-Saga + React Native Paper
 e2e/        web（Playwright）、app（Maestro）

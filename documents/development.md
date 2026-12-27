@@ -58,9 +58,16 @@ Prometheus 預設埠：web-api 4000、rpc 4001、app-api 4002、api 4003。埠�
 
 | 指令 | 範圍 |
 |------|------|
-| `make test` | 後端、網頁、App 單元測試 |
+| `make test` | 後端（`go test ./...`）、網頁、App 單元測試 |
+| `cd web && yarn test` | 網頁單元測試（Vitest + @testing-library/react） |
+| `cd web && yarn test:ui` | 開啟 Vitest UI，互動檢視每個測試案例的結果、錯誤與原始碼 |
+| `cd web && yarn test:coverage` | 網頁覆蓋率（@vitest/coverage-v8），報告於 `web/coverage/index.html` |
+| `cd app && yarn test` | App 單元測試（Jest + jest-expo + @testing-library/react-native） |
+| `cd app && yarn test:coverage` | App 覆蓋率（Jest 內建），報告於 `app/coverage/lcov-report/index.html` |
 | `make e2e-web` | 啟動後端與 Vite，執行 Playwright（`TEST_USERNAME` / `TEST_PASSWORD` 為已存在的管理員） |
 | `make e2e-app` | 執行 Maestro `smoke`、`regression` 流程 |
+
+web 與 app 的 Redux-Saga 測試皆用 [redux-saga-test-plan](https://github.com/jfairbank/redux-saga-test-plan) 的 `testSaga`／`expectSaga`，風格一致。`coverage/` 為測試產物，已列入兩端的 `.gitignore`。
 
 `e2e/web` 的測試資料以 `e2e` 加時間字串為前綴；失敗中斷時可能留下測試資料，可在員工、角色頁面手動刪除。
 
