@@ -1,12 +1,16 @@
 package main
 
 import (
+	"context"
 	"crypto/tls"
 	"crypto/x509"
 	"flag"
 	"fmt"
 	"os"
 
+	"go.uber.org/fx"
+
+	"github.com/suyuan32/simple-admin-core/internal/fxapp"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/config"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/server"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/svc"
@@ -25,21 +29,37 @@ import (
 
 var configFile = flag.String("f", "etc/core.yaml", "the config file")
 
+// rpcAuthToken 獨立型別，避免 fx 依賴注入時與其他字串參數混淆。
+type rpcAuthToken string
+
 func main() {
 	flag.Parse()
 
+	fx.New(
+		fx.NopLogger,
+		fx.Provide(loadConfig, loadRPCAuthToken, svc.NewServiceContext, newServer),
+		fx.Invoke(run),
+	).Run()
+}
+
+func loadConfig() config.Config {
 	var c config.Config
 	conf.MustLoad(*configFile, &c, conf.UseEnv())
-
-	rpcAuthToken, err := rpcauth.TokenFromEnv()
-	logx.Must(err)
 
 	// 請求內含密碼等敏感欄位，stat interceptor 不記錄任何方法的請求內容
 	c.Middlewares.StatConf.IgnoreContentMethods = append(c.Middlewares.StatConf.IgnoreContentMethods,
 		rpcmethod.FullNames(&core.Core_ServiceDesc)...)
 
-	ctx := svc.NewServiceContext(c)
+	return c
+}
 
+func loadRPCAuthToken() rpcAuthToken {
+	token, err := rpcauth.TokenFromEnv()
+	logx.Must(err)
+	return rpcAuthToken(token)
+}
+
+func newServer(c config.Config, token rpcAuthToken, ctx *svc.ServiceContext) *zrpc.RpcServer {
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
 		core.RegisterCoreServer(grpcServer, server.NewCoreServer(ctx))
 
@@ -48,8 +68,8 @@ func main() {
 		}
 	})
 	// 所有 unary 與 stream 方法（含 health 與 reflection）都必須帶正確權杖
-	s.AddUnaryInterceptors(rpcauth.UnaryServerInterceptor(rpcAuthToken))
-	s.AddStreamInterceptors(rpcauth.StreamServerInterceptor(rpcAuthToken))
+	s.AddUnaryInterceptors(rpcauth.UnaryServerInterceptor(string(token)))
+	s.AddStreamInterceptors(rpcauth.StreamServerInterceptor(string(token)))
 
 	// 若設定了 TLS 憑證則啟用 mTLS（需 CertFile、KeyFile、CACertFile 三個欄位都設定）
 	if c.TLS.CertFile != "" && c.TLS.KeyFile != "" && c.TLS.CACertFile != "" {
@@ -58,10 +78,16 @@ func main() {
 		s.AddOptions(grpc.Creds(tlsCreds))
 	}
 
-	defer s.Stop()
+	return s
+}
+
+func run(lc fx.Lifecycle, c config.Config, s *zrpc.RpcServer) {
+	fxapp.Hook(lc, s.Start, func(context.Context) error {
+		s.Stop()
+		return nil
+	})
 
 	fmt.Printf("Starting rpc server at %s...\n", c.ListenOn)
-	s.Start()
 }
 
 func buildServerTLSCredentials(conf config.TLSConf) (credentials.TransportCredentials, error) {
