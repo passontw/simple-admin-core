@@ -33,6 +33,26 @@ describe('authReducer', () => {
     });
   });
 
+  it('should default token and user when sign in success payload omits them', () => {
+    expect(authReducer(initialState.auth, { type: types.SIGN_IN_SUCCESS, payload: { isAuth: true } })).toEqual({
+      isAuth: true,
+      token: '',
+      user: {},
+      errorMessage: '',
+    });
+  });
+
+  it('should default the error message when sign in error payload has no message', () => {
+    const signedIn = { isAuth: true, token: 'token-1', user: { id: 1 } };
+
+    expect(authReducer(signedIn, { type: types.SIGN_IN_ERROR, payload: undefined })).toEqual({
+      isAuth: false,
+      token: '',
+      user: {},
+      errorMessage: '',
+    });
+  });
+
   it('should clear auth state when sign out', () => {
     const signedIn = { isAuth: true, token: 'token-1', user: { id: 1 }, errorMessage: '' };
 

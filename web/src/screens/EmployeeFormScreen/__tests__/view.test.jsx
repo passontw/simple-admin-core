@@ -74,6 +74,18 @@ describe('EmployeeFormScreen/view', () => {
     expect(screen.getByText('留空表示不變更密碼')).toBeInTheDocument();
   });
 
+  it('should allow an empty password but reject a too-short one when editing', async () => {
+    renderScreen({
+      id: '1',
+      employee: { username: 'tester', nickname: '測試員', email: 'tester@example.com', mobile: '', roleIds: [1] },
+    });
+
+    fireEvent.change(screen.getByLabelText('密碼'), { target: { value: 'ab' } });
+    fireEvent.click(screen.getByRole('button', { name: '更新' }));
+
+    expect(await screen.findByText('密碼至少 6 個字元')).toBeInTheDocument();
+  });
+
   it('should show the error message from the server', () => {
     renderScreen({ errorMessage: '帳號已存在' });
 

@@ -1,5 +1,5 @@
 import types from 'constants/actionTypes';
-import { testSaga } from 'redux-saga-test-plan';
+import { testSaga, expectSaga } from 'redux-saga-test-plan';
 import { listRoles, getRole, createRole, updateRole, deleteRoles } from 'apis/role';
 import { roleListAction } from 'actions/roleActions';
 import {
@@ -9,6 +9,11 @@ import {
   roleSaveSaga,
   roleDeleteSaga,
 } from '../roleSagas';
+
+vi.mock('apis/role', async (importOriginal) => ({
+  ...(await importOriginal()),
+  listRoles: vi.fn(),
+}));
 
 const query = { page: 1, pageSize: 10 };
 
@@ -122,5 +127,17 @@ describe('roleOptionsSaga', () => {
       .put({ type: types.ROLE_OPTIONS_SUCCESS, payload: data })
       .next()
       .isDone();
+  });
+
+  it('should request all roles with a single large page via listRoles', () => {
+    const data = { total: 1, data: [{ id: 1, name: 'admin' }] };
+    listRoles.mockResolvedValueOnce(data);
+
+    return expectSaga(roleOptionsSaga, { type: types.ROLE_OPTIONS })
+      .put({ type: types.ROLE_OPTIONS_SUCCESS, payload: data })
+      .run()
+      .then(() => {
+        expect(listRoles).toHaveBeenCalledWith({ page: 1, pageSize: 1000 });
+      });
   });
 });

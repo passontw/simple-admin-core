@@ -32,4 +32,22 @@ describe('LoginScreen/view', () => {
     expect(screen.getByText('首頁')).toBeInTheDocument();
     expect(screen.queryByText('Hi, Welcome Back')).not.toBeInTheDocument();
   });
+
+  it('should render the stacked layout on small screens', () => {
+    window.matchMedia = vi.fn().mockImplementation((query) => ({
+      matches: true,
+      media: query,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    renderScreen({ handleSignIn: vi.fn() });
+
+    expect(screen.getByText('Hi, Welcome Back')).toBeInTheDocument();
+
+    delete window.matchMedia;
+  });
 });
