@@ -46,10 +46,28 @@ make stop       # 停止後端服務
 
 App 在 iOS 模擬器的建置、Metro 啟動與 Maestro 安裝步驟，見 [documents/development.md](documents/development.md)（已在 Xcode 26.2、iOS 26.1 模擬器驗證）。App 畫面：登入（帳號密碼）、儀表板（使用者資訊）、會員（使用者資訊、登出）。
 
+## 測試
+
+| 指令 | 範圍 |
+|------|------|
+| `make test` | 後端（`go test ./...`）、網頁、App 單元測試 |
+| `cd web && yarn test` | 網頁單元測試（Vitest） |
+| `cd web && yarn test:ui` | 開啟 Vitest UI，互動檢視每個測試案例的結果、錯誤與原始碼 |
+| `cd web && yarn test:coverage` | 網頁測試覆蓋率，終端機輸出摘要，並於 `web/coverage/index.html` 產生逐行覆蓋率報告 |
+| `cd app && yarn test` | App 單元測試（Jest） |
+| `cd app && yarn test:coverage` | App 測試覆蓋率，終端機輸出摘要，並於 `app/coverage/lcov-report/index.html` 產生逐行覆蓋率報告 |
+
+- 網頁使用 [Vitest](https://vitest.dev/) + [@testing-library/react](https://testing-library.com/docs/react-testing-library/intro/)；覆蓋率報告由 [@vitest/coverage-v8](https://vitest.dev/guide/coverage) 產生，互動式測試結果介面為 [@vitest/ui](https://vitest.dev/guide/ui)。
+- App 使用 [Jest](https://jestjs.io/)（`jest-expo` preset）+ [@testing-library/react-native](https://callstack.github.io/react-native-testing-library/)；覆蓋率報告為 Jest 內建（Istanbul）。
+- 兩端的 Redux-Saga 測試皆使用 [redux-saga-test-plan](https://github.com/jfairbank/redux-saga-test-plan) 的 `testSaga`／`expectSaga` API，風格一致。
+- 網頁與 App 共用的 design tokens（`shared/constants/design-tokens.ts`）以一般單元測試驗證即可，不需另外的視覺回歸測試。
+- `coverage/` 為測試產物，已加入兩端的 `.gitignore`，不進版控。
+
 ## 目錄
 
 ```text
 backend/    Go module：rpc、web-api、app-api、api、ws、cmd/seed、migrations
+shared/     web 與 app 共用的前端常數（design tokens），各自以 @shared/* 路徑別名引用
 web/        React 19 + Vite + MUI + Redux-Saga
 app/        Expo / React Native + TypeScript + Redux-Saga + React Native Paper
 e2e/        web（Playwright）、app（Maestro）

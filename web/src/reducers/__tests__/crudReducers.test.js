@@ -18,6 +18,18 @@ describe('employeeReducer', () => {
     });
   });
 
+  it('should default list and total when EMPLOYEE_LIST_SUCCESS payload omits them', () => {
+    expect(employeeReducer(initialState.employee, { type: types.EMPLOYEE_LIST_SUCCESS, payload: {} })).toMatchObject(
+      { list: [], total: 0 },
+    );
+  });
+
+  it('should clear the error message when fetching the list', () => {
+    const failed = { ...initialState.employee, errorMessage: '載入失敗' };
+
+    expect(employeeReducer(failed, { type: types.EMPLOYEE_LIST }).errorMessage).toBe('');
+  });
+
   it('should clear current and saved when the detail is requested', () => {
     const state = { ...initialState.employee, current: { id: 'uuid-1' }, saved: true };
 
@@ -62,6 +74,12 @@ describe('roleReducer', () => {
 
     expect(state.options).toEqual(payload.data);
     expect(state.list).toEqual([]);
+  });
+
+  it('should default options when ROLE_OPTIONS_SUCCESS payload has no data', () => {
+    const state = roleReducer(initialState.role, { type: types.ROLE_OPTIONS_SUCCESS, payload: {} });
+
+    expect(state.options).toEqual([]);
   });
 
   it('should store list and total on ROLE_LIST_SUCCESS', () => {

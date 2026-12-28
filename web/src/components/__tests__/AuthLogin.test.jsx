@@ -34,4 +34,38 @@ describe('AuthLogin', () => {
 
     expect(screen.getByTestId('login-error-message')).toHaveTextContent('帳號或密碼錯誤');
   });
+
+  it('should toggle the password field visibility when clicking the eye icon', () => {
+    render(<AuthLogin handleSignIn={vi.fn()} />);
+
+    const passwordInput = screen.getByLabelText('Password');
+    expect(passwordInput).toHaveAttribute('type', 'password');
+
+    fireEvent.click(screen.getByRole('button', { name: 'toggle password visibility' }));
+    expect(passwordInput).toHaveAttribute('type', 'text');
+
+    fireEvent.click(screen.getByRole('button', { name: 'toggle password visibility' }));
+    expect(passwordInput).toHaveAttribute('type', 'password');
+  });
+
+  it('should not submit the form when mouse-downing the eye icon', () => {
+    render(<AuthLogin handleSignIn={vi.fn()} />);
+
+    fireEvent.mouseDown(screen.getByRole('button', { name: 'toggle password visibility' }));
+
+    expect(screen.queryByText('帳號為必填')).not.toBeInTheDocument();
+  });
+
+  it('should show the thrown error message when handleSignIn throws', async () => {
+    const handleSignIn = vi.fn(() => {
+      throw new Error('伺服器發生錯誤');
+    });
+    const { container } = render(<AuthLogin handleSignIn={handleSignIn} />);
+
+    fireEvent.change(container.querySelector('input[name="username"]'), { target: { value: 'admin' } });
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'secret1' } });
+    submit();
+
+    expect(await screen.findByTestId('login-error-message')).toHaveTextContent('伺服器發生錯誤');
+  });
 });

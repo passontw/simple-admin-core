@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import AnimateButton from '../AnimateButton';
 
 describe('AnimateButton', () => {
@@ -40,5 +40,43 @@ describe('AnimateButton', () => {
     );
 
     expect(screen.getByText('滑動內容2')).toBeInTheDocument();
+  });
+
+  it('should toggle without crashing on hover for the vertical slide animation', () => {
+    render(
+      <AnimateButton type="slide" direction="up">
+        <span>垂直滑動</span>
+      </AnimateButton>,
+    );
+
+    const target = screen.getByText('垂直滑動');
+    fireEvent.pointerEnter(target);
+    fireEvent.pointerLeave(target);
+
+    expect(target).toBeInTheDocument();
+  });
+
+  it('should toggle without crashing on hover for the horizontal slide animation', () => {
+    render(
+      <AnimateButton type="slide" direction="right">
+        <span>水平滑動</span>
+      </AnimateButton>,
+    );
+
+    const target = screen.getByText('水平滑動');
+    fireEvent.pointerEnter(target);
+    fireEvent.pointerLeave(target);
+
+    expect(target).toBeInTheDocument();
+  });
+
+  it('should accept a numeric scale for the scale animation type', () => {
+    render(
+      <AnimateButton type="scale" scale={1.1}>
+        <span>縮放內容</span>
+      </AnimateButton>,
+    );
+
+    expect(screen.getByText('縮放內容')).toBeInTheDocument();
   });
 });

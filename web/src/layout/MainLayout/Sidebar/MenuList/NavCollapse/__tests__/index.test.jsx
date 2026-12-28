@@ -79,4 +79,16 @@ describe('NavCollapse', () => {
 
     expect(screen.getByText('巢狀選單')).toBeInTheDocument();
   });
+
+  it('should render a "Menu Items Error" fallback for an unsupported child type', () => {
+    const menuWithUnsupportedChild = {
+      ...menu,
+      children: [{ id: 'unknown', type: 'unsupported' }],
+    };
+
+    renderWithProviders(<NavCollapse menu={menuWithUnsupportedChild} level={0} />);
+    fireEvent.click(screen.getByText('員工管理'));
+
+    expect(screen.getByText('Menu Items Error')).toBeInTheDocument();
+  });
 });

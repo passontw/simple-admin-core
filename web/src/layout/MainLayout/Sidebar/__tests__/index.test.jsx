@@ -39,4 +39,26 @@ describe('Sidebar', () => {
     const drawer = baseElement.querySelector('.MuiDrawer-root');
     expect(drawer).toHaveClass('MuiModal-hidden');
   });
+
+  it('should use the persistent variant on desktop (md and up)', () => {
+    window.matchMedia = vi.fn().mockImplementation((query) => ({
+      matches: true,
+      media: query,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    const { baseElement } = renderWithProviders({ drawerOpen: true });
+
+    expect(baseElement.querySelector('.MuiDrawer-docked')).toBeInTheDocument();
+
+    delete window.matchMedia;
+  });
+
+  it('should accept a window prop so the drawer can target a given container', () => {
+    expect(() => renderWithProviders({ drawerOpen: true, window })).not.toThrow();
+  });
 });

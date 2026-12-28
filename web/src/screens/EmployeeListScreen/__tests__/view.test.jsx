@@ -1,4 +1,4 @@
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, Routes, Route } from 'react-router';
 import { render, fireEvent, screen } from '@testing-library/react';
 import EmployeeListScreen from '../view';
 
@@ -85,5 +85,69 @@ describe('EmployeeListScreen/view', () => {
     fireEvent.click(screen.getByRole('button', { name: '取消' }));
 
     expect(onDelete).not.toHaveBeenCalled();
+  });
+
+  it('should navigate to the new-employee page when clicking 新增員工', () => {
+    render(
+      <MemoryRouter initialEntries={['/management/employees']}>
+        <Routes>
+          <Route
+            path="/management/employees"
+            element={
+              <EmployeeListScreen
+                employees={employees}
+                total={employees.length}
+                roleOptions={roleOptions}
+                query={defaultQuery}
+                onQueryChange={vi.fn()}
+                onDelete={vi.fn()}
+              />
+            }
+          />
+          <Route path="/management/employees/new" element={<div>新增員工表單</div>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: '新增員工' }));
+
+    expect(screen.getByText('新增員工表單')).toBeInTheDocument();
+  });
+
+  it('should navigate to the edit page when clicking the edit icon', () => {
+    render(
+      <MemoryRouter initialEntries={['/management/employees']}>
+        <Routes>
+          <Route
+            path="/management/employees"
+            element={
+              <EmployeeListScreen
+                employees={employees}
+                total={employees.length}
+                roleOptions={roleOptions}
+                query={defaultQuery}
+                onQueryChange={vi.fn()}
+                onDelete={vi.fn()}
+              />
+            }
+          />
+          <Route path="/management/employees/:id/edit" element={<div>編輯員工表單</div>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByLabelText('編輯 alice'));
+
+    expect(screen.getByText('編輯員工表單')).toBeInTheDocument();
+  });
+
+  it('should reset to page 1 with the new page size when rows per page changes', () => {
+    const onQueryChange = vi.fn();
+    renderScreen({ onQueryChange, total: 30 });
+
+    fireEvent.mouseDown(screen.getByRole('combobox'));
+    fireEvent.click(screen.getByRole('option', { name: '20' }));
+
+    expect(onQueryChange).toHaveBeenCalledWith({ page: 1, pageSize: 20 });
   });
 });

@@ -1,4 +1,4 @@
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, Routes, Route } from 'react-router';
 import { render, fireEvent, screen } from '@testing-library/react';
 import RoleListScreen from '../view';
 
@@ -80,5 +80,54 @@ describe('RoleListScreen/view', () => {
     fireEvent.click(screen.getByRole('button', { name: '取消' }));
 
     expect(onDelete).not.toHaveBeenCalled();
+  });
+
+  it('should call onQueryChange when changing page', () => {
+    const onQueryChange = vi.fn();
+    renderScreen({ onQueryChange, total: 30 });
+
+    fireEvent.click(screen.getByRole('button', { name: /next page/i }));
+
+    expect(onQueryChange).toHaveBeenCalledWith({ page: 2, pageSize: 10 });
+  });
+
+  it('should navigate to the new-role page when clicking 新增角色', () => {
+    render(
+      <MemoryRouter initialEntries={['/management/roles']}>
+        <Routes>
+          <Route
+            path="/management/roles"
+            element={
+              <RoleListScreen roles={roles} total={roles.length} query={defaultQuery} onQueryChange={vi.fn()} onDelete={vi.fn()} />
+            }
+          />
+          <Route path="/management/roles/new" element={<div>新增角色表單</div>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: '新增角色' }));
+
+    expect(screen.getByText('新增角色表單')).toBeInTheDocument();
+  });
+
+  it('should navigate to the edit page when clicking the edit icon', () => {
+    render(
+      <MemoryRouter initialEntries={['/management/roles']}>
+        <Routes>
+          <Route
+            path="/management/roles"
+            element={
+              <RoleListScreen roles={roles} total={roles.length} query={defaultQuery} onQueryChange={vi.fn()} onDelete={vi.fn()} />
+            }
+          />
+          <Route path="/management/roles/:id/edit" element={<div>編輯角色表單</div>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByLabelText('編輯 ADMIN'));
+
+    expect(screen.getByText('編輯角色表單')).toBeInTheDocument();
   });
 });

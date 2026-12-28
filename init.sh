@@ -277,7 +277,7 @@ if [ "$NEEDS_DB" -eq 0 ] || [ "$MODE" = "none" ]; then
 fi
 
 case "$MODE" in
-  none) remove_paths web app e2e ;;
+  none) remove_paths web app shared e2e ;;
   web) remove_paths app e2e/app ;;
   app) remove_paths web e2e/web ;;
 esac

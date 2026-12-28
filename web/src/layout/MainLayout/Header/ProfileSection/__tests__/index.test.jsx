@@ -46,4 +46,14 @@ describe('ProfileSection', () => {
     expect(dispatched).toContainEqual({ type: types.LOGOUT });
     expect(screen.queryByText('Logout')).not.toBeVisible();
   });
+
+  it('should close the menu without dispatching logoutAction when closed via onClose (e.g. Escape)', () => {
+    const { dispatched } = renderWithStore();
+
+    fireEvent.click(screen.getByRole('button'));
+    fireEvent.keyDown(screen.getByText('Logout'), { key: 'Escape', code: 'Escape' });
+
+    expect(dispatched).not.toContainEqual({ type: types.LOGOUT });
+    expect(screen.queryByText('Logout')).not.toBeVisible();
+  });
 });
