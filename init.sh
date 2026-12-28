@@ -26,7 +26,8 @@ usage() {
   --name <名稱>            專案名稱（小寫英數與連字號）
   --out <目錄>             輸出目錄（預設：與本範本同層的 <名稱>）
   --module <路徑>          Go module 路徑（預設：github.com/example/<名稱>）
-  --mode <組合>            none | web | app | web+app
+  --mode <組合>            none | web | app | web+app | web-only | app-only
+                           web-only／app-only 為純前端，不含任何後端服務
   --backend <服務>         mode=none 時的後端：api | grpc | websocket
   --db-host <主機>         PostgreSQL 主機（預設 127.0.0.1）
   --db-port <埠>           PostgreSQL 埠（預設 5432）
@@ -165,12 +166,14 @@ collect_extra_interactive() { # collect_extra_interactive <清單變數名> <類
 ask NAME "專案名稱" "my-project"
 [[ "$NAME" =~ ^[a-z][a-z0-9-]*$ ]] || die "專案名稱只能是小寫英數與連字號，且以字母開頭：$NAME"
 
-choose MODE "前端組合：" none web app web+app
-case "$MODE" in none|web|app|web+app) ;; *) die "無效的 mode：$MODE" ;; esac
+choose MODE "前端組合：" none web app web+app web-only app-only
+case "$MODE" in none|web|app|web+app|web-only|app-only) ;; *) die "無效的 mode：$MODE" ;; esac
 
 if [ "$MODE" = "none" ]; then
   choose BACKEND "後端服務類型：" api grpc websocket
   case "$BACKEND" in api|grpc|websocket) ;; *) die "無效的 backend：$BACKEND" ;; esac
+elif [ "$MODE" = "web-only" ] || [ "$MODE" = "app-only" ]; then
+  [ -z "$BACKEND" ] || die "純前端 mode（$MODE）不含後端，不可指定 --backend"
 else
   if [ -n "$BACKEND" ] && [ "$BACKEND" != "api" ]; then
     die "選擇前端時後端一律是 API 服務，不可指定 --backend $BACKEND"
@@ -190,28 +193,33 @@ case "$MODE:$BACKEND" in
 esac
 
 # ---------- 額外服務（backend / web / app 都可以有多個服務） ----------
+if [ -n "$EXTRA_BACKEND_SERVICES" ] && { [ "$MODE" = "web-only" ] || [ "$MODE" = "app-only" ]; }; then
+  die "純前端 mode（$MODE）不含後端，無法用 --backend-service 新增後端服務"
+fi
 for svc_name in $EXTRA_BACKEND_SERVICES; do
   add_unique_service EXTRA_BACKEND "$svc_name" "$keep_services"
 done
-collect_extra_interactive EXTRA_BACKEND "backend" "$keep_services"
+if [ "$MODE" != "web-only" ] && [ "$MODE" != "app-only" ]; then
+  collect_extra_interactive EXTRA_BACKEND "backend" "$keep_services"
+fi
 
-if [ -n "$EXTRA_WEB_SERVICES" ] && [ "$MODE" != "web" ] && [ "$MODE" != "web+app" ]; then
+if [ -n "$EXTRA_WEB_SERVICES" ] && [ "$MODE" != "web" ] && [ "$MODE" != "web+app" ] && [ "$MODE" != "web-only" ]; then
   die "未選擇含 web 的 mode，無法用 --web-service 新增 web 服務"
 fi
 for svc_name in $EXTRA_WEB_SERVICES; do
   add_unique_service EXTRA_WEB "$svc_name" ""
 done
-if [ "$MODE" = "web" ] || [ "$MODE" = "web+app" ]; then
+if [ "$MODE" = "web" ] || [ "$MODE" = "web+app" ] || [ "$MODE" = "web-only" ]; then
   collect_extra_interactive EXTRA_WEB "web" ""
 fi
 
-if [ -n "$EXTRA_APP_SERVICES" ] && [ "$MODE" != "app" ] && [ "$MODE" != "web+app" ]; then
+if [ -n "$EXTRA_APP_SERVICES" ] && [ "$MODE" != "app" ] && [ "$MODE" != "web+app" ] && [ "$MODE" != "app-only" ]; then
   die "未選擇含 app 的 mode，無法用 --app-service 新增 app 服務"
 fi
 for svc_name in $EXTRA_APP_SERVICES; do
   add_unique_service EXTRA_APP "$svc_name" ""
 done
-if [ "$MODE" = "app" ] || [ "$MODE" = "web+app" ]; then
+if [ "$MODE" = "app" ] || [ "$MODE" = "web+app" ] || [ "$MODE" = "app-only" ]; then
   collect_extra_interactive EXTRA_APP "app" ""
 fi
 
@@ -233,13 +241,13 @@ if [ "$NEEDS_DB" -eq 1 ]; then
   ask REDIS_ADDR "Redis 位址" "127.0.0.1:6379"
   ask REDIS_PASSWORD "Redis 密碼" "$(random_alnum 24)"
 fi
-if [ "$MODE" = "app" ] || [ "$MODE" = "web+app" ]; then
+if [ "$MODE" = "app" ] || [ "$MODE" = "web+app" ] || [ "$MODE" = "app-only" ]; then
   ask BUNDLE_ID "App bundle identifier / package" "com.example.${NAME//-/}"
 fi
 
 [ ! -e "$OUT" ] || [ -z "$(ls -A "$OUT" 2>/dev/null)" ] || die "輸出目錄已存在且不是空的：$OUT"
 
-echo "專案：$NAME　組合：$MODE　後端：$BACKEND"
+echo "專案：$NAME　組合：$MODE　後端：${BACKEND:-（無）}"
 [ -n "$EXTRA_BACKEND" ] && echo "額外 backend 服務：$EXTRA_BACKEND"
 [ -n "$EXTRA_WEB" ] && echo "額外 web 服務：$EXTRA_WEB"
 [ -n "$EXTRA_APP" ] && echo "額外 app 服務：$EXTRA_APP"
@@ -262,6 +270,10 @@ remove_paths() {
   done
 }
 
+if [ "$MODE" = "web-only" ] || [ "$MODE" = "app-only" ]; then
+  remove_paths backend deploy
+fi
+
 for svc in $ALL_BACKEND_SERVICES; do
   case " $keep_services " in
     *" $svc "*) ;;
@@ -280,6 +292,8 @@ case "$MODE" in
   none) remove_paths web app shared e2e ;;
   web) remove_paths app e2e/app ;;
   app) remove_paths web e2e/web ;;
+  web-only) remove_paths app e2e ;;
+  app-only) remove_paths web e2e ;;
 esac
 
 remove_paths init.sh documents/init.md
@@ -581,11 +595,16 @@ write_readme() {
         echo "$step. \`make seed\`：寫入初始資料。"; step=$((step + 1))
       fi
     fi
-    echo "$step. \`make dev\`：啟動後端服務。"; step=$((step + 1))
+    if [ -d "$OUT/backend" ]; then echo "$step. \`make dev\`：啟動後端服務。"; step=$((step + 1)); fi
     if [ -d "$OUT/web" ]; then echo "$step. \`make dev-web\`：啟動網頁前端（http://localhost:5173）。"; step=$((step + 1)); fi
     if [ -d "$OUT/app" ]; then echo "$step. \`make dev-app\`：啟動 App（Expo）。"; step=$((step + 1)); fi
     echo
-    echo "各元件的環境設定在 \`backend/.env\`、\`web/.env\`、\`app/.env\`、\`e2e/*/.env\`（皆不進版控）。"
+    env_files=""
+    [ -d "$OUT/backend" ] && env_files="$env_files\`backend/.env\`、"
+    [ -d "$OUT/web" ] && env_files="$env_files\`web/.env\`、"
+    [ -d "$OUT/app" ] && env_files="$env_files\`app/.env\`、"
+    [ -d "$OUT/e2e" ] && env_files="$env_files\`e2e/*/.env\`、"
+    echo "各元件的環境設定在 ${env_files%、}（皆不進版控）。"
     if [ -n "$EXTRA_BACKEND$EXTRA_WEB$EXTRA_APP" ]; then
       echo
       echo "## 額外服務"
@@ -605,6 +624,26 @@ write_readme() {
   } >"$OUT/README.md"
 }
 write_readme
+
+# ---------- Makefile：無後端時移除用不到的指令 ----------
+if [ ! -d "$OUT/backend" ]; then
+  remove_make_target() { # remove_make_target <Makefile 路徑> <target>
+    local file="$1" target="$2"
+    awk -v t="$target" '
+      $0 == ".PHONY: " t { skip = 1; next }
+      skip && /^\.PHONY:/ { skip = 0 }
+      !skip { print }
+    ' "$file" >"$file.tmp" && mv "$file.tmp" "$file"
+  }
+  mk="$OUT/Makefile"
+  for target in infra-up infra-down migrate seed setup dev stop status e2e-web e2e-app; do
+    remove_make_target "$mk" "$target"
+  done
+  sedi '/^LOAD_ENV :=/d; /^DB_URL =/d; /^comma :=/d; /^space :=/d; /^SURFACES :=/d' "$mk"
+  sedi '\#cd backend && go build \./\.\.\.#d; \#cd backend && go test \./\.\.\.#d' "$mk"
+  sedi 's/^build: ## 建置後端與前端$/build: ## 建置前端/; s/^test: ## 執行後端與前端單元測試$/test: ## 執行前端單元測試/' "$mk"
+  awk 'BEGIN{blank=0} /^$/{blank++; if (blank>1) next} !/^$/{blank=0} {print}' "$mk" >"$mk.tmp" && mv "$mk.tmp" "$mk"
+fi
 
 # ---------- 整理相依 ----------
 if [ "$INSTALL" -eq 1 ]; then

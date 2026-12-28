@@ -29,6 +29,8 @@
 | `web` | （固定 api） | `backend/rpc`、`backend/web-api`、`backend/migrations`、`backend/cmd`、`web`、`e2e/web`、`deploy` |
 | `app` | （固定 api） | `backend/rpc`、`backend/app-api`、`backend/migrations`、`backend/cmd`、`app`、`e2e/app`、`deploy` |
 | `web+app` | （固定 api） | 上列兩者聯集 |
+| `web-only` | （無後端） | `web` 唯一保留的元件；無 `backend`、`deploy`、`e2e` |
+| `app-only` | （無後端） | `app` 唯一保留的元件；無 `backend`、`deploy`、`e2e` |
 
 ## 初始化做了什麼
 
@@ -48,3 +50,5 @@ make help
 ```
 
 網頁與 App 組合的標準流程：`make infra-up`（或使用既有的 PostgreSQL / Redis）、`make migrate`、`make seed`、`make dev`，再用 `make dev-web` 或 `make dev-app` 啟動前端。
+
+`web-only`／`app-only` 沒有後端，`Makefile` 不會有 `infra-up`、`migrate`、`seed`、`dev`、`e2e-web`、`e2e-app` 等指令，直接用 `make dev-web` 或 `make dev-app` 啟動前端即可；前端 `.env` 的 API URL 預設指向 `http://localhost:9100`／`9110`，需自行改成要串接的後端位址。
