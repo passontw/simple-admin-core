@@ -1,13 +1,15 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 
+	"go.uber.org/fx"
+
 	"github.com/suyuan32/simple-admin-core/internal/errorresponse"
-	"github.com/suyuan32/simple-admin-core/internal/logsanitizer"
+	"github.com/suyuan32/simple-admin-core/internal/fxapp"
 	"github.com/suyuan32/simple-admin-core/internal/validation"
-	"github.com/suyuan32/simple-admin-core/rpc/rpcauth"
 	"github.com/suyuan32/simple-admin-core/rpc/rpcmethod"
 	"github.com/suyuan32/simple-admin-core/rpc/types/core"
 	"github.com/suyuan32/simple-admin-core/web-api/internal/config"
@@ -24,46 +26,55 @@ import (
 
 var configFile = flag.String("f", "etc/core.yaml", "the config file")
 
+// Module 是 web-api 服務的 fx 模組：設定、依賴、伺服器啟停都在這裡宣告。
+var Module = fx.Module("web-api",
+	fx.Provide(loadConfig, fxapp.LoadRPCAuthToken, newServiceContext, newServer),
+	fx.Invoke(registerHandlersAndRun),
+)
+
 func main() {
 	flag.Parse()
 
+	fx.New(fx.NopLogger, Module).Run()
+}
+
+func loadConfig() config.Config {
 	var c config.Config
 	conf.MustLoad(*configFile, &c, conf.UseEnv())
 
-	setUpLogging(c)
-
+	fxapp.SetUpLogging(c.Name, c.Log)
 	logx.Must(config.ValidateAccessSecret(c.Auth.AccessSecret))
-	rpcAuthToken, err := rpcauth.TokenFromEnv()
-	logx.Must(err)
 
-	ctx := svc.NewServiceContext(c, rpcAuthToken)
-	httpx.SetErrorHandlerCtx(errorresponse.NewErrorHandler(ctx.Trans))
-
-	logx.Must(validation.SetupMessages())
-
-	server := rest.MustNewServer(c.RestConf,
-		// WithRouter 必須在 WithCors 之前，CORS 才會包住替換後的 router
-		rest.WithRouter(errorresponse.NewRouter(router.NewRouter(), ctx.Trans)),
-		rest.WithCors(c.CROSConf.Address),
-		rest.WithUnauthorizedCallback(errorresponse.NewUnauthorizedCallback(ctx.Trans)))
-	defer server.Stop()
-
-	handler.RegisterHandlers(server, ctx)
-
-	fmt.Printf("Starting server at %s:%d...\n", c.Host, c.Port)
-	server.Start()
-}
-
-// setUpLogging 在 rest.MustNewServer 之前初始化日誌，讓請求 dump 與 RPC 請求內容不會寫入日誌。
-func setUpLogging(c config.Config) {
-	logConf := c.Log
-	// 與 service.ServiceConf.SetUp 相同的預設值
-	if len(logConf.ServiceName) == 0 {
-		logConf.ServiceName = c.Name
-	}
-	logsanitizer.MustSetUp(logConf)
-
+	// 請求內含 token 等敏感欄位，不記錄 core rpc 方法的請求內容
 	for _, method := range rpcmethod.FullNames(&core.Core_ServiceDesc) {
 		zrpc.DontLogClientContentForMethod(method)
 	}
+
+	return c
+}
+
+func newServiceContext(c config.Config, token fxapp.RPCAuthToken) *svc.ServiceContext {
+	return svc.NewServiceContext(c, string(token))
+}
+
+func newServer(ctx *svc.ServiceContext) *rest.Server {
+	httpx.SetErrorHandlerCtx(errorresponse.NewErrorHandler(ctx.Trans))
+
+	return rest.MustNewServer(ctx.Config.RestConf,
+		// WithRouter 必須在 WithCors 之前，CORS 才會包住替換後的 router
+		rest.WithRouter(errorresponse.NewRouter(router.NewRouter(), ctx.Trans)),
+		rest.WithCors(ctx.Config.CROSConf.Address),
+		rest.WithUnauthorizedCallback(errorresponse.NewUnauthorizedCallback(ctx.Trans)))
+}
+
+func registerHandlersAndRun(lc fx.Lifecycle, c config.Config, server *rest.Server, ctx *svc.ServiceContext) {
+	logx.Must(validation.SetupMessages())
+	handler.RegisterHandlers(server, ctx)
+
+	fxapp.Hook(lc, server.Start, func(context.Context) error {
+		server.Stop()
+		return nil
+	})
+
+	fmt.Printf("Starting server at %s:%d...\n", c.Host, c.Port)
 }
