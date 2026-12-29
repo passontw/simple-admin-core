@@ -1,5 +1,8 @@
 // Package fxapp 提供各後端服務共用的 fx 生命週期管理邏輯：以統一的方式設定 logger 預設值，
 // 並以 fx.Lifecycle 包裝啟動與關閉，讓每個服務的 core.go 都用同一套管理方式。
+//
+// 本套件不依賴 backend/rpc 下的任何套件：init.sh 依選擇的組合移除 backend/rpc 時，
+// 不會連帶影響不需要 core rpc 的服務（api、ws）。core rpc 相關的共用邏輯見 internal/fxrpc。
 package fxapp
 
 import (
@@ -11,13 +14,9 @@ import (
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/logx"
-	"github.com/zeromicro/go-zero/zrpc"
 
 	"github.com/suyuan32/simple-admin-core/internal/constants"
 	"github.com/suyuan32/simple-admin-core/internal/logsanitizer"
-	"github.com/suyuan32/simple-admin-core/rpc/rpcauth"
-	"github.com/suyuan32/simple-admin-core/rpc/rpcmethod"
-	"github.com/suyuan32/simple-admin-core/rpc/types/core"
 )
 
 // SetUpLogging 設定 logger，ServiceName 未指定時以 name 補上，與 service.ServiceConf.SetUp 的預設值一致。
@@ -46,29 +45,6 @@ func ValidateAccessSecret(secret string) error {
 	}
 
 	return nil
-}
-
-// CoreRPCMethodNames 回傳 core rpc 所有方法的完整名稱，供呼叫端設定不記錄請求內容的方法清單。
-// 請求內含密碼、token 等敏感欄位，core rpc 的呼叫方與伺服端都不應記錄請求內容。
-func CoreRPCMethodNames() []string {
-	return rpcmethod.FullNames(&core.Core_ServiceDesc)
-}
-
-// SuppressCoreRPCClientLogging 關閉 zrpc client 對 core rpc 所有方法的請求內容紀錄。
-func SuppressCoreRPCClientLogging() {
-	for _, method := range CoreRPCMethodNames() {
-		zrpc.DontLogClientContentForMethod(method)
-	}
-}
-
-// RPCAuthToken 是呼叫 core rpc 的權杖，獨立型別避免 fx 依賴注入時與其他字串參數混淆。
-type RPCAuthToken string
-
-// LoadRPCAuthToken 從環境變數讀取 rpc 權杖，供 fx.Provide 注入給需要呼叫或驗證 core rpc 的服務。
-func LoadRPCAuthToken() RPCAuthToken {
-	token, err := rpcauth.TokenFromEnv()
-	logx.Must(err)
-	return RPCAuthToken(token)
 }
 
 // Hook 以 fx.Lifecycle 包裝一組啟動／關閉：OnStart 於背景執行 start（不阻塞 fx.App.Run() 回報啟動完成），

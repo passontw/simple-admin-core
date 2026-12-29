@@ -307,7 +307,9 @@ fi
 # ---------- 套用名稱與識別碼 ----------
 replace_in_tree "$OUT" "$TEMPLATE_MODULE" "$MODULE"
 shared_package_used() { # shared_package_used <套件目錄名>
-  find "$OUT/backend" -path "$OUT/backend/internal" -prune -o -name '*.go' -print0 \
+  # 只排除套件自己的目錄（避免自我比對），其餘 backend/internal 下的其他套件仍要掃描，
+  # 否則偵測不到 internal 套件之間的相依（例如 fxapp 內部使用 internal/constants）。
+  find "$OUT/backend" -path "$OUT/backend/internal/$1" -prune -o -name '*.go' -print0 \
     | xargs -0 grep -lF "$MODULE/internal/$1" 2>/dev/null | grep -q .
 }
 if [ -d "$OUT/backend/internal" ]; then
@@ -340,6 +342,21 @@ filter_env_keys() { # filter_env_keys <檔案> <key>...
   ' "$file" >"$file.tmp" && mv "$file.tmp" "$file"
 }
 
+# 移除 <key>... 列出的變數（連同其上方的說明註解），其餘保留；與 filter_env_keys 相反
+drop_env_keys() { # drop_env_keys <檔案> <key>...
+  local file="$1"; shift
+  local keys=" $* "
+  awk -v keys="$keys" '
+    /^#/ { buf = buf $0 "\n"; next }
+    /^$/ { buf = ""; next }
+    {
+      split($0, kv, "=")
+      if (index(keys, " " kv[1] " ") == 0) { printf "%s%s\n", buf, $0 }
+      buf = ""
+    }
+  ' "$file" >"$file.tmp" && mv "$file.tmp" "$file"
+}
+
 if [ "$NEEDS_DB" -eq 0 ] && [ -f "$OUT/backend/.env.example" ]; then
   case "$BACKEND" in
     api) filter_env_keys "$OUT/backend/.env.example" API_PORT ;;
@@ -358,6 +375,12 @@ MEMBER_DEMO_PASSWORD="$(random_alnum 20)"
 if [ -d "$OUT/backend" ]; then
   make_env backend
   envfile="$OUT/backend/.env"
+  # go-zero（simple-admin-tools）的 RestConf.Port 欄位固定以 env=API_PORT 讀取環境變數，
+  # 與各服務 etc/core.yaml 自訂的 ${WEB_API_PORT}／${APP_API_PORT} 無關但會覆蓋其值；
+  # 沒有保留 api 服務時 API_PORT 對其他服務毫無意義，必須移除，否則 web-api／app-api 的埠會被覆蓋成 API_PORT。
+  if [ ! -d "$OUT/backend/api" ]; then
+    drop_env_keys "$envfile" API_PORT
+  fi
   if [ "$NEEDS_DB" -eq 1 ]; then
     set_env "$envfile" JWT_ACCESS_SECRET "$(random_hex 32)"
     set_env "$envfile" RPC_AUTH_TOKEN "$(random_hex 32)"

@@ -12,6 +12,7 @@ import (
 	"github.com/suyuan32/simple-admin-core/app-api/internal/svc"
 	"github.com/suyuan32/simple-admin-core/internal/errorresponse"
 	"github.com/suyuan32/simple-admin-core/internal/fxapp"
+	"github.com/suyuan32/simple-admin-core/internal/fxrpc"
 	"github.com/suyuan32/simple-admin-core/internal/validation"
 
 	"github.com/zeromicro/go-zero/core/logx"
@@ -24,7 +25,7 @@ var configFile = flag.String("f", "etc/core.yaml", "the config file")
 
 // Module 是 app-api 服務的 fx 模組：設定、依賴、伺服器啟停都在這裡宣告。
 var Module = fx.Module("app-api",
-	fx.Provide(loadConfig, fxapp.LoadRPCAuthToken, newServiceContext, newServer),
+	fx.Provide(loadConfig, fxrpc.LoadAuthToken, newServiceContext, newServer),
 	fx.Invoke(registerHandlersAndRun),
 )
 
@@ -42,12 +43,12 @@ func loadConfig() config.Config {
 	logx.Must(fxapp.ValidateAccessSecret(c.Auth.AccessSecret))
 
 	// 請求內含 token 等敏感欄位，不記錄 core rpc 方法的請求內容
-	fxapp.SuppressCoreRPCClientLogging()
+	fxrpc.SuppressClientLogging()
 
 	return c
 }
 
-func newServiceContext(c config.Config, token fxapp.RPCAuthToken) *svc.ServiceContext {
+func newServiceContext(c config.Config, token fxrpc.AuthToken) *svc.ServiceContext {
 	return svc.NewServiceContext(c, string(token))
 }
 
