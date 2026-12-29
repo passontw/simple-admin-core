@@ -7,7 +7,6 @@ import (
 
 	"go.uber.org/fx"
 
-	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/rest"
 	"github.com/zeromicro/go-zero/rest/httpx"
 	"github.com/zeromicro/go-zero/rest/router"
@@ -36,7 +35,7 @@ func main() {
 
 func loadConfig() config.Config {
 	var c config.Config
-	conf.MustLoad(*configFile, &c, conf.UseEnv())
+	fxapp.MustLoadConfig(*configFile, &c)
 
 	fxapp.SetUpLogging(c.Name, c.Log)
 

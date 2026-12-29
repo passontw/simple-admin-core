@@ -10,18 +10,14 @@ import (
 	"github.com/suyuan32/simple-admin-core/internal/errorresponse"
 	"github.com/suyuan32/simple-admin-core/internal/fxapp"
 	"github.com/suyuan32/simple-admin-core/internal/validation"
-	"github.com/suyuan32/simple-admin-core/rpc/rpcmethod"
-	"github.com/suyuan32/simple-admin-core/rpc/types/core"
 	"github.com/suyuan32/simple-admin-core/web-api/internal/config"
 	"github.com/suyuan32/simple-admin-core/web-api/internal/handler"
 	"github.com/suyuan32/simple-admin-core/web-api/internal/svc"
 
-	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/rest"
 	"github.com/zeromicro/go-zero/rest/httpx"
 	"github.com/zeromicro/go-zero/rest/router"
-	"github.com/zeromicro/go-zero/zrpc"
 )
 
 var configFile = flag.String("f", "etc/core.yaml", "the config file")
@@ -40,15 +36,13 @@ func main() {
 
 func loadConfig() config.Config {
 	var c config.Config
-	conf.MustLoad(*configFile, &c, conf.UseEnv())
+	fxapp.MustLoadConfig(*configFile, &c)
 
 	fxapp.SetUpLogging(c.Name, c.Log)
-	logx.Must(config.ValidateAccessSecret(c.Auth.AccessSecret))
+	logx.Must(fxapp.ValidateAccessSecret(c.Auth.AccessSecret))
 
 	// 請求內含 token 等敏感欄位，不記錄 core rpc 方法的請求內容
-	for _, method := range rpcmethod.FullNames(&core.Core_ServiceDesc) {
-		zrpc.DontLogClientContentForMethod(method)
-	}
+	fxapp.SuppressCoreRPCClientLogging()
 
 	return c
 }

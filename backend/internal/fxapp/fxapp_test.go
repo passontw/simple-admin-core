@@ -1,4 +1,4 @@
-package config
+package fxapp
 
 import (
 	"strings"
