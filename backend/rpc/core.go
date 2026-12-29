@@ -15,10 +15,8 @@ import (
 	"github.com/suyuan32/simple-admin-core/rpc/internal/server"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/svc"
 	"github.com/suyuan32/simple-admin-core/rpc/rpcauth"
-	"github.com/suyuan32/simple-admin-core/rpc/rpcmethod"
 	"github.com/suyuan32/simple-admin-core/rpc/types/core"
 
-	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/service"
 	"github.com/zeromicro/go-zero/zrpc"
@@ -43,11 +41,11 @@ func main() {
 
 func loadConfig() config.Config {
 	var c config.Config
-	conf.MustLoad(*configFile, &c, conf.UseEnv())
+	fxapp.MustLoadConfig(*configFile, &c)
 
 	// 請求內含密碼等敏感欄位，stat interceptor 不記錄任何方法的請求內容
 	c.Middlewares.StatConf.IgnoreContentMethods = append(c.Middlewares.StatConf.IgnoreContentMethods,
-		rpcmethod.FullNames(&core.Core_ServiceDesc)...)
+		fxapp.CoreRPCMethodNames()...)
 
 	return c
 }
