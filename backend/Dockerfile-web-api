@@ -20,6 +20,11 @@ COPY ./${PROJECT}_web_api ./
 COPY ./web-api/etc/${CONFIG_FILE} ./etc/
 COPY ./web-api/internal/i18n/locale/ ./etc/locale/
 
-EXPOSE 9100
+# 統一容器內部監聽 port，對外 port 由執行時的 port mapping 決定。
+# 需同時設定 WEB_API_PORT（core.yaml 實際代換的變數）與 API_PORT：
+# go-zero fork（simple-admin-tools）的 RestConf.Port 欄位固定以 API_PORT 覆寫，優先權高於 WEB_API_PORT。
+ENV WEB_API_PORT=3000
+ENV API_PORT=3000
+EXPOSE 3000
 
 ENTRYPOINT ["./core_web_api", "-f", "etc/core.yaml"]

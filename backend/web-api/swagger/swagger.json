@@ -1,0 +1,1679 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "web api",
+    "description": "網頁前端的 REST API",
+    "version": "v1.0"
+  },
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/list": {
+      "get": {
+        "operationId": "getApiList",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ApiListResp"
+            }
+          }
+        },
+        "tags": [
+          "api"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/authority/api/create_or_update": {
+      "post": {
+        "operationId": "createOrUpdateApiAuthority",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BaseMsgResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " Create or update api authorization information request | 创建或更新API授权信息",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateOrUpdateApiAuthorityReq"
+            }
+          }
+        ],
+        "tags": [
+          "authority"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/authority/api/role": {
+      "post": {
+        "operationId": "getApiAuthority",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ApiAuthorityListResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " Basic ID request | 基础ID参数请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/IDReq"
+            }
+          }
+        ],
+        "tags": [
+          "authority"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/captcha": {
+      "get": {
+        "operationId": "getCaptcha",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CaptchaResp"
+            }
+          }
+        },
+        "tags": [
+          "captcha"
+        ]
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BaseMsgResp"
+            }
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/role": {
+      "post": {
+        "operationId": "getRoleById",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/RoleInfoResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " Basic ID request | 基础ID参数请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/IDReq"
+            }
+          }
+        ],
+        "tags": [
+          "role"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/role/create": {
+      "post": {
+        "operationId": "createRole",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BaseMsgResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " The response data of role information | 角色信息",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RoleInfo"
+            }
+          }
+        ],
+        "tags": [
+          "role"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/role/delete": {
+      "post": {
+        "operationId": "deleteRole",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BaseMsgResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " Basic IDs request | 基础ID数组参数请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/IDsReq"
+            }
+          }
+        ],
+        "tags": [
+          "role"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/role/list": {
+      "post": {
+        "operationId": "getRoleList",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/RoleListResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " Get role list request params | 角色列表请求参数",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RoleListReq"
+            }
+          }
+        ],
+        "tags": [
+          "role"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/role/update": {
+      "post": {
+        "operationId": "updateRole",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BaseMsgResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " The response data of role information | 角色信息",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RoleInfo"
+            }
+          }
+        ],
+        "tags": [
+          "role"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user": {
+      "post": {
+        "operationId": "getUserById",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/UserInfoResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " Basic UUID request | 基础UUID参数请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UUIDReq"
+            }
+          }
+        ],
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user/access_token": {
+      "get": {
+        "operationId": "accessToken",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/RefreshTokenResp"
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user/change_password": {
+      "post": {
+        "operationId": "changePassword",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BaseMsgResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " change user's password request | 修改密码请求参数",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ChangePasswordReq"
+            }
+          }
+        ],
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user/create": {
+      "post": {
+        "operationId": "createUser",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BaseMsgResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " The response data of user information | 用户信息",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UserInfo"
+            }
+          }
+        ],
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user/delete": {
+      "post": {
+        "operationId": "deleteUser",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BaseMsgResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " Basic UUID array request | 基础UUID数组参数请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UUIDsReq"
+            }
+          }
+        ],
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user/force_logout": {
+      "post": {
+        "operationId": "forceLogout",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BaseMsgResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " Basic UUID request | 基础UUID参数请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UUIDReq"
+            }
+          }
+        ],
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user/info": {
+      "get": {
+        "operationId": "getUserInfo",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/UserBaseIDInfoResp"
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user/list": {
+      "post": {
+        "operationId": "getUserList",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/UserListResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " Get user list request params | 用户列表请求参数",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UserListReq"
+            }
+          }
+        ],
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user/login": {
+      "post": {
+        "operationId": "login",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/LoginResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " Login request | 登录参数",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/LoginReq"
+            }
+          }
+        ],
+        "tags": [
+          "publicuser"
+        ]
+      }
+    },
+    "/user/logout": {
+      "get": {
+        "operationId": "logout",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BaseMsgResp"
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user/perm": {
+      "get": {
+        "operationId": "getUserPermCode",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/PermCodeResp"
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user/profile": {
+      "get": {
+        "operationId": "getUserProfile",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ProfileResp"
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "updateUserProfile",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BaseMsgResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " The profile information | 个人信息",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ProfileInfo"
+            }
+          }
+        ],
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user/refresh_token": {
+      "get": {
+        "operationId": "refreshToken",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/RefreshTokenResp"
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/user/update": {
+      "post": {
+        "operationId": "updateUser",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/BaseMsgResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " The response data of user information | 用户信息",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UserInfo"
+            }
+          }
+        ],
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/version": {
+      "get": {
+        "operationId": "getVersion",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/VersionResp"
+            }
+          }
+        },
+        "tags": [
+          "publicuser"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "ApiAuthorityInfo": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        }
+      },
+      "title": "ApiAuthorityInfo",
+      "required": [
+        "path",
+        "method"
+      ]
+    },
+    "ApiAuthorityListInfo": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ApiAuthorityInfo"
+          }
+        }
+      },
+      "title": "ApiAuthorityListInfo",
+      "required": [
+        "data"
+      ]
+    },
+    "ApiAuthorityListResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/ApiAuthorityListInfo"
+        }
+      },
+      "title": "ApiAuthorityListResp",
+      "required": [
+        "data"
+      ]
+    },
+    "ApiListInfo": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ApiListItem"
+          }
+        }
+      },
+      "title": "ApiListInfo",
+      "required": [
+        "data"
+      ]
+    },
+    "ApiListItem": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "serviceName": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        }
+      },
+      "title": "ApiListItem",
+      "required": [
+        "path",
+        "method",
+        "description",
+        "serviceName",
+        "group"
+      ]
+    },
+    "ApiListResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/ApiListInfo"
+        }
+      },
+      "title": "ApiListResp",
+      "required": [
+        "data"
+      ]
+    },
+    "BaseDataInfo": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        }
+      },
+      "title": "BaseDataInfo",
+      "required": [
+        "code",
+        "msg"
+      ]
+    },
+    "BaseIDInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "createdAt": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "updatedAt": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "BaseIDInfo"
+    },
+    "BaseListInfo": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "data": {
+          "type": "string"
+        }
+      },
+      "title": "BaseListInfo",
+      "required": [
+        "total"
+      ]
+    },
+    "BaseMsgResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "title": "BaseMsgResp",
+      "required": [
+        "code",
+        "msg"
+      ]
+    },
+    "BaseUUIDInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "updatedAt": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "BaseUUIDInfo"
+    },
+    "CaptchaInfo": {
+      "type": "object",
+      "properties": {
+        "captchaId": {
+          "type": "string"
+        },
+        "imgPath": {
+          "type": "string"
+        }
+      },
+      "title": "CaptchaInfo",
+      "required": [
+        "captchaId",
+        "imgPath"
+      ]
+    },
+    "CaptchaResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/CaptchaInfo"
+        }
+      },
+      "title": "CaptchaResp",
+      "required": [
+        "data"
+      ]
+    },
+    "ChangePasswordReq": {
+      "type": "object",
+      "properties": {
+        "oldPassword": {
+          "type": "string"
+        },
+        "newPassword": {
+          "type": "string"
+        }
+      },
+      "title": "ChangePasswordReq",
+      "required": [
+        "oldPassword",
+        "newPassword"
+      ]
+    },
+    "CreateOrUpdateApiAuthorityReq": {
+      "type": "object",
+      "properties": {
+        "roleId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ApiAuthorityInfo"
+          }
+        }
+      },
+      "title": "CreateOrUpdateApiAuthorityReq",
+      "required": [
+        "roleId",
+        "data"
+      ]
+    },
+    "IDPathReq": {
+      "type": "object",
+      "title": "IDPathReq"
+    },
+    "IDReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "IDReq",
+      "required": [
+        "id"
+      ]
+    },
+    "IDsReq": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "title": "IDsReq",
+      "required": [
+        "ids"
+      ]
+    },
+    "LoginInfo": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        },
+        "expire": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "LoginInfo",
+      "required": [
+        "userId",
+        "token",
+        "expire"
+      ]
+    },
+    "LoginReq": {
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        },
+        "captchaId": {
+          "type": "string"
+        },
+        "captcha": {
+          "type": "string"
+        },
+        "lockScreen": {
+          "type": "boolean",
+          "format": "boolean"
+        }
+      },
+      "title": "LoginReq",
+      "required": [
+        "username",
+        "password"
+      ]
+    },
+    "LoginResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/LoginInfo"
+        }
+      },
+      "title": "LoginResp",
+      "required": [
+        "data"
+      ]
+    },
+    "PageInfo": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "pageSize": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "PageInfo",
+      "required": [
+        "page",
+        "pageSize"
+      ]
+    },
+    "PermCodeResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "PermCodeResp",
+      "required": [
+        "data"
+      ]
+    },
+    "ProfileInfo": {
+      "type": "object",
+      "properties": {
+        "nickname": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "mobile": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        }
+      },
+      "title": "ProfileInfo",
+      "required": [
+        "nickname",
+        "avatar",
+        "mobile",
+        "email"
+      ]
+    },
+    "ProfileResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/ProfileInfo"
+        }
+      },
+      "title": "ProfileResp",
+      "required": [
+        "data"
+      ]
+    },
+    "RefreshTokenInfo": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "expiredAt": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "RefreshTokenInfo",
+      "required": [
+        "token",
+        "expiredAt"
+      ]
+    },
+    "RefreshTokenResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/RefreshTokenInfo"
+        }
+      },
+      "title": "RefreshTokenResp",
+      "required": [
+        "data"
+      ]
+    },
+    "RoleInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "createdAt": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "updatedAt": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "trans": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "name": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "remark": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "dataScope": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "RoleInfo"
+    },
+    "RoleInfoResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/RoleInfo"
+        }
+      },
+      "title": "RoleInfoResp",
+      "required": [
+        "data"
+      ]
+    },
+    "RoleInfoSimple": {
+      "type": "object",
+      "properties": {
+        "roleName": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "title": "RoleInfoSimple",
+      "required": [
+        "roleName",
+        "value"
+      ]
+    },
+    "RoleListInfo": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RoleInfo"
+          }
+        }
+      },
+      "title": "RoleListInfo",
+      "required": [
+        "data"
+      ]
+    },
+    "RoleListReq": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "pageSize": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "title": "RoleListReq"
+    },
+    "RoleListResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/RoleListInfo"
+        }
+      },
+      "title": "RoleListResp",
+      "required": [
+        "data"
+      ]
+    },
+    "UUIDReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "title": "UUIDReq",
+      "required": [
+        "id"
+      ]
+    },
+    "UUIDsReq": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "UUIDsReq",
+      "required": [
+        "ids"
+      ]
+    },
+    "UserBaseIDInfo": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "homePath": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "roleName": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "UserBaseIDInfo",
+      "required": [
+        "userId",
+        "username",
+        "nickname",
+        "avatar",
+        "homePath",
+        "desc",
+        "roleName"
+      ]
+    },
+    "UserBaseIDInfoResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/UserBaseIDInfo"
+        }
+      },
+      "title": "UserBaseIDInfoResp",
+      "required": [
+        "data"
+      ]
+    },
+    "UserInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "updatedAt": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "status": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "username": {
+          "type": "string"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "homePath": {
+          "type": "string"
+        },
+        "roleIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "mobile": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "expiredAt": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "UserInfo"
+    },
+    "UserInfoResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/UserInfo"
+        }
+      },
+      "title": "UserInfoResp",
+      "required": [
+        "data"
+      ]
+    },
+    "UserListInfo": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/UserInfo"
+          }
+        }
+      },
+      "title": "UserListInfo",
+      "required": [
+        "data"
+      ]
+    },
+    "UserListReq": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "pageSize": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "username": {
+          "type": "string"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "mobile": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "roleIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "expiredAt": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "UserListReq"
+    },
+    "UserListResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/UserListInfo"
+        }
+      },
+      "title": "UserListResp",
+      "required": [
+        "data"
+      ]
+    },
+    "VersionInfo": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        }
+      },
+      "title": "VersionInfo",
+      "required": [
+        "version"
+      ]
+    },
+    "VersionResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/VersionInfo"
+        }
+      },
+      "title": "VersionResp",
+      "required": [
+        "data"
+      ]
+    }
+  },
+  "securityDefinitions": {
+    "apiKey": {
+      "type": "apiKey",
+      "description": "Enter JWT Bearer token **_only_**",
+      "name": "Authorization",
+      "in": "header"
+    }
+  }
+}

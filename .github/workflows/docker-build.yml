@@ -1,0 +1,85 @@
+name: Build and push Docker images
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "版號（例如 v1.2.3）；前後端 Docker image 會統一壓入這個版號"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: rpc
+            binary: core_rpc
+            version_pkg: ""
+          - service: api
+            binary: core_api
+            version_pkg: github.com/suyuan32/simple-admin-core/api/internal/config
+          - service: web-api
+            binary: core_web_api
+            version_pkg: github.com/suyuan32/simple-admin-core/web-api/internal/config
+          - service: app-api
+            binary: core_app_api
+            version_pkg: github.com/suyuan32/simple-admin-core/app-api/internal/config
+          - service: ws
+            binary: core_ws
+            version_pkg: github.com/suyuan32/simple-admin-core/ws/internal/config
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+
+      - name: 建置二進位檔（版號透過 ldflags 壓入）
+        working-directory: backend
+        run: |
+          if [ -n "${{ matrix.version_pkg }}" ]; then
+            LDFLAGS="-s -w -X ${{ matrix.version_pkg }}.AppVersion=${{ inputs.version }}"
+          else
+            LDFLAGS="-s -w"
+          fi
+          CGO_ENABLED=0 GOOS=linux go build -ldflags "$LDFLAGS" -trimpath -o ${{ matrix.binary }} ./${{ matrix.service }}
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: backend
+          file: backend/Dockerfile-${{ matrix.service }}
+          push: true
+          tags: ghcr.io/${{ github.repository }}-${{ matrix.service }}:${{ inputs.version }}
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: web/Dockerfile
+          push: true
+          build-args: |
+            VITE_APP_VERSION=${{ inputs.version }}
+          tags: ghcr.io/${{ github.repository }}-web:${{ inputs.version }}

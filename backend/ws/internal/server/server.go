@@ -11,6 +11,7 @@ import (
 	"github.com/coder/websocket"
 	"github.com/zeromicro/go-zero/core/logx"
 
+	"github.com/suyuan32/simple-admin-core/ws/internal/config"
 	"github.com/suyuan32/simple-admin-core/ws/internal/hub"
 )
 
@@ -41,6 +42,7 @@ func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /ws", s.serveWebSocket)
 	mux.HandleFunc("GET /healthz", s.serveHealth)
+	mux.HandleFunc("GET /version", s.serveVersion)
 
 	return mux
 }
@@ -63,6 +65,10 @@ func (s *Server) Wait(ctx context.Context) error {
 
 func (s *Server) serveHealth(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, map[string]any{"code": 0, "msg": "ok"})
+}
+
+func (s *Server) serveVersion(w http.ResponseWriter, _ *http.Request) {
+	writeJSON(w, map[string]any{"code": 0, "msg": "ok", "data": map[string]any{"version": config.AppVersion}})
 }
 
 func writeJSON(w http.ResponseWriter, body any) {

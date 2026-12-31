@@ -19,6 +19,8 @@ RUN apk update --no-cache && apk add --no-cache tzdata
 COPY ./${PROJECT}_ws ./
 COPY ./ws/etc/${CONFIG_FILE} ./etc/
 
-EXPOSE 9120
+# 統一容器內部監聽 port，對外 port 由執行時的 port mapping 決定
+ENV WS_PORT=3000
+EXPOSE 3000
 
 ENTRYPOINT ["./core_ws", "-f", "etc/core.yaml"]
