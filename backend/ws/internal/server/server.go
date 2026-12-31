@@ -6,11 +6,14 @@ import (
 	"encoding/json"
 	"net/http"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/coder/websocket"
+	"github.com/prometheus/client_golang/prometheus"
 	"github.com/zeromicro/go-zero/core/logx"
 
+	"github.com/suyuan32/simple-admin-core/internal/metrics"
 	"github.com/suyuan32/simple-admin-core/ws/internal/config"
 	"github.com/suyuan32/simple-admin-core/ws/internal/hub"
 )
@@ -30,21 +33,55 @@ type Server struct {
 	originPatterns []string
 	pingInterval   time.Duration
 	connections    sync.WaitGroup
+	dev            bool
 }
 
-// New 建立 Server。關閉服務時呼叫 hub.Close，所有連線會以 1001 優雅關閉；originPatterns 為空時只允許同源。
-func New(h *hub.Hub, originPatterns []string) *Server {
-	return &Server{hub: h, originPatterns: originPatterns, pingInterval: pingInterval}
+// New 建立 Server。關閉服務時呼叫 hub.Close，所有連線會以 1001 優雅關閉；originPatterns 為空時只允許同源；
+// dev 控制是否額外開啟 /debug/pprof 除錯介面。
+func New(h *hub.Hub, originPatterns []string, dev bool) *Server {
+	return &Server{hub: h, originPatterns: originPatterns, pingInterval: pingInterval, dev: dev}
 }
 
-// Handler 回傳註冊好路由的 http.Handler。
+// Handler 回傳註冊好路由的 http.Handler，含 /metrics（Prometheus）供 Grafana 串接；
+// dev 模式下另外掛載 /debug/pprof。
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /ws", s.serveWebSocket)
 	mux.HandleFunc("GET /healthz", s.serveHealth)
 	mux.HandleFunc("GET /version", s.serveVersion)
+	mux.Handle("GET /metrics", metrics.Handler())
+
+	if s.dev {
+		metrics.RegisterPprofRoutes(mux)
+	}
+
+	s.registerConnectedClientsGauge()
 
 	return mux
+}
+
+// connectedClientsHub 保存目前用來回報連線數的 hub；gaugeOnce 確保 gauge 只向 Prometheus 註冊一次，
+// 避免同一個process建立多個 Server（例如測試）時因重複註冊而 panic。
+var (
+	connectedClientsHub atomic.Pointer[hub.Hub]
+	gaugeOnce           sync.Once
+)
+
+// registerConnectedClientsGauge 註冊目前連線數的 gauge，供 /metrics 曝露。
+func (s *Server) registerConnectedClientsGauge() {
+	connectedClientsHub.Store(s.hub)
+	gaugeOnce.Do(func() {
+		prometheus.MustRegister(prometheus.NewGaugeFunc(prometheus.GaugeOpts{
+			Namespace: "ws",
+			Name:      "connected_clients",
+			Help:      "目前已連線的 WebSocket 連線數。",
+		}, func() float64 {
+			if h := connectedClientsHub.Load(); h != nil {
+				return float64(h.Len())
+			}
+			return 0
+		}))
+	})
 }
 
 // Wait 等待所有連線處理結束或 ctx 逾時。

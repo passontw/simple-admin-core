@@ -17,7 +17,7 @@ import (
 func newTestServer(t *testing.T, originPatterns []string) (*httptest.Server, *Server) {
 	t.Helper()
 	h := hub.New()
-	s := New(h, originPatterns)
+	s := New(h, originPatterns, false)
 	ts := httptest.NewServer(s.Handler())
 	t.Cleanup(func() {
 		h.Close()

@@ -84,6 +84,52 @@ gh workflow run docker-build.yml -f version=v0.1.0
 - 版號會顯示在網頁登入首頁，以及 `api`、`web-api`、`app-api` 的 Swagger UI（`/swagger`）。
 - `api`、`web-api`、`app-api`、`rpc`、`ws` 五個服務的 Docker image 內部一律監聽 3000 port，對外 port 由執行時的 port mapping 決定；本機開發（非容器）仍維持原本各自的獨立 port（9100/9101/9110/9120）。
 
+## 監控（Grafana + Prometheus）
+
+五個後端服務都曝露 Prometheus 格式的 `/metrics`，可供 Grafana 透過 Prometheus 資料來源串接：
+
+| 服務 | /metrics 位置 | 說明 |
+|------|--------------|------|
+| `api`、`web-api`、`app-api`、`rpc` | Docker image 內部 `:6060/metrics` | go-zero 內建 DevServer，自動記錄請求數與延遲 |
+| `ws` | 與主要服務同一個 port（`:3000/metrics`） | 本專案另外補上的模組（`backend/internal/metrics`），因為 ws 不使用 go-zero rest/zrpc |
+
+每個服務實際曝露的指標：
+
+| 服務 | Metric | 類型 | 說明 |
+|------|--------|------|------|
+| `api`、`web-api`、`app-api` | `http_server_requests_duration_ms` | Histogram | HTTP 請求延遲，labels：`path`、`method`、`code` |
+| `api`、`web-api`、`app-api` | `http_server_requests_code_total` | Counter | HTTP 請求數，labels：`path`、`method`、`code` |
+| `rpc` | `rpc_server_requests_duration_ms` | Histogram | gRPC 請求延遲，labels：`method` |
+| `rpc` | `rpc_server_requests_code_total` | Counter | gRPC 請求數，labels：`method`、`code` |
+| `ws` | `ws_connected_clients` | Gauge | 目前 WebSocket 連線數 |
+| 全部服務 | `go_*`、`process_*` | 各種 | Go runtime 與行程層級的標準指標 |
+
+### 串接步驟
+
+1. **啟動服務時開放 metrics port**：Docker image 內部的 metrics port 固定為 6060（`api`/`web-api`/`app-api`/`rpc`）或與主要服務共用 3000（`ws`），啟動容器時加上對應的 `-p`，例如：
+   ```bash
+   docker run -d -p 9100:3000 -p 19100:6060 ghcr.io/<repo>-web-api:v0.1.0
+   ```
+2. **Prometheus 設定 scrape target**，於 `prometheus.yml` 新增：
+   ```yaml
+   scrape_configs:
+     - job_name: simple-admin-core
+       static_configs:
+         - targets:
+             - localhost:19100   # web-api 範例，依實際對外 port 調整
+   ```
+3. **Grafana 新增 Prometheus 資料來源**，指向上述 Prometheus server，之後即可用 `http_server_requests_duration_ms`、`rpc_server_requests_code_total`、`ws_connected_clients` 等指標建立看板。
+
+### 除錯用 pprof（選用）
+
+`api`、`web-api`、`app-api`、`rpc`、`ws` 都支援環境變數 `DEV`（布林值，預設 `false`）控制是否額外開啟 `/debug/pprof` 除錯介面（與 `/metrics` 在同一個 port）。正式環境應保持 `DEV=false`，只有需要分析效能問題時才臨時設為 `true`：
+
+```bash
+docker run -d -p 19100:6060 -e DEV=true ghcr.io/<repo>-web-api:v0.1.0
+```
+
+本專案目前未整合 Loki：Loki 是日誌系統，一般透過 Promtail 或 Docker log driver 收集容器 stdout 日誌，不需要應用程式額外曝露接口；若未來要串接，可直接在 Loki/Promtail 設定收集這些服務既有的 stdout 結構化 log，不需修改本專案程式碼。
+
 ## 目錄
 
 ```text

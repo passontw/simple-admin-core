@@ -2,6 +2,7 @@ Name: ws
 Host: 0.0.0.0
 Port: ${WS_PORT}
 AllowedOrigins: "${WS_ALLOWED_ORIGINS}" # 逗號分隔的來源 pattern，空值只允許同源，禁止 *
+Dev: ${DEV} # 是否開啟 /debug/pprof 除錯介面，正式環境應保持 false
 
 Log:
   ServiceName: wsLogger

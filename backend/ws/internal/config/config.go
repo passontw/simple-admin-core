@@ -12,6 +12,8 @@ type Config struct {
 	Port int
 	// AllowedOrigins 為逗號分隔的來源 pattern（環境變數 WS_ALLOWED_ORIGINS），空值代表只允許同源。
 	AllowedOrigins string `json:",optional"`
+	// Dev 控制是否開啟 /debug/pprof 除錯介面（環境變數 DEV），正式環境應保持 false。
+	Dev bool `json:",default=false"`
 }
 
 // Addr 回傳 HTTP 伺服器監聽位址。
