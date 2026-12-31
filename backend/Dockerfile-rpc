@@ -19,6 +19,8 @@ RUN apk update --no-cache && apk add --no-cache tzdata
 COPY ./${PROJECT}_rpc ./
 COPY ./rpc/etc/${CONFIG_FILE} ./etc/
 
-EXPOSE 9101
+# 統一容器內部監聽 port，對外 port 由執行時的 port mapping 決定
+ENV RPC_PORT=3000
+EXPOSE 3000
 
 ENTRYPOINT ["./core_rpc", "-f", "etc/core.yaml"]
