@@ -63,6 +63,27 @@ App 在 iOS 模擬器的建置、Metro 啟動與 Maestro 安裝步驟，見 [doc
 - 網頁與 App 共用的 design tokens（`shared/constants/design-tokens.ts`）以一般單元測試驗證即可，不需另外的視覺回歸測試。
 - `coverage/` 為測試產物，已加入兩端的 `.gitignore`，不進版控。
 
+## Docker Image
+
+前後端的 Docker image 由 [.github/workflows/docker-build.yml](.github/workflows/docker-build.yml) 手動觸發建置，統一壓入同一個版號並推送到 GitHub Container Registry（ghcr.io）：
+
+```bash
+gh workflow run docker-build.yml -f version=v0.1.0
+```
+
+| Image | 內容 |
+|-------|------|
+| `ghcr.io/<repo>-api` | 無前端 API 服務 |
+| `ghcr.io/<repo>-rpc` | gRPC 服務 |
+| `ghcr.io/<repo>-web-api` | 網頁用 REST API |
+| `ghcr.io/<repo>-app-api` | App 用 REST API |
+| `ghcr.io/<repo>-ws` | WebSocket 服務 |
+| `ghcr.io/<repo>-web` | 網頁前端（Nginx） |
+
+- 版號透過 Go `-ldflags` 於建置時壓入後端（`internal/config.AppVersion`），前端則透過 `VITE_APP_VERSION` build-arg 於 `yarn build` 時壓入；壓入後即鎖版，不受執行時環境變數影響。
+- 版號會顯示在網頁登入首頁，以及 `api`、`web-api`、`app-api` 的 Swagger UI（`/swagger`）。
+- `api`、`web-api`、`app-api`、`rpc`、`ws` 五個服務的 Docker image 內部一律監聽 3000 port，對外 port 由執行時的 port mapping 決定；本機開發（非容器）仍維持原本各自的獨立 port（9100/9101/9110/9120）。
+
 ## 目錄
 
 ```text
