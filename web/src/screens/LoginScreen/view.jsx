@@ -13,6 +13,9 @@ import AuthLogin from "components/auth-forms/AuthLogin";
 
 // ================================|| AUTH3 - LOGIN ||================================ //
 
+// 建置 docker image 時由 VITE_APP_VERSION 注入，與後端 Docker image 使用相同版號
+const appVersion = import.meta.env.VITE_APP_VERSION || "dev";
+
 const LoginScreen = (props) => {
   const theme = useTheme();
   const matchDownSM = useMediaQuery(theme.breakpoints.down("md"));
@@ -65,6 +68,11 @@ const LoginScreen = (props) => {
                   </Grid>
                   <Grid size={12}>
                     <AuthLogin handleSignIn={props.handleSignIn} errorMessage={props.errorMessage} />
+                  </Grid>
+                  <Grid size={12}>
+                    <Typography variant="caption" sx={{ display: "block", textAlign: "center" }} data-testid="app-version">
+                      v{appVersion}
+                    </Typography>
                   </Grid>
                 </Grid>
               </AuthCardWrapper>

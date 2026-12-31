@@ -50,6 +50,10 @@ dev-web: ## 啟動網頁前端開發伺服器
 dev-app: ## 啟動 App 開發伺服器（Expo）
 	cd app && yarn start
 
+.PHONY: swagger
+swagger: ## 產生 api、web-api、app-api 的 swagger.json（需先安裝 goctl-swagger）
+	scripts/gen-swagger.sh
+
 .PHONY: build
 build: ## 建置後端與前端
 	cd backend && go build ./...

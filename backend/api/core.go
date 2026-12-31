@@ -2,8 +2,10 @@ package main
 
 import (
 	"context"
+	_ "embed"
 	"flag"
 	"fmt"
+	"net/http"
 
 	"go.uber.org/fx"
 
@@ -17,9 +19,13 @@ import (
 	"github.com/suyuan32/simple-admin-core/api/internal/svc"
 	"github.com/suyuan32/simple-admin-core/internal/errorresponse"
 	"github.com/suyuan32/simple-admin-core/internal/fxapp"
+	"github.com/suyuan32/simple-admin-core/internal/swaggerui"
 )
 
 var configFile = flag.String("f", "etc/core.yaml", "the config file")
+
+//go:embed swagger/swagger.json
+var swaggerJSON []byte
 
 // Module 是 api 服務的 fx 模組：設定、依賴、伺服器啟停都在這裡宣告。
 var Module = fx.Module("api",
@@ -53,6 +59,7 @@ func newServer(c config.Config) *rest.Server {
 
 func registerHandlersAndRun(lc fx.Lifecycle, c config.Config, server *rest.Server, ctx *svc.ServiceContext) {
 	handler.RegisterHandlers(server, ctx)
+	registerSwagger(server)
 
 	fxapp.Hook(lc, server.Start, func(context.Context) error {
 		server.Stop()
@@ -60,4 +67,18 @@ func registerHandlersAndRun(lc fx.Lifecycle, c config.Config, server *rest.Serve
 	})
 
 	fmt.Printf("Starting server at %s:%d...\n", c.Host, c.Port)
+}
+
+// registerSwagger 掛載 Swagger UI，文件版號會換成實際的建置版號。
+func registerSwagger(server *rest.Server) {
+	server.AddRoute(rest.Route{
+		Method:  http.MethodGet,
+		Path:    "/swagger/doc.json",
+		Handler: swaggerui.SpecHandler(swaggerJSON, func() string { return config.AppVersion }),
+	})
+	server.AddRoute(rest.Route{
+		Method:  http.MethodGet,
+		Path:    "/swagger",
+		Handler: swaggerui.PageHandler("api", "/swagger/doc.json"),
+	})
 }
