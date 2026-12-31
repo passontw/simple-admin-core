@@ -11,6 +11,7 @@ import (
 	"go.uber.org/fx"
 
 	"github.com/suyuan32/simple-admin-core/internal/fxapp"
+	"github.com/suyuan32/simple-admin-core/internal/fxrpc"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/config"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/server"
 	"github.com/suyuan32/simple-admin-core/rpc/internal/svc"
@@ -29,7 +30,7 @@ var configFile = flag.String("f", "etc/core.yaml", "the config file")
 
 // Module 是 rpc 服務的 fx 模組：設定、依賴、伺服器啟停都在這裡宣告。
 var Module = fx.Module("rpc",
-	fx.Provide(loadConfig, fxapp.LoadRPCAuthToken, svc.NewServiceContext, newServer),
+	fx.Provide(loadConfig, fxrpc.LoadAuthToken, svc.NewServiceContext, newServer),
 	fx.Invoke(run),
 )
 
@@ -45,12 +46,12 @@ func loadConfig() config.Config {
 
 	// 請求內含密碼等敏感欄位，stat interceptor 不記錄任何方法的請求內容
 	c.Middlewares.StatConf.IgnoreContentMethods = append(c.Middlewares.StatConf.IgnoreContentMethods,
-		fxapp.CoreRPCMethodNames()...)
+		fxrpc.MethodNames()...)
 
 	return c
 }
 
-func newServer(c config.Config, token fxapp.RPCAuthToken, ctx *svc.ServiceContext) *zrpc.RpcServer {
+func newServer(c config.Config, token fxrpc.AuthToken, ctx *svc.ServiceContext) *zrpc.RpcServer {
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
 		core.RegisterCoreServer(grpcServer, server.NewCoreServer(ctx))
 
