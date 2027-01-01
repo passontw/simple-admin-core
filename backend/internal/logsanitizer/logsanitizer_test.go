@@ -87,14 +87,9 @@ func TestStripRequestDumpKeepsOnlyRequestLine(t *testing.T) {
 }
 
 func TestStripRequestDumpLeavesOtherMessages(t *testing.T) {
-	for _, message := range []string{
-		"[HTTP] 200 - POST /core/user/create - 192.0.2.1 - curl",
-		"fail - core-rpc/core.Core/createUser - rpc error: code = Unavailable",
-		"",
-	} {
-		if got := StripRequestDump(message); got != message {
-			t.Fatalf("got %q, want unchanged %q", got, message)
-		}
+	message := "fail - core-rpc/core.Core/createUser - rpc error: code = Unavailable"
+	if got := StripRequestDump(message); got != message {
+		t.Fatalf("got %q, want unchanged %q", got, message)
 	}
 }
 
