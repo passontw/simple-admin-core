@@ -128,7 +128,59 @@ gh workflow run docker-build.yml -f version=v0.1.0
 docker run -d -p 19100:6060 -e DEV=true ghcr.io/<repo>-web-api:v0.1.0
 ```
 
-本專案目前未整合 Loki：Loki 是日誌系統，一般透過 Promtail 或 Docker log driver 收集容器 stdout 日誌，不需要應用程式額外曝露接口；若未來要串接，可直接在 Loki/Promtail 設定收集這些服務既有的 stdout 結構化 log，不需修改本專案程式碼。
+## 日誌（Grafana + Loki）
+
+五個後端服務都使用 go-zero 的 log 模組（`core/logx`），預設設定（`Mode: console`、`Encoding: json`，詳見各服務 `etc/core.yaml` 的 `Log:` 區塊）就會把結構化 JSON log 寫到 stdout，不需要額外開發或曝露任何接口，Loki 直接透過 Promtail／Docker log driver 收集容器 stdout 即可。
+
+實際輸出範例（`api` 服務）：
+
+```json
+{"@timestamp":"2027-01-01T09:03:48.167+09:00","caller":"handler/loghandler.go:167","content":"[HTTP] 200 - GET /healthz - [::1]:63921 - curl/8.7.1","duration":"0.3ms","level":"info","span":"7dabd910b1dd21b0","trace":"0406cea0dc253ae887e607695b61af03"}
+```
+
+常用欄位：
+
+| 欄位 | 說明 |
+|------|------|
+| `@timestamp` | 時間戳 |
+| `level` | 日誌等級（`debug`/`info`/`error`/`severe`） |
+| `content` | 日誌內容 |
+| `caller` | 程式碼位置 |
+| `duration` | 請求耗時（HTTP/RPC 存取日誌才有） |
+| `trace`、`span` | 分散式追蹤 ID（有 tracing 時才有） |
+
+### 串接步驟
+
+1. **Promtail 收集容器 log 並推送到 Loki**，`promtail` 設定範例（用 Docker service discovery）：
+   ```yaml
+   scrape_configs:
+     - job_name: docker
+       docker_sd_configs:
+         - host: unix:///var/run/docker.sock
+           refresh_interval: 5s
+       relabel_configs:
+         - source_labels: [__meta_docker_container_name]
+           regex: '/(.*)'
+           target_label: container
+       pipeline_stages:
+         - json:
+             expressions:
+               level: level
+               timestamp: '@timestamp'
+         - labels:
+             level:
+   ```
+   - 若是 Kubernetes 部署，改用 Promtail 的 `kubernetes_sd_configs`，或直接用 Grafana Loki 官方的 Helm chart（例如 `loki-stack`），兩者都只需要讀取容器 stdout，不需要改動本專案程式碼。
+2. **Grafana 新增 Loki 資料來源**，指向 Loki server（例如 `http://loki:3100`）。
+3. 在 Grafana Explore／Dashboard 用 LogQL 查詢，例如：
+   ```logql
+   {container="core-web-api"} | json | level="error"
+   ```
+   即可篩選出 `web-api` 容器的 error 等級日誌。
+
+### 本機開發時的日誌等級
+
+各服務 `etc/core.yaml` 的 `Log.Level` 預設為 `info`；若要在本機除錯時看到 `debug` 等級的日誌，可在 YAML 或以環境變數 `LOG_LEVEL=debug` 覆寫（go-zero logx 內建的環境變數覆寫機制）。
 
 ## 目錄
 
