@@ -84,6 +84,104 @@ gh workflow run docker-build.yml -f version=v0.1.0
 - 版號會顯示在網頁登入首頁，以及 `api`、`web-api`、`app-api` 的 Swagger UI（`/swagger`）。
 - `api`、`web-api`、`app-api`、`rpc`、`ws` 五個服務的 Docker image 內部一律監聽 3000 port，對外 port 由執行時的 port mapping 決定；本機開發（非容器）仍維持原本各自的獨立 port（9100/9101/9110/9120）。
 
+## 監控（Grafana + Prometheus）
+
+五個後端服務都曝露 Prometheus 格式的 `/metrics`，可供 Grafana 透過 Prometheus 資料來源串接：
+
+| 服務 | /metrics 位置 | 說明 |
+|------|--------------|------|
+| `api`、`web-api`、`app-api`、`rpc` | Docker image 內部 `:6060/metrics` | go-zero 內建 DevServer，自動記錄請求數與延遲 |
+| `ws` | 與主要服務同一個 port（`:3000/metrics`） | 本專案另外補上的模組（`backend/internal/metrics`），因為 ws 不使用 go-zero rest/zrpc |
+
+每個服務實際曝露的指標：
+
+| 服務 | Metric | 類型 | 說明 |
+|------|--------|------|------|
+| `api`、`web-api`、`app-api` | `http_server_requests_duration_ms` | Histogram | HTTP 請求延遲，labels：`path`、`method`、`code` |
+| `api`、`web-api`、`app-api` | `http_server_requests_code_total` | Counter | HTTP 請求數，labels：`path`、`method`、`code` |
+| `rpc` | `rpc_server_requests_duration_ms` | Histogram | gRPC 請求延遲，labels：`method` |
+| `rpc` | `rpc_server_requests_code_total` | Counter | gRPC 請求數，labels：`method`、`code` |
+| `ws` | `ws_connected_clients` | Gauge | 目前 WebSocket 連線數 |
+| 全部服務 | `go_*`、`process_*` | 各種 | Go runtime 與行程層級的標準指標 |
+
+### 串接步驟
+
+1. **啟動服務時開放 metrics port**：Docker image 內部的 metrics port 固定為 6060（`api`/`web-api`/`app-api`/`rpc`）或與主要服務共用 3000（`ws`），啟動容器時加上對應的 `-p`，例如：
+   ```bash
+   docker run -d -p 9100:3000 -p 19100:6060 ghcr.io/<repo>-web-api:v0.1.0
+   ```
+2. **Prometheus 設定 scrape target**，於 `prometheus.yml` 新增：
+   ```yaml
+   scrape_configs:
+     - job_name: simple-admin-core
+       static_configs:
+         - targets:
+             - localhost:19100   # web-api 範例，依實際對外 port 調整
+   ```
+3. **Grafana 新增 Prometheus 資料來源**，指向上述 Prometheus server，之後即可用 `http_server_requests_duration_ms`、`rpc_server_requests_code_total`、`ws_connected_clients` 等指標建立看板。
+
+### 除錯用 pprof（選用）
+
+`api`、`web-api`、`app-api`、`rpc`、`ws` 都支援環境變數 `DEV`（布林值，預設 `false`）控制是否額外開啟 `/debug/pprof` 除錯介面（與 `/metrics` 在同一個 port）。正式環境應保持 `DEV=false`，只有需要分析效能問題時才臨時設為 `true`：
+
+```bash
+docker run -d -p 19100:6060 -e DEV=true ghcr.io/<repo>-web-api:v0.1.0
+```
+
+## 日誌（Grafana + Loki）
+
+五個後端服務都使用 go-zero 的 log 模組（`core/logx`），預設設定（`Mode: console`、`Encoding: json`，詳見各服務 `etc/core.yaml` 的 `Log:` 區塊）就會把結構化 JSON log 寫到 stdout，不需要額外開發或曝露任何接口，Loki 直接透過 Promtail／Docker log driver 收集容器 stdout 即可。
+
+實際輸出範例（`api` 服務）：
+
+```json
+{"@timestamp":"2027-01-01T09:03:48.167+09:00","caller":"handler/loghandler.go:167","content":"[HTTP] 200 - GET /healthz - [::1]:63921 - curl/8.7.1","duration":"0.3ms","level":"info","span":"7dabd910b1dd21b0","trace":"0406cea0dc253ae887e607695b61af03"}
+```
+
+常用欄位：
+
+| 欄位 | 說明 |
+|------|------|
+| `@timestamp` | 時間戳 |
+| `level` | 日誌等級（`debug`/`info`/`error`/`severe`） |
+| `content` | 日誌內容 |
+| `caller` | 程式碼位置 |
+| `duration` | 請求耗時（HTTP/RPC 存取日誌才有） |
+| `trace`、`span` | 分散式追蹤 ID（有 tracing 時才有） |
+
+### 串接步驟
+
+1. **Promtail 收集容器 log 並推送到 Loki**，`promtail` 設定範例（用 Docker service discovery）：
+   ```yaml
+   scrape_configs:
+     - job_name: docker
+       docker_sd_configs:
+         - host: unix:///var/run/docker.sock
+           refresh_interval: 5s
+       relabel_configs:
+         - source_labels: [__meta_docker_container_name]
+           regex: '/(.*)'
+           target_label: container
+       pipeline_stages:
+         - json:
+             expressions:
+               level: level
+               timestamp: '@timestamp'
+         - labels:
+             level:
+   ```
+   - 若是 Kubernetes 部署，改用 Promtail 的 `kubernetes_sd_configs`，或直接用 Grafana Loki 官方的 Helm chart（例如 `loki-stack`），兩者都只需要讀取容器 stdout，不需要改動本專案程式碼。
+2. **Grafana 新增 Loki 資料來源**，指向 Loki server（例如 `http://loki:3100`）。
+3. 在 Grafana Explore／Dashboard 用 LogQL 查詢，例如：
+   ```logql
+   {container="core-web-api"} | json | level="error"
+   ```
+   即可篩選出 `web-api` 容器的 error 等級日誌。
+
+### 本機開發時的日誌等級
+
+各服務 `etc/core.yaml` 的 `Log.Level` 預設為 `info`；若要在本機除錯時看到 `debug` 等級的日誌，可在 YAML 或以環境變數 `LOG_LEVEL=debug` 覆寫（go-zero logx 內建的環境變數覆寫機制）。
+
 ## 目錄
 
 ```text

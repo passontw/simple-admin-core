@@ -53,7 +53,7 @@ func loadConfig() loadedConfig {
 func newWSServer(c loadedConfig, connectionHub *hub.Hub) *server.Server {
 	originPatterns, err := config.ParseAllowedOrigins(c.AllowedOrigins)
 	logx.Must(err)
-	return server.New(connectionHub, originPatterns)
+	return server.New(connectionHub, originPatterns, c.Dev)
 }
 
 func newHTTPServer(c loadedConfig, wsServer *server.Server) *http.Server {

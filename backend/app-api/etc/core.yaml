@@ -21,6 +21,11 @@ Prometheus:
   Port: 4002
   Path: /metrics
 
+# go-zero 內建 DevServer：/metrics（Prometheus，供 Grafana 串接）與 /debug/pprof（除錯用，由 DEV 控制開關）
+DevServer:
+  Port: ${APP_API_DEVSERVER_PORT}
+  EnablePprof: ${DEV}
+
 I18nConf:
   Dir: ""
 

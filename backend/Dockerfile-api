@@ -23,4 +23,9 @@ COPY ./api/etc/${CONFIG_FILE} ./etc/
 ENV API_PORT=3000
 EXPOSE 3000
 
+# 監控：go-zero 內建 DevServer 的 /metrics（Prometheus，供 Grafana 串接）；DEV=true 時額外開啟 /debug/pprof
+ENV API_DEVSERVER_PORT=6060
+ENV DEV=false
+EXPOSE 6060
+
 ENTRYPOINT ["./core_api", "-f", "etc/core.yaml"]
