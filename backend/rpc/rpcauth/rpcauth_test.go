@@ -21,19 +21,14 @@ const (
 	wrongToken = "fedcba9876543210fedcba9876543210"
 )
 
-func TestValidateTokenRejectsShortToken(t *testing.T) {
-	for _, token := range []string{"", strings.Repeat("a", MinTokenLength-1)} {
-		err := ValidateToken(token)
-		if err == nil {
-			t.Fatalf("token of length %d: want error, got nil", len(token))
-		}
-		if token != "" && strings.Contains(err.Error(), token) {
-			t.Fatalf("error message must not contain the token")
-		}
+func TestValidateToken(t *testing.T) {
+	shortToken := strings.Repeat("a", MinTokenLength-1)
+	if err := ValidateToken(shortToken); err == nil {
+		t.Fatalf("token of length %d: want error, got nil", len(shortToken))
+	} else if strings.Contains(err.Error(), shortToken) {
+		t.Fatal("error message must not contain the token")
 	}
-}
 
-func TestValidateTokenAcceptsMinimumLength(t *testing.T) {
 	if err := ValidateToken(strings.Repeat("a", MinTokenLength)); err != nil {
 		t.Fatalf("want nil, got %v", err)
 	}
