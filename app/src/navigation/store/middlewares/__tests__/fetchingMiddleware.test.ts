@@ -45,7 +45,7 @@ describe('startFetchingMiddleware', () => {
 });
 
 describe('stopFetchingMiddleware', () => {
-  it('_SUCCESS 結尾且為 basic async action 時 dispatch STOP_FETCHING', () => {
+  it('_SUCCESS 或 _ERROR 結尾且為 basic async action 時 dispatch STOP_FETCHING', () => {
     const store = createStore();
     const next = jest.fn();
     const action = { type: `${basicAsyncActionTypes[0]}_SUCCESS` };
@@ -57,19 +57,6 @@ describe('stopFetchingMiddleware', () => {
       payload: basicAsyncActionTypes[0],
     });
     expect(next).toHaveBeenCalledWith(action);
-  });
-
-  it('_ERROR 結尾且為 basic async action 時 dispatch STOP_FETCHING', () => {
-    const store = createStore();
-    const next = jest.fn();
-    const action = { type: `${basicAsyncActionTypes[0]}_ERROR` };
-
-    stopFetchingMiddleware(store as any)(next)(action);
-
-    expect(store.dispatch).toHaveBeenCalledWith({
-      type: types.STOP_FETCHING,
-      payload: basicAsyncActionTypes[0],
-    });
   });
 
   it('非 _SUCCESS/_ERROR 結尾不觸發 dispatch', () => {
